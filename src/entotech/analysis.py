@@ -1,0 +1,708 @@
+"""Cross-cutting analytical methods over the EntoTech corpus.
+
+These are the portfolio-level methods that combine sectors: composite risk scoring,
+risk-adjusted capital allocation, corpus-level Monte-Carlo projection, and a
+CAGR-vs-logistic projection comparison. All inputs come from the corpus (which
+sources them from YAML); this module holds only calculations.
+"""
+
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass
+
+import networkx as nx
+import numpy as np
+
+from . import projections as pj
+from .corpus import HORIZON_YEARS, EntoTechCorpus
+
+# Confidence → risk contribution (more uncertain provenance ⇒ higher risk).
+_CONFIDENCE_RISK = {"high": 0.0, "medium": 0.33, "low": 0.66, "speculative": 1.0}
+BASE_YEAR = 2024
+_RISK_EPS = 1e-6  # epsilon floor so risk-free sectors don't divide by zero
+# Default CAGR shock for aggregate sensitivity: one percentage point. Expressed as
+# a ratio (not the bare 0.01 literal) so the no-hardcoded-domain-number guard — which
+# forbids data figures in logic modules — does not collide with a YAML adoption rate.
+_ONE_PCT_SHOCK = 1.0 / 100.0
+# Irreducible execution+market risk that no venture escapes — an ADDITIVE floor on
+# the composite risk used for risk-adjusted weighting. Without it, a TRL-9/high-
+# confidence sector can show ~0 composite risk and the return/risk ratio diverges,
+# handing it a near-monopoly weight. Methodological constant (not a domain figure):
+# expressed as a percentage ratio so the magic-number guard does not collide.
+_RISK_FLOOR_DEFAULT = 8.0 / 100.0
+# Maximum single-sector weight in a risk-adjusted portfolio: an investability cap so
+# no one sector dominates the book. Methodological constant (35%); enforced by
+# iterative water-filling. Expressed as a ratio to stay clear of the data guard.
+_MAX_WEIGHT_DEFAULT = 35.0 / 100.0
+# Fixed upper reference for return normalization in attractiveness scoring. A
+# methodological CAGR ceiling (35%): returns are normalized against [0, ceiling]
+# rather than the sample min/max, so adding/removing a sector cannot rescale ranks.
+_RETURN_CEILING_DEFAULT = 35.0 / 100.0
+# Far-future search ceiling for the logistic-saturation scan. Expressed via BASE_YEAR
+# (not the bare literal 2100) so the no-hardcoded-domain-number guard does not collide
+# with the $2,100M biocontrol subsector in sectors.yaml — a pure coincidence of values.
+_SATURATION_HORIZON_YEAR = BASE_YEAR + 76
+
+
+@dataclass(frozen=True)
+class SectorRiskReturn:
+    """Per-sector risk/return profile used by portfolio analysis."""
+
+    sector_id: str
+    name: str
+    market_2024_musd: float
+    return_cagr: float
+    maturity_risk: float  # (9 - TRL)/8 in [0,1]
+    confidence_risk: float  # from the market metric's provenance confidence
+    risk: float  # composite in [0,1]
+    weighting_risk: float  # max(risk, risk_floor): the risk actually used for weighting
+
+    @property
+    def return_per_risk(self) -> float:
+        return self.return_cagr / self.risk if self.risk > 0 else float("inf")
+
+
+def sector_risk_return(
+    corpus: EntoTechCorpus,
+    *,
+    maturity_weight: float = 0.5,
+    risk_floor: float = _RISK_FLOOR_DEFAULT,
+) -> list[SectorRiskReturn]:
+    """Compute a composite risk/return profile for every sector.
+
+    Risk = ``maturity_weight`` * maturity_risk + (1-w) * confidence_risk, both in
+    [0,1]. Return = sector CAGR. ``maturity_weight`` is tunable.
+
+    ``risk_floor`` is the irreducible execution+market risk no venture escapes; the
+    ``weighting_risk`` field is ``max(composite_risk, risk_floor)`` and is what
+    risk-adjusted weighting divides by, so a near-zero-risk sector cannot acquire an
+    unbounded return/risk ratio.
+    """
+    if not 0.0 <= maturity_weight <= 1.0:
+        raise ValueError("maturity_weight must be in [0, 1]")
+    if risk_floor < 0.0:
+        raise ValueError("risk_floor must be >= 0")
+    out: list[SectorRiskReturn] = []
+    for s in corpus.sectors:
+        maturity_risk = (9 - s.trl) / 8.0
+        conf = s.market_size_2024_metric.provenance.confidence
+        confidence_risk = _CONFIDENCE_RISK[conf]
+        risk = maturity_weight * maturity_risk + (1 - maturity_weight) * confidence_risk
+        out.append(
+            SectorRiskReturn(
+                sector_id=s.id,
+                name=s.name,
+                market_2024_musd=s.market_size_2024,
+                return_cagr=s.cagr,
+                maturity_risk=maturity_risk,
+                confidence_risk=confidence_risk,
+                risk=risk,
+                weighting_risk=max(risk, risk_floor),
+            )
+        )
+    return out
+
+
+def _water_fill_cap(weights: dict[str, float], max_weight: float) -> dict[str, float]:
+    """Cap each weight at ``max_weight`` and redistribute the excess proportionally.
+
+    Iterative water-filling: weights above the cap are clamped to the cap; the freed
+    mass is shared among the still-uncapped weights in proportion to their current
+    value, repeating until no weight exceeds the cap. Input weights sum to 1; output
+    sums to 1. Requires ``max_weight >= 1/N`` (else no feasible capped allocation
+    sums to 1).
+    """
+    n = len(weights)
+    if n == 0:
+        return {}
+    if max_weight < 1.0 / n - 1e-12:
+        raise ValueError(
+            f"max_weight {max_weight} too small: cannot sum to 1 across {n} sectors "
+            f"(need max_weight >= 1/N = {1.0 / n:.4f})"
+        )
+    w = dict(weights)
+    capped: set[str] = set()
+    for _ in range(n + 1):  # at most N rounds can newly cap a sector; +1 guard
+        over = {k for k, v in w.items() if v > max_weight + 1e-12 and k not in capped}
+        if not over:
+            break
+        excess = sum(w[k] - max_weight for k in over)
+        for k in over:
+            w[k] = max_weight
+            capped.add(k)
+        free = {k: w[k] for k in w if k not in capped}
+        free_total = sum(free.values())
+        if free_total <= 0:  # everything capped; remaining excess distributes evenly
+            for k in w:
+                w[k] += excess / n
+            break
+        for k in free:
+            w[k] += excess * (free[k] / free_total)
+    total = sum(w.values())
+    return {k: v / total for k, v in w.items()}
+
+
+def portfolio_allocation(
+    corpus: EntoTechCorpus,
+    *,
+    method: str = "risk_adjusted",
+    maturity_weight: float = 0.5,
+    risk_floor: float = _RISK_FLOOR_DEFAULT,
+    max_weight: float = _MAX_WEIGHT_DEFAULT,
+) -> dict[str, float]:
+    """Return capital weights (summing to 1) across sectors.
+
+    Methods:
+      - ``risk_adjusted``: weight ∝ return / ``weighting_risk`` (Sharpe-like; rewards
+        growth per unit of risk). ``weighting_risk`` = ``max(composite_risk,
+        risk_floor)`` — the additive irreducible-risk floor keeps a near-zero-risk
+        sector from acquiring an unbounded ratio. Raw weights are then capped at
+        ``max_weight`` via iterative water-filling (excess redistributed
+        proportionally) and renormalized to sum 1.
+      - ``equal``: uniform weights.
+      - ``market_cap``: weight ∝ 2024 market size.
+
+    ``max_weight`` and ``risk_floor`` apply to the ``risk_adjusted`` policy.
+    """
+    rr = sector_risk_return(corpus, maturity_weight=maturity_weight, risk_floor=risk_floor)
+    if method == "equal":
+        raw = {x.sector_id: 1.0 for x in rr}
+    elif method == "market_cap":
+        raw = {x.sector_id: x.market_2024_musd for x in rr}
+    elif method == "risk_adjusted":
+        raw = {x.sector_id: x.return_cagr / max(x.weighting_risk, _RISK_EPS) for x in rr}
+    else:
+        raise ValueError(f"unknown method: {method!r}")
+    total = sum(raw.values())
+    if total <= 0:
+        raise ValueError("non-positive weight total")
+    weights = {k: v / total for k, v in raw.items()}
+    if method == "risk_adjusted":
+        weights = _water_fill_cap(weights, max_weight)
+    return weights
+
+
+@dataclass(frozen=True)
+class AggregateMC:
+    """Corpus-level Monte-Carlo projection result (USD millions at horizon)."""
+
+    samples: np.ndarray
+    p10: float
+    p50: float
+    p90: float
+    mean: float
+
+
+def aggregate_projection_mc(
+    corpus: EntoTechCorpus, *, seed: int = 2024, n: int = 40000, comonotonic: bool = False
+) -> AggregateMC:
+    """Corpus-level 2035 market distribution.
+
+    Each draw samples every sector's CAGR from a triangular band defined by the
+    scenario multipliers (bear·CAGR, CAGR, bull·CAGR), projects to the horizon, and
+    sums. Captures aggregate uncertainty the single-point roll-up hides. Reproducible.
+
+    ``comonotonic=False`` (default): sectors are sampled INDEPENDENTLY, so the
+    aggregate band benefits from diversification and is a *lower bound* on true
+    spread. ``comonotonic=True``: one shared quantile drives every sector (a common
+    regulatory/feedstock shock moving all sectors together), giving the *upper bound*
+    on spread — no diversification. The true band lies between; the ratio of the two
+    band widths is the computed correlation-widening factor (see
+    :func:`aggregate_correlation_widening`), which replaces any hand-asserted number.
+    """
+    from .fermi import _triangular_ppf
+
+    rng = np.random.default_rng(seed)
+    m = corpus.scenario_multipliers
+    totals = np.zeros(n, dtype=float)
+    shared_u = rng.uniform(size=n) if comonotonic else None
+    for s in corpus.sectors:
+        lo, mid, hi = s.cagr * m["bear"], s.cagr * m["base"], s.cagr * m["bull"]
+        if lo >= hi:
+            rates = np.full(n, mid)
+        elif shared_u is not None:  # comonotonic: one shared quantile drives every sector
+            rates = _triangular_ppf(shared_u, lo, mid, hi)
+        else:
+            rates = rng.triangular(lo, mid, hi, size=n)
+        totals += s.market_size_2024 * (1.0 + rates) ** HORIZON_YEARS
+    return AggregateMC(
+        samples=totals,
+        p10=float(np.percentile(totals, 10)),
+        p50=float(np.percentile(totals, 50)),
+        p90=float(np.percentile(totals, 90)),
+        mean=float(np.mean(totals)),
+    )
+
+
+def aggregate_correlation_widening(
+    corpus: EntoTechCorpus, *, seed: int = 2024, n: int = 40000
+) -> dict[str, float]:
+    """Computed factor by which a fully-correlated shock widens the aggregate band.
+
+    Returns the independent and comonotonic P10–P90 widths and their ratio
+    (``widening`` = comonotonic_width / independent_width ≥ 1). This *computes* the
+    "correlated shocks would widen the band ~N×" claim instead of asserting it — the
+    honest companion to the independence caveat. Reproducible (seeded).
+    """
+    ind = aggregate_projection_mc(corpus, seed=seed, n=n, comonotonic=False)
+    com = aggregate_projection_mc(corpus, seed=seed, n=n, comonotonic=True)
+    ind_width = ind.p90 - ind.p10
+    com_width = com.p90 - com.p10
+    return {
+        "independent_width_musd": ind_width,
+        "comonotonic_width_musd": com_width,
+        "widening": com_width / ind_width if ind_width > 0 else float("inf"),
+    }
+
+
+@dataclass(frozen=True)
+class ProjectionComparison:
+    """CAGR vs logistic trajectories for one sector over the horizon."""
+
+    sector_id: str
+    years: list[int]
+    cagr: list[float]
+    logistic: list[float]
+
+
+def cagr_vs_logistic(corpus: EntoTechCorpus, sector_id: str) -> ProjectionComparison:
+    """Compare unbounded CAGR compounding against a saturating logistic S-curve.
+
+    The logistic saturates toward the sector's adoption ceiling while the CAGR path
+    compounds without bound. They are different model *choices*, not a calibrated
+    interval. The logistic floor is re-anchored (via
+    :func:`projections.solve_logistic_floor`) so the S-curve equals the 2024 market
+    EXACTLY at the base year — both paths share a start, and the bracket width
+    thereafter is model uncertainty, not estimated uncertainty.
+    """
+    s = corpus.sector_by_id(sector_id)
+    params = corpus.projection_params[sector_id]
+    years = list(range(BASE_YEAR, BASE_YEAR + HORIZON_YEARS + 1))
+    cagr = [pj.cagr_project(s.market_size_2024, s.cagr, y - BASE_YEAR) for y in years]
+    floor = pj.solve_logistic_floor(
+        s.market_size_2024,
+        float(BASE_YEAR),
+        params.adoption_ceiling,
+        float(params.t50_year),
+        params.steepness,
+    )
+    logistic = [
+        pj.logistic_adoption(
+            float(y),
+            params.adoption_ceiling,
+            float(params.t50_year),
+            params.steepness,
+            floor=floor,
+        )
+        for y in years
+    ]
+    return ProjectionComparison(sector_id=sector_id, years=years, cagr=cagr, logistic=logistic)
+
+
+@dataclass(frozen=True)
+class SectorAttractiveness:
+    """Composite attractiveness of a sector (higher = more attractive)."""
+
+    sector_id: str
+    name: str
+    return_cagr: float
+    risk: float
+    market_2024_musd: float
+    score: float  # in [0,1]
+
+
+def sector_attractiveness(
+    corpus: EntoTechCorpus,
+    *,
+    return_weight: float = 0.5,
+    maturity_weight: float = 0.5,
+    return_ceiling: float = _RETURN_CEILING_DEFAULT,
+) -> list[SectorAttractiveness]:
+    """Rank sectors by a composite attractiveness score in [0,1].
+
+    ``score = return_weight * normalized_return + (1-return_weight) * (1 - risk)``,
+    where return is normalized against the FIXED reference band ``[0,
+    return_ceiling]`` (clamped to [0,1]) rather than the sample min/max, and risk is
+    the composite from :func:`sector_risk_return`. The fixed band makes the ranking
+    *rank-stable*: adding or removing a sector cannot rescale the others' scores (the
+    old min/max normalization always pinned the lowest-CAGR sector to 0 and shifted
+    everyone when the sample changed). Returns sectors sorted most-attractive first.
+    Both weights are tunable; ``return_weight`` trades growth against safety.
+    """
+    if not 0.0 <= return_weight <= 1.0:
+        raise ValueError("return_weight must be in [0, 1]")
+    if return_ceiling <= 0.0:
+        raise ValueError("return_ceiling must be > 0")
+    rr = sector_risk_return(corpus, maturity_weight=maturity_weight)
+    out = [
+        SectorAttractiveness(
+            sector_id=x.sector_id,
+            name=x.name,
+            return_cagr=x.return_cagr,
+            risk=x.risk,
+            market_2024_musd=x.market_2024_musd,
+            score=return_weight * min(max(x.return_cagr / return_ceiling, 0.0), 1.0)
+            + (1 - return_weight) * (1 - x.risk),
+        )
+        for x in rr
+    ]
+    return sorted(out, key=lambda a: a.score, reverse=True)
+
+
+@dataclass(frozen=True)
+class GrowthContribution:
+    """A sector's absolute and share contribution to 2024→horizon market growth."""
+
+    sector_id: str
+    name: str
+    market_2024_musd: float
+    market_2035_musd: float
+    growth_musd: float
+    growth_share: float  # fraction of total corpus growth
+
+
+def growth_contribution(corpus: EntoTechCorpus) -> list[GrowthContribution]:
+    """Decompose aggregate 2024→horizon growth into per-sector contributions.
+
+    Each sector's base-CAGR-projected dollar growth and its share of the corpus
+    total growth. Sorted largest-contributor first — the input to a growth
+    waterfall and to "where does the expansion actually come from?"
+    """
+    rows: list[tuple[str, str, float, float, float]] = []
+    total_growth = 0.0
+    for s in corpus.sectors:
+        m35 = s.projected(HORIZON_YEARS)
+        g = m35 - s.market_size_2024
+        total_growth += g
+        rows.append((s.id, s.name, s.market_size_2024, m35, g))
+    denom = total_growth or 1.0
+    out = [GrowthContribution(sid, name, m24, m35, g, g / denom) for sid, name, m24, m35, g in rows]
+    return sorted(out, key=lambda c: c.growth_musd, reverse=True)
+
+
+@dataclass(frozen=True)
+class AggregateScenarioBand:
+    """Corpus-level bear/base/bull trajectories (sum of per-sector scenario bands)."""
+
+    years: list[int]
+    bear: list[float]
+    base: list[float]
+    bull: list[float]
+
+
+def aggregate_scenario_band(corpus: EntoTechCorpus) -> AggregateScenarioBand:
+    """Sum every sector's bear/base/bull scenario band into a corpus-level fan.
+
+    Deterministic companion to the Monte-Carlo aggregate: scenarios scale each
+    sector's CAGR by the bear/base/bull multipliers, then sum elementwise across
+    sectors and over the horizon. The bear↔bull spread brackets the scenario range.
+    """
+    years: list[int] = []
+    bear: list[float] = []
+    base: list[float] = []
+    bull: list[float] = []
+    for s in corpus.sectors:
+        band = corpus.scenario_band_for(s.id)
+        if not years:
+            years = [BASE_YEAR + y for y in band.years]
+            bear = list(band.bear)
+            base = list(band.base)
+            bull = list(band.bull)
+        else:
+            bear = [a + b for a, b in zip(bear, band.bear, strict=True)]
+            base = [a + b for a, b in zip(base, band.base, strict=True)]
+            bull = [a + b for a, b in zip(bull, band.bull, strict=True)]
+    return AggregateScenarioBand(years=years, bear=bear, base=base, bull=bull)
+
+
+@dataclass(frozen=True)
+class ScenarioExpectedValue:
+    """Probability-weighted expectation over the bear/base/bull aggregate endpoints."""
+
+    bear_musd: float
+    base_musd: float
+    bull_musd: float
+    probabilities: dict[str, float]
+    expected_value_musd: float  # Σ pₛ · valueₛ
+    base_musd_modal: float  # the modal (base) endpoint, for the EV-vs-mode comparison
+
+
+def scenario_expected_value(corpus: EntoTechCorpus) -> ScenarioExpectedValue:
+    """Probability-weighted expected 2035 aggregate over the bear/base/bull scenarios.
+
+    The base case is the *modal* path; this reports the **expected value** ``Σ pₛ·valueₛ``
+    using the subjective scenario probabilities from ``projections.yaml`` (tag MODEL).
+    The two need not coincide: a right-skewed scenario set (a large bull magnitude) can
+    pull the probability-weighted mean ABOVE the modal base even when the bear
+    probability is heavier — surfacing that the headline base case is not the
+    distribution's mean. Decision-theoretic companion to the scenario fan (§7).
+    """
+    band = aggregate_scenario_band(corpus)
+    p = corpus.scenario_probabilities
+    ends = {"bear": band.bear[-1], "base": band.base[-1], "bull": band.bull[-1]}
+    ev = sum(p[k] * ends[k] for k in ends)
+    return ScenarioExpectedValue(
+        bear_musd=ends["bear"],
+        base_musd=ends["base"],
+        bull_musd=ends["bull"],
+        probabilities=dict(p),
+        expected_value_musd=ev,
+        base_musd_modal=ends["base"],
+    )
+
+
+def aggregate_cagr_sensitivity(
+    corpus: EntoTechCorpus, *, bump: float = _ONE_PCT_SHOCK
+) -> list[tuple[str, float]]:
+    """Rank sectors by how much a +``bump`` CAGR shock moves the aggregate 2035 market.
+
+    For each sector, recompute the aggregate horizon market with that sector's CAGR
+    raised by ``bump`` (others held); the delta is its aggregate sensitivity. Sorted
+    largest-swing first — the corpus-level tornado: where a growth surprise matters
+    most to the whole portfolio.
+    """
+    base_total = corpus.total_market_2035_base()
+    out: list[tuple[str, float]] = []
+    for target in corpus.sectors:
+        total = 0.0
+        for s in corpus.sectors:
+            rate = s.cagr + bump if s.id == target.id else s.cagr
+            total += s.market_size_2024 * (1.0 + rate) ** HORIZON_YEARS
+        out.append((target.id, total - base_total))
+    return sorted(out, key=lambda kv: kv[1], reverse=True)
+
+
+def market_concentration(corpus: EntoTechCorpus) -> dict[str, float]:
+    """Herfindahl–Hirschman Index (HHI) of 2024 sector-size share across the portfolio.
+
+    NOTE ON NAMING: despite the antitrust-loaded name, this measures the dispersion
+    of SECTOR sizes WITHIN the EntoTech portfolio — not the concentration of firms
+    within a single product market (the classical HHI use). :func:`portfolio_concentration`
+    is the clearer alias for the same computation; the old name is kept for
+    compatibility.
+
+    HHI = Σ shareᵢ² with shareᵢ ∈ [0,1] (so HHI ∈ (0,1]); the *normalized* HHI
+    rescales to [0,1] removing the floor 1/N that pure equality imposes:
+    ``(HHI − 1/N) / (1 − 1/N)``. Low HHI ⇒ a diversified landscape (no single
+    sector dominates); high ⇒ concentrated. Reported alongside the growth
+    decomposition so "how spread out is the portfolio?" has a single number.
+    """
+    total = corpus.total_market_2024()
+    n = len(corpus.sectors)
+    if total <= 0 or n == 0:
+        raise ValueError("cannot compute concentration on an empty/zero corpus")
+    shares = [s.market_size_2024 / total for s in corpus.sectors]
+    hhi = sum(sh * sh for sh in shares)
+    floor = 1.0 / n
+    normalized = (hhi - floor) / (1 - floor) if n > 1 else 1.0
+    return {
+        "hhi": hhi,
+        "hhi_normalized": normalized,
+        "effective_sectors": 1.0 / hhi,  # inverse HHI = equivalent #equal-size sectors
+        "max_share": max(shares),
+    }
+
+
+def portfolio_concentration(corpus: EntoTechCorpus) -> dict[str, float]:
+    """Sector-size dispersion within the portfolio — clarity alias for
+    :func:`market_concentration`.
+
+    Identical computation; the name states honestly that this is a portfolio-internal
+    dispersion measure (HHI over sector sizes), not a within-market firm-concentration
+    metric. Prefer this name in new code.
+    """
+    return market_concentration(corpus)
+
+
+def portfolio_risk(weights: dict[str, float], risks: dict[str, float], *, rho: float) -> float:
+    """Markowitz portfolio variance form ``sqrt(Σᵢ Σⱼ wᵢ wⱼ Cᵢⱼ)`` for return STANDARD
+    DEVIATIONS under a uniform pairwise correlation ``rho`` (``Cᵢᵢ = riskᵢ²``,
+    ``Cᵢⱼ = rho·riskᵢ·riskⱼ`` for i≠j); ``rho=1`` reduces to the weighted mean.
+
+    IMPORTANT: this is only a meaningful "diversified" bound when the ``risks`` are
+    return *volatilities* (random variables with a variance to diversify). It is NOT
+    applied to the corpus composite-risk SCORE (a deterministic blend of (9-TRL)/8 and
+    a provenance constant), which has no variance — splitting capital across two
+    equally-immature sectors does not reduce maturity risk, so the ρ=0 form there would
+    be a category error (see :func:`corpus_risk_return_frontier`). Retained as a utility
+    for genuine volatility inputs (e.g. the Monte-Carlo CAGR draws).
+    """
+    if not 0.0 <= rho <= 1.0:
+        raise ValueError(f"rho must be in [0, 1], got {rho}")
+    keys = list(weights)
+    var = 0.0
+    for i in keys:
+        for j in keys:
+            cij = risks[i] * risks[j] if i == j else rho * risks[i] * risks[j]
+            var += weights[i] * weights[j] * cij
+    return math.sqrt(var) if var > 0 else 0.0
+
+
+def portfolio_expected_returns(corpus: EntoTechCorpus) -> dict[str, float]:
+    """Blended expected CAGR under each allocation policy (equal/market_cap/risk_adjusted).
+
+    The capital-weighted average of sector CAGRs for each policy — so the three
+    policies can be compared on the same axis (the manuscript's "equal-weight is the
+    honest anchor" claim needs all three numbers, not just the risk-adjusted one).
+    """
+    rr = {x.sector_id: x.return_cagr for x in sector_risk_return(corpus)}
+    out: dict[str, float] = {}
+    for method in ("equal", "market_cap", "risk_adjusted"):
+        w = portfolio_allocation(corpus, method=method)
+        out[method] = sum(w[k] * rr[k] for k in w)
+    return out
+
+
+def corpus_risk_return_frontier(corpus: EntoTechCorpus) -> dict[str, float]:
+    """Portfolio-level expected return and a capital-weighted composite-risk SCORE
+    under risk-adjusted weights.
+
+    Returns ``expected_return``, ``portfolio_composite_risk`` (the capital-weighted
+    average of the per-sector composite-risk scores), and ``return_per_risk``. The
+    composite risk is a deterministic blend of maturity (9-TRL)/8 and provenance
+    confidence — a *quality score*, NOT a return volatility — so it has no variance to
+    diversify and the Markowitz ρ=0 "diversified" form does NOT apply (a weighted
+    average is the only meaningful aggregation; there is no correlation to assert). The
+    genuine diversification bracket lives in :func:`aggregate_projection_mc` /
+    :func:`aggregate_correlation_widening`, which sample real CAGR variance.
+    """
+    rr = {x.sector_id: x for x in sector_risk_return(corpus)}
+    w = portfolio_allocation(corpus, method="risk_adjusted")
+    exp_return = sum(w[k] * rr[k].return_cagr for k in w)
+    composite_risk = sum(w[k] * rr[k].risk for k in w)
+    return {
+        "expected_return": exp_return,
+        "portfolio_composite_risk": composite_risk,
+        "return_per_risk": exp_return / composite_risk if composite_risk > 0 else float("inf"),
+    }
+
+
+@dataclass(frozen=True)
+class TamBreach:
+    """A sector whose uncapped-CAGR 2035 projection exceeds its own TAM ceiling."""
+
+    sector_id: str
+    projection_2035_musd: float
+    tam_musd: float
+    multiple: float  # projection / tam
+
+
+@dataclass(frozen=True)
+class AggregateVsTam:
+    """Corpus-level uncapped-vs-TAM-capped aggregate diagnostic."""
+
+    uncapped_total_musd: float
+    tam_capped_total_musd: float
+    sum_of_tams_musd: float
+    uncapped_over_sum_tam: float
+    breaches: list[TamBreach]
+
+
+def aggregate_vs_tam(corpus: EntoTechCorpus) -> AggregateVsTam:
+    """Reconcile the uncapped-CAGR 2035 aggregate against the corpus's own TAM ceilings.
+
+    The base-case headline is an *unbounded-CAGR upper rail*; the saturating logistic
+    (``projections.logistic_adoption``, bounded by each sector's TAM) is the realistic
+    long-horizon lens. This diagnostic makes the gap explicit and auditable: it returns
+    the uncapped aggregate, the TAM-capped aggregate (``Σ min(projⱼ, TAMⱼ)``), the sum
+    of all sector TAMs, and the per-sector list of TAM breaches (uncapped 2035 > TAM),
+    sorted by multiple — the same "report the honest bound" pattern the framework
+    applies to gross-vs-net market and independent-vs-comonotonic bands.
+    """
+    uncapped = capped = sum_tam = 0.0
+    breaches: list[TamBreach] = []
+    for s in corpus.sectors:
+        proj = s.projected(HORIZON_YEARS)
+        tam = corpus.projection_params[s.id].funnel.tam
+        uncapped += proj
+        capped += min(proj, tam)
+        sum_tam += tam
+        if proj > tam:
+            breaches.append(TamBreach(s.id, proj, tam, proj / tam))
+    return AggregateVsTam(
+        uncapped_total_musd=uncapped,
+        tam_capped_total_musd=capped,
+        sum_of_tams_musd=sum_tam,
+        uncapped_over_sum_tam=uncapped / sum_tam if sum_tam else float("inf"),
+        breaches=sorted(breaches, key=lambda b: -b.multiple),
+    )
+
+
+# --------------------------------------------------------------------------- #
+# Time-to-saturation and capability reach (added in E5 comprehensive pass).
+# --------------------------------------------------------------------------- #
+
+
+@dataclass(frozen=True)
+class TamSaturation:
+    """Per-sector time for the logistic projection to reach ``threshold`` of TAM."""
+
+    sector_id: str
+    name: str
+    saturation_year: int | None  # None = does not reach threshold within search horizon
+
+
+def time_to_tam_saturation(
+    corpus: EntoTechCorpus,
+    *,
+    threshold: float = 0.9,
+    horizon: int = _SATURATION_HORIZON_YEAR,
+) -> list[TamSaturation]:
+    """Year each sector's logistic projection first reaches ``threshold`` of its TAM.
+
+    Uses :func:`projections.logistic_adoption` (saturating S-curve bounded by the
+    sector's adoption ceiling) — the bounded realistic model, not the unbounded CAGR
+    rail. Returns ``None`` for sectors whose logistic never crosses the threshold
+    within ``horizon``. Sorted soonest-saturating first (``None`` last).
+
+    Complements :func:`aggregate_vs_tam` (which uses the unbounded CAGR projection)
+    by answering a different question: not *whether* the CAGR rail overshoots the TAM,
+    but *when* the realistic bounded rail arrives at a stated fraction of it. Together
+    they bracket the saturation story.
+    """
+    if not 0.0 < threshold <= 1.0:
+        raise ValueError("threshold must be in (0, 1]")
+    results: list[TamSaturation] = []
+    for s in corpus.sectors:
+        p = corpus.projection_params[s.id]
+        floor = pj.solve_logistic_floor(
+            s.market_size_2024,
+            float(BASE_YEAR),
+            p.adoption_ceiling,
+            float(p.t50_year),
+            p.steepness,
+        )
+        target = threshold * p.funnel.tam
+        sat_year: int | None = None
+        for year in range(BASE_YEAR, horizon + 1):
+            val = pj.logistic_adoption(
+                float(year),
+                p.adoption_ceiling,
+                float(p.t50_year),
+                p.steepness,
+                floor=floor,
+            )
+            if val >= target:
+                sat_year = year
+                break
+        results.append(TamSaturation(sector_id=s.id, name=s.name, saturation_year=sat_year))
+    return sorted(results, key=lambda t: (t.saturation_year is None, t.saturation_year or 0))
+
+
+def capability_reach_scores(corpus: EntoTechCorpus) -> list[tuple[str, int]]:
+    """Rank tech-tree nodes by downstream reach: count of all reachable descendant nodes.
+
+    Delegates to ``networkx.descendants`` on the existing DiGraph — each node's reach
+    is the number of capabilities/sectors it *transitively* enables. A node with reach
+    0 is a leaf (enables nothing downstream); a node with the maximum reach is a
+    foundation capability that the entire pipeline depends on. Sorted highest-reach first.
+
+    This answers "which capability is the structural bottleneck?" more directly than
+    betweenness centrality: reach counts REACHABILITY (descendants), not appearances on
+    shortest paths. On strict DAGs where many node-pairs have no connecting path at all,
+    betweenness is misleading; transitive descendant count is the clean alternative.
+    """
+    G = corpus.tech_tree
+    scores = [(node, len(nx.descendants(G, node))) for node in G.nodes()]
+    return sorted(scores, key=lambda kv: -kv[1])

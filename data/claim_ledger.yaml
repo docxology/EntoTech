@@ -1,0 +1,133 @@
+# Claim ledger: binds every headline number used in the manuscript to a source + tag.
+# DERIVED claims (tag MODEL) name the engine function that computes them so the
+# manuscript never hand-types a number — it pulls from the generated variables file.
+# This is the honesty spine: a reader sees instantly what is cited vs. modeled.
+meta:
+  note: >-
+    FACT = externally sourced (swap in source review figures here).
+    ESTIMATE = domain-knowledge seed assumption.
+    MODEL = computed by the framework from ESTIMATE/FACT inputs (derivation named).
+
+claims:
+  - id: sector_count
+    statement: "Number of EntoTech sectors analyzed"
+    value: 12
+    unit: count
+    source: "this corpus (sectors.yaml)"
+    confidence: high
+    tag: MODEL
+    derivation: "len(load_sectors())"
+
+  - id: total_market_2024
+    statement: "Aggregate EntoTech market, 2024"
+    unit: USD_millions
+    source: "sum of sector ESTIMATE market sizes"
+    confidence: low
+    tag: MODEL
+    derivation: "sum(sector.market_size_2024 for sector in sectors)"
+
+  - id: total_market_2035_base
+    statement: "Aggregate EntoTech market, 2035 (base scenario)"
+    unit: USD_millions
+    source: "CAGR projection of each sector to 2035, summed"
+    confidence: low
+    tag: MODEL
+    derivation: "sum(cagr_project(s.base, s.cagr, 11) for s in sectors)"
+
+  - id: fastest_growing_sector
+    statement: "Highest-CAGR sector"
+    source: "max sector by cagr"
+    confidence: low
+    tag: MODEL
+    derivation: "max(sectors, key=lambda s: s.cagr)"
+
+  - id: largest_sector_2024
+    statement: "Largest sector by 2024 market"
+    source: "max sector by market_size_2024"
+    confidence: low
+    tag: MODEL
+    derivation: "max(sectors, key=lambda s: s.market_size_2024)"
+
+  - id: tech_tree_node_count
+    statement: "Number of capabilities in the Tech Tree"
+    value: 27
+    unit: count
+    source: "tech_tree.yaml"
+    confidence: high
+    tag: MODEL
+    derivation: "tech_tree.number_of_nodes()"
+
+  - id: tech_tree_critical_depth
+    statement: "Longest capability dependency chain (depth)"
+    value: 6
+    unit: count
+    source: "longest path in DAG"
+    confidence: high
+    tag: MODEL
+    derivation: "tech_tree.longest_chain_length()"
+
+  - id: fermi_feed_addressable_mid
+    statement: "Fermi mid estimate: addressable insect-feed protein revenue"
+    unit: USD_millions
+    source: "feed_protein_displaceable Fermi model (geometric point)"
+    confidence: low
+    tag: MODEL
+    derivation: "fermi['feed_protein_displaceable'].estimate()"
+
+  - id: provenance_fact_share
+    statement: "Share of sector metrics tagged FACT (sector market/CAGR/TRL inputs only; Fermi, business-plan, and ledger FACT anchors counted separately)"
+    unit: fraction
+    source: "provenance audit across the 90 sector metrics"
+    confidence: high
+    tag: MODEL
+    derivation: "corpus.provenance_breakdown()"
+
+  # --- Sourced FACT anchors (2026-05-29 scholarship-grounding pass) ---
+  # Externally cited reference points. Not engine-derived; bound to manuscript/99_references.md.
+  - id: pollination_value_global_eur_b
+    statement: "Global economic value of insect pollination (Gallai 2009)"
+    value: 153
+    unit: EUR_billions
+    source: "Gallai et al. 2009, Ecological Economics 68(3):810-821 [GALLAI-2009]"
+    confidence: high
+    tag: FACT
+
+  - id: pollinator_crop_value_dependent_usd_b
+    statement: "Annual global crop output that directly depends on pollinators (IPBES 2016; a dependence figure, not an at-risk-loss figure)"
+    value: "235-577"
+    unit: USD_billions
+    source: "IPBES 2016 Assessment on Pollinators [IPBES-2016]"
+    confidence: high
+    tag: FACT
+
+  - id: global_compound_feed_bt
+    statement: "Global compound-feed production, 2024"
+    value: 1.39
+    unit: billion_tonnes
+    source: "Alltech 14th Global Feed Survey 2024 [ALLTECH-FEED-2024]"
+    confidence: high
+    tag: FACT
+
+  - id: us_almond_pollination_fee
+    statement: "US almond pollination fee per colony, 2024"
+    value: 181
+    unit: USD_per_colony
+    source: "USDA NASS Cost of Pollination 2024 [USDA-POLLINATION-2024]"
+    confidence: high
+    tag: FACT
+
+  - id: edible_insect_consumers_b
+    statement: "People worldwide who consume insects"
+    value: 2
+    unit: billion_people
+    source: "FAO Forestry Paper 171, 2013 [FAO-2013]"
+    confidence: high
+    tag: FACT
+
+  - id: maggot_debridement_market_2024
+    statement: "Maggot debridement therapy market, 2024-25 (two vendors converge ~$14-16M)"
+    value: 15
+    unit: USD_millions
+    source: "Mordor $15.5M (2025), Grand View $14.3M (2024); vendor [MDT]"
+    confidence: medium
+    tag: ESTIMATE

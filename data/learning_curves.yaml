@@ -1,0 +1,20 @@
+# Experience curves (Wright's law) for the price-parity question.
+# Unit cost falls by `learning_rate` per doubling of CUMULATIVE production. Every value
+# is an ESTIMATE/speculative input — the model's value is structural (which lever moves
+# the parity year), not a forecast. Used by learning_curve.py; surfaced in §6 / §4.1.
+meta:
+  note: >-
+    cost(cum) = initial_cost * (cum/cum0)^log2(1-learning_rate). Tune learning_rate or
+    the volume trajectory and the parity year moves. Benchmark is the incumbent price
+    insect meal must undercut. No claim that parity WILL be reached — only when it
+    would, under these explicit assumptions.
+
+curves:
+  - id: insect_feed_meal
+    name: "Insect protein meal vs fishmeal"
+    initial_cost_usd_per_t: {value: 2200, source: "modeled at-scale BSF-meal production cost (opex); spot price higher [FEED-MARKET]", confidence: low, tag: ESTIMATE}
+    benchmark_price_usd_per_t: {value: 1500, source: "fishmeal benchmark price (IFFO) [IFFO-FISHMEAL]", confidence: medium, tag: ESTIMATE}
+    learning_rate: {value: 0.15, source: "experience-curve learning rate ~15%/doubling (typical manufacturing/biomanufacturing)", confidence: low, tag: ESTIMATE}
+    cumulative_2024_kt: {value: 200, source: "cumulative insect-meal produced to 2024 (kt) — domain estimate", confidence: speculative, tag: ESTIMATE}
+    annual_2024_kt: {value: 50, source: "current annual insect-meal production (kt) — domain estimate", confidence: speculative, tag: ESTIMATE}
+    volume_cagr: {value: 0.28, source: "= insect-feed sector CAGR (sectors.yaml); production grows with the market", confidence: low, tag: ESTIMATE}

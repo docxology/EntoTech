@@ -1,0 +1,256 @@
+#!/usr/bin/env python3
+"""Generate manuscript variables from the corpus (single source of truth).
+
+Writes ``manuscript/_generated/variables.{json,md}`` so the manuscript never
+hand-types a number — every headline figure is derived here from the YAML data.
+"""
+
+from __future__ import annotations
+
+import json
+
+import _bootstrap  # noqa: F401  (sys.path setup)
+from entotech import analysis as an
+from entotech import business_plan as bp
+from entotech import learning_curve as lc
+from entotech import tech_tree as tt
+from entotech.corpus import HORIZON_YEARS, EntoTechCorpus
+from entotech.project_paths import MANUSCRIPT_DIR
+
+# Canonical Monte-Carlo convention for every §6.1 Fermi band. All band cells in
+# the manuscript are reproduced from these exact parameters; recomputing with a
+# different seed/n produces different percentiles (and spurious staleness flags),
+# so the convention is named here once and reused for all models. seed=2024 is the
+# project's standing convention — the same seed the feed-distribution figure (fig 5),
+# the correlation-band figure (fig 17), and the binding test in
+# tests/test_manuscript_consistency.py all use, so the table, figures, and
+# variables.json can never drift onto different seeds.
+FERMI_MC_SEED = 2024
+FERMI_MC_N = 40000
+
+
+def build_variables(corpus: EntoTechCorpus) -> dict:
+    fg = corpus.fastest_growing_sector()
+    lg = corpus.largest_sector_2024()
+    bd = corpus.provenance_breakdown()
+    feed = corpus.fermi_models["feed_protein_displaceable"]
+    feed_mc = feed.monte_carlo(seed=FERMI_MC_SEED, n=FERMI_MC_N)
+    edible = corpus.fermi_models["edible_insect_market"]
+    edible_mc = edible.monte_carlo(seed=FERMI_MC_SEED, n=FERMI_MC_N)
+    bsf = corpus.fermi_models["bsf_farm_unit_economics"]
+    bsf_mc = bsf.monte_carlo(seed=FERMI_MC_SEED, n=FERMI_MC_N)
+    pollination = corpus.fermi_models["managed_pollination_addressable"]
+    pollination_mc = pollination.monte_carlo(seed=FERMI_MC_SEED, n=FERMI_MC_N)
+    frontier_f = corpus.fermi_models["acoustic_abatement_addressable"]
+    frontier_mc = frontier_f.monte_carlo(seed=FERMI_MC_SEED, n=FERMI_MC_N)
+    feed_comonotonic = feed.monte_carlo_comonotonic(seed=FERMI_MC_SEED, n=FERMI_MC_N)
+    agg_band = an.aggregate_scenario_band(corpus)
+    mc = an.market_concentration(corpus)
+    frontier = an.corpus_risk_return_frontier(corpus)
+    avt = an.aggregate_vs_tam(corpus)
+    sev = an.scenario_expected_value(corpus)
+    feed_curve = lc.load_learning_curves()["insect_feed_meal"]
+    return {
+        "sector_count": len(corpus.sectors),
+        "total_market_2024_musd": round(corpus.total_market_2024(), 1),
+        "total_market_2024_busd": round(corpus.total_market_2024() / 1000, 2),
+        "net_total_market_2024_busd": round(corpus.net_total_market_2024() / 1000, 2),
+        "total_market_2035_base_musd": round(corpus.total_market_2035_base(), 1),
+        "total_market_2035_base_busd": round(corpus.total_market_2035_base() / 1000, 2),
+        "sum_of_tams_busd": round(avt.sum_of_tams_musd / 1000, 1),
+        "tam_capped_2035_busd": round(avt.tam_capped_total_musd / 1000, 1),
+        "tam_breach_count": len(avt.breaches),
+        "tam_breach_pct": round((avt.uncapped_over_sum_tam - 1) * 100, 0),
+        "scenario_ev_2035_busd": round(sev.expected_value_musd / 1000, 1),
+        "feed_parity_year": feed_curve.parity_year(),
+        "feed_parity_doublings": round(feed_curve.doublings_to_parity(), 1),
+        "fastest_growing_sector": fg.name,
+        "fastest_growing_cagr_pct": round(fg.cagr * 100, 1),
+        "largest_sector_2024": lg.name,
+        "largest_sector_2024_busd": round(lg.market_size_2024 / 1000, 2),
+        "tech_tree_nodes": corpus.tech_tree.number_of_nodes(),
+        "tech_tree_edges": corpus.tech_tree.number_of_edges(),
+        "tech_tree_critical_depth": tt.longest_chain_length(corpus.tech_tree),
+        "horizon_years": HORIZON_YEARS,
+        "fermi_feed_point_musd": round(feed.estimate(), 0),
+        "fermi_feed_point_busd": round(feed.estimate() / 1000, 1),
+        "fermi_feed_p10_busd": round(feed_mc.p10 / 1000, 1),
+        "fermi_feed_p90_busd": round(feed_mc.p90 / 1000, 1),
+        "fermi_feed_comonotonic_p50_busd": round(feed_comonotonic.p50 / 1000, 1),
+        "fermi_feed_p10_musd": round(feed_mc.p10, 0),
+        "fermi_feed_p50_musd": round(feed_mc.p50, 0),
+        "fermi_feed_p90_musd": round(feed_mc.p90, 0),
+        "fermi_edible_point_musd": round(edible.estimate(), 0),
+        "fermi_edible_p10_musd": round(edible_mc.p10, 0),
+        "fermi_edible_p50_musd": round(edible_mc.p50, 0),
+        "fermi_edible_p90_musd": round(edible_mc.p90, 0),
+        "fermi_bsf_point_musd": round(bsf.estimate(), 0),
+        "fermi_bsf_p10_musd": round(bsf_mc.p10, 0),
+        "fermi_bsf_p50_musd": round(bsf_mc.p50, 0),
+        "fermi_bsf_p90_musd": round(bsf_mc.p90, 0),
+        "fermi_pollination_point_musd": round(pollination.estimate(), 0),
+        "fermi_pollination_p10_musd": round(pollination_mc.p10, 0),
+        "fermi_pollination_p50_musd": round(pollination_mc.p50, 0),
+        "fermi_pollination_p90_musd": round(pollination_mc.p90, 0),
+        "fermi_frontier_point_musd": round(frontier_f.estimate(), 0),
+        "fermi_frontier_p10_busd": round(frontier_mc.p10 / 1000, 2),
+        "fermi_frontier_p90_busd": round(frontier_mc.p90 / 1000, 2),
+        "fermi_feed_comonotonic_p10_busd": round(feed_comonotonic.p10 / 1000, 1),
+        "fermi_feed_comonotonic_p90_busd": round(feed_comonotonic.p90 / 1000, 1),
+        "provenance_fact_pct": round(bd["FACT"] * 100, 1),
+        "provenance_estimate_pct": round(bd["ESTIMATE"] * 100, 1),
+        "provenance_model_pct": round(bd["MODEL"] * 100, 1),
+        "sectors": [
+            {
+                "id": s.id,
+                "name": s.name,
+                "market_2024_busd": round(s.market_size_2024 / 1000, 2),
+                "cagr_pct": round(s.cagr * 100, 1),
+                "trl": s.trl,
+                "market_2035_busd": round(
+                    s.market_size_2024 * (1 + s.cagr) ** HORIZON_YEARS / 1000, 2
+                ),
+            }
+            for s in corpus.sectors
+        ],
+        "business_plans": [
+            {
+                "id": p.id,
+                "name": p.name,
+                "sector_label": p.sector.replace("_", " ").capitalize(),
+                "gross_margin_pct": round(p.economics.gross_margin * 100, 0),
+                "break_even_units": round(p.economics.break_even_units, 0),
+                "npv_musd": round(p.npv(), 1),
+                "irr_pct": round(p.irr() * 100, 1),
+                "payback_years": round(p.payback_period(), 1),
+                "profitability_index": round(p.profitability_index(), 2),
+                "mirr_pct": round(p.mirr() * 100, 1),
+                "npv_with_terminal_musd": round(p.npv_with_terminal(), 1),
+                "pi_with_terminal": round(p.profitability_index_with_terminal(), 2),
+            }
+            for p in bp.load_business_plans().values()
+        ],
+        "aggregate_scenario_2035_busd": {
+            k: round(v / 1000, 1)
+            for k, v in zip(
+                ("bear", "base", "bull"),
+                (
+                    agg_band.bear[-1],
+                    agg_band.base[-1],
+                    agg_band.bull[-1],
+                ),
+                strict=True,
+            )
+        },
+        "top_attractiveness": [
+            {"name": a.name, "score": round(a.score, 2)}
+            for a in an.sector_attractiveness(corpus)[:3]
+        ],
+        "top_growth_share": [
+            {"name": g.name, "growth_share_pct": round(g.growth_share * 100, 0)}
+            for g in an.growth_contribution(corpus)[:3]
+        ],
+        "aggregate_correlation_widening": round(
+            an.aggregate_correlation_widening(corpus)["widening"], 2
+        ),
+        "portfolio_expected_return_pct": {
+            k: round(v * 100, 1) for k, v in an.portfolio_expected_returns(corpus).items()
+        },
+        "market_concentration": {
+            "hhi": round(mc["hhi"], 3),
+            "hhi_normalized": round(mc["hhi_normalized"], 2),
+            "effective_sectors": round(mc["effective_sectors"], 1),
+            "max_share_pct": round(mc["max_share"] * 100, 0),
+        },
+        "risk_return_frontier": {
+            "expected_return_pct": round(frontier["expected_return"] * 100, 1),
+            "portfolio_composite_risk": round(frontier["portfolio_composite_risk"], 3),
+            "return_per_risk": round(frontier["return_per_risk"], 2),
+        },
+        # ── E5 comprehensive pass: saturation timing + capability reach ──────
+        **_build_saturation_reach_vars(corpus),
+    }
+
+
+def _build_saturation_reach_vars(corpus: EntoTechCorpus) -> dict:
+    """Engine-derived variables for the two new analytical methods."""
+    sat = an.time_to_tam_saturation(corpus)
+    reach = an.capability_reach_scores(corpus)
+
+    # Soonest-saturating sector (first in the sorted list, which is already soonest-first)
+    first = sat[0]
+    # Count of sectors that do not saturate within the default horizon (2100)
+    none_count = sum(1 for r in sat if r.saturation_year is None)
+
+    # Top-reach capability node
+    top_node, top_score = reach[0]
+
+    return {
+        "saturation_soonest_sector": first.name,
+        "saturation_soonest_year": first.saturation_year,
+        "saturation_none_count": none_count,
+        "saturation_total_sectors": len(sat),
+        "capability_reach_top_node": top_node.replace("_", " ").title(),
+        "capability_reach_top_score": top_score,
+    }
+
+
+def to_markdown(v: dict) -> str:
+    lines = [
+        "# Generated manuscript variables",
+        "",
+        "> Auto-generated by `scripts/generate_manuscript_variables.py` from the YAML",
+        "> corpus. Do not edit by hand. Every headline number traces here.",
+        "",
+        "| variable | value |",
+        "| --- | --- |",
+    ]
+    _scalar_skip = {"sectors", "business_plans", "top_attractiveness", "top_growth_share"}
+    for k, val in v.items():
+        if k in _scalar_skip:
+            continue
+        lines.append(f"| `{k}` | {val} |")
+    lines += [
+        "",
+        "## Per-sector",
+        "",
+        "| sector | 2024 ($B) | CAGR (%) | TRL | 2035 base ($B) |",
+        "| --- | --- | --- | --- | --- |",
+    ]
+    for s in v["sectors"]:
+        lines.append(
+            f"| {s['name']} | {s['market_2024_busd']} | {s['cagr_pct']} | {s['trl']} | {s['market_2035_busd']} |"
+        )
+    lines += [
+        "",
+        "## Business plans (engine-computed)",
+        "",
+        "| venture | gross margin | break-even (units) | NPV ($M) | IRR (%) | payback (yr) | PI |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    for p in v["business_plans"]:
+        lines.append(
+            f"| {p['name']} | {p['gross_margin_pct']:.0f}% | {p['break_even_units']:,.0f} | "
+            f"{p['npv_musd']} | {p['irr_pct']} | {p['payback_years']} | {p['profitability_index']} |"
+        )
+    return "\n".join(lines) + "\n"
+
+
+def main() -> int:
+    corpus = EntoTechCorpus.load()
+    variables = build_variables(corpus)
+    out_dir = MANUSCRIPT_DIR / "_generated"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "variables.json").write_text(json.dumps(variables, indent=2), encoding="utf-8")
+    (out_dir / "variables.md").write_text(to_markdown(variables), encoding="utf-8")
+    from entotech import figures as figs
+
+    (out_dir / "list_of_figures.md").write_text(figs.list_of_figures_markdown(), encoding="utf-8")
+    print(out_dir / "variables.json")
+    print(out_dir / "variables.md")
+    print(out_dir / "list_of_figures.md")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

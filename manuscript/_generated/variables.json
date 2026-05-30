@@ -1,0 +1,277 @@
+{
+  "sector_count": 12,
+  "total_market_2024_musd": 22420.0,
+  "total_market_2024_busd": 22.42,
+  "net_total_market_2024_busd": 21.86,
+  "total_market_2035_base_musd": 114084.0,
+  "total_market_2035_base_busd": 114.08,
+  "sum_of_tams_busd": 99.5,
+  "tam_capped_2035_busd": 88.3,
+  "tam_breach_count": 6,
+  "tam_breach_pct": 15.0,
+  "scenario_ev_2035_busd": 116.6,
+  "feed_parity_year": 2031,
+  "feed_parity_doublings": 2.4,
+  "fastest_growing_sector": "Insect-Based Animal Feed",
+  "fastest_growing_cagr_pct": 28.0,
+  "largest_sector_2024": "Sericulture & Silk Biomaterials",
+  "largest_sector_2024_busd": 6.0,
+  "tech_tree_nodes": 27,
+  "tech_tree_edges": 34,
+  "tech_tree_critical_depth": 6,
+  "horizon_years": 11,
+  "fermi_feed_point_musd": 22400.0,
+  "fermi_feed_point_busd": 22.4,
+  "fermi_feed_p10_busd": 13.7,
+  "fermi_feed_p90_busd": 44.9,
+  "fermi_feed_comonotonic_p50_busd": 27.3,
+  "fermi_feed_p10_musd": 13725.0,
+  "fermi_feed_p50_musd": 26427.0,
+  "fermi_feed_p90_musd": 44921.0,
+  "fermi_edible_point_musd": 1800.0,
+  "fermi_edible_p10_musd": 1202.0,
+  "fermi_edible_p50_musd": 2536.0,
+  "fermi_edible_p90_musd": 4935.0,
+  "fermi_bsf_point_musd": 4.0,
+  "fermi_bsf_p10_musd": 3.0,
+  "fermi_bsf_p50_musd": 5.0,
+  "fermi_bsf_p90_musd": 8.0,
+  "fermi_pollination_point_musd": 2400.0,
+  "fermi_pollination_p10_musd": 1182.0,
+  "fermi_pollination_p50_musd": 2418.0,
+  "fermi_pollination_p90_musd": 4310.0,
+  "fermi_frontier_point_musd": 360.0,
+  "fermi_frontier_p10_busd": 0.26,
+  "fermi_frontier_p90_busd": 1.86,
+  "fermi_feed_comonotonic_p10_busd": 10.1,
+  "fermi_feed_comonotonic_p90_busd": 60.4,
+  "provenance_fact_pct": 3.3,
+  "provenance_estimate_pct": 96.7,
+  "provenance_model_pct": 0.0,
+  "sectors": [
+    {
+      "id": "insect_feed",
+      "name": "Insect-Based Animal Feed",
+      "market_2024_busd": 1.5,
+      "cagr_pct": 28.0,
+      "trl": 8,
+      "market_2035_busd": 22.67
+    },
+    {
+      "id": "insect_food",
+      "name": "Edible Insects (Human Food)",
+      "market_2024_busd": 1.2,
+      "cagr_pct": 26.0,
+      "trl": 7,
+      "market_2035_busd": 15.25
+    },
+    {
+      "id": "biocontrol",
+      "name": "Biological Control & Beneficial Insects",
+      "market_2024_busd": 3.0,
+      "cagr_pct": 13.0,
+      "trl": 9,
+      "market_2035_busd": 11.51
+    },
+    {
+      "id": "managed_pollination",
+      "name": "Managed Pollination Services",
+      "market_2024_busd": 2.5,
+      "cagr_pct": 9.0,
+      "trl": 9,
+      "market_2035_busd": 6.45
+    },
+    {
+      "id": "sericulture_biomaterials",
+      "name": "Sericulture & Silk Biomaterials",
+      "market_2024_busd": 6.0,
+      "cagr_pct": 8.0,
+      "trl": 7,
+      "market_2035_busd": 13.99
+    },
+    {
+      "id": "insect_biomaterials",
+      "name": "Insect-Derived Biomaterials & Chemicals",
+      "market_2024_busd": 2.0,
+      "cagr_pct": 15.0,
+      "trl": 6,
+      "market_2035_busd": 9.3
+    },
+    {
+      "id": "insect_pharma",
+      "name": "Insect-Derived Pharmaceuticals & Bioactives",
+      "market_2024_busd": 0.8,
+      "cagr_pct": 12.0,
+      "trl": 5,
+      "market_2035_busd": 2.78
+    },
+    {
+      "id": "vector_control_tech",
+      "name": "Vector Control Technology",
+      "market_2024_busd": 1.2,
+      "cagr_pct": 14.0,
+      "trl": 7,
+      "market_2035_busd": 5.07
+    },
+    {
+      "id": "apiculture_tech",
+      "name": "Apiculture Technology",
+      "market_2024_busd": 0.7,
+      "cagr_pct": 16.0,
+      "trl": 6,
+      "market_2035_busd": 3.58
+    },
+    {
+      "id": "farming_infrastructure",
+      "name": "Insect-Farming Infrastructure (Picks & Shovels)",
+      "market_2024_busd": 0.9,
+      "cagr_pct": 22.0,
+      "trl": 6,
+      "market_2035_busd": 8.02
+    },
+    {
+      "id": "structural_pest_control",
+      "name": "Structural & Urban Pest Control Technology (non-agricultural)",
+      "market_2024_busd": 2.5,
+      "cagr_pct": 17.0,
+      "trl": 5,
+      "market_2035_busd": 14.06
+    },
+    {
+      "id": "bioluminescent_novelty",
+      "name": "Bioluminescent & Novelty Insect Products",
+      "market_2024_busd": 0.12,
+      "cagr_pct": 25.0,
+      "trl": 3,
+      "market_2035_busd": 1.4
+    }
+  ],
+  "business_plans": [
+    {
+      "id": "bsf_feed_plant",
+      "name": "Black Soldier Fly feed plant",
+      "sector_label": "Insect feed",
+      "gross_margin_pct": 37.0,
+      "break_even_units": 13846.0,
+      "npv_musd": 2.6,
+      "irr_pct": 13.1,
+      "payback_years": 4.1,
+      "profitability_index": 1.04,
+      "mirr_pct": 12.8,
+      "npv_with_terminal_musd": 296.5,
+      "pi_with_terminal": 5.94
+    },
+    {
+      "id": "edible_protein_brand",
+      "name": "Edible-insect protein CPG brand",
+      "sector_label": "Insect food",
+      "gross_margin_pct": 60.0,
+      "break_even_units": 136364.0,
+      "npv_musd": -1.6,
+      "irr_pct": 11.9,
+      "payback_years": 4.2,
+      "profitability_index": 0.87,
+      "mirr_pct": 12.6,
+      "npv_with_terminal_musd": 49.7,
+      "pi_with_terminal": 5.14
+    },
+    {
+      "id": "biocontrol_insectary",
+      "name": "Beneficial-insect insectary",
+      "sector_label": "Biocontrol",
+      "gross_margin_pct": 50.0,
+      "break_even_units": 666667.0,
+      "npv_musd": 9.5,
+      "irr_pct": 24.2,
+      "payback_years": 3.2,
+      "profitability_index": 1.47,
+      "mirr_pct": 19.9,
+      "npv_with_terminal_musd": 109.7,
+      "pi_with_terminal": 6.48
+    },
+    {
+      "id": "robotic_hive_saas",
+      "name": "Robotic-hive hardware + SaaS",
+      "sector_label": "Apiculture tech",
+      "gross_margin_pct": 58.0,
+      "break_even_units": 12857.0,
+      "npv_musd": -12.7,
+      "irr_pct": 9.5,
+      "payback_years": 4.4,
+      "profitability_index": 0.64,
+      "mirr_pct": 11.2,
+      "npv_with_terminal_musd": 107.4,
+      "pi_with_terminal": 4.07
+    },
+    {
+      "id": "smart_pest_monitoring_saas",
+      "name": "IoT smart-trap pest-monitoring SaaS (non-ag)",
+      "sector_label": "Structural pest control",
+      "gross_margin_pct": 58.0,
+      "break_even_units": 20000.0,
+      "npv_musd": 5.1,
+      "irr_pct": 20.5,
+      "payback_years": 3.9,
+      "profitability_index": 1.21,
+      "mirr_pct": 19.5,
+      "npv_with_terminal_musd": 129.6,
+      "pi_with_terminal": 6.19
+    }
+  ],
+  "aggregate_scenario_2035_busd": {
+    "bear": 49.7,
+    "base": 114.1,
+    "bull": 223.4
+  },
+  "top_attractiveness": [
+    {
+      "name": "Insect-Based Animal Feed",
+      "score": 0.79
+    },
+    {
+      "name": "Edible Insects (Human Food)",
+      "score": 0.73
+    },
+    {
+      "name": "Biological Control & Beneficial Insects",
+      "score": 0.6
+    }
+  ],
+  "top_growth_share": [
+    {
+      "name": "Insect-Based Animal Feed",
+      "growth_share_pct": 23.0
+    },
+    {
+      "name": "Edible Insects (Human Food)",
+      "growth_share_pct": 15.0
+    },
+    {
+      "name": "Structural & Urban Pest Control Technology (non-agricultural)",
+      "growth_share_pct": 13.0
+    }
+  ],
+  "aggregate_correlation_widening": 2.63,
+  "portfolio_expected_return_pct": {
+    "equal": 17.1,
+    "market_cap": 14.1,
+    "risk_adjusted": 19.4
+  },
+  "market_concentration": {
+    "hhi": 0.136,
+    "hhi_normalized": 0.06,
+    "effective_sectors": 7.3,
+    "max_share_pct": 27.0
+  },
+  "risk_return_frontier": {
+    "expected_return_pct": 19.4,
+    "portfolio_composite_risk": 0.356,
+    "return_per_risk": 0.55
+  },
+  "saturation_soonest_sector": "Biological Control & Beneficial Insects",
+  "saturation_soonest_year": 2035,
+  "saturation_none_count": 0,
+  "saturation_total_sectors": 12,
+  "capability_reach_top_node": "Feedstock Substrate",
+  "capability_reach_top_score": 25
+}

@@ -1,0 +1,260 @@
+"""Bind hand-typed manuscript tables to the engine so they cannot silently drift.
+
+A review found the §8.1 payback cells had already drifted from the engine
+(3.3/4.3 typed vs 3.2/4.2 computed). These tests parse the actual manuscript
+tables and assert every cell matches the engine-generated source of truth.
+"""
+
+from __future__ import annotations
+
+import importlib.util
+import re
+import sys
+from pathlib import Path
+
+import pytest
+
+from entotech import business_plan as bp
+from entotech.corpus import HORIZON_YEARS, EntoTechCorpus
+from entotech.fermi import load_fermi_models
+from entotech.project_paths import MANUSCRIPT_DIR
+
+BP_MD = MANUSCRIPT_DIR / "08_business_plans.md"
+SECTOR_MD = MANUSCRIPT_DIR / "03_sector_landscape.md"
+FERMI_MD = MANUSCRIPT_DIR / "06_fermi_estimation.md"
+
+# The §6.1 "The models" table lists four Fermi models, in this order. The fifth
+# engine model (acoustic_abatement, FRONTIER) is intentionally not in that table.
+_FERMI_ROW_MODEL_IDS = [
+    "feed_protein_displaceable",
+    "edible_insect_market",
+    "bsf_farm_unit_economics",
+    "managed_pollination_addressable",
+]
+
+
+def _table_rows(md: str) -> list[list[str]]:
+    """Return the cell lists of every markdown table data row (skips header/sep)."""
+    rows: list[list[str]] = []
+    for line in md.splitlines():
+        s = line.strip()
+        if not s.startswith("|") or set(s) <= set("|-: "):
+            continue  # not a row, or a separator row
+        cells = [c.strip() for c in s.strip("|").split("|")]
+        rows.append(cells)
+    return rows
+
+
+def _num(cell: str) -> float:
+    """Parse a numeric markdown cell: strips $, %, commas, units; handles − and -."""
+    cleaned = (
+        cell.replace("−", "-").replace("$", "").replace("%", "").replace(",", "").replace("y", "")
+    )
+    m = re.search(r"-?\d+\.?\d*", cleaned)
+    assert m, f"no number in cell {cell!r}"
+    return float(m.group())
+
+
+def test_manuscript_business_plan_table_matches_engine():
+    # §8.1 is an auto-generated {{table:business_plans}} include — parse the assembled
+    # (placeholder-resolved) manuscript, so this binds the rendered table to the engine.
+    md = _assembled()
+    rows = _table_rows(md)
+    plans = list(bp.load_business_plans().values())
+    # Find the 5 data rows that correspond to the plans: rows whose first cell is a
+    # venture name (header row 'Venture' excluded by content).
+    plan_rows = [r for r in rows if len(r) == 8 and r[0] not in ("Venture",)]
+    assert len(plan_rows) >= len(plans), "could not locate the §8.1 plan rows"
+    plan_rows = plan_rows[: len(plans)]
+    for plan, row in zip(plans, plan_rows, strict=True):
+        _venture, _sector, gm, _be, npv, irr, payback, pi = row
+        e = plan.economics
+        assert _num(gm) == pytest.approx(round(e.gross_margin * 100, 0)), f"{plan.id} GM"
+        assert _num(npv) == pytest.approx(round(plan.npv(), 1), abs=0.05), f"{plan.id} NPV"
+        assert _num(irr) == pytest.approx(round(plan.irr() * 100, 1), abs=0.05), f"{plan.id} IRR"
+        assert _num(payback) == pytest.approx(round(plan.payback_period(), 1), abs=0.05), (
+            f"{plan.id} payback"
+        )
+        assert _num(pi) == pytest.approx(round(plan.profitability_index(), 2), abs=0.005), (
+            f"{plan.id} PI"
+        )
+
+
+def _band_cell(cell: str) -> tuple[float, float, str]:
+    """Parse a §6.1 band cell like ``$13.8B – $45.3B`` or ``$7M – $22M``.
+
+    Returns ``(low, high, unit)`` where unit is ``'B'`` or ``'M'``. Asserts a
+    single consistent unit across the two endpoints.
+    """
+    parts = re.findall(r"\$\s*(-?\d+\.?\d*)\s*([BM])", cell)
+    assert len(parts) == 2, f"expected two $-prefixed band numbers in {cell!r}, got {parts}"
+    units = {u for _, u in parts}
+    assert len(units) == 1, f"mixed units in band cell {cell!r}: {units}"
+    low, high = (float(v) for v, _ in parts)
+    return low, high, units.pop()
+
+
+def test_manuscript_fermi_band_cells_match_engine():
+    """Bind the §6.1 P10–P90 band cells to the seeded Monte-Carlo engine.
+
+    Mirrors :func:`test_manuscript_business_plan_table_matches_engine`: the point
+    estimates are covered elsewhere; this guards the band column, which previously
+    drifted by a rounding step (e.g. $44.9B typed vs $45.3B computed).
+    """
+    md = FERMI_MD.read_text(encoding="utf-8")
+    rows = _table_rows(md)
+    models = load_fermi_models()
+    # The §6.1 table's band column is the only 4-cell row whose last cell carries
+    # two dollar figures (the point column has one; the header/separator have none).
+    band_rows = [r for r in rows if len(r) == 4 and r[3].count("$") == 2]
+    assert len(band_rows) == len(_FERMI_ROW_MODEL_IDS), (
+        f"expected {len(_FERMI_ROW_MODEL_IDS)} §6.1 band rows, found {len(band_rows)}"
+    )
+    for model_id, row in zip(_FERMI_ROW_MODEL_IDS, band_rows, strict=True):
+        # Canonical convention (matches generate_manuscript_variables + figs 5/17).
+        result = models[model_id].monte_carlo(seed=2024, n=40000)
+        low, high, unit = _band_cell(row[3])
+        divisor, ndigits = (1000.0, 1) if unit == "B" else (1.0, 0)
+        assert low == pytest.approx(round(result.p10 / divisor, ndigits), abs=0.05), (
+            f"{model_id} P10 band"
+        )
+        assert high == pytest.approx(round(result.p90 / divisor, ndigits), abs=0.05), (
+            f"{model_id} P90 band"
+        )
+
+
+def test_manuscript_sector_table_total_matches_engine():
+    # §3.1 is an auto-generated {{table:sectors}} include — validate via the assembled doc.
+    md = _assembled()
+    corpus = EntoTechCorpus.load()
+    total_2024 = round(corpus.total_market_2024() / 1000, 1)
+    total_2035 = round(corpus.total_market_2035_base() / 1000, 1)
+    # The Total row carries both aggregates as $B with one decimal.
+    assert f"{total_2024}" in md, f"§3.1 total 2024 ${total_2024}B not found"
+    assert f"{total_2035}" in md, f"§3.1 total 2035 ${total_2035}B not found"
+    # Every sector's 2035 base projection ($B) appears in the table.
+    for s in corpus.sectors:
+        m2035 = round(s.market_size_2024 * (1 + s.cagr) ** HORIZON_YEARS / 1000, 2)
+        assert f"{m2035}" in md, f"{s.id} 2035 ${m2035}B missing from §3.1 table"
+
+
+def _load_script_module(filename: str, alias: str):
+    scripts_dir = Path(__file__).resolve().parents[1] / "scripts"
+    if str(scripts_dir) not in sys.path:
+        sys.path.insert(0, str(scripts_dir))
+    spec = importlib.util.spec_from_file_location(alias, scripts_dir / filename)
+    if spec is None or spec.loader is None:
+        raise ImportError(f"could not load {filename}")
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[alias] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _load_gen_module():
+    return _load_script_module("generate_manuscript_variables.py", "_gen_vars2")
+
+
+def _assembled() -> str:
+    """The fully-resolved combined manuscript (placeholders + tables substituted).
+
+    ``assemble()`` raises on any unresolved/unknown placeholder, so simply building
+    it is the fail-loud guard that every ``{{var}}`` and ``{{table:…}}`` resolved.
+    """
+    build = _load_script_module("build_manuscript.py", "_build_ms")
+    return build.assemble()
+
+
+def test_manuscript_assembles_without_unresolved_placeholders():
+    md = _assembled()
+    assert "{{" not in md and "}}" not in md, "unresolved placeholder survived assembly"
+
+
+def test_generated_variables_business_plans_match_engine():
+    mod = _load_gen_module()
+    corpus = EntoTechCorpus.load()
+    variables = mod.build_variables(corpus)
+    by_id = {p["id"]: p for p in variables["business_plans"]}
+    for plan in bp.load_business_plans().values():
+        v = by_id[plan.id]
+        assert v["npv_musd"] == pytest.approx(round(plan.npv(), 1))
+        assert v["irr_pct"] == pytest.approx(round(plan.irr() * 100, 1))
+        assert v["payback_years"] == pytest.approx(round(plan.payback_period(), 1))
+        assert v["profitability_index"] == pytest.approx(round(plan.profitability_index(), 2))
+
+
+def test_generated_fermi_variables_match_engine():
+    """variables.json fermi_* values come from the canonical Monte-Carlo convention.
+
+    Closes the loop manuscript -> engine -> variables.json. The canonical convention
+    is seed=2024, n=40000 — the SAME parameters used by the §6.1 band-cell test, the
+    feed-distribution figure (fig 5), and the correlation-band figure (fig 17). Pinning
+    the generator constants here, and binding the generated values to the engine at
+    those constants, ensures the §6.1 table, the figures, and variables.json can never
+    drift onto different seeds — the exact seed-convention ambiguity that earlier
+    produced spurious staleness flags.
+    """
+    mod = _load_gen_module()
+    assert (mod.FERMI_MC_SEED, mod.FERMI_MC_N) == (2024, 40000), "canonical Fermi MC convention"
+
+    corpus = EntoTechCorpus.load()
+    v = mod.build_variables(corpus)
+    for prefix, key in (
+        ("feed", "feed_protein_displaceable"),
+        ("edible", "edible_insect_market"),
+        ("bsf", "bsf_farm_unit_economics"),
+        ("pollination", "managed_pollination_addressable"),
+    ):
+        model = corpus.fermi_models[key]
+        mc = model.monte_carlo(seed=mod.FERMI_MC_SEED, n=mod.FERMI_MC_N)
+        assert v[f"fermi_{prefix}_point_musd"] == pytest.approx(round(model.estimate(), 0))
+        assert v[f"fermi_{prefix}_p10_musd"] == pytest.approx(round(mc.p10, 0))
+        assert v[f"fermi_{prefix}_p50_musd"] == pytest.approx(round(mc.p50, 0))
+        assert v[f"fermi_{prefix}_p90_musd"] == pytest.approx(round(mc.p90, 0))
+
+
+def test_generated_variables_scalars_match_corpus():
+    mod = _load_gen_module()
+    corpus = EntoTechCorpus.load()
+    v = mod.build_variables(corpus)
+    assert v["total_market_2024_busd"] == pytest.approx(round(corpus.total_market_2024() / 1000, 2))
+    assert v["sector_count"] == len(corpus.sectors)
+    assert v["aggregate_scenario_2035_busd"]["base"] == pytest.approx(
+        round(corpus.total_market_2035_base() / 1000, 1)
+    )
+    md = mod.to_markdown(v)
+    assert "Business plans (engine-computed)" in md
+    assert "List" not in md.split("\n")[0]  # sanity: header is the variables header
+
+
+def test_generated_saturation_reach_variables_match_engine():
+    """saturation_* and capability_reach_* variables are engine-derived and consistent."""
+    from entotech import analysis as an
+
+    mod = _load_gen_module()
+    corpus = EntoTechCorpus.load()
+    v = mod.build_variables(corpus)
+
+    # Saturation variables exist and are structurally valid.
+    assert "saturation_soonest_sector" in v
+    assert "saturation_soonest_year" in v
+    assert "saturation_none_count" in v
+    assert "saturation_total_sectors" in v
+
+    # The soonest-saturating year is within the search horizon.
+    year = v["saturation_soonest_year"]
+    assert year is None or (isinstance(year, int) and 2024 <= year <= 2100)
+
+    # Total sectors matches the corpus.
+    assert v["saturation_total_sectors"] == len(corpus.sectors)
+
+    # none_count is consistent with running the method directly.
+    sat = an.time_to_tam_saturation(corpus)
+    assert v["saturation_none_count"] == sum(1 for r in sat if r.saturation_year is None)
+
+    # Capability reach variables exist and the top score is plausible.
+    assert "capability_reach_top_node" in v
+    assert "capability_reach_top_score" in v
+    reach_scores = an.capability_reach_scores(corpus)
+    _top_node, top_score = reach_scores[0]
+    assert v["capability_reach_top_score"] == top_score

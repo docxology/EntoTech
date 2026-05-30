@@ -1,0 +1,99 @@
+# EntoTech — Cross-Sector Analysis Framework
+
+A **configurable, tested** framework for quantitative cross-sector analysis of
+**entomology technology (EntoTech)**: the commercial and scientific capabilities
+built on or around insects. It turns the whole landscape into a tunable
+spreadsheet-as-code — sectors, a capability **Tech Tree**, **Fermi estimation**,
+**market projections**, and **business plans** — with a modular manuscript
+structured for formal due diligence.
+
+> **Honesty posture.** Every quantitative input lives in `data/*.yaml` with explicit
+> provenance (`source`, `confidence`, `tag` ∈ {FACT, ESTIMATE, MODEL}). As of the
+> 2026-05-29 scholarship-grounding pass the corpus is **mixed-provenance**: ~3% of
+> sector metrics are sourced **FACT** (conservatively scoped to primary/regulatory
+> sources), with further primary anchors (Gallai 2009, IPBES 2016, USDA, Alltech,
+> IFFO, EU Commission, FAO) grounding the Fermi factors and claim ledger — see
+> `manuscript/99_references.md` and `docs/market_research_dossier.md`. Vendor
+> market-research figures stay **ESTIMATE** (they disagree 5–15× across firms) with
+> cited, triangulated source strings. This is not investment advice.
+
+## Quick start
+
+```bash
+uv sync
+uv run pytest --cov=src/entotech              # no-mocks suite, ≥90% coverage gate (currently ~99%)
+uv run python scripts/build_corpus.py         # load + summarize the corpus
+uv run python scripts/render_figures.py       # write 32 figures to output/figures/
+uv run python scripts/generate_manuscript_variables.py  # derive manuscript numbers + List of Figures
+uv run python scripts/build_manuscript.py     # assemble output/manuscript.{md,html,pdf} (needs pandoc)
+```
+
+## Layout
+
+```
+data/                  All numbers + provenance (the configurable heart)
+  sectors.yaml         12 sectors (incl. 2 frontier) x subsectors: market, CAGR, TRL, players, models, risks
+  tech_tree.yaml       27 capability nodes + dependency edges (a DAG; frontier nodes ringed)
+  fermi_models.yaml    Factor-decomposed Fermi estimates (low/mid/high)
+  projections.yaml     Per-sector TAM/SAM/SOM, logistic knobs, scenario multipliers
+  business_plans.yaml  Archetypal unit economics + cash-flow series (+ terminal-growth)
+  claim_ledger.yaml    Every headline number bound to a source + tag
+  sector_overlap.yaml  Pairwise sector market-overlap priors (drives net_total_market dedup)
+  learning_curves.yaml Wright's-law experience curves (cost-down → price-parity year)
+src/entotech/          Calculations only (no hardcoded numbers)
+  project_paths.py     Canonical filesystem paths (single source of truth)
+  provenance.py        Metric/Provenance, fail-closed parser
+  config.py            Single validated YAML loader (rejects typo'd keys)
+  sectors.py           Sector/Subsector model + aggregates
+  tech_tree.py         DAG build/validate, depth, prerequisites, readiness frontier, leverage
+  fermi.py             Point estimate (mode) + mean estimate, seeded + comonotonic Monte-Carlo, sensitivity (tornado), scale
+  projections.py       CAGR, logistic adoption, TAM/SAM/SOM, scenario bands + probability weights
+  learning_curve.py    Wright's-law experience curve: cost-down trajectory + price-parity-year solver
+  business_plan.py     Gross margin, break-even, NPV/IRR/payback/PI, terminal value + NPV/IRR/PI-with-terminal, MIRR, NPV profile
+  corpus.py            Integrates everything + cross-reference validation; gross + net (de-duplicated) total market
+  analysis.py          Portfolio: risk/return scoring, risk-floor + max-weight allocation, aggregate MC (independent + comonotonic) + correlation widening, market-HHI vs portfolio concentration, composite-risk frontier, fixed-reference attractiveness, CAGR-vs-logistic, TAM-breach diagnostic, scenario expected value, time-to-TAM-saturation
+  figures.py           Big/bold/clear matplotlib figures (32, structured-spec generators, registry-numbered + captioned)
+scripts/               Thin orchestrators: build_corpus, generate_manuscript_variables, render_figures, build_manuscript (+ _bootstrap path setup)
+manuscript/            Modular due-diligence + business-plan markdown (00..13, 99; incl. glossary)
+  _generated/          variables.{json,md} + list_of_figures.md derived from the corpus
+output/figures/        Generated PNGs (32, captioned)
+output/manuscript.*    Assembled manuscript (markdown + self-contained HTML + PDF)
+docs/                  quickstart, architecture, testing_philosophy, market_research_dossier
+tests/                 No-mocks tests against hand-computed values (manuscript tables bound to engine)
+```
+
+## The drop-in contract — ingesting sourced figures
+
+The framework is built so the source literature review's exact figures swap in with
+**zero code change**:
+
+1. Open the relevant `data/*.yaml` file.
+2. Replace the `value` and `source` of the metric, e.g.:
+   ```yaml
+   # before (seed):
+   market_size_2024: {value: 1500, source: "industry-report range synthesis", confidence: medium, tag: ESTIMATE}
+   # after (sourced):
+   market_size_2024: {value: 1730, source: "EntoTech review §4.1 (Smith 2025)", confidence: high, tag: FACT}
+   ```
+3. Add the citation to `manuscript/99_references.md` keyed by the same source string.
+4. Re-run the build scripts above. Every downstream number, projection, figure, and
+   manuscript variable updates consistently — and the manuscript's `{{variable}}`
+   placeholders and `{{table:…}}` includes re-resolve from the regenerated
+   `variables.json`. `corpus.provenance_breakdown()` will show the FACT share rising
+   as you ingest.
+
+No number is hardcoded in a `.py` module body — a grep guard and the test suite
+enforce that all quantitative inputs come from YAML.
+
+## Design principles
+
+1. **Data and assumptions are configuration, never code.**
+2. **Provenance over assertion** — every number is tagged; a number without
+   provenance fails to load.
+3. **Uncertainty is first-class** — Fermi and projections return distributions/bands.
+4. **Tested calculations** — no mocks; hand-computed expected values; seeded RNG.
+5. **Thin orchestrator** — scripts coordinate; `src/entotech/` computes.
+
+## License
+
+MIT.

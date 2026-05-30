@@ -1,0 +1,2197 @@
+# Executive Summary {#sec-00}
+
+> **Provenance note.** Every quantitative figure in this document is generated
+> from a configurable YAML corpus (`data/*.yaml`) and carries an explicit tag:
+> **FACT** (externally sourced), **ESTIMATE** (domain-knowledge / triangulated
+> assumption), or **MODEL** (computed by the framework). After the 2026-05-29
+> scholarship-grounding pass, **~3% of sector metrics are now FACT** (up from 0%,
+> conservatively scoped to primary/regulatory sources: EU novel-food, USDA, GM/
+> Wolbachia deployment records), with **further primary anchors** (Gallai 2009,
+> IPBES 2016, USDA almond fees, Alltech feed tonnage, IFFO fishmeal, FAO) grounding
+> the **Fermi factors and claim ledger** — listed in [§99 References](#sec-99);
+> full triangulation in [`docs/market_research_dossier.md`](../docs/market_research_dossier.md).
+> Vendor market-research figures stay ESTIMATE (cited, triangulated) because they
+> disagree 5–15× across firms. This is not investment advice.
+
+> **What this is.** A **diligence *framework*, pre-data** — the tested machinery
+> that produces consistent projections, Fermi bands, business-plan economics, and
+> figures *once fed real figures*. It is not a set of diligence *findings*; the
+> NPV/IRR/TAM numbers below are **illustrative pipeline output**, not results to
+> act on. A value-level FACT-swap grounds the point inputs but not the modeled
+> ranges, growth rates, and independence assumptions
+> (see [§6.4](#sec-06-4), [§9.2](#sec-09-2)).
+
+> **New here?** [§1.4 "How to read this document"](#sec-01) is a
+> plain-language orientation: what the FACT/ESTIMATE/MODEL tags mean for you, why the
+> *framework* matters more than any single *finding*, and where in the document to
+> find the thesis, the numbers, and the caveats. Every specialist term is defined in
+> the [Glossary](#sec-13).
+
+**Entomology Technology (EntoTech)** is the cross-sector set of commercial and
+scientific capabilities built on or around insects. This framework decomposes the
+landscape into **12 sectors** (each with subsectors, players, business models, and
+risk profiles — including a **frontier tier** of speculative, low-TRL technologies),
+connects them through a **27-node capability Tech Tree**, and projects each sector
+to **2035** under bear/base/bull scenarios — entirely from configurable,
+test-covered calculations.
+
+## Headline figures (generated; tags FACT / ESTIMATE / MODEL)
+
+| Metric | Value | Tag |
+| --- | --- | --- |
+| Sectors analyzed | 12 (incl. 2 frontier) | MODEL |
+| Aggregate market, 2024 (gross sum) | **$22.4B** | ESTIMATE→MODEL (sum) |
+| Aggregate market, 2024 (net of sector overlaps) | **$21.9B** | MODEL (de-double-counted) |
+| Aggregate market, 2035 (base, uncapped CAGR — optimistic upper rail) | **$114.1B** | MODEL (CAGR projection) |
+| Aggregate market, 2035 (TAM-capped — saturating lens) | **$88.3B** | MODEL (min(CAGR, TAM)) |
+| Fastest-growing sector | Insect-Based Animal Feed (28% CAGR) | MODEL |
+| Largest sector, 2024 | Sericulture & Silk Biomaterials ($6.0B) | MODEL |
+| Tech Tree capabilities / dependencies | 27 / 34 | MODEL |
+| Longest capability chain (critical depth) | 6 | MODEL |
+| Fermi: addressable insect-feed protein revenue (a *different* quantity — global feed-protein revenue insect meal could displace, **not** the sum of 2024 markets; anchored to Alltech tonnage and BSF price, not back-solved, so its nearness to the aggregate is coincidental scale, not a cross-check — do not add the two) | $22.4B point (P10 $13.7B – P90 $44.9B) | MODEL |
+| Frontier example — acoustic/EMF termite abatement (Fermi) | $360M point (P10 $0.3B – P90 $1.9B), speculative | MODEL |
+
+![](figures/01_sector_market_bar.png)
+
+*Figure 1. Horizontal bars rank the EntoTech sectors by 2024 market size (USD billions). Today's largest sector (sericulture) is not the growth engine: the 2024 ranking inverts by 2035, so size now is a poor guide to where the expansion lands (cf. Fig 6).*
+
+## What this framework delivers
+
+1. **A configurable corpus.** Sectors, subsectors, the Tech Tree, Fermi models,
+   projection knobs, and business plans all live in versioned YAML with
+   provenance. Edit one CAGR and every downstream number, projection, and figure
+   updates consistently.
+2. **Tested calculations.** Every calculation — CAGR compounding, logistic
+   adoption, TAM/SAM/SOM, Fermi Monte-Carlo, NPV/IRR/payback — is covered by
+   no-mocks tests against hand-computed expected values, held above the project's
+   **≥90% coverage gate** (currently ~99%), with the manuscript's headline tables
+   bound to the engine by regression tests so they cannot silently drift.
+3. **Formal-diligence structure.** Sector deep-dives, a capability Tech Tree,
+   Fermi bottom-up/top-down sizing, scenario projections, illustrative business
+   plans, and a risk register.
+4. **A portfolio-analysis layer.** Composite risk/return scoring, risk-adjusted
+   capital allocation, corpus-level aggregate Monte-Carlo, CAGR-vs-logistic
+   bracketing, computed Tech-Tree leverage, and comonotonic uncertainty bracketing
+   (independence caveat turned into a computed pair of bounds — [§11](#sec-11), [§2.5](#sec-02-5)).
+5. **Big, bold, reproducible visuals** — 32 figures generated deterministically
+   from the data (all embedded with numbered captions; see the
+   [List of Figures](_generated/list_of_figures.md)), including a provenance
+   dashboard (Figure 18) showing the live FACT/ESTIMATE/MODEL mix and per-sector
+   confidence.
+
+## The investment thesis in one line
+
+EntoTech is a **circular-bioeconomy platform**: mass-rearing and bioprocessing are
+the shared foundation (Tech Tree roots), and the highest-growth value accrues to
+**feed, food, and infrastructure** (the picks-and-shovels), while **biocontrol and
+pollination** provide the mature, cash-generative base.
+
+\newpage
+
+# List of Figures
+
+| # | Figure |
+| --- | --- |
+| Figure 1 | Horizontal bars rank the EntoTech sectors by 2024 market size (USD billions). Today's largest sector (sericulture) is not the growth engine: the 2024 ranking inverts by 2035, so size now is a poor guide to where the expansion lands (cf. Fig 6). |
+| Figure 2 | Bubble plot of CAGR (x) versus technology-readiness level (y), bubble area = 2024 market. Insect feed is the rare high-CAGR / high-TRL sweet spot; mature biocontrol and pollination are the low-growth cash base; frontier sectors sit high-growth but low-readiness. |
+| Figure 3 | Layered capability dependency DAG (foundational left → product right), node color = TRL, frontier nodes red-ringed. Every sector traces back through bioprocessing to shared mass-rearing roots: an upstream improvement propagates across the portfolio, and an upstream bottleneck caps multiple sectors at once. |
+| Figure 4 | Tornado chart ranking each Fermi factor by the output swing it produces for the insect-feed revenue estimate. Substitution share dominates: the binding uncertainty is regulatory/behavioral adoption, not price — that is where the diligence budget should go. |
+| Figure 5 | Seeded Monte-Carlo histogram of addressable insect-feed protein revenue (USD billions) with P10/P50/P90 markers. The multiplicative Fermi structure produces a long upper tail (mean above median), so a single-point estimate understates the upside. |
+| Figure 6 | Bear/base/bull projection fan for Insect-Based Animal Feed from 2024 to 2035 (market size on y, year on x), the shaded band spanning the scenario range. The spread is scenario-driven — bull and bear scale the base CAGR up and down — so the band width is a growth-rate assumption, not measured uncertainty. |
+| Figure 7 | Concentric funnel of TAM, SAM, and SOM for Insect-Based Animal Feed, each tier's width proportional to its dollar size. A small SOM against a large SAM marks a market early on its penetration curve — most of the addressable opportunity is still uncaptured. |
+| Figure 8 | Horizontal bars of 2024 market size, each annotated with its TRL and colored by maturity class (blue = established, red = frontier / flagged or TRL ≤ 4). The view separates the mature cash base from the speculative frontier so size and readiness read together rather than market size alone. |
+| Figure 9 | Histogram of tech-tree capability counts by TRL, with the frontier band (TRL ≤ 3) shaded. The foundational layer is mature (TRL 7–9) while pharma and gene-edit nodes cluster low: the near-term ceiling is set by these low-TRL upstream capabilities. |
+| Figure 10 | Treemap of the sector portfolio, each rectangle's area proportional to its 2024 market and frontier sectors colored red. The picture is concentrated, not even: a few mature sectors (led by sericulture) dominate the footprint while the speculative frontier is a thin sliver — today's dollars sit almost entirely in the established base. |
+| Figure 11 | Seeded Monte-Carlo histogram of a speculative acoustic/EMF termite-abatement market (USD billions) with P10/P50/P90 markers. The width is the message: an estimate dominated by an unvalidated adoption assumption is a hypothesis, not a forecast. |
+| Figure 12 | Horizontal bars rank tech-tree capabilities by leverage — sectors unlocked (transitive reach) with betweenness centrality annotated. Mass-rearing tops betweenness centrality and ties feedstock_substrate on reach (both unlock all 12 sectors): the computed restatement of the platform thesis. Leverage measures reach across the portfolio, not defensibility. |
+| Figure 13 | Scatter of composite risk (x) versus return CAGR (y), bubble area = 2024 market, frontier sectors red. Insect feed offers the best return-per-risk among the large markets; mature sectors cluster low-risk/moderate-return; frontier sectors sit at maximal risk. |
+| Figure 14 | Corpus-level Monte-Carlo histogram of the 2035 aggregate market (USD billions) with P10/P50/P90 markers and the deterministic base point overlaid. The base point sits inside a wide band; because sectors are sampled independently this band is a diversified LOWER bound on spread — a correlated shock widens it (cf. Figs 17, 23). |
+| Figure 15 | Two projection curves for Insect-Based Animal Feed — unbounded CAGR compounding versus a saturating logistic S-curve — with the divergence between them shaded. They split sharply by 2035: the gap is model-choice risk hidden inside any single projection. |
+| Figure 16 | Twin heatmaps with sectors as rows (sorted by composite risk): a left return column and a right block of maturity-, confidence-, and composite-risk columns. The return column uses its own high-is-good scale while the risk block uses low-is-good scale, so green = better in BOTH panels — high return and low risk both read green — letting the safest, highest-return sectors be spotted at a glance. |
+| Figure 17 | Two horizontal P10–P90 bands for the same Fermi estimate, computed under independent versus perfectly-correlated (comonotonic) factors, with the P50 marked. Independence narrows the band, perfect correlation widens it; the truth lies between — reporting both is the honest alternative to inventing one width. |
+| Figure 18 | Provenance dashboard: a left panel of the corpus FACT/ESTIMATE/MODEL share and a right panel of each sector's metric-confidence mix (high → speculative). The honesty watermark — a small FACT share, the rest ESTIMATE — shows where the sourced anchors actually exist. |
+| Figure 19 | Three panels compare the archetypal ventures on NPV, IRR (against a cost-of-capital hurdle line), and payback period. The mature biocontrol insectary leads on IRR and payback despite modest growth; capital-heavy plans can return below cost of capital — high gross margin does not rescue a slow, heavy ramp. |
+| Figure 20 | Cumulative cash-flow trajectories per venture (USD millions on y, years from launch on x), with each plan's payback crossing of the zero line marked. The curves show how long each venture stays underwater and how steeply it recovers — the capital-light insectary crosses first, the heavy CPG and robotic-hive plans last. |
+| Figure 21 | Horizontal bars rank sectors by a tunable composite attractiveness score (balanced return versus risk, 0–1), frontier sectors colored red and each bar annotated with its CAGR and risk. The frontier sector ranks below the high-CAGR leaders because risk, not growth, dominates the weighting; the lowest scorers are low-TRL/low-confidence established sectors — this is a triage ordering, not a verdict on truth. |
+| Figure 22 | Waterfall stepping from the 2024 aggregate market up through each sector's 2024→2035 growth contribution to the 2035 total (USD billions). A few sectors supply over half of the expansion — the 'twelve sectors' framing overstates how diversified the growth actually is. |
+| Figure 23 | Corpus-level bear/base/bull scenario fan for the aggregate market to 2035, summing the per-sector bands with no diversification credit. This honest wide bracket is wider than the diversified Monte-Carlo (Fig 14) precisely because it treats the scenarios as correlated across sectors. |
+| Figure 24 | NPV-vs-discount-rate curves for the five ventures, one line each, with the NPV=0 hurdle line and each plan's own discount rate marked. The rate where a curve crosses zero is its IRR: the steep, late-crossing ventures (robotic hive, edible CPG) are the most discount-rate-sensitive and break even only below their own cost of capital, while the insectary clears the hurdle with the most room to spare. |
+| Figure 25 | Horizontal bars span each venture's NPV from the truncated floor to the Gordon-perpetuity ceiling, against an NPV=0 line. The truth lies between truncation and perpetuity, not at either extreme: two ventures (edible CPG and robotic hive) straddle the cost-of-capital line — accept under continuing value, reject without it — which the truncated headline alone would hide. |
+| Figure 26 | Waterfall stepping from the gross 2024 market headline down through each pairwise sector-overlap deduction to the de-double-counted net market (USD billions). Removing the bee-economy, vector-control, and infrastructure-vs-feed overlaps trims the headline only slightly, but reporting gross and net together makes the no-double-count assumption auditable rather than silent. |
+| Figure 27 | Grouped horizontal bars contrast each venture's headline IRR with its MIRR (interim cash reinvested at the cost of capital, not at the IRR). IRR's reinvest-at-IRR assumption overstates return for the strong performers — the insectary's IRR exceeds its MIRR — so MIRR is the honest companion; for weak performers near the hurdle the order flips and MIRR can exceed IRR, since reinvesting at the cost of capital beats their own low IRR. |
+| Figure 28 | Wright's-law cost-down for insect-meal production: unit cost ($/tonne) falls with cumulative output until it undercuts the fishmeal benchmark, with the parity year marked. This models the thesis's binding price-parity question mechanistically — the takeaway is WHEN parity arrives under the stated learning rate, not an assumed substitution share; tune the learning rate or volume trajectory and the crossing moves. |
+| Figure 29 | Bear/base/bull 2035 aggregates with their subjective probability weights, against the probability-weighted expected value. The base case is the MODAL path; the EV is the MEAN — and for this right-skewed scenario set the EV sits slightly above the modal base, because the large bull magnitude outweighs the heavier bear probability. Makes explicit that the headline base case is not the distribution's expected value. |
+| Figure 30 | Horizontal bars show the year each sector's saturating logistic projection first reaches 90% of its own TAM ceiling, sorted soonest left. Sectors reaching saturation within the projection decade face near-term market-ceiling risk — their realistic upside is bounded regardless of CAGR assumptions — while late-saturating sectors retain runway beyond 2035. |
+| Figure 31 | Horizontal bars rank the top 15 tech-tree capability nodes by downstream reach (transitive descendant count), with value labels. High-reach nodes are foundational bottlenecks: a delay in feedstock supply or mass rearing propagates across essentially every sector in the portfolio, while leaf-level capabilities affect only their immediate downstream node. |
+| Figure 32 | Horizontal tornado bars rank sectors by how much a one-percentage-point CAGR surprise moves the total 2035 corpus market, all else held constant. The chart separates growth share from sensitivity: the largest existing markets and the fastest growers are not always the same assumptions the aggregate forecast rides on most. |
+
+
+\newpage
+
+# 1. Introduction — What is EntoTech? {#sec-01}
+
+**Bottom line:** EntoTech is one analyzable category, not twelve unrelated
+verticals — because a single industrial capability, mass-rearing insects, sits
+upstream of nearly every product in it.
+
+**Entomology Technology (EntoTech)** denotes the full set of technologies whose
+value derives from insects: rearing them, engineering them, harvesting their
+products, deploying them as living tools, or building the equipment and software
+that does any of the above. It is inherently **cross-sector** — the same
+mass-rearing capability that feeds an aquaculture-feed plant also produces the
+sterile males of a vector-control program and the beneficial wasps of a biocontrol
+insectary.
+
+## 1.1 Why insects are an industrial platform, not a set of niches {#sec-01-1}
+
+The reason these markets belong in one analysis is biological, and it runs in three
+steps. **First, the biology converges on one input.** Whether the end product is
+protein meal, a pollination service, a sterile-male release, or a chitosan
+biopolymer, the upstream requirement is the same: grow a large, healthy, uniform
+population of insects on cheap substrate, reliably and at scale. That is a single
+hard problem — feedstock, climate control, disease management, genetics — and
+solving it is what unlocks everything downstream. **Second, the same population
+splits into many products.** A black soldier fly larva is simultaneously a protein
+source (feed), a lipid source (lauric acid for biomaterials), and a chitin source
+(chitosan), with its excrement (frass) sold as fertilizer. One rearing line, several
+revenue streams — the economics of an oil refinery, not a single-product factory.
+**Third, the enabling tools transfer.** Automation, computer-vision monitoring, and
+breeding genetics developed for a feed plant work, with little change, for an
+insectary or a vector-control facility. A capability gain in one sector is an
+input cost reduction in the others.
+
+This is why a vertical-by-vertical reading misleads. It treats as twelve independent
+bets what is structurally one platform bet with twelve product surfaces — and it
+misses that the highest-leverage investment may be in the shared root (rearing,
+bioprocessing) rather than in any single product market.
+
+## 1.2 Why a unified framework {#sec-01-2}
+
+Insect-derived markets are usually analyzed one vertical at a time. That hides the
+structure that matters most to an operator or investor:
+
+- **Shared capabilities.** Mass-rearing, bioprocessing, and automation are common
+  inputs across most sectors. A breakthrough in one propagates — the framework makes
+  this concrete with a computed capability map ([§5](#sec-05)).
+- **Divergent maturity.** Biocontrol and pollination are decades-mature (TRL 9);
+  insect pharma and recombinant silk are early (TRL 4–5). Risk and time-to-revenue
+  differ by an order of magnitude, so the same dollar buys very different things in
+  different sectors.
+- **Incommensurable numbers.** Published market figures use incompatible scopes — one
+  firm's "silk market" includes surgical sutures, another's does not. A framework that
+  pins units (USD millions, base year 2024) and tags provenance makes them comparable
+  for the first time.
+
+## 1.3 The twelve sectors {#sec-01-3}
+
+| # | Sector | Essence |
+| --- | --- | --- |
+| 1 | Insect-Based Animal Feed | BSF/mealworm protein meal & oils for aquafeed, poultry, pet |
+| 2 | Edible Insects (Human Food) | Cricket flour, protein isolates, snacks |
+| 3 | Biological Control & Beneficial Insects | Predators, parasitoids, sterile-insect technique |
+| 4 | Managed Pollination Services | Honeybee contracts, greenhouse bumblebees |
+| 5 | Sericulture & Silk Biomaterials | Textile silk + biomedical/recombinant fibroin |
+| 6 | Insect-Derived Biomaterials & Chemicals | Chitin/chitosan, insect lipids, frass |
+| 7 | Insect-Derived Pharmaceuticals & Bioactives | AMPs, venom, maggot debridement therapy |
+| 8 | Vector Control Technology | GM mosquitoes, Wolbachia, gene drive |
+| 9 | Apiculture Technology | Precision-beekeeping sensors, robotic hives |
+| 10 | Insect-Farming Infrastructure | Rearing automation, CV monitoring, genetics |
+| 11 | Structural & Urban Pest Control (non-ag) | Acoustic/EMF abatement, IoT smart traps, stored-product protection |
+| 12 | Bioluminescent & Novelty Insect Products | Living-light "bulbs-as-pets", educational kits |
+
+Sectors 11–12 are largely **frontier**: they include speculative, low-TRL
+technologies (acoustic/EMF pest abatement, EMF tree pollination, phototactic
+moth-guidance, engineered bioluminescence) carried at `confidence: speculative`.
+They are mapped in detail in [§10 Frontier Technologies](#sec-10).
+
+Each sector is decomposed into subsectors with their own market size and growth
+rate in [§3](#sec-03) and [§4](#sec-04).
+
+## 1.4 How to read this document {#sec-01-4}
+
+This is a diligence document, but it is also meant to be readable by a smart
+non-specialist. Three things will keep you oriented.
+
+**Read the provenance tags as confidence labels.** Every number carries one of three
+tags, and they mean exactly what they say:
+
+- **FACT** — pinned to a primary source (a peer-reviewed paper, a government dataset,
+  a trade-association figure, a company filing). You can trust the number to the
+  extent you trust the citation.
+- **ESTIMATE** — a triangulated assumption from domain knowledge. Vendor
+  market-research figures live here *even when cited*, because the firms disagree by
+  5–15× and you cannot audit their methods. Treat an ESTIMATE as an informed prior,
+  not a measurement.
+- **MODEL** — computed by the framework from FACT and ESTIMATE inputs (a projection,
+  a Fermi band, an NPV). A MODEL number is only as good as the inputs it was built
+  from; it inherits their uncertainty.
+
+**Separate the framework from the findings.** This document delivers a *tested
+machine* for turning assumptions into consistent projections, sizings, and
+figures — and a *first illustrative run* of that machine on triangulated seed
+inputs. The machinery is the durable contribution; the specific NPV, TAM, and CAGR
+numbers are an example of what it produces, not a recommendation to act on. When you
+see a precise-looking figure, ask which tag it carries and which assumption it rides
+on before you weight it.
+
+**Know where to look for each thing.** The investment thesis is stated in one line in
+the [Executive Summary](#sec-00) and developed in the
+[Conclusion](#sec-12). The landscape on commensurable axes is
+[§3](#sec-03); the sector-by-sector detail is
+[§4](#sec-04). Where the numbers *come from* — the modeling
+philosophy, the testing, the uncertainty handling — is [§2](#sec-02), with
+the Fermi sizings in [§6](#sec-06) and the projections in
+[§7](#sec-07). The honest caveats are concentrated in
+[§9](#sec-09). Every term a non-specialist might trip on is defined
+in the [Glossary](#sec-13).
+
+The manuscript is **modular**: each section stands alone and pulls its numbers from
+the generated variables file (`manuscript/_generated/variables.md`), which is itself
+derived from the YAML corpus. The honest posture on data quality — what is sourced
+vs. modeled — is stated up front and enforced by a **claim ledger**
+(`data/claim_ledger.yaml`).
+
+\newpage
+
+# 2. Methodology — A Configurable, Tested Analysis Engine {#sec-02}
+
+**Bottom line:** the numbers in this document are outputs of a tested machine, not
+hand-typed assertions — every assumption is a labeled, editable input, and "the tests
+pass" proves the math is correct, not that the assumptions are true.
+
+The framework follows one rule: **data and assumptions are configuration, never
+code.** Every quantitative input lives in `data/*.yaml`; the Python modules in
+`src/entotech/` contain only calculations. This makes the whole analysis a tunable
+spreadsheet-as-code.
+
+## 2.0 The modeling philosophy, in plain terms {#sec-02-0}
+
+Four ideas govern everything below, and they are worth stating before the mechanics.
+
+**Configuration, not code.** A reader should never have to trust that a number was
+typed correctly into a paragraph. Every assumption — a market size, a growth rate, a
+Fermi factor — lives in a data file with a label, separate from the calculations that
+consume it. Change one CAGR and every projection, figure, and table that depends on
+it updates together, consistently. Nothing is hard-coded into prose; the prose
+*reports* what the engine computed.
+
+**Provenance over polish.** It is more useful to know that a number is a guess than
+to have a confident-sounding wrong number. So every input wears its confidence on its
+sleeve (FACT / ESTIMATE / MODEL), and the loader *refuses to run* if any number is
+missing its provenance. A messy-but-honest map of what we know beats a clean map that
+hides its own uncertainty.
+
+**Brackets, not false precision.** Where the honest answer is a range, the framework
+reports a range — and where two modeling choices give different answers (compounding
+vs. saturation, independent vs. correlated factors), it computes *both* and lets the
+reader place the truth between them. A single invented number with three decimal
+places would be more precise than the underlying knowledge justifies. Bracketing is
+the discipline of not claiming to know what you don't.
+
+**"Tested" is not "true."** This is the most important caveat in the document. The
+test suite proves the engine *computes what it was told to compute* — that the IRR
+math is right, that a Tech-Tree cycle is rejected, that a TAM below its SAM raises an
+error. It says nothing about whether the seed assumptions reflect reality. A green
+test suite and a sourced citation are different guarantees: the first means the
+arithmetic is sound, the second means a reference supports an input. Neither means the
+forecast will come true. Read the framework as correct *machinery* fed
+still-improving *inputs*.
+
+## 2.1 Provenance — the honesty spine {#sec-02-1}
+
+Every numeric input is a **Metric**: a `value` plus mandatory provenance
+(`source`, `confidence`, `tag`). The loader (`provenance.parse_metric`) is
+**fail-closed** — a number missing any provenance field raises. Tags:
+
+- **FACT** — externally sourced figure (peer-reviewed, government, trade, or filing).
+- **ESTIMATE** — domain-knowledge / triangulated assumption.
+- **MODEL** — computed by the framework from FACT/ESTIMATE inputs.
+
+The corpus reports its provenance breakdown. After the 2026-05-29 scholarship-
+grounding pass, **~3% of sector metrics are FACT** (up from 0%) — deliberately
+scoped to *primary/regulatory* sources only (EU novel-food approvals → `insect_food`
+TRL; USDA → `managed_pollination` TRL; GM/Wolbachia deployment record →
+`vector_control` TRL). **Further primary anchors live outside the sector metrics**:
+the Fermi pollination factors are FACT-bound to IPBES 2016, and the claim ledger
+carries FACT anchors for Gallai 2009, IPBES, USDA almond fees, Alltech feed tonnage,
+and FAO consumer counts. **Vendor market-research figures stay ESTIMATE on purpose**
+— even when sourced — because the firms disagree 5–15× and their methodologies are
+unauditable; a sourced *range* is honest, a sourced *fact* would not be. (Two seed
+values that were materially wrong were corrected this pass: biomedical fibroin
+$1.8B→$0.3B; maggot therapy $0.25B→$0.015B.) The document states this openly rather
+than dressing triangulated numbers as facts; the provenance figure below renders
+the live mix.
+
+![](figures/18_provenance.png)
+
+*Figure 18. Sector-metric provenance breakdown and per-sector confidence mix (the
+3.3% FACT share is computed over the 90 sector market/CAGR/TRL metrics; Fermi,
+business-plan, and claim-ledger FACT anchors are counted separately).*
+
+## 2.2 The data files {#sec-02-2}
+
+| File | Holds |
+| --- | --- |
+| `sectors.yaml` | 12 sectors × subsectors: market, CAGR, TRL, players, business models, drivers, risks |
+| `tech_tree.yaml` | 27 capability nodes + dependency edges (a DAG) |
+| `fermi_models.yaml` | Factor-decomposed Fermi estimates with low/mid/high bands |
+| `projections.yaml` | Per-sector TAM/SAM/SOM, logistic-adoption knobs, scenario multipliers |
+| `business_plans.yaml` | Archetypal unit-economics + cash-flow series |
+| `claim_ledger.yaml` | Every headline number bound to a source + tag |
+
+A single validated loader (`config.load_yaml`) rejects unknown top-level keys
+**loudly** — a typo'd key never silently drops an assumption.
+
+## 2.3 The calculation engines {#sec-02-3}
+
+- **Sectors** (`sectors.py`) — typed `Sector`/`Subsector` objects; aggregate market.
+- **Tech Tree** (`tech_tree.py`) — builds a `networkx` DiGraph, validates it is a
+  DAG, computes node depth, transitive prerequisites, roots/leaves, and a
+  **readiness frontier** (capabilities whose prerequisites all clear a TRL bar).
+- **Fermi** (`fermi.py`) — a `FermiModel` combines factors by product or sum;
+  `estimate()` gives a deterministic point, `monte_carlo(seed)` a **reproducible**
+  distribution (seeded triangular sampling), `sensitivity()` a tornado ranking.
+- **Projections** (`projections.py`) — `cagr_project` (exact compounding),
+  `logistic_adoption` (numerically stable S-curve), `tam_sam_som` (enforces
+  TAM ≥ SAM ≥ SOM), `scenario_band` (ordered bear/base/bull).
+- **Business plans** (`business_plan.py`) — gross margin, contribution,
+  break-even units, NPV, IRR (bisection), **payback period** (undiscounted, with
+  within-period interpolation), **discounted payback**, **profitability index**
+  (1 + NPV/|outlay|), and cumulative cash flow.
+- **Corpus** (`corpus.py`) — integrates all of the above and validates
+  cross-references (every Tech-Tree sector, projection sector, and plan sector
+  exists in `sectors.yaml`).
+
+## 2.4 Testing posture {#sec-02-4}
+
+- **No mocks.** Every test uses real numerical examples and real temp files.
+- **Hand-computed expectations.** Calculation tests assert against values worked
+  out by hand (e.g. a product Fermi point equals the product of its mids; an IRR of
+  `[-100, 110]` equals exactly 10%).
+- **Invariants are tested as failures too** — a Tech-Tree cycle raises, a
+  `TAM < SAM` raises, a metric missing provenance raises.
+- **Reproducibility.** Monte-Carlo runs are seeded; the same seed yields identical
+  percentiles.
+
+Coverage is held above the project's enforced **≥90% gate** (currently ~99% of
+`src/entotech/`). Beyond the calculation tests, regression tests **bind the
+manuscript's headline tables to the engine** — the §3.1 sector table, the §8.1
+business-plan table, the exec-summary/conclusion headline prose, and the generated
+variables are all asserted against live
+corpus output, so a number in the prose cannot silently drift from the code.
+
+## 2.5 Cross-cutting analytical methods (`analysis.py` + extensions) {#sec-02-5}
+
+Beyond the per-object engines, the framework adds portfolio-level methods that
+combine sectors and quantify uncertainty:
+
+| Decision question | Method | What to read |
+| --- | --- | --- |
+| Are the inputs sourced, estimated, or modeled? | `provenance_breakdown()` + fail-closed `Metric` parsing | §2.1, Fig 18 |
+| Which capabilities are bottlenecks? | Tech-tree leverage + capability reach | §5, Figs 12 and 31 |
+| Which assumptions drive hard-to-source figures? | Fermi tornado + independent/comonotonic bands | §6, Figs 4, 5, 17 |
+| Where does the market hit finite ceilings? | CAGR-vs-logistic, aggregate-vs-TAM, time-to-saturation | §7, Figs 15, 23, 30 |
+| Which sectors are attractive under explicit weights? | Risk/return, attractiveness, allocation policies | §11, Figs 13, 16, 21 |
+| Which growth assumptions move the whole corpus? | Growth contribution + aggregate CAGR sensitivity | §11.4, Figs 22 and 32 |
+
+- **Tech-Tree leverage** (`tech_tree.leverage_scores`) — ranks every capability by
+  *sectors unlocked* (transitive reach via `sectors_unlocked`), *downstream
+  dependents*, and *betweenness centrality*. This replaces the hand-wave "mass
+  rearing is high-leverage" with a computed ranking (see [§5](#sec-05)).
+- **Composite risk scoring** (`analysis.sector_risk_return`) — risk ∈ [0,1] =
+  `maturity_weight`·maturity-risk + (1−w)·confidence-risk, where maturity-risk =
+  (9−TRL)/8 and confidence-risk maps the metric's provenance confidence
+  (high→0, medium→0.33, low→0.66, speculative→1.0). Return = CAGR.
+- **Capital allocation** (`analysis.portfolio_allocation`) — `risk_adjusted`
+  (weight ∝ return/risk, Sharpe-like), `equal`, or `market_cap` weighting; weights
+  sum to 1. Plus `corpus_risk_return_frontier` for the portfolio-level expected
+  return and risk.
+- **Aggregate Monte-Carlo** (`analysis.aggregate_projection_mc`) — samples every
+  sector's CAGR from its scenario band each draw and sums the 2035 projection,
+  surfacing corpus-level uncertainty the single-point roll-up hides. Reproducible.
+- **Projection-model comparison** (`analysis.cagr_vs_logistic`) — brackets each
+  sector between unbounded CAGR compounding and a saturating logistic S-curve.
+- **Sector attractiveness** (`analysis.sector_attractiveness`) — a single tunable
+  composite score ∈ [0,1], `w·normalized_return + (1−w)·(1−risk)`, ranking sectors
+  by balanced growth-vs-safety (see [§11.3](#sec-11-3)).
+- **Growth decomposition** (`analysis.growth_contribution`) — each sector's dollar
+  growth 2024→horizon and its *share* of total corpus growth; the input to the
+  growth waterfall, answering "where does the expansion come from?"
+- **Aggregate sensitivity** (`analysis.aggregate_cagr_sensitivity`) — a corpus-level
+  tornado: how much a +1-pt CAGR shock in each sector moves the 2035 aggregate,
+  exposing which single assumptions the whole-portfolio result rides on.
+- **Aggregate scenario band** (`analysis.aggregate_scenario_band`) — the
+  deterministic sum of every sector's bear/base/bull band; the honest *wide*
+  companion to the diversification-narrowed Monte-Carlo aggregate.
+- **Uncertainty bracketing** (`fermi.monte_carlo_comonotonic`) — *bounds* (does not
+  resolve) the independence caveat: a perfectly-correlated (comonotonic) draw, where
+  one shared quantile drives every factor, brackets the independent band. Because
+  every Fermi factor here enters a product of positive quantities and moves the
+  output the same direction, comonotonicity is the upper-variance bound and
+  independence the lower; the true band lies between, its exact width unknown.
+  Asserting a single width would be false precision.
+
+## 2.6 Units and invariants (pinned) {#sec-02-6}
+
+- Market size in **USD millions**; base year **2024**; horizon **2035** (11 years).
+- TAM ≥ SAM ≥ SOM, always (enforced at load).
+- The Tech Tree is acyclic, and every capability resolves to a real sector.
+
+\newpage
+
+# 3. Cross-Sector Landscape {#sec-03}
+
+**Bottom line:** a ~$22.4B market in 2024 where the biggest sector (silk) is not the
+fastest grower (feed) — so today's size and tomorrow's winners are different lists.
+
+This section presents the whole EntoTech landscape on commensurable axes. All
+figures are generated from `sectors.yaml`; see
+[`_generated/variables.md`](_generated/variables.md) for the authoritative table.
+
+## 3.1 Market size and growth (2024, ESTIMATE) {#sec-03-1}
+
+| Sector | 2024 ($B) | CAGR (%) | TRL | 2035 base ($B) |
+| --- | ---: | ---: | ---: | ---: |
+| Sericulture & Silk Biomaterials | 6.0 | 8 | 7 | 13.99 |
+| Biological Control & Beneficial Insects | 3.0 | 13 | 9 | 11.51 |
+| Managed Pollination Services | 2.5 | 9 | 9 | 6.45 |
+| Structural & Urban Pest Control Technology (non-agricultural) | 2.5 | 17 | 5 | 14.06 |
+| Insect-Derived Biomaterials & Chemicals | 2.0 | 15 | 6 | 9.3 |
+| Insect-Based Animal Feed | 1.5 | 28 | 8 | 22.67 |
+| Edible Insects (Human Food) | 1.2 | 26 | 7 | 15.25 |
+| Vector Control Technology | 1.2 | 14 | 7 | 5.07 |
+| Insect-Farming Infrastructure (Picks & Shovels) | 0.9 | 22 | 6 | 8.02 |
+| Insect-Derived Pharmaceuticals & Bioactives | 0.8 | 12 | 5 | 2.78 |
+| Apiculture Technology | 0.7 | 16 | 6 | 3.58 |
+| Bioluminescent & Novelty Insect Products | 0.12 | 25 | 3 | 1.4 |
+| **Total** | **22.4** | — | — | **114.1** |
+
+> **Gross vs. net.** The $22.4B total is a **gross sum** of per-sector figures. Some
+> sectors monetize the same underlying activity — managed pollination and apiculture
+> tech both sell into the bee economy; farming infrastructure sells *into* feed
+> plants; biocontrol and vector control share Sterile Insect Technique programs — so
+> a naive sum double-counts. Applying explicit pairwise overlap fractions
+> (`sector_overlap.yaml`, de-duplication ESTIMATEs) gives a **net 2024 market of
+> ~$21.9B** (`net_total_market_2024()`). The haircut is modest (~2.5%), but reporting
+> gross *and* net makes the no-double-count assumption auditable rather than silent.
+
+![](figures/26_tam_overlap_waterfall.png)
+
+*Figure 26. Waterfall stepping from the gross 2024 market headline down through each pairwise sector-overlap deduction to the de-double-counted net market (USD billions). Removing the bee-economy, vector-control, and infrastructure-vs-feed overlaps trims the headline only slightly, but reporting gross and net together makes the no-double-count assumption auditable rather than silent.*
+
+![](figures/01_sector_market_bar.png)
+
+*Figure 1. Horizontal bars rank the EntoTech sectors by 2024 market size (USD billions). Today's largest sector (sericulture) is not the growth engine: the 2024 ranking inverts by 2035, so size now is a poor guide to where the expansion lands (cf. Fig 6).*
+
+Sectors are split into **established** (TRL ≥ 5, proven markets) and **frontier**
+(flagged or TRL ≤ 4) — see the figure below.
+
+![](figures/08_frontier_landscape.png)
+
+*Figure 8. Horizontal bars of 2024 market size, each annotated with its TRL and colored by maturity class (blue = established, red = frontier / flagged or TRL ≤ 4). The view separates the mature cash base from the speculative frontier so size and readiness read together rather than market size alone.*
+
+![](figures/10_market_composition.png)
+
+*Figure 10. Treemap of the sector portfolio, each rectangle's area proportional to its 2024 market and frontier sectors colored red. The picture is concentrated, not even: a few mature sectors (led by sericulture) dominate the footprint while the speculative frontier is a thin sliver — today's dollars sit almost entirely in the established base.*
+
+## 3.2 Growth vs. maturity {#sec-03-2}
+
+The bubble chart maps each sector by **CAGR (x)**, **TRL (y)**, and **2024 market
+(bubble area)**. With high CAGR to the right and high TRL at the top, four quadrants
+emerge:
+
+- **High-growth, high-maturity (top-right) — the sweet spot:** Insect-Based Animal
+  Feed (28% CAGR, TRL 8) and Farming Infrastructure sit here — fast growth on
+  already-commercial technology.
+- **High-growth, low-maturity (bottom-right) — the optionality plays:** Edible
+  Insects, Vector Control, and the frontier sectors — steep slope but real execution
+  and technology risk.
+- **Low-growth, high-maturity (top-left) — the cash base:** Biocontrol and Managed
+  Pollination (TRL 9, single-digit to low-double-digit growth) — the stable,
+  cash-generative foundation of the bioeconomy.
+- **Low-growth, low-maturity (bottom-left) — the show-me quadrant:** Insect Pharma
+  (TRL 5, long clinical timelines) — sparse, and rightly so: low maturity without
+  high growth is the least attractive corner.
+
+![](figures/02_landscape_bubble.png)
+
+*Figure 2. Bubble plot of CAGR (x) versus technology-readiness level (y), bubble area = 2024 market. Insect feed is the rare high-CAGR / high-TRL sweet spot; mature biocontrol and pollination are the low-growth cash base; frontier sectors sit high-growth but low-readiness.*
+
+## 3.3 Reading the landscape {#sec-03-3}
+
+The largest 2024 market (Sericulture & Silk Biomaterials, $6.0B) is **not** the
+fastest grower; the fastest grower (Insect-Based Animal Feed, 28%) is mid-sized
+today but the **largest projected 2035 market** ($22.7B base) — a classic
+crossover, where a smaller market growing fast overtakes a larger one growing slowly.
+This single fact is why a snapshot of today's sizes is a poor guide to where capital
+should go: an operator allocating across the portfolio has to weigh the near-term
+cash thrown off by the mature sectors against the compounding of the high-CAGR
+verticals that will dominate the later years. The [scenario
+projections](#sec-07) make that trade-off explicit, and the
+[portfolio layer](#sec-11) turns it into allocation
+weights.
+
+\newpage
+
+# 4. Sector Deep-Dives {#sec-04}
+
+**Bottom line:** the same diligence template applied to all twelve sectors — so you
+can read any one in isolation, or scan one column (every sector's top risk, every
+sector's incumbents) straight down the page.
+
+Each sector below lists its subsectors (with 2024 market and CAGR), business
+models, demand drivers, and key risks — the formal-diligence unit of analysis,
+laid out as a scannable attribute table so the twelve sectors can be compared
+across any single dimension (e.g. "every sector's top risk") without re-reading
+prose. Figures come from `sectors.yaml`; as of the 2026-05-29 grounding pass,
+anchors are sourced (FACT) where a primary/trade source pins them and triangulated
+(ESTIMATE) otherwise — see [§9](#sec-09) and
+[`docs/market_research_dossier.md`](../docs/market_research_dossier.md). Citation
+keys (e.g. [FEED-MARKET], [GALLAI-2009]) resolve in
+[§99 References](#sec-99). **Listed subsectors are illustrative slices, not
+an exhaustive partition** — they need not sum to the bolded sector headline (the
+authoritative figure); sectors with low-TRL or pre-commercial scope list only their
+nameable components.
+
+---
+
+## 4.1 Insect-Based Animal Feed — $1.5B · 28% CAGR · TRL 8 {#sec-04-1}
+
+The nearest-term high-volume market: mass-reared BSF and mealworm processed into
+protein meal and oils.
+
+| | |
+| --- | --- |
+| **Subsectors** | BSF protein for aquafeed ($0.7B, 30%) · mealworm protein for pet food ($0.45B, 27%) · frass fertilizer co-product ($0.2B, 24%) |
+| **Business models** | B2B protein-meal supply · oil/lipid co-products · frass co-product · tolling |
+| **Drivers** | aquafeed fishmeal substitution · EU PAP approvals (aquaculture 2017; poultry/swine 2021) · circular feedstock economics |
+| **Key risks** | feedstock cost & regulation · capex intensity of vertical farms · price parity vs soy/fishmeal |
+| **Players** | Ÿnsect, InnovaFeed, Protix, Enterra, Nutrition Technologies |
+
+## 4.2 Edible Insects (Human Food) — $1.2B · 26% CAGR · TRL 7 {#sec-04-2}
+
+Insect ingredients for human consumption.
+
+| | |
+| --- | --- |
+| **Subsectors** | cricket flour ($0.5B, 25%) · insect protein snacks/bars ($0.4B, 28%) |
+| **Business models** | branded CPG snacks · B2B protein ingredient · white-label flour |
+| **Drivers** | EU novel-food approvals (house cricket, mealworm, locust 2021–23) · sustainability narrative · high-protein trend |
+| **Key risks** | consumer disgust/acceptance · price premium · regulatory pace outside the EU |
+| **Players** | Entomo Farms, Aspire, Jimini's, Essento |
+
+## 4.3 Biological Control & Beneficial Insects — $3.0B · 13% CAGR · TRL 9 {#sec-04-3}
+
+Mass-reared predators, parasitoids, and sterile insects for crop protection.
+
+**Scope note (sourced):** the *macrobials* (living beneficial insects) market is
+~$0.9–1.0B (MarketsandMarkets beneficial insects $0.877B 2023, 13.2% CAGR
+[BIOCONTROL]); the *broad* biological-control market including microbials is ~$4.0B
+(Mordor). The $3.0B figure sits between these scopes (macrobials + SIT + services)
+and should not be averaged across them.
+
+| | |
+| --- | --- |
+| **Subsectors** | parasitoids & predators ($2.1B, 12%) · Sterile Insect Technique programs ($0.9B, 15% — no standalone public market figure; estimate) |
+| **Business models** | beneficial-insect supply · SIT program services · IPM consulting |
+| **Drivers** | chemical-pesticide restrictions · IPM mandates · organic-acreage growth |
+| **Key risks** | live-product shelf-life/logistics · efficacy variability · registration timelines |
+| **Players** | Koppert, Biobest, BioBee |
+
+## 4.4 Managed Pollination Services — $2.5B · 9% CAGR · TRL 9 {#sec-04-4}
+
+Commercial deployment of managed pollinators.
+
+**Context (sourced):** the broader *economic value* of insect pollination is large
+and well-cited — €153B globally (9.5% of world ag output, Gallai 2009 [GALLAI-2009])
+and USD 235–577B of annual global crop output that *directly depends on* pollinators
+(IPBES 2016 [IPBES-2016]). These are **dependence** figures — the gross output of
+pollinator-reliant crops — **not** a revenue pool a service can address: the grower
+captures the crop value, while the managed-pollination business captures only a
+*fee*. That fee-addressable slice is far smaller (~$2.5–2.7B,
+BusinessResearchInsights [POLLINATION-MKT]; US pollination spend >$400M at an almond
+fee of $181/colony, USDA 2024 [USDA-POLLINATION-2024]). §6.1 sizes the fee-addressable
+value explicitly rather than treating the IPBES dependence figure as a market.
+
+| | |
+| --- | --- |
+| **Subsectors** | greenhouse bumblebee colonies ($0.9B, 10%) · honeybee pollination contracts ($1.6B, 8%) |
+| **Business models** | pollination contracts · bumblebee colony sales · pollination-as-a-service |
+| **Drivers** | pollinator-dependent crop acreage · wild-pollinator decline · greenhouse horticulture |
+| **Key risks** | colony health (varroa, disease) · weather-dependent demand · commoditization |
+| **Players** | Koppert, Biobest, Adee Honey Farms, BeeFlow |
+
+## 4.5 Sericulture & Silk Biomaterials — $6.0B · 8% CAGR · TRL 7 {#sec-04-5}
+
+The largest 2024 sector by the EntoTech scope used here (a technical+biomedical+
+recombinant subset of the ~$21–24B total silk market, Fortune [SILK]). Note silk
+*sutures* are a separate ~$3–4B surgical-consumables category, not the fibroin
+biomaterial.
+
+| | |
+| --- | --- |
+| **Subsectors** | biomedical silk fibroin ($0.3B, 12% — DataIntelo $318M 2023 [FIBROIN]; *corrected down from a $1.8B seed that was ~6× too high*) · engineered/recombinant silk ($0.6B, 20% — vendor spread $0.4–2.4B) · technical textile silk ($3.6B, 5%) — *listed slices cover ~$4.5B of the $6.0B scope; the balance is unlisted traditional/raw and broader recombinant scope* |
+| **Business models** | biomedical fibroin supply · engineered-protein licensing · cosmetic ingredient · textile |
+| **Drivers** | biocompatible-material demand · petrochemical-textile substitution · regenerative medicine |
+| **Key risks** | recombinant scale-up cost · synthetic competition · labor-intensive traditional silk |
+| **Players** | Spiber, AMSilk, Bolt Threads, Sofregen |
+
+## 4.6 Insect-Derived Biomaterials & Chemicals — $2.0B · 15% CAGR · TRL 6 {#sec-04-6}
+
+Chitin/chitosan, insect lipids, structural biopolymers.
+
+| | |
+| --- | --- |
+| **Subsectors** | insect chitin/chitosan ($1.2B, 16%) · insect lipids/lauric acid ($0.8B, 14%) |
+| **Business models** | chitosan ingredient supply · biopolymer licensing · lipid co-products |
+| **Drivers** | plastic replacement · crustacean-chitin supply constraints · insect-farm byproduct valorization |
+| **Key risks** | extraction-cost competitiveness · purity/consistency · nascent regulation |
+| **Players** | Ÿnsect (chitin), Mutatec, Hexafly |
+
+## 4.7 Insect-Derived Pharmaceuticals & Bioactives — $0.8B · 12% CAGR · TRL 5 {#sec-04-7}
+
+Therapeutics from insects.
+
+| | |
+| --- | --- |
+| **Subsectors** | antimicrobial peptides ($0.3B, 18% — *pre-commercial R&D placeholder; no standalone insect-AMP market exists yet*) · maggot debridement therapy ($0.015B = $15M, 9% — Mordor $15.5M / Grand View $14.3M [MDT]; *corrected down from a $0.25B seed that was ~16× too high*) — *the two listed slices total ~$0.315B; the $0.8B headline includes unlisted enzyme/reagent and venom-derived bioactive scope not separately sized* |
+| **Business models** | medical device (MDT, EU-dominated by BioMonde) · AMP drug-discovery licensing · enzyme/reagent supply |
+| **Drivers** | antibiotic-resistance crisis · wound-care demand · natural-bioactive interest |
+| **Key risks** | long clinical timelines · manufacturing/purification · reimbursement |
+| **Players** | BioMonde, academic spinouts |
+
+## 4.8 Vector Control Technology — $1.2B · 14% CAGR · TRL 7 {#sec-04-8}
+
+Engineered/biological suppression of disease vectors.
+
+| | |
+| --- | --- |
+| **Subsectors** | GM mosquito suppression ($0.5B, 16%) · Wolbachia replacement/suppression ($0.4B, 15%) |
+| **Business models** | public-health contracts · GM-insect product sales · philanthropic/grant-funded deployment |
+| **Drivers** | dengue/malaria burden · insecticide resistance · climate-driven range expansion |
+| **Key risks** | GM/gene-drive regulation & acceptance · grant dependence · ecological-risk scrutiny |
+| **Players** | Oxitec, World Mosquito Program, Verily |
+
+## 4.9 Apiculture Technology — $0.7B · 16% CAGR · TRL 6 {#sec-04-9}
+
+Precision-beekeeping hardware/software.
+
+| | |
+| --- | --- |
+| **Subsectors** | in-hive sensors & analytics ($0.4B, 17%) · robotic/automated hives ($0.3B, 20%) |
+| **Business models** | hardware + SaaS · robotic-hive-as-a-service · data/analytics licensing |
+| **Drivers** | colony-loss pressure · labor scarcity · pollination-yield optimization |
+| **Key risks** | hardware capex/durability · beekeeper adoption · rural connectivity |
+| **Players** | Beewise, BeeHero, Pollenity, ApisProtect |
+
+## 4.10 Insect-Farming Infrastructure (Picks & Shovels) — $0.9B · 22% CAGR · TRL 6 {#sec-04-10}
+
+Enabling technology sold to insect producers.
+
+| | |
+| --- | --- |
+| **Subsectors** | automated rearing & climate systems ($0.55B, 23%) · insect genetics & breeding ($0.35B, 21%) |
+| **Business models** | equipment sales · turnkey farm engineering · breeding-genetics licensing · monitoring SaaS |
+| **Drivers** | insect-farm capex cycle · yield/automation economics · genetics for feed-conversion gains |
+| **Key risks** | dependence on downstream farm economics · long sales cycles · fragmented standards |
+| **Players** | automation OEMs, Ÿnsect (in-house), AgTech integrators |
+
+## 4.11 Structural & Urban Pest Control Technology (non-ag) — $2.5B · 17% CAGR · TRL 5 {#sec-04-11}
+
+Tech-enabled, non-chemical management of non-agricultural pests. Acoustic/EMF
+abatement is a frontier subsector detailed in
+[§10 Frontier Technologies](#sec-10).
+
+| | |
+| --- | --- |
+| **Subsectors** | acoustic & EMF termite/ant abatement ($0.06B, 35% — *frontier, speculative*) · IoT smart-trap monitoring ($0.9B, 19% — the mature core) · stored-product & textile pest protection ($0.7B, 12%) |
+| **Business models** | IoT monitoring + service subscription · device sales · biosecurity contracts · bond-backed treatment |
+| **Drivers** | indoor pesticide restrictions · termite/bed-bug damage costs · non-toxic demand in homes/food/heritage · invasive-species spread |
+| **Key risks** | acoustic/EMF efficacy unproven at scale · EMF-safety scrutiny · incumbent chemical lock-in · false-promise reputational risk |
+| **Players** | smart-trap IoT vendors, pest-control majors, biosecurity contractors |
+
+## 4.12 Bioluminescent & Novelty Insect Products — $0.12B · 25% CAGR · TRL 3 (frontier) {#sec-04-12}
+
+Consumer/educational products on living insects and insect optics. A frontier
+sector detailed in [§10 Frontier Technologies](#sec-10).
+
+| | |
+| --- | --- |
+| **Subsectors** | bioluminescent insects as pets / living light ($0.07B, 28% — *frontier, speculative*) · educational rearing & optics kits ($0.05B, 20%) |
+| **Business models** | consumer kits & subscriptions · engineered-organism licensing · experiential retail |
+| **Drivers** | novelty/biophilia demand · STEM-education market · synthetic-biology cost declines |
+| **Key risks** | engineered bioluminescence not product-ready · biosafety/escape regulation · animal-welfare optics · thin willingness-to-pay |
+| **Players** | none at commercial scale (synthetic-biology novelty startups, educational-kit vendors, and insectariums are the nearest analogues) |
+
+\newpage
+
+# 5. The EntoTech Tech Tree {#sec-05}
+
+**Bottom line:** map the sectors as a dependency graph and one capability —
+mass-rearing — sits upstream of all twelve, which turns "what should we build first?"
+from an opinion into a computed answer.
+
+The Tech Tree models EntoTech as a **capability dependency DAG** (a directed acyclic
+graph — capabilities pointing to the capabilities they enable, with no circular
+dependencies): 27 capability nodes and 34 prerequisite edges, from foundational
+layers (left) to product layers (right). It is built and validated by `tech_tree.py`
+and is guaranteed acyclic. The point of drawing it as a graph rather than a list is
+that *position* carries information: a capability that many others depend on is
+structurally more important than one at a dead end, regardless of how exciting the
+dead-end product sounds.
+
+![](figures/03_tech_tree.png)
+
+*Figure 3. Layered capability dependency DAG (foundational left → product right), node color = TRL, frontier nodes red-ringed. Every sector traces back through bioprocessing to shared mass-rearing roots: an upstream improvement propagates across the portfolio, and an upstream bottleneck caps multiple sectors at once.*
+
+## 5.1 Layers {#sec-05-1}
+
+| Layer | Capabilities |
+| --- | --- |
+| **Foundation** | feedstock & substrate sourcing, mass rearing, climate control |
+| **Enabling** | automation & robotics, computer-vision monitoring, genetics & breeding, bioprocessing |
+| **Advanced** | gene editing/drive, sterile-insect technique, Wolbachia, chitin extraction, silk processing, recombinant expression, AMP discovery, colony-health sensing |
+| **Product** | protein meal, food ingredient, biocontrol agent, robotic hive, biomedical silk, GM/biological vector product |
+
+## 5.2 What the structure reveals {#sec-05-2}
+
+- **Roots are shared.** `feedstock_substrate` and `climate_control` have no
+  prerequisites; `mass_rearing` sits one level up and **directly enables five
+  sectors** (feed, food, biocontrol, pollination, vector control) and,
+  *transitively* — through bioprocessing and the downstream product nodes — sits
+  upstream of **all twelve** (which is why its betweenness centrality is the highest
+  in the graph, §5.3). It is the single highest-leverage capability — a Meadows-style
+  leverage point.
+- **Critical depth is 6.** The longest dependency chain runs feedstock → mass
+  rearing → bioprocessing → … → product. Sectors whose products sit at the deep end
+  (vector control, biomedical silk) inherit the most upstream risk.
+- **Readiness frontier.** `readiness_frontier(trl_threshold)` returns the
+  capabilities whose every prerequisite already clears a TRL bar — i.e. what is
+  *unblocked* to advance. At a TRL-7 bar the frontier is dominated by feed/biocontrol
+  product capabilities; the early-TRL pharma and gene-editing nodes remain blocked
+  upstream.
+
+## 5.3 Capability leverage (computed) {#sec-05-3}
+
+`leverage_scores()` ranks every capability by **sectors unlocked** (transitive
+reach), **downstream dependents**, and **betweenness centrality** — turning "what
+should we advance first?" into a computed answer rather than intuition. The
+foundational roots (`feedstock_substrate`, `mass_rearing`) unlock all 12 sectors;
+`mass_rearing` carries the highest betweenness centrality, confirming it is the
+true structural bottleneck — the single capability whose improvement propagates
+furthest. This is the framework's quantitative restatement of the platform thesis.
+
+![](figures/12_capability_leverage.png)
+
+*Figure 12. Horizontal bars rank tech-tree capabilities by leverage — sectors unlocked (transitive reach) with betweenness centrality annotated. Mass-rearing tops betweenness centrality and ties feedstock_substrate on reach (both unlock all 12 sectors): the computed restatement of the platform thesis. Leverage measures reach across the portfolio, not defensibility.*
+
+## 5.4 Capability downstream reach — the structural bottleneck metric {#sec-05-4}
+
+**Bottom line:** beyond betweenness, *transitive descendant count* (reach) is the cleanest structural-bottleneck signal — it answers "how many downstream nodes does this capability unlock?"
+
+`capability_reach_scores()` computes the number of reachable descendants for every node in the DAG via `networkx.descendants`. The top-ranked node, **Feedstock Substrate**, reaches **25** downstream capabilities and sectors — essentially the entire portfolio. A delay or breakthrough in this foundational layer propagates further than any other single capability.
+
+This is a cleaner complement to betweenness centrality for strict DAGs: on a DAG where many node-pairs have no connecting path, betweenness can be misleading (only paths between connected pairs are counted). Transitive reach counts purely "what does this node unlock?" — the more direct question for R&D prioritisation.
+
+![](figures/31_capability_reach.png)
+
+*Figure 31. Horizontal bars rank the top 15 tech-tree capability nodes by downstream reach (transitive descendant count), with value labels. High-reach nodes are foundational bottlenecks: a delay in feedstock supply or mass rearing propagates across essentially every sector in the portfolio, while leaf-level capabilities affect only their immediate downstream node.*
+
+## 5.5 Using the Tech Tree for diligence {#sec-05-5}
+
+For any sector, `capabilities_for_sector(sector_id)` lists the capabilities that
+enable it, and `prerequisites(node)` returns the full upstream chain. A diligence
+question — *"what has to be true for biomedical silk to scale?"* — becomes a
+traversal: it depends on `silk_processing` and `recombinant_expression`, which
+depend on `bioprocessing`, which depends on `mass_rearing`. The weakest (lowest-TRL)
+node in that chain bounds the sector's near-term ceiling.
+
+Where a capability chain resolves but the sector's headline market number resists
+direct sourcing, the next section decomposes that number into drivers and propagates
+the uncertainty — Fermi estimation ([§6](#sec-06)).
+
+\newpage
+
+# 6. Fermi Estimation of Key Variables {#sec-06}
+
+**Bottom line:** when a number can't be looked up, build it from parts you *can*
+reason about, show every part, and let the reader see which one assumption the whole
+answer hinges on.
+
+Where a headline number is hard to source directly, the framework **decomposes it
+into drivers**, each an explicit low/mid/high assumption, and propagates the
+uncertainty. This is the opposite of asserting a point figure. Named for the
+physicist Enrico Fermi — famous for estimating hard quantities (how many piano tuners
+work in Chicago?) by breaking them into a chain of guessable factors — the method
+trades a single unknowable number for several smaller ones you can defend
+individually. The payoff is transparency: instead of "the market is $22B, trust us,"
+the reader sees the three factors that multiply to $22B and can challenge any one of
+them.
+
+## 6.1 The models {#sec-06-1}
+
+| Model | Decomposition | Point (mid) | P10 – P90 |
+| --- | --- | ---: | --- |
+| **Addressable insect-feed protein revenue** | feed protein (Mt) × substitution share × price (USD/t) | **$22.4B** | $13.7B – $44.9B |
+| Edible-insect addressable market | consumers (M) × adoption × annual spend | $1.8B | $1.2B – $4.9B |
+| Single BSF farm revenue | substrate (kt) × bioconversion (fresh) × dry-matter × protein fraction (dry) × price | $4M | $3M – $8M |
+| Managed-pollination fee-addressable value | dependence value × at-risk deficit × fee-capture rate | $2.4B | $1.2B – $4.3B |
+
+All outputs are **MODEL**-tagged; the input factors are ESTIMATE (the managed-
+pollination model's dependence factor is FACT-anchored to the IPBES band). Bands
+come from a seeded Monte-Carlo (triangular sampling per factor), so results are
+reproducible.
+
+**The feed-protein decomposition, factor by factor** (so the headline can be
+challenged, not just read):
+
+| Factor | Low | Mid | High | Basis |
+| --- | ---: | ---: | ---: | --- |
+| Global feed protein (Mt/yr) | 250 | 320 | 400 | Alltech 1.39 Bt compound feed × ~18–29% protein share [ALLTECH-FEED-2024]; base is all compound feed — the substitution share is *net* of the BSE/TSE-blocked ruminant fraction (§9.7) |
+| Insect-meal substitution share | 0.5% | 2% | 5% | adoption assumption (the binding variable, §6.2); realistically aqua/poultry/swine/pet + fishmeal displacement |
+| Insect-meal price (USD/t) | 2,000 | 3,500 | 5,000 | verified BSF-meal spot $2,000–3,500/t [FEED-MARKET] |
+
+Point = 320 Mt × 2% × $3,500/t = **$22.4B** (geometric product of mids). *Cross-check:*
+the 2% mid implies ~6.4 Mt of insect meal — well above current trajectories (~0.5 Mt/yr
+by 2030 on most forecasts) and approaching total global fishmeal (~5.6 Mt/yr,
+[IFFO-FISHMEAL]), so the upper bands encode a multi-decade displacement ceiling, not a
+near-term volume. The other three models read the same way: the **edible-insect**
+market = addressable consumers (200–900 M) × active-buyer adoption (2–15%) × annual
+spend ($30–120) → $1.8B mid; the **single BSF farm** = substrate throughput ×
+bioconversion (fresh larval mass) × larval dry-matter fraction (~35%, since BSF larvae
+are ~65% moisture) × protein fraction (dry basis) × meal price → a ~$4M-revenue
+facility (an earlier version omitted the fresh→dry moisture step and overstated this
+~3×); the **managed-pollination** fee value makes the
+two conversions the old single "share" hid *explicit* — IPBES pollinator-*dependence*
+value ($235–577B, the gross output of pollinator-reliant crops, **not** a revenue
+pool) × the fraction genuinely at risk without pollinators (the 5–40% pollination
+deficit) × the fee captured as a share of that protected value (1–5%) → **$2.4B**
+mid. That value triangulates *independently* to the observed ~$2.5B managed-services
+market (§4.4) — a consistency check on the decomposition (two independent estimates
+agreeing is corroboration, not proof — see §6.4), where the old $4.8B (dependence ×
+a single bundled "share") overshot the real market ~2×. Every band is editable in
+`fermi_models.yaml`.
+
+## 6.2 Sensitivity — what actually moves the answer {#sec-06-2}
+
+The tornado chart ranks each factor by the output swing it produces when varied
+low→high with the others held at mid. For the feed-protein model, the
+**substitution share** dominates — i.e. the binding uncertainty is *behavioral/
+regulatory adoption*, not price or total feed volume. That is the variable a
+diligence process should spend its evidence budget on.
+
+The engine also runs the Fermi *backward*: `FermiModel.solve_factor_for(factor, target)`
+answers the diligence question "what would this driver have to be to justify a given
+headline?" — solving for the substitution share that yields the $22.4B point returns
+the 2% mid (and 4% would double it). It turns any headline into a falsifiable claim
+about its most-binding input.
+
+![](figures/04_fermi_tornado.png)
+
+*Figure 4. Tornado chart ranking each Fermi factor by the output swing it produces for the insect-feed revenue estimate. Substitution share dominates: the binding uncertainty is regulatory/behavioral adoption, not price — that is where the diligence budget should go.*
+
+## 6.3 Distribution {#sec-06-3}
+
+The Monte-Carlo distribution makes the asymmetry visible: the feed-protein estimate
+is right-skewed (a long upper tail from the multiplicative combination), so the
+**mean exceeds the median** and point estimates understate upside optionality.
+
+![](figures/05_fermi_distribution.png)
+
+*Figure 5. Seeded Monte-Carlo histogram of addressable insect-feed protein revenue (USD billions) with P10/P50/P90 markers. The multiplicative Fermi structure produces a long upper tail (mean above median), so a single-point estimate understates the upside.*
+
+## 6.4 What the bands do and do not mean {#sec-06-4}
+
+The Monte-Carlo intervals are **conditional on the assumed factor independence and
+on the low/mid/high bands themselves — both of which are estimates.** Real sector
+variables are correlated (a regulatory shock moves substitution share *and* price
+together), so independent triangular draws will generally mis-state the true band's
+width and shape. Read the P10–P90 range as *"the uncertainty implied by these
+assumptions,"* not as a calibrated confidence interval. A value-level FACT-swap of
+the point inputs does **not** validate the ranges or the independence structure;
+those remain modeling assumptions until separately grounded.
+
+To make this concrete rather than a disclaimer, the engine computes **both
+extremes**: the independent band (`monte_carlo`) and the perfectly-correlated
+**comonotonic** band (`monte_carlo_comonotonic`, where one shared quantile drives
+every factor). The true band — under whatever partial correlation actually holds —
+lies between them. For the feed-protein model the independent P10–P90 is
+~$13.7B–$44.9B while the comonotonic is ~$10.1B–$60.4B (the comonotonic *median* also
+sits ~3% higher — perfect correlation removes the averaging that depresses the
+independent median); reporting the pair is the honest alternative to asserting one
+invented width.
+
+![](figures/17_fermi_correlation_bands.png)
+
+*Figure 17. Two horizontal P10–P90 bands for the same Fermi estimate, computed under independent versus perfectly-correlated (comonotonic) factors, with the P50 marked. Independence narrows the band, perfect correlation widens it; the truth lies between — reporting both is the honest alternative to inventing one width.*
+
+## 6.5 Tuning {#sec-06-5}
+
+Every factor band lives in `fermi_models.yaml`. To test a thesis — *"what if
+substitution reaches 5%?"* — edit the `high` value and re-run; the point, the
+distribution, and the tornado all update. Adding a new Fermi model is a YAML entry,
+not a code change.
+
+## 6.6 Price parity — an experience-curve view {#sec-06-6}
+
+The feed thesis ultimately rests on one question the substitution share only encodes
+*implicitly*: **can insect meal reach price parity with the incumbent it displaces?**
+`learning_curve.py` models this *mechanistically* via **Wright's law** — unit cost
+falls by a fixed **learning rate** for every doubling of cumulative production,
+`cost(cum) = cost_0·(cum/cum_0)^log2(1−learning_rate)`. Anchored at a modeled at-scale
+production cost (~$2,200/t) against the fishmeal benchmark (~$1,500/t, [IFFO-FISHMEAL])
+at a 15% learning rate, insect meal needs ~2.4 cumulative-volume doublings to reach
+parity — which, on the sector's own volume-growth trajectory, arrives **~2031**
+(falling toward ~$1,130/t by 2035). This is a *dated, falsifiable* answer, not an
+assumed share: tune the learning rate, the starting cost, or the volume trajectory in
+`learning_curves.yaml` and the parity year moves. The caveat is the same honesty
+posture as everywhere else — the inputs are ESTIMATE/speculative, so read the parity
+year as "when parity arrives *if* a 15% learning rate holds," not a forecast.
+
+![](figures/28_experience_curve.png)
+
+*Figure 28. Wright's-law cost-down for insect-meal production: unit cost ($/tonne) falls with cumulative output until it undercuts the fishmeal benchmark, with the parity year marked. This models the thesis's binding price-parity question mechanistically — the takeaway is WHEN parity arrives under the stated learning rate, not an assumed substitution share; tune the learning rate or volume trajectory and the crossing moves.*
+
+\newpage
+
+# 7. Market Projections {#sec-07}
+
+**Bottom line:** the base case takes EntoTech from ~$22.4B to ~$114.1B by 2035, but
+that single number is the *middle* of a wide fan — read the band, not the point.
+
+Each sector is projected from its 2024 base to **2035** (11 years) under three
+scenarios that scale the base CAGR by configurable multipliers (bear ×0.5,
+base ×1.0, bull ×1.4). All trajectories are MODEL-tagged.
+
+## 7.0 How to read a projection (CAGR, logistic, fans, and bands) {#sec-07-0}
+
+Before the charts, four ideas that recur throughout this section. They are the
+difference between reading a projection and being misled by one.
+
+**CAGR is compounding, and it never stops.** A compound annual growth rate applies
+the same percentage gain every year — `market × (1 + CAGR)^years`. It is the right
+model for a market still early in its run, where each year's base is bigger than the
+last. Its flaw is that it never saturates: a 28% CAGR taken to 2050 implies a market
+larger than the planet's feed budget, which is obviously wrong. CAGR is the
+*optimistic upper rail* — useful near-term, dangerous if extrapolated forever.
+
+**Logistic is the S-curve, and it does stop.** A logistic (or Bass-style) adoption
+curve starts slow, accelerates through a midpoint, then flattens as it approaches a
+ceiling (the market's saturation point, here the sector's TAM). It is the more
+realistic shape for any technology that ultimately fills a finite need. It is the
+*saturating lower rail*. The honest forecast for an emerging sector lives **between**
+the CAGR rail and the logistic rail — which is exactly why the framework plots both
+([§7.5](#sec-07-5)) rather than picking one and hiding the choice.
+
+**A scenario fan is a what-if, not a probability.** The bear/base/bull fan is built
+by *scaling the growth rate* up or down by fixed multipliers (×0.5, ×1.0, ×1.4). It
+answers "if growth comes in half as fast / as expected / 40% faster, where does the
+market land?" The three lines are deliberately chosen anchor cases — they are not the
+5th, 50th, and 95th percentiles of a probability distribution. Read the width of the
+fan as a measure of *how much the answer depends on the growth assumption*, which for
+a long compounding horizon is a lot.
+
+**A Monte-Carlo band is a probability — conditional on the model.** Where the fan
+picks three anchor cases by hand, a Monte-Carlo run samples the uncertain inputs
+thousands of times at random and reports the resulting spread as percentiles (P10,
+P50, P90). The P10–P90 band is genuinely probabilistic — *but only within the world
+the model assumes*. If the model samples sectors independently (no shared shocks), its
+band is narrower than reality, because real shocks hit several sectors at once. The
+framework handles this honestly by computing both the independent band and its
+correlated upper bound ([§7.4](#sec-07-4)); read the independent band
+as a *lower bound on the true spread*, never as the last word.
+
+## 7.1 Aggregate {#sec-07-1}
+
+Summed across sectors, the base scenario takes EntoTech from **$22.4B (2024)** to
+**$114.1B (2035)** — a ~5× expansion driven disproportionately by the high-CAGR
+feed, food, and infrastructure sectors. (Aggregating per-sector CAGRs is a
+deliberately simple roll-up; the logistic-adoption knobs in `projections.yaml`
+support an S-curve alternative where a sector saturates toward its TAM rather than
+compounding indefinitely.) The deterministic **scenario fan** brackets that base
+path between bear (~$50B) and bull (~$223B) aggregates; the growth is concentrated —
+Insect Feed alone supplies ~23% of the expansion (decomposed in
+[§11.4](#sec-11-4)).
+
+> **This base case is the optimistic upper rail — and it breaches the corpus's own
+> TAMs.** The unbounded-CAGR roll-up ($114.1B) **exceeds the sum of all twelve sector
+> TAMs ($99.5B) by ~15%**, and **6 of 12 sectors compound past their own adoption
+> ceilings by 2035** — notably Insect Feed ($22.7B vs a $12.0B TAM, 1.9×), Edible
+> Insects (1.7×), and Structural Pest Control (1.6×). Read $114.1B as the CAGR upper
+> rail, **not** a TAM-respecting estimate; the TAM-capped (logistic-saturated)
+> aggregate is **~$88.3B**, and the saturating logistic of §7.5/§7.6 (Fig 15) is the
+> defensible 2030+ lens. `analysis.aggregate_vs_tam()` computes this gap; the figures
+> below now draw the TAM ceiling so the overshoot is visible, not buried.
+
+![](figures/23_aggregate_scenario_fan.png)
+
+*Figure 23. Corpus-level bear/base/bull scenario fan for the aggregate market to 2035, summing the per-sector bands with no diversification credit. This honest wide bracket is wider than the diversified Monte-Carlo (Fig 14) precisely because it treats the scenarios as correlated across sectors.*
+
+## 7.2 Scenario fan — Insect-Based Animal Feed {#sec-07-2}
+
+The fastest grower illustrates scenario spread: by 2035 the bear/base/bull
+trajectories diverge widely, because compounding amplifies the CAGR-multiplier
+difference over 11 years. The fan chart shows the base path and the bear–bull band.
+
+![](figures/06_projection_fan.png)
+
+*Figure 6. Bear/base/bull projection fan for Insect-Based Animal Feed from 2024 to 2035 (market size on y, year on x), the shaded band spanning the scenario range. The spread is scenario-driven — bull and bear scale the base CAGR up and down — so the band width is a growth-rate assumption, not measured uncertainty.*
+
+## 7.3 TAM / SAM / SOM {#sec-07-3}
+
+For each sector, `projections.yaml` carries a funnel: **TAM** (total addressable),
+**SAM** (serviceable addressable), **SOM** (serviceable obtainable, anchored to the
+2024 market). The loader enforces TAM ≥ SAM ≥ SOM. The funnel for Insect-Based
+Animal Feed:
+
+![](figures/07_tam_sam_som.png)
+
+*Figure 7. Concentric funnel of TAM, SAM, and SOM for Insect-Based Animal Feed, each tier's width proportional to its dollar size. A small SOM against a large SAM marks a market early on its penetration curve — most of the addressable opportunity is still uncaptured.*
+
+The SOM-to-SAM and SAM-to-TAM ratios quantify headroom: a small SOM/SAM ratio with
+a large SAM signals a market early in its penetration curve.
+
+## 7.4 Aggregate uncertainty (corpus-level Monte-Carlo) {#sec-07-4}
+
+The single $114.1B base figure is a point. `aggregate_projection_mc()` instead
+samples *every* sector's CAGR from its scenario band on each of 40,000 draws and
+sums — yielding a distribution for the whole-corpus 2035 market. The base point
+falls inside the P10–P90 band, and the spread quantifies how the aggregate inherits
+each sector's growth uncertainty.
+
+**Assumption — cross-sector independence (lower bound on spread).** Sectors are
+sampled independently, so the aggregate band benefits from diversification and is a
+*lower bound* on the true spread. A correlated shock (a shared regulatory or
+feedstock event hitting several sectors at once) would widen the band materially.
+The framework now **computes** that factor rather than asserting it:
+`aggregate_correlation_widening()` runs a fully-correlated (comonotonic) aggregate
+draw against the independent one and returns a **2.63× P10–P90 widening** (seeded,
+reproducible). This is the same independence caveat the Fermi layer brackets
+([§2.5](#sec-02-5), [§6.4](#sec-06-4)); read the independent
+band as the honest *lower-spread* companion to the point roll-up, not a calibrated
+interval, and the comonotonic band as the upper bound.
+
+![](figures/14_aggregate_mc.png)
+
+*Figure 14. Corpus-level Monte-Carlo histogram of the 2035 aggregate market (USD billions) with P10/P50/P90 markers and the deterministic base point overlaid. The base point sits inside a wide band; because sectors are sampled independently this band is a diversified LOWER bound on spread — a correlated shock widens it (cf. Figs 17, 23).*
+
+## 7.5 CAGR vs logistic — bracketing the trajectory {#sec-07-5}
+
+For any sector, `cagr_vs_logistic()` plots unbounded CAGR compounding against a
+saturating logistic S-curve (rising from the 2024 market toward the adoption
+ceiling). They bracket the plausible path: CAGR is the optimistic upper rail,
+logistic the saturating lower rail. For insect feed the two diverge sharply by
+2035, making the model-choice sensitivity explicit rather than hidden.
+
+![](figures/15_cagr_vs_logistic.png)
+
+*Figure 15. Two projection curves for Insect-Based Animal Feed — unbounded CAGR compounding versus a saturating logistic S-curve — with the divergence between them shaded. They split sharply by 2035: the gap is model-choice risk hidden inside any single projection.*
+
+## 7.6 Logistic adoption (alternative model) {#sec-07-6}
+
+`logistic_adoption(t, ceiling, t50, steepness)` provides an S-curve where growth
+accelerates, inflects at the midpoint year `t50`, then saturates toward a ceiling.
+For emerging sectors over a long horizon it is the more realistic model than naïve
+CAGR compounding (which never saturates), and is the recommended lens for the 2030+
+tail — where the difference between the two rails ([§7.0](#sec-07-0))
+is largest and most consequential for any terminal-value estimate.
+
+## 7.7 Scenario expected value (base is the mode, not the mean) {#sec-07-7}
+
+The base case is the *modal* path. `scenario_expected_value()` reports the
+probability-**weighted** 2035 aggregate using the subjective scenario probabilities in
+`projections.yaml` (bear 0.30 / base 0.50 / bull 0.20 — a heavier bear tail than bull,
+reflecting the execution/regulatory downside §9 stresses). The non-obvious result: the
+probability-weighted expected value (**$116.6B**) sits slightly
+*above* the modal base ($114.1B) — the large bull
+magnitude outweighs the heavier bear probability (mean > mode for a right-skewed
+scenario set). So even the deliberately-conservative base case is not the
+distribution's expected value; it is the single most-likely path, which is a different
+statistic. Tune the probabilities and the EV moves; they are an explicit judgment, not
+a derived quantity.
+
+![](figures/29_scenario_expected_value.png)
+
+*Figure 29. Bear/base/bull 2035 aggregates with their subjective probability weights, against the probability-weighted expected value. The base case is the MODAL path; the EV is the MEAN — and for this right-skewed scenario set the EV sits slightly above the modal base, because the large bull magnitude outweighs the heavier bear probability. Makes explicit that the headline base case is not the distribution's expected value.*
+
+## 7.8 Time to TAM saturation — when the realistic rail hits the ceiling {#sec-07-8}
+
+**Bottom line:** the saturating logistic answers a different question than the CAGR fan: not *how big* does each sector grow, but *when* does its realistic trajectory arrive at a substantial fraction of its own addressable ceiling.
+
+`time_to_tam_saturation()` reports the first year each sector's logistic projection crosses 90% of its TAM ceiling. With the shipped parameters, the earliest-saturating sector is **Biological Control & Beneficial Insects** (reaching 90% of its TAM in **2035**), and no sector in the corpus fails to saturate within the 2100 horizon (0 of 12 non-saturating). Sectors that saturate earliest face a near-term market-ceiling risk regardless of CAGR assumption: the logistic bound, not the growth rate, is the binding constraint on their realistic upside.
+
+This is the bounded complement to the aggregate-vs-TAM analysis ([§7.1](#sec-07-1)). Where §7.1 asks *whether* the uncapped CAGR rail overshoots the TAM sum, §7.8 asks *when* the realistic bounded rail arrives at 90% of that ceiling for each sector individually. Together they bracket the saturation story.
+
+![](figures/30_time_to_tam_saturation.png)
+
+*Figure 30. Horizontal bars show the year each sector's saturating logistic projection first reaches 90% of its own TAM ceiling, sorted soonest left. Sectors reaching saturation within the projection decade face near-term market-ceiling risk — their realistic upside is bounded regardless of CAGR assumptions — while late-saturating sectors retain runway beyond 2035.*
+
+\newpage
+
+# 8. Business Plans (Illustrative Unit Economics) {#sec-08}
+
+**Bottom line:** margin rises as you move up the value chain, but so does the capital
+required — and on a strict six-year window two of the five model ventures destroy
+value, which is the point, not a flaw.
+
+Five archetypal ventures — one per sector cluster — model the unit economics that
+turn a market opportunity into a business. **These are illustrative MODEL/ESTIMATE
+figures, not investment advice.** All inputs live in `business_plans.yaml`; the
+engine (`business_plan.py`) computes gross margin, break-even, NPV, IRR, **payback
+period, and profitability index** from the cash-flow series.
+
+## 8.1 Summary {#sec-08-1}
+
+| Venture | Sector | Gross margin | Break-even (units/yr) | NPV (6-yr) | IRR | Payback | PI |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Black Soldier Fly feed plant | Insect feed | 37% | 13,846 | $2.6M | 13.1% | 4.1 y | 1.04 |
+| Edible-insect protein CPG brand | Insect food | 60% | 136,364 | −$1.6M | 11.9% | 4.2 y | 0.87 |
+| Beneficial-insect insectary | Biocontrol | 50% | 666,667 | $9.5M | 24.2% | 3.2 y | 1.47 |
+| Robotic-hive hardware + SaaS | Apiculture tech | 58% | 12,857 | −$12.7M | 9.5% | 4.4 y | 0.64 |
+| IoT smart-trap pest-monitoring SaaS (non-ag) | Structural pest control | 58% | 20,000 | $5.1M | 20.5% | 3.9 y | 1.21 |
+
+> The numbers in this table are **engine-generated** (`generate_manuscript_variables.py`
+> emits them to `_generated/variables.json`) and **bound by a regression test**
+> (`test_manuscript_business_plan_table_matches_engine`) so they cannot silently
+> drift from the code as inputs change.
+
+NPV, payback, and PI use each venture's own discount rate (11–18%) on an
+illustrative 6-year cash-flow ramp. **Profitability index** (PV of future flows per
+dollar of initial outlay) is the discount-rate-aware sibling of NPV: PI > 1 ⇔
+NPV > 0. **Payback** is undiscounted years-to-recover, interpolated within the
+crossing period.
+
+![](figures/19_business_plan_comparison.png)
+
+*Figure 19. Three panels compare the archetypal ventures on NPV, IRR (against a cost-of-capital hurdle line), and payback period. The mature biocontrol insectary leads on IRR and payback despite modest growth; capital-heavy plans can return below cost of capital — high gross margin does not rescue a slow, heavy ramp.*
+
+![](figures/20_payback_curves.png)
+
+*Figure 20. Cumulative cash-flow trajectories per venture (USD millions on y, years from launch on x), with each plan's payback crossing of the zero line marked. The curves show how long each venture stays underwater and how steeply it recovers — the capital-light insectary crosses first, the heavy CPG and robotic-hive plans last.*
+
+### The five ventures
+
+- **BSF feed plant** — a $60M+ capital project selling defatted protein meal (~$3,500/t)
+  B2B into aquafeed; the binding assumption is meal price holding above the
+  fishmeal benchmark (~$1,500/t) as volume scales. Commodity margins (37%), modest NPV.
+- **Edible-insect CPG brand** — a branded cricket-protein snack/ingredient business
+  selling to consumers (~$55/kg); high gross margin (60%) but a small per-unit
+  contribution and slow ramp leave a negative NPV at a 15% early-stage discount rate.
+- **Beneficial-insect insectary** — mass-rears predators/parasitoids sold by the
+  carton to growers in a mature (TRL 9) market; the cash-generative anchor — best
+  IRR (24%), fastest payback (3.2 y), highest PI (1.47).
+- **Robotic-hive hardware + SaaS** — capital-heavy precision-beekeeping platform
+  (hardware + subscription); deepest J-curve, negative 6-year NPV (PI 0.64) — needs a
+  steeper ramp or lower cost of capital to clear.
+- **IoT smart-trap monitoring SaaS** — non-agricultural pest monitoring sold per
+  site-year; software-like margins (58%) with a healthy IRR (20.5%) and positive NPV.
+
+## 8.2 What the unit economics say {#sec-08-2}
+
+- **Margins rise as you move up the value chain.** Commodity feed meal (37% GM)
+  trails branded food (60%) and software-attached apiculture / monitoring (58%). The
+  capital required moves the same way — the high-margin hardware models carry the
+  heaviest upfront outlay (the robotic-hive plan has the deepest J-curve and a
+  negative 6-year NPV at an 18% discount rate, PI 0.64).
+- **The mature sector wins on near-term return.** The biocontrol insectary, in a
+  TRL-9 market, posts the highest IRR (24%), the fastest payback (3.2 y), and the
+  highest PI (1.47) — the cash-generative base that funds the high-growth bets.
+- **NPV and PI agree on which plans destroy value at their hurdle rate.** Two of the
+  five — the edible-insect brand (PI 0.87) and the robotic-hive platform (PI 0.64) —
+  return less than their cost of capital *on this illustrative ramp*: high gross
+  margin does not rescue a slow, capital-heavy ramp discounted at 15–18%. The two
+  hardware/brand plays need either a steeper ramp or a lower discount rate to clear.
+- **Break-even scales with contribution per unit.** The feed plant breaks even at
+  ~13.8k tonnes (contribution $1,300/t against $18M fixed); the brand needs ~136k kg
+  because its per-unit contribution is small in absolute USD even at a 60% margin.
+- **Payback clusters at 3–4½ years**, ordered exactly opposite to risk-adjusted
+  appeal: the mature insectary and monitoring SaaS recover fastest; the
+  capital-heavy hardware platform slowest.
+
+## 8.3 Continuing value: the terminal-value bracket {#sec-08-3}
+
+The headline NPVs above are **deliberately conservative**: they discount only the
+six explicit years and assign **zero continuing value** beyond year 5. That is a
+floor, not the truth — every one of these ventures is still *growing* in year 5, so a
+business worth nothing after the forecast window is as unrealistic as it is
+conservative. The opposite extreme is a Gordon-growth perpetuity on the year-5 flow,
+which is **aggressive for a concrete reason**: it capitalizes a year-5 cash flow that,
+for *every* venture, **exceeds that venture's own unit-economics steady-state
+operating-profit ceiling** — BSF's $48M/yr perpetuity seed vs an $8.0M/yr nameplate
+operating profit (6×; the implied perpetuity would need ~2.6× the stated 20,000 t/yr
+capacity), smart-pest 9.4×, robotic-hive 4.7×. So the "ceiling" is an *unfalsifiable
+upper bound disconnected from modeled capacity*, not a capacity-anchored one, and the
+terminal value drives 90%+ of each ceiling NPV. The honest move is to report **both
+bounds** — the same independent↔comonotonic bracketing the framework applies to Fermi
+estimates (§6.4) — and read the ceiling as "what an exit-multiple optimist might pay,"
+not a derived value:
+
+| Venture | NPV floor (no continuing value) | NPV ceiling (+ Gordon TV) | MIRR | Headline IRR |
+| --- | ---: | ---: | ---: | ---: |
+| BSF feed plant | $2.6M | $296.5M | 12.8% | 13.1% |
+| Edible-insect CPG brand | −$1.6M | $49.7M | 12.6% | 11.9% |
+| Beneficial-insect insectary | $9.5M | $109.7M | 19.9% | 24.2% |
+| Robotic-hive hardware + SaaS | −$12.7M | $107.4M | 11.2% | 9.5% |
+| IoT smart-trap monitoring SaaS | $5.1M | $129.6M | 19.5% | 20.5% |
+
+Two readings matter. First, **the accept/reject verdict is bracket-dependent**: the
+edible-insect brand and the robotic-hive platform are value-*destroying* on the
+truncated floor but value-*creating* once continuing value is included — so the
+honest statement is "these two straddle the cost-of-capital line; their case rests
+on continuing value the six-year window doesn't show," not a flat reject. Second,
+**MIRR (reinvestment at the cost of capital, not at the IRR itself) sits below the
+headline IRR** for the strong performers — the insectary's 24.2% IRR is really
+~19.9% once the implausible reinvestment-at-IRR assumption is removed. The
+`npv_profile()` method exposes the full NPV-vs-discount-rate curve for any plan (the
+standard diligence sensitivity), so the breakeven discount rate is one call away.
+
+> **Reader caution on the discount rates.** The 11–18% rates used here are
+> mature/growth-stage cost-of-capital anchors, **not** early-stage venture hurdle
+> rates. Pre-commercial, capital-intensive insect ventures of the kind §11.7
+> describes (Ÿnsect's >$600M-into-distress; Bolt Threads' wind-down) would
+> conventionally be underwritten at **25–40%**. The published floor IRRs (9.5–24.2%)
+> are exactly the breakeven rates: at a 30% early-stage hurdle, **all five** plans —
+> not just the two flagged here — post negative floor NPV. The "two of five destroy
+> value" verdict is therefore specific to these mature-rate anchors; underwrite to
+> your own stage-appropriate rate using Figure 24 / `npv_profile()`.
+
+![](figures/25_terminal_value_bracket.png)
+
+*Figure 25. Horizontal bars span each venture's NPV from the truncated floor to the Gordon-perpetuity ceiling, against an NPV=0 line. The truth lies between truncation and perpetuity, not at either extreme: two ventures (edible CPG and robotic hive) straddle the cost-of-capital line — accept under continuing value, reject without it — which the truncated headline alone would hide.*
+
+![](figures/27_mirr_vs_irr.png)
+
+*Figure 27. Grouped horizontal bars contrast each venture's headline IRR with its MIRR (interim cash reinvested at the cost of capital, not at the IRR). IRR's reinvest-at-IRR assumption overstates return for the strong performers — the insectary's IRR exceeds its MIRR — so MIRR is the honest companion; for weak performers near the hurdle the order flips and MIRR can exceed IRR, since reinvesting at the cost of capital beats their own low IRR.*
+
+![](figures/24_npv_discount_sensitivity.png)
+
+*Figure 24. NPV-vs-discount-rate curves for the five ventures, one line each, with the NPV=0 hurdle line and each plan's own discount rate marked. The rate where a curve crosses zero is its IRR: the steep, late-crossing ventures (robotic hive, edible CPG) are the most discount-rate-sensitive and break even only below their own cost of capital, while the insectary clears the hurdle with the most room to spare.*
+
+## 8.4 Tuning a plan {#sec-08-4}
+
+Each plan is a YAML block: `price_per_unit`, `variable_cost_per_unit`,
+`fixed_cost_annual` (plain USD), `annual_units`, `discount_rate`, and a
+`cashflows_musd` series (USD millions). Change any value and the margin, break-even,
+NPV, IRR, payback, and PI recompute. Adding a venture is a new YAML block — no code
+change. Pricing and capacity anchors are now cited where available (BSF meal
+~$2,000–3,500/t; InnovaFeed Nesle 15 kt/yr → Decatur 60 kt planned; cricket protein
+~$55/kg wholesale; Beewise ~$400/mo per 24-colony unit) — see
+[§99 References](#sec-99).
+
+> **Unit convention.** Price, variable cost, and fixed cost are in plain USD (so
+> break-even and operating profit are internally consistent); the cash-flow series
+> for NPV/IRR/payback/PI is a separate self-contained series in USD millions.
+
+Two of these five ventures return below their cost of capital on the illustrative
+ramp, and every input is an estimate — which is exactly why the next section is a
+**risk register and diligence checklist** ([§9](#sec-09)) rather
+than a recommendation.
+
+\newpage
+
+# 9. Risk Register & Due-Diligence Checklist {#sec-09}
+
+**Bottom line:** the binding risks are regulatory timing, price parity with
+incumbents, and surviving a capital-heavy scale-up — and the recent sector casualties
+failed on execution, not on demand.
+
+## 9.1 Cross-cutting risks {#sec-09-1}
+
+| Risk | Affected sectors | Severity | Mitigation lens |
+| --- | --- | --- | --- |
+| **Regulatory pace** (novel food, PAP, GM/gene-drive) | food, feed, vector control | High | Track approvals by jurisdiction; bias to EU-approved categories |
+| **Price parity vs incumbents** (soy/fishmeal, synthetics) | feed, biomaterials, silk | High | Fermi substitution-share is the binding variable (§6.2) |
+| **Capex intensity / J-curve** | feed, infrastructure, apiculture | High | NPV/IRR with realistic ramp (§8); stage capital to TRL gates |
+| **Live-product logistics** (shelf-life, colony health) | biocontrol, pollination | Medium | Service/contract models over product sales |
+| **Public acceptance** (disgust, GM) | food, vector control | Medium | Category framing; B2B-first go-to-market |
+| **Upstream capability immaturity** | pharma, recombinant silk | High | Tech-Tree critical-depth analysis (§5.2) |
+| **Grant/philanthropy dependence** | vector control | Medium | Diversify toward public-health contracts |
+| **Biological scale-up & execution** | feed, infrastructure, biocontrol | High | Monoculture rearing carries disease/contamination/yield-variance risk that pilot data understates, and plant commissioning routinely slips; demand demonstrated yield *at target scale*, not lab bioconversion |
+
+> **Severities are editorial; the computed companion is §11.1.** The High/Medium
+> labels above are a diligence-lead's judgment of likelihood × impact. The
+> per-sector **composite risk** ∈ [0,1] in [§11.1](#sec-11-1)
+> is the *quantitative* view of the same risk model (maturity + provenance
+> confidence). Read the two together — the table names the mechanism, the engine
+> scores the magnitude — not as competing rankings. The newest row, biological
+> scale-up, is also the real-world graveyard: recent sector distress (a 2023–24
+> funding compression, at least one major rearing-scale-up stumble) has been an
+> *execution* story, not a market-demand story.
+
+## 9.2 Data-quality posture (read this first) {#sec-09-2}
+
+After the 2026-05-29 scholarship-grounding pass the corpus is **mixed-provenance**:
+**~3% of sector metrics are FACT** (conservatively scoped to primary/regulatory
+sources), with further primary anchors (Gallai, IPBES, USDA, Alltech, FAO) grounding
+the Fermi factors and claim ledger — see [§99](#sec-99) and
+[`docs/market_research_dossier.md`](../docs/market_research_dossier.md). Vendor
+market-research figures stay ESTIMATE with *cited, triangulated* source strings. The
+honest consequences:
+
+- **Treat only FACT-tagged anchors as sourced; everything else is a tunable prior.**
+  The `provenance_breakdown()` in the corpus reports the live FACT/ESTIMATE/MODEL
+  split (rendered in [figure 18](figures/18_provenance.png)), and the claim
+  ledger (`data/claim_ledger.yaml`) records the basis of every headline number.
+- **Vendor market sizes for nascent niches disagree 5–15×.** Where firms diverge,
+  the source string names the triangulated range rather than a single number, and
+  the tag stays ESTIMATE. Two seed values that were materially wrong were corrected
+  this pass (biomedical fibroin $1.8B→$0.3B; maggot-debridement therapy
+  $0.25B→$0.015B).
+- **The framework's primary value is still structural.** It is correct *machinery*
+  for turning assumptions into consistent projections and figures; the FACT anchors
+  now ground a growing share of the inputs, and the remaining evidence layer is the
+  reader's to supply.
+
+## 9.3 Diligence checklist (per sector) {#sec-09-3}
+
+1. **Replace ESTIMATE with FACT** — drop sourced market size, CAGR, and TRL into
+   `sectors.yaml`; flip the tag. Re-run; everything updates.
+2. **Validate the Tech-Tree prerequisites** — is the lowest-TRL node in the
+   sector's chain actually the binding constraint? (§5.3)
+3. **Stress the Fermi binding variable** — for feed, the substitution share; vary
+   its band and read the P10/P90 swing (§6.2).
+4. **Pressure-test the business plan** — adjust price/cost/ramp; confirm the venture
+   survives a bear-scenario CAGR (§7, §8).
+5. **Check the claim ledger** — every number used in a decision should resolve to a
+   FACT entry before capital is committed.
+
+## 9.4 Methodological limitations (read before using the methods) {#sec-09-4}
+
+The analytical methods are honest *machinery*; their outputs inherit the limits of
+the inputs:
+
+- **Risk scores are ordinal-ish, not cardinal.** The composite is a weighted blend
+  of maturity and provenance-confidence; the weight (`maturity_weight`, default 0.5)
+  is a disclosed value judgment, tunable. Read the 2-decimal numbers as tiers, not
+  precision, and sweep the weight to check ranking stability.
+- **Risk-adjusted allocation overfits noisy inputs** (Michaud). It is one lens;
+  equal-weight is the honest anchor (§11.2).
+- **Comonotonic bounds, not resolves, dependence uncertainty** — it is the
+  upper-variance bound only because the Fermi factors are positive and co-directional
+  (§2.5); estimating real factor correlations would narrow the band.
+- **The aggregate Monte-Carlo samples sectors independently** (§7.4), so its band is
+  a *lower bound* on spread — a fully-correlated cross-sector shock widens the
+  P10–P90 band by a **computed 2.63×** (`aggregate_correlation_widening()`), not an
+  asserted figure. The same independence honesty applied within Fermi models applies here.
+- **Logistic projections hinge on the saturation ceiling K** (= sector TAM in
+  `projections.yaml`), an authored assumption — vary it to test sensitivity.
+- **Tech-Tree leverage is only as good as the graph edges**, which are authored
+  ESTIMATE dependencies; lead with the robust *sectors-unlocked* reach, treat
+  betweenness as corroborating.
+- **Test coverage proves computation, not model validity.** A green no-mocks suite
+  above the ≥90% coverage gate shows the code computes what was specified — not that
+  the specification (the seed assumptions) is correct. Likewise a *sourced* figure
+  (FACT tag) means the citation supports the number, not that the number is the
+  market's true value.
+
+## 9.5 What would falsify the thesis {#sec-09-5}
+
+The central thesis (Executive Summary) — that feed/food/infrastructure capture the growth while
+biocontrol/pollination provide the cash base — is falsified if: (a) feed/food
+substitution shares stay below the bear band (regulatory or cost failure), or
+(b) the mature sectors' margins compress below the cost of capital. Both are
+testable by editing the corresponding YAML and re-running.
+
+## 9.6 Competitive moats & value capture {#sec-09-6}
+
+The Tech-Tree leverage metric (§5.3) measures how many sectors a capability
+*unlocks* — its **reach**. It says nothing about whether the company doing the
+unlocking can **defend** the resulting margin. These are different axes, and
+conflating them is the most common error in a platform thesis: mass-rearing is the
+highest-*leverage* node in the graph **and** one of the lowest-*moat* activities in
+it — it is picks-and-shovels infrastructure that competes on capex efficiency, not
+a monopoly. An investment committee will ask of every sector: *who captures the
+margin, and what stops it being competed to zero?*
+
+| Sector | Dominant moat type | Who captures the margin | Durability |
+| --- | --- | --- | --- |
+| Insect feed | Feedstock access · regulatory approvals · offtake contracts (NOT rearing itself) | Whoever locks low-cost waste feedstock + a feed-major offtake | Low–Med — commodity meal, thin margins (§8) |
+| Edible food | Brand · channel · novel-food approval | The consumer brand, if it survives the disgust barrier | Med — brand can hold a premium |
+| Biocontrol | Living-product logistics · IPM service relationships · registrations | Incumbent insectaries (Koppert/Biobest) via cold-chain + agronomy | Med–High — perishable product is hard to ship/copy |
+| Managed pollination | Colony health ops · grower relationships | Pollination contractors; fee capture is small vs crop value (§4.4, §6.1) | Low — commoditized service |
+| Sericulture / recombinant silk | Strain/protein IP · fermentation know-how | Recombinant-protein licensors (Spiber/AMSilk) | Med–High *if* scale-up clears |
+| Vector control | Regulatory approval · gene-drive IP · public-health relationships | Approved-platform owners (Oxitec/WMP) | High but grant-dependent |
+| Apiculture / smart-trap | Data network effects · hardware switching cost | The platform with the largest sensor install base | Med — software-like once installed |
+| Pharma / bioactives | Clinical data · patents | The molecule owner | High but distant (TRL 5) |
+| Infrastructure (picks & shovels) | Engineering IP · install base | Equipment OEMs | Low–Med — sells into others' capex |
+
+The synthesis caveat that follows from this: the sector where growth, sensitivity,
+and leverage converge (**feed**, §11.4) is *not* the sector with the strongest moat
+or the best modeled unit economics (**biocontrol**, IRR 24% in §8). Growth-leverage
+and defensible return-on-capital point to different places — the reconciliation is
+temporal, treated in [§12](#sec-12).
+
+## 9.7 Regulatory timeline (the binding clock) {#sec-09-7}
+
+Regulation is named the top cross-cutting risk (§9.1) *and* the binding driver for
+three of the highest-conviction sectors — so the value inflection for feed, food,
+and vector control is often a regulatory **date**, not a market trend. The map of
+where the clock currently stands:
+
+| Category | Jurisdiction | Status | Next gate |
+| --- | --- | --- | --- |
+| Insect PAP in feed | EU | **Yes** — aquaculture (2017); poultry & swine (2021) | Ruminant feed (blocked by BSE/TSE rules) |
+| Insect protein in feed | US | AAFCO-defined for some species/uses; BSF in poultry advancing | Broader species/use approvals |
+| Novel food (human) | EU | **Yes** — house cricket, mealworm, migratory locust (2021–23) | Additional species dossiers in queue |
+| Novel food (human) | US | GRAS/FDA path slow, case-by-case | No blanket category approval |
+| GM mosquito | US/BR | **Yes** — limited deployments (Oxitec) | Scaled, multi-state authorization |
+| Gene drive | Global | **No** — no commercial framework anywhere | Governance regime must exist first |
+
+The practical diligence rule: bias capital toward EU-approved categories (where the
+gate has already cleared) and treat any thesis hinging on a *future* approval —
+ruminant PAP, US novel-food, gene-drive — as carrying binary regulatory risk that
+the smooth CAGR projections do not show.
+
+\newpage
+
+# 10. Frontier Technologies (Speculative) {#sec-10}
+
+**Bottom line:** these are mapped hypotheses, not forecasts — the discipline is to
+name the one thing that would kill each idea and run a cheap experiment against it
+before assigning any dollar value.
+
+This section maps the **emerging edge** of EntoTech: technologies whose mechanism
+is plausible but whose efficacy and market are **unproven**. They are carried in
+the corpus at `confidence: speculative` and low TRL, and are visually ringed in red
+in the Tech Tree. Treat everything here as a **hypothesis to be tested**, not a
+forecast. The framework includes them so the speculative frontier is mapped on the
+same commensurable axes as the established sectors — and so a reader can stress
+each idea by editing one YAML value.
+
+**The one rule that governs this tier: do not Fermi-size unproven physics.** A Fermi
+estimate ([§6](#sec-06)) is only honest when every factor is something
+you can actually reason about — a feed tonnage, a price, an adoption share. When the
+*mechanism itself* is in doubt (does an electromagnetic field move pollen at field
+scale? does acoustic energy suppress a termite colony through a wall?), multiplying
+that unknown by an addressable-market figure produces a number with a confident
+decimal point and no meaning — the precision is entirely manufactured by the
+arithmetic. So the framework deliberately sizes a frontier idea **only after its
+mechanism clears a viability bar**, and refuses to put a market band on the ones that
+haven't. Acoustic abatement gets a (wide, speculative) Fermi band because its
+mechanism is at least plausible and the binding uncertainty is *adoption*; EMF tree
+pollination gets *no* band, because its binding uncertainty is *physics*, and a market
+size for a possibly-impossible effect would be false precision dressed as analysis.
+The distinction between "we don't know if people will buy it" and "we don't know if it
+works at all" is the line this tier is built to hold.
+
+![](figures/03_tech_tree.png)
+
+*Figure 3. Layered capability dependency DAG (foundational left → product right), node color = TRL, frontier nodes red-ringed. Every sector traces back through bioprocessing to shared mass-rearing roots: an upstream improvement propagates across the portfolio, and an upstream bottleneck caps multiple sectors at once.*
+
+![](figures/09_trl_readiness.png)
+
+*Figure 9. Histogram of tech-tree capability counts by TRL, with the frontier band (TRL ≤ 3) shaded. The foundational layer is mature (TRL 7–9) while pharma and gene-edit nodes cluster low: the near-term ceiling is set by these low-TRL upstream capabilities.*
+
+## 10.1 Acoustic & EMF abatement of termites and ants {#sec-10-1}
+
+**Idea.** Suppress or repel wood-destroying insects (subterranean and drywood
+termites, carpenter ants) using acoustic energy or electromagnetic fields instead
+of chemical fumigation. **Status (TRL 2).** Insects sense substrate vibration and
+some EMF; lab and niche-device evidence exists, but **field efficacy at structural
+scale is unproven** and the category carries real false-promise/snake-oil risk
+(consumer "ultrasonic pest repellers" have a poor evidence record — a cautionary
+precedent this analysis flags explicitly). **Why it matters.** If it works, it is a
+non-toxic, in-place alternative to tenting/fumigation — a large, chronic,
+high-willingness-to-pay problem (termite damage alone runs into billions of dollars
+of structural loss annually). The Fermi model (§6) sizes a *speculative* addressable
+revenue at a ~$360M point with a wide P10–P90 band
+(~$0.3B–$1.9B), dominated by
+the adoption-share assumption.
+
+![](figures/11_frontier_fermi.png)
+
+*Figure 11. Seeded Monte-Carlo histogram of a speculative acoustic/EMF termite-abatement market (USD billions) with P10/P50/P90 markers. The width is the message: an estimate dominated by an unvalidated adoption assumption is a hypothesis, not a forecast.*
+
+### Other non-agricultural pest problems (the broader opportunity)
+
+The question "what are other non-ag pest problems?" maps the rest of sector 11:
+
+| Domain | Pests | Why it is a tech opportunity |
+| --- | --- | --- |
+| **Wood-destroying** | Termites, carpenter ants, powderpost beetles | Structural damage; non-toxic in-situ treatment demand |
+| **Urban / public-health** | Cockroaches, bed bugs, fleas, ticks | Indoor chemical restrictions; detection-hard infestations |
+| **Stored-product** | Weevils, flour beetles, Indian-meal moths | Food-supply loss; residue-free protection needed |
+| **Textile / heritage** | Clothes moths, carpet beetles | Museums, archives, high-value textiles — non-chemical only |
+| **Structural-pest monitoring** | (all of the above) | IoT smart traps + CV ID = the *mature* slice of sector 11 |
+| **Invasive species** | Spotted lanternfly, emerald ash borer, fire ants | Biosecurity contracts; rapid-response surveillance |
+
+The mature, fundable entry point is **IoT smart-trap monitoring** (TRL 6) — the
+near-term revenue while acoustic/EMF abatement matures (or doesn't).
+
+## 10.2 EMF / fluctuating-field tree pollination {#sec-10-2}
+
+**Idea.** Enhance or substitute pollination using electromagnetic or fluctuating
+electrostatic fields. **Status (TRL 1 — most speculative node in the tree).** There
+is genuine science on electrostatics and pollen transfer (charged pollen, bee
+electroreception), but **field-scale "EMF pollination" of trees is unproven and may
+not be physically viable** at useful scale. It is included as a deliberately
+low-confidence node to show how the framework holds a long-shot honestly: TRL 1,
+`confidence: speculative`, enabling `managed_pollination`. If validated it would be
+disruptive to a $2.5B managed-pollination market; the honest base case is that it
+does not pan out. **Binding uncertainty → cheap test:** physical viability — a
+bench measurement of field-induced pollen transfer per flower vs. an insect-visit
+control, before any field trial. (Not separately Fermi-sized: with viability
+unproven, a market band would be false precision.)
+
+## 10.3 Phototactic light-guiding of moths {#sec-10-3}
+
+**Idea.** Exploit moth phototaxis to **guide** nocturnal moths — away from crops or
+structures (pest management) or toward target trees (moths are significant nocturnal
+pollinators). **Status (TRL 3).** Phototaxis is well established; *controlled,
+selective guidance* with tuned wavelengths/patterns is early-stage. It bridges two
+sectors in the Tech Tree (`enables: structural_pest_control, managed_pollination`),
+which is exactly the cross-sector leverage the framework is built to surface.
+**Binding uncertainty → cheap test:** selectivity — a small enclosure trial measuring
+whether tuned wavelengths redirect target moths *without* disrupting non-target
+nocturnal pollinators, before any open-field deployment.
+
+## 10.4 Bioluminescent insects as living light ("bulbs-as-pets") {#sec-10-4}
+
+**Idea.** Bioluminescent insects (or engineered bioluminescent cultures) sold as
+ambient "living light", novelty pets, and educational kits. **Status (TRL 2–3).**
+Natural bioluminescence (fireflies) and engineered bioluminescence (lab-demonstrated)
+exist, but a **product-grade, welfare-acceptable, biosafe living-light product is
+unproven**. Sector 12 carries it as frontier with a small speculative market and a
+genuine risk register (engineered-organism biosafety, animal-welfare optics, thin
+willingness-to-pay). It anchors the **consumer-facing** edge of EntoTech, which is
+otherwise almost entirely B2B. **Binding uncertainty → cheap test:** willingness-to-pay
+and welfare-acceptability — a small pre-sale / landing-page test of price and demand
+for a living-light product, before any engineered-organism investment.
+
+## 10.5 How to treat this section {#sec-10-5}
+
+Every figure and number here is `speculative`-tagged. The disciplined use is:
+**pick the binding uncertainty** (for acoustic abatement, adoption share; for EMF
+pollination, physical viability) and design a cheap experiment against it before
+assigning any weight. The framework's job is to keep these honestly on the map and
+re-derive their implied numbers the instant a real data point arrives.
+
+\newpage
+
+# 11. Portfolio & Capital Allocation {#sec-11}
+
+**Bottom line:** the growth is concentrated (three sectors supply over half of it),
+but on estimated inputs equal-weight is the honest default — the clever allocator
+mostly overfits its own assumptions.
+
+Treating the 12 sectors as an investable set, this section combines their
+risk/return profiles into capital-allocation views. All figures are
+ESTIMATE/MODEL — illustrative allocation *machinery*, not advice.
+
+## 11.1 Risk / return {#sec-11-1}
+
+`sector_risk_return()` assigns each sector a **composite risk** ∈ [0,1] (half from
+maturity = (9−TRL)/8, half from the market metric's provenance confidence) and a
+**return** = CAGR. Plotting return against risk with bubble = market size reveals
+the structure: mature sectors (biocontrol, pollination) cluster at low risk /
+moderate return; frontier sectors (bioluminescent novelty) sit at maximal risk;
+insect feed offers the best **return-per-risk** of the large markets.
+
+![](figures/13_risk_return.png)
+
+*Figure 13. Scatter of composite risk (x) versus return CAGR (y), bubble area = 2024 market, frontier sectors red. Insect feed offers the best return-per-risk among the large markets; mature sectors cluster low-risk/moderate-return; frontier sectors sit at maximal risk.*
+
+![](figures/16_risk_heatmap.png)
+
+*Figure 16. Twin heatmaps with sectors as rows (sorted by composite risk): a left return column and a right block of maturity-, confidence-, and composite-risk columns. The return column uses its own high-is-good scale while the risk block uses low-is-good scale, so green = better in BOTH panels — high return and low risk both read green — letting the safest, highest-return sectors be spotted at a glance.*
+
+## 11.2 Capital allocation {#sec-11-2}
+
+`portfolio_allocation()` produces weights (summing to 1) under three policies:
+
+- **risk-adjusted** (weight ∝ return / risk) — a Sharpe-like lens; rewards growth
+  per unit of risk. Insect feed (~21%), edible insects (~16%), and biocontrol
+  (~14%) receive the largest weights, but **all twelve sectors are funded** (min
+  ~3%). Two guards keep this honest: an **additive risk floor** (irreducible
+  execution+market risk no venture escapes) stops the two TRL-9, high-confidence
+  sectors whose composite risk is *exactly* zero from absorbing ~100% of the
+  capital, and a **max-weight cap** (35%) with proportional redistribution prevents
+  any single bet from dominating. **Caveat (Michaud):** even so, Sharpe-style
+  weighting is an *error-maximizer* on noisy estimated inputs — with ESTIMATE
+  returns and no real covariance matrix these weights overfit the assumptions. Treat
+  this as *one lens*, not an "optimal" portfolio; **equal-weight is the honest
+  anchor**.
+- **equal** — uniform; the honest baseline when inputs are estimates.
+- **market-cap** — weight ∝ 2024 market; concentrates in sericulture/biocontrol.
+  Note: for pre-revenue frontier sectors a "market cap" is only loosely defined.
+
+`portfolio_expected_returns()` makes the three policies comparable on one axis —
+blended expected CAGR of **17.1% (equal)**, **14.1% (market-cap)**, and **19.4%
+(risk-adjusted)**. The risk-adjusted lens buys ~2.3 points of blended growth over the
+equal-weight anchor by tilting into high-return/low-risk sectors — but on noisy
+ESTIMATE inputs (the Michaud caveat) that edge is exactly what overfits, which is why
+**equal-weight remains the honest baseline**.
+
+`corpus_risk_return_frontier()` reports the risk-adjusted portfolio's blended return
+(19.4%) against its **capital-weighted composite-risk score of 0.36**. Note what this
+is and is *not*: the composite risk is a **deterministic quality score** (a blend of
+maturity (9−TRL)/8 and provenance confidence), **not a return volatility**. It has no
+variance, so the Markowitz diversification formula does **not** apply — splitting
+capital across two equally-immature sectors does not reduce maturity risk, and a
+"diversified" √Σwᵢ²riskᵢ² bound here would be a category error (a meaningless artifact
+of squaring weights, not real risk reduction). The only meaningful aggregation of a
+quality score is its capital-weighted average. The *genuine* diversification bracket —
+where there is real CAGR variance to diversify — is the Monte-Carlo vs scenario-fan
+band in §11.5, which is statistically sound.
+
+**Concentration.** `market_concentration()` reports a Herfindahl index of **0.14**
+(normalized 0.06) — an **effective ~7.3 equal-size sectors** out of 12, with the
+largest (sericulture) at a **27% share**. The 2024 landscape is *diversified*, not
+dominated; the concentration the analysis flags is in *growth* (§11.4), not in
+*current market size*.
+
+## 11.3 Sector attractiveness (composite score) {#sec-11-3}
+
+`sector_attractiveness()` collapses return and risk into a single tunable score ∈
+[0,1]: `score = w·normalized_return + (1−w)·(1−risk)`. Return is normalized against a
+**fixed reference band** `[0, 35%]`, not the live sample min/max — so a sector's
+score is a stable property, not an artifact of which other sectors happen to be in
+the set (adding a frontier sector no longer rescales everyone). It ranks **Insect
+Feed (0.79)** and **Edible Insects (0.73)** at the top — high growth at
+still-moderate risk — followed by **Biocontrol (0.60)**, **Infrastructure (0.56)**,
+and **Managed Pollination (0.55)**. The lowest scorers are **Sericulture (0.39)** and
+**Insect Pharma (0.38)** — not because growth is absent but because low TRL or low
+provenance-confidence drives risk up (Bioluminescent Novelty scores 0.42 on 25% CAGR
+precisely because its risk is high). The weight `w` is the dial: set it high to chase
+growth, low to favour proven markets.
+
+> **This score is a judgment, not an objective ranking.** It encodes two explicit
+> choices — `return_weight` (default 0.5, return vs safety) and `maturity_weight`
+> (default 0.5, the maturity-vs-provenance split inside risk) — applied to inputs
+> that are themselves mostly ESTIMATE. Different weights reorder the table. It is a
+> transparent, tunable heuristic for *triage*, not a derived truth; the weights are
+> arguments to the function precisely so the reader can substitute their own.
+
+![](figures/21_sector_attractiveness.png)
+
+*Figure 21. Horizontal bars rank sectors by a tunable composite attractiveness score (balanced return versus risk, 0–1), frontier sectors colored red and each bar annotated with its CAGR and risk. The frontier sector ranks below the high-CAGR leaders because risk, not growth, dominates the weighting; the lowest scorers are low-TRL/low-confidence established sectors — this is a triage ordering, not a verdict on truth.*
+
+## 11.4 Where the growth actually comes from {#sec-11-4}
+
+`growth_contribution()` decomposes the 2024→2035 aggregate expansion into per-sector
+dollar growth. It is concentrated: **Insect Feed alone supplies ~23%** of total
+corpus growth, with Edible Insects (~15%) and tech-enabled Structural Pest Control
+(~13%) next — together **over half** the expansion. `aggregate_cagr_sensitivity()`
+corroborates this from the other side: a +1-percentage-point CAGR surprise in Insect
+Feed adds ~$2.0B to the 2035 aggregate — the largest single-sector lever, ahead of
+Sericulture (~$1.5B) and Edible Insects (~$1.4B). Growth share and sensitivity
+together tell you which assumptions the whole-portfolio result actually rides on.
+
+![](figures/22_growth_waterfall.png)
+
+*Figure 22. Waterfall stepping from the 2024 aggregate market up through each sector's 2024→2035 growth contribution to the 2035 total (USD billions). A few sectors supply over half of the expansion — the 'twelve sectors' framing overstates how diversified the growth actually is.*
+
+![](figures/32_aggregate_cagr_sensitivity.png)
+
+*Figure 32. Horizontal tornado bars rank sectors by how much a one-percentage-point CAGR surprise moves the total 2035 corpus market, all else held constant. The chart separates growth share from sensitivity: the largest existing markets and the fastest growers are not always the same assumptions the aggregate forecast rides on most.*
+
+## 11.5 Aggregate uncertainty {#sec-11-5}
+
+Two complementary corpus-level views bracket the 2035 outcome. The
+**scenario fan** (`aggregate_scenario_band()`) sums every sector's deterministic
+bear/base/bull band: ~$50B (bear) · $114B (base) · $223B (bull). The
+**Monte-Carlo aggregate** (`aggregate_projection_mc()`) samples every sector's CAGR
+and sums — its band is *narrower* than the scenario fan because independent sampling
+diversifies away correlated shocks (the within-vs-cross independence caveat, §2.5,
+§9.4). Read the scenario fan as the honest *wide* bracket and the Monte-Carlo P10–P90
+as the *diversified lower bound*; the truth lies between.
+
+![](figures/23_aggregate_scenario_fan.png)
+
+*Figure 23. Corpus-level bear/base/bull scenario fan for the aggregate market to 2035, summing the per-sector bands with no diversification credit. This honest wide bracket is wider than the diversified Monte-Carlo (Fig 14) precisely because it treats the scenarios as correlated across sectors.*
+
+![](figures/14_aggregate_mc.png)
+
+*Figure 14. Corpus-level Monte-Carlo histogram of the 2035 aggregate market (USD billions) with P10/P50/P90 markers and the deterministic base point overlaid. The base point sits inside a wide band; because sectors are sampled independently this band is a diversified LOWER bound on spread — a correlated shock widens it (cf. Figs 17, 23).*
+
+## 11.6 How to use it {#sec-11-6}
+
+These weights are a **starting prior**, not a recommendation. The honest workflow:
+(1) replace ESTIMATE market/CAGR figures with sourced FACTs (§9.3); (2) re-run —
+the allocation updates automatically; (3) overlay your own risk tolerance by
+tuning `maturity_weight` (the maturity-vs-provenance risk split). Because every
+input is configurable, the allocation is a living function of your assumptions, not
+a fixed table.
+
+## 11.7 Exit landscape & comparables {#sec-11-7}
+
+Allocation is only half the return equation; an investment committee asks equally
+hard *how the capital comes back*. The honest picture for EntoTech:
+
+- **The sector is venture- and strategic-funded, not IPO-proven.** No pure-play
+  insect-technology company has delivered a large public-market exit. Liquidity to
+  date is private rounds and strategic partnership, not listing.
+- **The likely exit is strategic acquisition by feed/ag/ingredient majors.** The
+  partnership pattern already points the way — ADM is InnovaFeed's industrial
+  partner; the natural acquirers of insect-feed scale are the incumbents whose
+  fishmeal/soy supply it substitutes.
+- **The cautionary comparables are real and recent.** Bolt Threads wound down its
+  consumer (Mylo/recombinant-silk) business after years of funding — a direct
+  warning for the recombinant-silk thesis (§4.5). Ÿnsect, long the best-capitalized
+  feed player (>$600M raised), entered well-publicized financial distress during the
+  2023–24 funding compression. These are **execution and capital-intensity**
+  outcomes (§9.1 biological-scale-up row), not demand failures — which is precisely
+  why the model's high-margin, capital-heavy plans (robotic-hive, edible CPG) carry
+  negative NPV at their hurdle rates (§8).
+- **Diligence implication:** underwrite to a strategic-acquisition exit at a
+  revenue or capacity multiple, not an IPO, and stress the financing path through a
+  multi-year J-curve — the bet is as much *survival to scale* as *market growth*.
+
+\newpage
+
+# 12. Conclusion {#sec-12}
+
+**Bottom line:** growth, sensitivity, and capability-leverage all converge on
+mass-rearing-fed feed and food — so the operator's first capability dollar and the
+investor's first market dollar want the same place — while the durable cash and the
+defensible margins sit elsewhere, and the whole thing is a re-runnable instrument, not
+a fixed report.
+
+EntoTech is best understood not as a dozen separate markets but as a **single
+circular-bioeconomy platform** with shared roots. The Tech Tree makes the shared
+foundation explicit, and the leverage analysis now *quantifies* it: `mass_rearing`
+unlocks all 12 sectors and carries the highest betweenness centrality — the single
+capability whose improvement propagates furthest.
+
+The quantitative picture (mixed-provenance — ~3% of sector metrics FACT plus primary anchors in the Fermi/ledger, rest ESTIMATE/MODEL, tunable):
+
+- A **~$22.4B** aggregate market in 2024 growing to
+  **~$114.1B** by 2035 on the uncapped-CAGR *upper rail*
+  — a ~5× expansion concentrated in feed, food, infrastructure, and tech-enabled
+  non-agricultural pest control. That rail exceeds the sum of sector TAMs ($99.5B);
+  the TAM-respecting figure is ~$88.3B (§7.1). The corpus-level
+  Monte-Carlo brackets the point with an explicit P10–P90 band.
+- A **mature cash base** (biocontrol, pollination — TRL 9) funding **high-growth
+  bets** (feed at 28% CAGR, best return-per-risk of the large markets).
+- **Early optionality** in pharma and vector control, gated by upstream capability
+  maturity that the Tech Tree's critical-depth and leverage analysis expose.
+- A mapped **frontier tier** (acoustic/EMF abatement, EMF pollination, phototactic
+  guidance, bioluminescent novelty) carried honestly at `confidence: speculative`.
+
+But the deeper deliverable is the **framework itself**. Beyond the per-object
+engines it now carries a **portfolio-analysis layer** — composite risk scoring,
+risk-adjusted capital allocation, corpus-level aggregate Monte-Carlo, CAGR-vs-
+logistic bracketing, Tech-Tree leverage metrics, and comonotonic uncertainty
+bracketing that turns the independence caveat into a computed pair of bounds. Every
+method is tested against hand-checked properties; 32 figures render deterministically
+from the data (including a provenance dashboard of the live FACT/ESTIMATE/MODEL mix).
+
+Because every number lives in provenance-tagged YAML and every calculation is
+tested, this is a **falsifiable, re-runnable instrument**, not a static report. The
+honest posture — sourced FACT anchors plus triangulated ESTIMATE priors, a claim
+ledger bound to the engine, a clean FACT-swap contract, a provenance watermark on
+every figure, an explicit speculative tier, and uncertainty bands that bracket
+rather than assert — is what makes it trustworthy as scaffolding for real diligence.
+
+## The one non-obvious synthesis
+
+The whole analysis produces a single counter-intuitive result worth stating plainly:
+**the EntoTech opportunity is more concentrated than the "twelve sectors" framing
+suggests, and the concentration and the leverage point at the same place.** Three
+sectors — feed, food, and tech-enabled pest control — supply over half of all
+2024→2035 growth (§11.4), the single highest-CAGR sector (feed) is also the largest
+aggregate-sensitivity lever (§11.5), and the capability that unlocks the most
+sectors (`mass_rearing`) sits at the root of the very same value chain (§5). Growth,
+sensitivity, and capability-leverage all converge on **mass-rearing-fed feed/food**
+— so an operator's first dollar of capability investment and an investor's first
+dollar of market exposure want to go to the *same* place. That coincidence is the
+investable thesis; the rest of the portfolio is diversification and optionality
+around it.
+
+One caveat sharpens this thesis rather than softening it: the sector where growth,
+sensitivity, and leverage converge (feed) is **not** the sector with the best
+modeled unit economics. The biocontrol insectary posts the best near-term IRR (24%)
+and profitability index (1.47, §8), while BSF feed is a 37%-margin commodity play
+(IRR 13%) — and mass-rearing, the highest-*leverage* node, is also one of the
+lowest-*moat* activities in the graph (§9.6). Growth-leverage and defensible
+return-on-capital point to *different* places. The reconciliation is **temporal and
+structural**: biocontrol's mature cash funds the wait for feed's volume-driven margin
+expansion, and the defensible value in feed sits in feedstock access, regulatory
+approvals, and offtake contracts (§9.6) — not in the rearing the leverage metric
+rewards. The thesis is a bet that scale economics and moats arrive *later* in feed
+than the growth curve alone implies.
+
+## The bets, named
+
+- **Highest conviction:** Insect-Based Animal Feed — top attractiveness score (0.79),
+  fastest CAGR (28%), largest aggregate lever, on already-commercial (TRL 8)
+  technology. The mature **biocontrol** insectary is the cash-generative anchor that
+  funds the wait (best near-term IRR 24% / payback 3.2y, §8) — note the conviction
+  rests on *future* scale economics and moats (§9.6), not on today's commodity margins.
+  The binding test of that wait is price parity: an experience-curve model (§6.6) puts
+  insect-meal/fishmeal parity at **~2031** under a 15% learning rate —
+  the dated milestone the feed thesis should be underwritten against.
+- **Highest risk / lowest conviction:** the **frontier tier** — acoustic/EMF
+  abatement and engineered bioluminescence — carried honestly at
+  `confidence: speculative` with no market data; treat as cheap-experiment options,
+  not allocations.
+
+## Next steps
+
+1. **Ingest sourced figures** from the literature review into `data/*.yaml`
+   (FACT-tag them); the framework absorbs them with zero code change.
+2. **Test the frontier binding uncertainties** — design cheap experiments against
+   acoustic-abatement adoption and EMF-pollination physical viability (§10.5).
+3. **Estimate factor correlations** to narrow the independent↔comonotonic band.
+4. **Render to PDF** for distribution as a diligence pack.
+
+\newpage
+
+# 13. Glossary {#sec-13}
+
+Terms and metrics used throughout this document, with where each is defined or
+computed in the framework. Entries are grouped by theme; a non-specialist can read
+this section first as an orientation. Related terms mentioned within an entry are
+shown in *italics* and are themselves defined in this section.
+
+## Provenance tags
+
+- **FACT** — a figure bound to a primary, regulatory, peer-reviewed, trade-association,
+  or SEC source (or an exact unit conversion). See [§2.1](#sec-02-1),
+  [§99](#sec-99).
+- **ESTIMATE** — a domain-knowledge / triangulated assumption. Vendor market-research
+  figures are ESTIMATE even when cited, because firms disagree 5–15× and their
+  methodologies are unauditable.
+- **MODEL** — a value computed by the framework from FACT/ESTIMATE inputs (its
+  derivation is named in `data/claim_ledger.yaml`).
+
+## Market-sizing terms
+
+- **TAM / SAM / SOM** — Total / Serviceable / Serviceable-Obtainable Addressable
+  Market. A nested funnel that narrows from "every dollar the problem represents
+  anywhere" (TAM), to "the slice your product and business model could actually serve"
+  (SAM), to "the slice you can realistically win in the near term" (SOM, here anchored
+  to the 2024 market). The loader enforces TAM ≥ SAM ≥ SOM
+  ([§7.3](#sec-07-3)).
+- **CAGR** — Compound Annual Growth Rate. The single steady percentage that, applied
+  every year, takes a market from its start value to its end value:
+  `market × (1 + CAGR)^years`. The base projection engine
+  ([§7](#sec-07), `cagr_project`). It compounds without limit, which
+  makes it the optimistic upper rail of a projection — realistic near-term, overstated
+  if extrapolated past saturation (compare *Logistic (Bass-style) adoption*).
+- **Logistic (Bass-style) adoption** — a saturating S-curve rising from the 2024
+  market toward an adoption ceiling; the bounded alternative to unbounded CAGR
+  ([§7.5–7.6](#sec-07), `logistic_adoption`).
+- **Scenario band (bear/base/bull)** — three trajectories scaling the base CAGR by
+  configurable multipliers (×0.5 / ×1.0 / ×1.4).
+- **Time-to-TAM-saturation** — the year a sector's *logistic (Bass-style) adoption*
+  curve first reaches 90% of its TAM ceiling — a maturity-timing readout, not a growth
+  rate. A sector with a steep S-curve saturates early; a flat one may not saturate
+  within the search horizon at all (reported as undefined). Computed by
+  `time_to_tam_saturation` ([§7](#sec-07)).
+
+## Uncertainty terms
+
+- **Fermi estimate** — estimating a hard-to-source number by breaking it into a
+  product (or sum) of explicit low/mid/high factors you *can* reason about, then
+  propagating the uncertainty. Named for physicist Enrico Fermi. The discipline:
+  never Fermi-size an effect whose underlying mechanism is itself unproven — that
+  manufactures precision the knowledge doesn't support
+  ([§6](#sec-06), [§10](#sec-10)).
+- **Monte-Carlo (seeded)** — repeated random sampling (triangular per factor) to
+  produce a reproducible distribution; reported as **P10 / P50 / P90** percentiles.
+- **Tornado / sensitivity** — ranking factors by the output swing each produces when
+  varied low→high with others held at mid.
+- **Comonotonic vs independent** — two correlation extremes used to *bracket* an
+  uncertain band rather than guess its width. *Independent* draws assume the factors
+  (or sectors) move unrelatedly, so highs and lows partly cancel — this diversifies
+  and gives the narrowest, lower-bound spread. *Comonotonic* draws assume the factors
+  all move together off one shared quantile (when one is high, all are high) — the
+  widest, upper-bound spread. Reality lies between; their ratio is the
+  **correlation-widening factor** (a computed 2.63× at the corpus level,
+  `aggregate_correlation_widening`). Reporting both is the alternative to inventing a
+  single correlation number ([§2.5](#sec-02-5), [§6.4](#sec-06-4)).
+- **Scenario fan vs Monte-Carlo band** — both bracket a projection, but differently. A
+  **scenario fan** is a small set of hand-chosen what-if cases (bear/base/bull) built
+  by scaling the growth rate; its width measures how much the answer depends on the
+  growth assumption, and it is *not* a probability statement. A **Monte-Carlo band** is
+  a probabilistic spread (P10–P90) from thousands of random draws — but only valid
+  *within the model's assumptions*, so an independence assumption makes it a lower
+  bound on true spread ([§7.0](#sec-07-0)).
+- **Right-skew (long upper tail)** — a distribution where the mean sits above the
+  median because rare large outcomes pull the average up. Multiplying several positive
+  uncertain factors (as a Fermi product does) produces this shape, so a point estimate
+  *understates* upside optionality ([§6.3](#sec-06-3)).
+
+## Capability / readiness terms
+
+- **TRL** — Technology Readiness Level, a 1–9 scale: 1 is basic research (an idea or
+  observed principle), 9 is mature, routinely-deployed commercial technology. A rough
+  proxy for how much technology risk is left. Originated at NASA.
+- **DAG** — Directed Acyclic Graph: a network of arrows that never loops back on
+  itself. The Tech Tree is a DAG because a capability cannot, directly or indirectly,
+  be its own prerequisite ([§5](#sec-05)).
+- **Tech Tree** — the capability dependency *DAG*; **critical depth** is its longest
+  prerequisite chain (the deepest a product sits below the foundational roots, hence
+  the most upstream risk it inherits); **leverage** ranks capabilities by
+  sectors-unlocked + *betweenness centrality* ([§5](#sec-05)).
+- **Betweenness centrality** — a graph metric counting how often a node lies on the
+  shortest path between other nodes. A high score marks a structural bottleneck —
+  improvement there propagates furthest. In the Tech Tree, mass-rearing has the
+  highest betweenness, the quantitative restatement of the platform thesis
+  ([§5.3](#sec-05-3)).
+- **Readiness frontier** — the set of capabilities whose every prerequisite already
+  clears a given TRL bar — i.e. what is *unblocked* to advance next.
+- **Capability reach** — a capability's count of *transitive descendants* in the Tech
+  Tree *DAG*: how many downstream capabilities and sectors it ultimately enables
+  (via `networkx.descendants`). A cleaner structural-bottleneck measure than
+  *betweenness centrality* on a strict DAG — it counts reachability, not appearances on
+  shortest paths. `feedstock_substrate` tops the ranking (reach 25), the root the whole
+  pipeline depends on (`capability_reach_scores`, [§5.4](#sec-05-4)).
+
+## Business / portfolio terms
+
+- **Gross margin** — the share of each sales dollar left after the direct cost of the
+  unit sold: `(price − variable cost) / price`. Higher up the value chain (brand,
+  software) it rises; commodity products (feed meal) sit low.
+- **Contribution (per unit)** — `price − variable cost`: the dollars each unit throws
+  off toward covering fixed costs and profit. A high *percentage* margin on a
+  low-price unit can still be a small absolute contribution.
+- **Break-even units** — the volume at which contribution covers fixed cost:
+  `fixed cost / contribution per unit`.
+- **NPV** — Net Present Value: the sum of a venture's future cash flows, each
+  discounted back to today by the cost of capital, minus the upfront outlay. Positive
+  NPV means the project earns more than its hurdle rate; negative means it destroys
+  value at that rate ([§8](#sec-08)).
+- **Discount rate / cost of capital** — the annual rate used to translate future
+  dollars into present value; a future dollar is worth less than one today, and a
+  riskier or later dollar is discounted harder.
+- **IRR** — Internal Rate of Return: the discount rate at which a project's NPV is
+  exactly zero — its implied annualized return. Computed here by bisection. Its known
+  flaw is the optimistic assumption that interim cash is reinvested *at the IRR itself*
+  (see *MIRR*).
+- **MIRR** — Modified Internal Rate of Return: an IRR variant that assumes interim cash
+  is reinvested at the cost of capital rather than at the (often unrealistically high)
+  IRR. For strong performers MIRR sits below the headline IRR — the more honest figure
+  ([§8.3](#sec-08-3)).
+- **Experience curve / Wright's law** — the empirical regularity that unit cost falls
+  by a fixed fraction (the *learning rate*) for every doubling of *cumulative*
+  production: `cost(cum) = cost_0·(cum/cum_0)^log2(1−learning_rate)`. Used to model when
+  insect meal reaches price parity with fishmeal as a dated milestone rather than an
+  assumed substitution share ([§6.6](#sec-06-6)).
+- **Scenario expected value** — the probability-weighted mean of the bear/base/bull
+  endpoints (`Σ p_s·value_s`), distinct from the *modal* base case. For a right-skewed
+  scenario set the expected value can exceed the mode ([§7.7](#sec-07-7)).
+- **Fermi inverse (`solve_factor_for`)** — running a Fermi model backward: the value a
+  single factor must take (others at mid) to hit a target output, e.g. "what
+  substitution share justifies the $22.4B headline?" ([§6.2](#sec-06-2)).
+- **Payback period** — undiscounted years to recover the initial outlay, interpolated
+  within the crossing year. Simple and intuitive but blind to the time value of money
+  and to cash beyond the recovery point.
+- **PI (Profitability Index)** — present value of future flows per dollar of initial
+  outlay: `1 + NPV/|outlay|`. PI > 1 is equivalent to NPV > 0; useful for ranking
+  projects of different sizes ([§8](#sec-08)).
+- **Terminal value (Gordon-growth)** — the estimated worth of a business *beyond* the
+  explicit forecast window, often a growing perpetuity on the final modeled cash flow.
+  Including it is aggressive (it assumes steady-state too early); excluding it is
+  conservative (it assumes the business is worthless after the window). The framework
+  reports both as a bracket ([§8.3](#sec-08-3)).
+- **J-curve** — the cash-flow shape of a capital-heavy venture: deep negative early
+  (build-out, ramp) before turning up. The depth and length of the dip drive how much
+  financing the venture must survive before it clears its cost of capital.
+- **Composite risk** — a 0–1 score blending technology immaturity and provenance
+  confidence: `w·(9−TRL)/8 + (1−w)·confidence-risk`. Read as a tier, not a precise
+  measurement ([§11.1](#sec-11-1)).
+- **Sector attractiveness** — a tunable composite `w·normalized-return + (1−w)·(1−risk)`;
+  a triage judgment, not an objective ranking ([§11.3](#sec-11-3)).
+- **Risk-adjusted (Sharpe-like) allocation** — weighting each sector by return per
+  unit of risk. Rewards growth-per-risk, but is an "error-maximizer" on noisy estimated
+  inputs (the Michaud critique): it tilts hardest into whichever assumptions are most
+  optimistic. Equal-weight is the honest baseline ([§11.2](#sec-11-2)).
+- **HHI (Herfindahl–Hirschman Index)** — a concentration measure: `Σ shareᵢ²`, summing
+  the squared market shares. Higher means more concentrated. Its inverse is the
+  **effective number of equal-size sectors** — a HHI of 0.14 means the landscape
+  behaves like ~7 equal sectors, i.e. diversified
+  ([§11.2](#sec-11-2)).
+
+## Domain (biology & regulatory) terms
+
+- **BSF** — Black Soldier Fly (*Hermetia illucens*): the workhorse species of insect
+  farming, reared on organic waste and processed into protein meal, lipids (lauric
+  acid), chitin, and *frass*.
+- **Frass** — insect excrement plus shed exoskeleton and substrate residue; a
+  nitrogen-rich co-product of insect rearing sold as fertilizer/soil amendment.
+- **PAP** — Processed Animal Protein: the EU regulatory category for animal-derived
+  feed proteins. Insect PAP is approved for aquaculture (2017) and poultry/swine
+  (2021); ruminant use remains blocked by BSE/TSE ("mad cow") rules
+  ([§9.7](#sec-09-7)).
+- **Novel food** — the EU regulatory status required for foods without a significant
+  pre-1997 consumption history, including most edible insects. Approval is
+  species-by-species after an EFSA safety assessment ([§4.2](#sec-04-2),
+  [§9.7](#sec-09-7)).
+- **SIT (Sterile Insect Technique)** — releasing mass-reared sterilized males to crash
+  a pest population by causing failed matings; a shared capability across biocontrol
+  and vector control ([§4.3](#sec-04-3), [§4.8](#sec-04-8)).
+- **Wolbachia** — a naturally occurring bacterium that, when introduced into
+  mosquitoes, blocks transmission of dengue and related viruses or suppresses the
+  population; a non-GM vector-control approach ([§4.8](#sec-04-8)).
+- **Gene drive** — a genetic system engineered to spread a trait through a wild
+  population faster than normal inheritance. Powerful for vector suppression but with
+  no commercial regulatory framework anywhere yet ([§9.7](#sec-09-7)).
+- **AMP (Antimicrobial Peptide)** — short antibacterial proteins produced by insect
+  immune systems; an early-stage drug-discovery interest given antibiotic resistance
+  ([§4.7](#sec-04-7)).
+- **MDT (Maggot Debridement Therapy)** — the clinical use of sterile fly larvae to
+  clean non-healing wounds; a small approved medical-device market
+  ([§4.7](#sec-04-7)).
+- **Fibroin** — the structural protein of silk; the biomaterial relevant to biomedical
+  and recombinant-silk applications (distinct from silk surgical sutures)
+  ([§4.5](#sec-04-5)).
+- **Chitin / chitosan** — the structural polymer of insect exoskeletons (chitin) and
+  its deacetylated derivative (chitosan), used as a biopolymer and plastic alternative
+  ([§4.6](#sec-04-6)).
+- **Macrobials vs microbials** — in biological control, *macrobials* are living
+  beneficial insects (predators, parasitoids); *microbials* are microbial agents. The
+  two are sized as different market scopes and should not be averaged
+  ([§4.3](#sec-04-3)).
+- **Phototaxis** — the movement of organisms toward or away from light; the mechanism
+  behind proposed light-guidance of moths ([§10.3](#sec-10-3)).
+
+\newpage
+
+# References & Sources {#sec-99}
+
+> **Provenance status.** As of the 2026-05-29 scholarship-grounding pass, this
+> framework's seed values are **no longer 100% unsourced**. Load-bearing anchors
+> (pollination economic value, US pollination/almond fees, global feed & fishmeal
+> tonnage, EU novel-food approvals, maggot-therapy and biomedical-fibroin market
+> sizes, total silk/vector/termite/pest-control context) are now bound to the
+> primary and secondary sources below and tagged **FACT** where a peer-reviewed,
+> government, trade-association, or SEC source pins them. Nascent-niche figures
+> with wide vendor dispersion remain **ESTIMATE** with a *cited, triangulated*
+> source string. Full triangulation and confidence grading:
+> [`docs/market_research_dossier.md`](../docs/market_research_dossier.md).
+
+## How sourcing works here
+
+Every number is bound in `data/claim_ledger.yaml` and `data/*.yaml` to a `source`
+string, a `confidence` level, and a `tag` (FACT / ESTIMATE / MODEL). To convert an
+ESTIMATE into a sourced FACT: edit the `value` and `source`, flip `tag` to `FACT`,
+add the citation below, and re-run the three scripts — `corpus.provenance_breakdown()`
+shows the FACT share rising.
+
+---
+
+## Primary sources (peer-reviewed / government / trade / filings) — FACT-grade
+
+- **[GALLAI-2009]** Gallai N., Salles J.-M., Settele J., Vaissière B.E. (2009).
+  "Economic valuation of the vulnerability of world agriculture confronted with
+  pollinator decline." *Ecological Economics* 68(3):810–821.
+  https://doi.org/10.1016/j.ecolecon.2008.06.014 —
+  Global insect-pollination value **€153 billion (2005)**, 9.5% of world
+  agricultural food output.
+- **[IPBES-2016]** IPBES (2016). *Assessment Report on Pollinators, Pollination
+  and Food Production.* Secretariat of the Intergovernmental Science-Policy
+  Platform on Biodiversity and Ecosystem Services. https://www.ipbes.net/node/11774 —
+  **USD 235–577 billion/yr** of annual global crop output *directly depends on*
+  pollinators (a dependence figure, not an "at-risk loss" figure); >75% of food
+  crops are pollinator-dependent.
+- **[USDA-POLLINATION-2024]** USDA NASS, *Cost of Pollination* (2024) and USDA ERS
+  *Charts of Note.*
+  https://www.ers.usda.gov/data-products/charts-of-note/chart-detail?chartId=112782 —
+  US pollination spend **> USD 400 M** on 1.728 M acres; almond fee **USD 181/colony**;
+  almond pollination receipts **USD 325.8 M** (~81% of US total).
+- **[UCDAVIS-ALMOND-2024]** Goodrich B. (UC Davis), "Almond Pollination Season
+  Outlook," West Coast Nut, Jan 2024 (fee data from the *California State
+  Beekeepers' 2023 Pollination Fee Survey*, reported by Goodrich).
+  https://wcngg.com/2024/01/10/almond-pollination-season-outlook-how-to-cut-pollination-expenses-other-considerations/ —
+  Almond pollination fee **~USD 196–209/colony** (2023–24).
+- **[FAO-2013]** van Huis A. et al. / FAO (2013). *Edible Insects: Future Prospects
+  for Food and Feed Security.* FAO Forestry Paper 171.
+  https://www.fao.org/4/i3253e/i3253e.pdf — **≥ 2 billion** people consume insects;
+  **1,900+** edible species documented.
+- **[EC-NOVELFOOD]** European Commission, Approval of insects as Novel Food.
+  https://food.ec.europa.eu/food-safety/novel-food/authorisations/approval-insect-novel-food_en —
+  Four species authorised (yellow mealworm, migratory locust, house cricket,
+  lesser mealworm/buffalo worm); UV-treated mealworm powder added 20 Jan 2025;
+  5 further applications under EFSA evaluation.
+- **[ALLTECH-FEED-2024]** Alltech, *14th Annual Global Feed Survey* (2024), via
+  World-Grain. https://www.alltech.com/agri-food-outlook —
+  Global compound feed production **1.39 billion tonnes** (2024).
+- **[IFFO-FISHMEAL]** IFFO – The Marine Ingredients Organisation, global fishmeal
+  & fish-oil production estimates.
+  https://www.iffo.com/global-fishmeal-and-fish-oil-production-well-track —
+  Global fishmeal production **~5.6 Mt/yr** (displaceable premium-protein target).
+- **[ROLLINS-2024]** Rollins, Inc. Q4 & Full-Year 2024 Financial Results (PR/SEC).
+  https://www.prnewswire.com/news-releases/rollins-inc-reports-fourth-quarter-and-full-year-2024-financial-results-302375212.html —
+  FY2024 revenue **USD 3.389 billion** (+10.3% YoY) — incumbent pest-control scale.
+- **[EPA-TERMITE]** US EPA, "Termites: How to Identify and Control Them" (and widely
+  cited USDA/extension figures): **~USD 5 billion/yr** in US structural termite damage
+  and treatment. https://www.epa.gov/safepestcontrol/termites-how-identify-and-control-them
+- **[RABOBANK-2021]** Rabobank, "No Longer Crawling: Insect Protein to Come of Age
+  in the 2020s" (Feb 2021).
+  https://research.rabobank.com/far/en/sectors/animal-protein/insect-protein.html —
+  Insect-protein demand **~500,000 t/yr by 2030** (aqua 200k · pet 150k · poultry 70k · swine 30k).
+- **[MDPI-BSF-LIPID]** "Lauric Acid from the Black Soldier Fly…," *Sustainability*
+  (2023). https://www.mdpi.com/2071-1050/15/13/10383 —
+  Lauric acid = **28–50%** (up to 76%) of BSF larval lipids.
+- **[MDPI-INSECT-CHITIN]** "Insect-Derived Chitin and Chitosan: A Still Unexploited
+  Resource," *Sustainability* (2023). https://www.mdpi.com/2071-1050/15/6/4864 —
+  Chitin/chitosan supply is shellfish-dominated; insect-derived chitin is an
+  emerging alternative.
+
+## Secondary market-research sources (vendor — ESTIMATE-grade, triangulated)
+
+> Syndicated, paywalled methodologies; the same niche is sized 5–15× apart across
+> firms. Cited for the *range*, not as ground truth. Confidence ≤ medium.
+
+- **[FEED-MARKET]** Mordor Intelligence, *Insect Feed Market* (fetched): USD 1.28 B
+  (2025) → 2.84 B (2031), **14.18% CAGR**; BSF = 61.6% of feed market.
+  https://www.mordorintelligence.com/industry-reports/insect-feed-market
+- **[BSF-MARKET]** Meticulous Research, *Black Soldier Fly Market 2033*:
+  → USD 3.96 B by 2033, ~31% CAGR (press release).
+  https://www.meticulousresearch.com/pressrelease/269/black-soldier-fly-market-2033
+- **[EDIBLE-FOOD]** Edible-insects market, 2024 triangulation: Mordor ~USD 0.99 B;
+  Grand View ~USD 1.35 B (25.1% CAGR); Meticulous/IMARC ~USD 1.9 B.
+  https://www.grandviewresearch.com/industry-analysis/edible-insects-market
+- **[BIOCONTROL]** MarketsandMarkets, *Beneficial Insects Market* (macrobials): USD
+  0.877 B (2023) → 1.63 B (2028), 13.2% CAGR.
+  https://www.marketsandmarkets.com/Market-Reports/beneficial-insects-market-186836772.html ·
+  Mordor *Biological Control Market* (broad, incl. microbials): ~USD 4.0 B (2025).
+  https://www.mordorintelligence.com/industry-reports/biological-control-market
+- **[POLLINATION-MKT]** BusinessResearchInsights, *Pollination Service Market*:
+  ~USD 2.5–2.7 B (2025–26 base) → 3.59 B (2033), 4.02% CAGR.
+  https://www.businessresearchinsights.com/market-reports/pollination-service-market-108718
+- **[SILK]** Fortune Business Insights, *Silk Market* (fetched): USD 24.09 B (2025)
+  → 53.19 B (2034), 9.2% CAGR (total silk; technical+biomedical is a subset).
+  https://www.fortunebusinessinsights.com/silk-market-111687
+- **[FIBROIN]** DataIntelo, *Medical Silk Fibroin Market* (single vendor; serves
+  dynamically-generated figures that vary ~$320–490 M across fetches, ~11–12%
+  CAGR). Used only to establish that biomedical fibroin is a *few-hundred-$M*
+  market — not the $1.8B seed it replaced; tagged ESTIMATE, not FACT.
+  https://dataintelo.com/report/medical-silk-fibroin-market
+- **[CHITOSAN]** Precedence Research, *Chitosan Market* (fetched): broad-scope
+  ~USD 19 B (2025); narrow product-scope clusters ~USD 2–3 B (IMARC/VMR/MRF).
+  Crustacean-dominated; insect-chitin pre-commercial.
+  https://www.precedenceresearch.com/chitosan-market
+- **[MDT]** Mordor Intelligence, *Maggot Debridement Market* (fetched): USD 15.5 M
+  (2025) → 23.5 M (2030), 8.6% CAGR; Grand View USD 14.3 M (2024), 10.3% CAGR.
+  https://www.mordorintelligence.com/industry-reports/maggot-debridement-market
+- **[VECTOR]** MarketsandMarkets, *Vector Control Market* (fetched, total incl.
+  insecticides/nets): USD 21.72 B (2024) → 29.80 B (2029), 6.5% CAGR.
+  https://www.marketsandmarkets.com/Market-Reports/vector-control-market-265146798.html ·
+  Engineered/biological vector control (Oxitec, World Mosquito Program) is largely
+  grant/philanthropy-funded public health, not a commercial market.
+- **[TERMITE]** Mordor Intelligence, *Termite Control Market* (fetched): USD 5.89 B
+  (2025) → 8.54 B (2031), 6.39% CAGR.
+  https://www.mordorintelligence.com/industry-reports/termite-control-market
+- **[SMART-PEST]** Precedence Research, *Smart Pest Monitoring* USD 905.5 M (2024)
+  @ 6.07%; Dataintelo *Smart Pest Trap* USD 1.48 B (2024) @ 12.6%.
+  https://www.precedenceresearch.com/smart-pest-monitoring-management-system-market
+- **[APICULTURE-TECH]** GrowthMarketReports, *Smart Beehives Market*: USD 186.2 M
+  (2024) → 573.8 M (2033), 13.4% CAGR (single-publisher; treat as MED-LOW).
+  https://growthmarketreports.com/report/smart-beehives-market
+- **[INSECT-FARMING-INVEST]** Rethink Priorities, *Investments into Insect Farming*
+  (2024): ~USD 2.0 B cumulative to mid-2024. IPIFF EU capacity 122k MT (2025) →
+  870k MT (2030). https://rethinkpriorities.org/research-area/investments-into-insect-farming/
+- **[BSF-CAPACITY]** InnovaFeed Nesle 15,000 t/yr; Decatur (US, w/ ADM) 60,000 t/yr
+  planned; Ÿnsect ~200,000 t/yr full design, >USD 600 M raised.
+  https://www.salmonbusiness.com/innovafeed-launches-worlds-largest-insect-factory-announces-new-us-site-and-closes-e140-million-in-new-fundraising/
+
+## Framework provenance
+
+The analysis machinery (sectors, Tech Tree, Fermi, projections, business plans,
+portfolio analysis) is implemented in `src/entotech/` and tested in `tests/`.
+Methods are standard: CAGR compounding, logistic (Bass-style) adoption,
+TAM/SAM/SOM funnels, triangular-Monte-Carlo Fermi estimation with comonotonic
+bracketing, and discounted-cash-flow NPV/IRR.

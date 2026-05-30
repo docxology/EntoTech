@@ -1,0 +1,87 @@
+# Executive Summary
+
+> **Provenance note.** Every quantitative figure in this document is generated
+> from a configurable YAML corpus (`data/*.yaml`) and carries an explicit tag:
+> **FACT** (externally sourced), **ESTIMATE** (domain-knowledge / triangulated
+> assumption), or **MODEL** (computed by the framework). After the 2026-05-29
+> scholarship-grounding pass, **~3% of sector metrics are now FACT** (up from 0%,
+> conservatively scoped to primary/regulatory sources: EU novel-food, USDA, GM/
+> Wolbachia deployment records), with **further primary anchors** (Gallai 2009,
+> IPBES 2016, USDA almond fees, Alltech feed tonnage, IFFO fishmeal, FAO) grounding
+> the **Fermi factors and claim ledger** — listed in [§99 References](99_references.md);
+> full triangulation in [`docs/market_research_dossier.md`](../docs/market_research_dossier.md).
+> Vendor market-research figures stay ESTIMATE (cited, triangulated) because they
+> disagree 5–15× across firms. This is not investment advice.
+
+> **What this is.** A **diligence *framework*, pre-data** — the tested machinery
+> that produces consistent projections, Fermi bands, business-plan economics, and
+> figures *once fed real figures*. It is not a set of diligence *findings*; the
+> NPV/IRR/TAM numbers below are **illustrative pipeline output**, not results to
+> act on. A value-level FACT-swap grounds the point inputs but not the modeled
+> ranges, growth rates, and independence assumptions
+> (see [§6.4](06_fermi_estimation.md), [§9.2](09_risk_and_diligence.md)).
+
+> **New here?** [§1.4 "How to read this document"](01_introduction.md) is a
+> plain-language orientation: what the FACT/ESTIMATE/MODEL tags mean for you, why the
+> *framework* matters more than any single *finding*, and where in the document to
+> find the thesis, the numbers, and the caveats. Every specialist term is defined in
+> the [Glossary](13_glossary.md).
+
+**Entomology Technology (EntoTech)** is the cross-sector set of commercial and
+scientific capabilities built on or around insects. This framework decomposes the
+landscape into **12 sectors** (each with subsectors, players, business models, and
+risk profiles — including a **frontier tier** of speculative, low-TRL technologies),
+connects them through a **27-node capability Tech Tree**, and projects each sector
+to **2035** under bear/base/bull scenarios — entirely from configurable,
+test-covered calculations.
+
+## Headline figures (generated; tags FACT / ESTIMATE / MODEL)
+
+| Metric | Value | Tag |
+| --- | --- | --- |
+| Sectors analyzed | {{sector_count}} (incl. 2 frontier) | MODEL |
+| Aggregate market, 2024 (gross sum) | **${{total_market_2024_busd:.1f}}B** | ESTIMATE→MODEL (sum) |
+| Aggregate market, 2024 (net of sector overlaps) | **${{net_total_market_2024_busd:.1f}}B** | MODEL (de-double-counted) |
+| Aggregate market, 2035 (base, uncapped CAGR — optimistic upper rail) | **${{total_market_2035_base_busd:.1f}}B** | MODEL (CAGR projection) |
+| Aggregate market, 2035 (TAM-capped — saturating lens) | **${{tam_capped_2035_busd:.1f}}B** | MODEL (min(CAGR, TAM)) |
+| Fastest-growing sector | {{fastest_growing_sector}} ({{fastest_growing_cagr_pct:g}}% CAGR) | MODEL |
+| Largest sector, 2024 | {{largest_sector_2024}} (${{largest_sector_2024_busd:.1f}}B) | MODEL |
+| Tech Tree capabilities / dependencies | {{tech_tree_nodes}} / {{tech_tree_edges}} | MODEL |
+| Longest capability chain (critical depth) | {{tech_tree_critical_depth}} | MODEL |
+| Fermi: addressable insect-feed protein revenue (a *different* quantity — global feed-protein revenue insect meal could displace, **not** the sum of 2024 markets; anchored to Alltech tonnage and BSF price, not back-solved, so its nearness to the aggregate is coincidental scale, not a cross-check — do not add the two) | ${{fermi_feed_point_busd:.1f}}B point (P10 ${{fermi_feed_p10_busd:.1f}}B – P90 ${{fermi_feed_p90_busd:.1f}}B) | MODEL |
+| Frontier example — acoustic/EMF termite abatement (Fermi) | ${{fermi_frontier_point_musd:.0f}}M point (P10 ${{fermi_frontier_p10_busd:.1f}}B – P90 ${{fermi_frontier_p90_busd:.1f}}B), speculative | MODEL |
+
+![Sectors by 2024 market size](../output/figures/01_sector_market_bar.png)
+
+*Figure 1. EntoTech sectors ranked by 2024 market size (USD billions).*
+
+## What this framework delivers
+
+1. **A configurable corpus.** Sectors, subsectors, the Tech Tree, Fermi models,
+   projection knobs, and business plans all live in versioned YAML with
+   provenance. Edit one CAGR and every downstream number, projection, and figure
+   updates consistently.
+2. **Tested calculations.** Every calculation — CAGR compounding, logistic
+   adoption, TAM/SAM/SOM, Fermi Monte-Carlo, NPV/IRR/payback — is covered by
+   no-mocks tests against hand-computed expected values, held above the project's
+   **≥90% coverage gate** (currently ~99%), with the manuscript's headline tables
+   bound to the engine by regression tests so they cannot silently drift.
+3. **Formal-diligence structure.** Sector deep-dives, a capability Tech Tree,
+   Fermi bottom-up/top-down sizing, scenario projections, illustrative business
+   plans, and a risk register.
+4. **A portfolio-analysis layer.** Composite risk/return scoring, risk-adjusted
+   capital allocation, corpus-level aggregate Monte-Carlo, CAGR-vs-logistic
+   bracketing, computed Tech-Tree leverage, and comonotonic uncertainty bracketing
+   (independence caveat turned into a computed pair of bounds — [§11](11_portfolio_and_capital_allocation.md), [§2.5](02_methodology.md)).
+5. **Big, bold, reproducible visuals** — 32 figures generated deterministically
+   from the data (all embedded with numbered captions; see the
+   [List of Figures](_generated/list_of_figures.md)), including a provenance
+   dashboard (Figure 18) showing the live FACT/ESTIMATE/MODEL mix and per-sector
+   confidence.
+
+## The investment thesis in one line
+
+EntoTech is a **circular-bioeconomy platform**: mass-rearing and bioprocessing are
+the shared foundation (Tech Tree roots), and the highest-growth value accrues to
+**feed, food, and infrastructure** (the picks-and-shovels), while **biocontrol and
+pollination** provide the mature, cash-generative base.

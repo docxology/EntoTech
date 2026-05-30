@@ -1,0 +1,78 @@
+# Illustrative unit-economics business plans per archetypal EntoTech venture.
+# ALL figures tag MODEL/ESTIMATE — these are tunable illustrative models, NOT advice.
+# Used by business_plan.py for gross margin, contribution, break-even, NPV/IRR.
+meta:
+  currency: USD
+  note: >-
+    Each plan is an archetype (one representative venture per sector cluster).
+    unit = the priced unit (tonne of meal, colony, hive-year, kg fibroin, etc.).
+    UNIT CONVENTION: price_per_unit, variable_cost_per_unit and fixed_cost_annual
+    are all in PLAIN USD (so gross margin and break-even units are internally
+    consistent). cashflows_musd are illustrative annual net flows in USD MILLIONS
+    for NPV/IRR (a self-contained series, separate from the unit-economics block).
+
+plans:
+  - id: bsf_feed_plant
+    name: "Black Soldier Fly feed plant"
+    sector: insect_feed
+    unit: "tonne of protein meal"
+    price_per_unit: {value: 3500, source: "verified BSF-meal spot ceiling ~$2,000-3,500/t; vs fishmeal ~$1,500/t (IFFO) [FEED-MARKET][IFFO-FISHMEAL]", confidence: medium, tag: ESTIMATE}
+    variable_cost_per_unit: {value: 2200, source: "opex est.; modeled at-scale cost ~$615/t (Tesco/WWF) implies upside [FEED-MARKET]", confidence: low, tag: ESTIMATE}
+    fixed_cost_annual: {value: 18000000, source: "plant fixed opex (USD/yr); cf. InnovaFeed/Ÿnsect 9-figure capex [BSF-CAPACITY]", confidence: low, tag: ESTIMATE}
+    annual_units: {value: 20000, source: "plant output (tonnes); cf. InnovaFeed Nesle 15kt, Decatur 60kt planned [BSF-CAPACITY]", confidence: medium, tag: ESTIMATE}
+    discount_rate: {value: 0.12, source: "venture discount rate", confidence: low, tag: MODEL}
+    cashflows_musd: {value: [-60, -10, 8, 22, 35, 48], source: "illustrative ramp", confidence: low, tag: MODEL}
+    terminal_growth: {value: 0.025, source: "long-run perpetuity growth ~ low single-digit (GDP-like); modest, < discount rate", confidence: low, tag: MODEL}
+    terminal_method: gordon
+
+  - id: edible_protein_brand
+    name: "Edible-insect protein CPG brand"
+    sector: insect_food
+    unit: "kg cricket protein"
+    price_per_unit: {value: 55, source: "cricket protein wholesale ~$55/kg (Fact.MR); retail ~$88/kg [EDIBLE-FOOD]", confidence: medium, tag: ESTIMATE}
+    variable_cost_per_unit: {value: 22, source: "COGS estimate (~25-30% retail-vs-wholesale margin cited)", confidence: low, tag: ESTIMATE}
+    fixed_cost_annual: {value: 4500000, source: "brand fixed opex (USD/yr)", confidence: low, tag: ESTIMATE}
+    annual_units: {value: 350000, source: "kg sold", confidence: low, tag: ESTIMATE}
+    discount_rate: {value: 0.15, source: "early-stage discount rate", confidence: low, tag: MODEL}
+    cashflows_musd: {value: [-12, -4, 1, 4, 8, 12], source: "illustrative ramp", confidence: low, tag: MODEL}
+    terminal_growth: {value: 0.03, source: "perpetuity growth for an early CPG brand; modest, < discount rate", confidence: low, tag: MODEL}
+    terminal_method: gordon
+
+  - id: biocontrol_insectary
+    name: "Beneficial-insect insectary"
+    sector: biocontrol
+    unit: "biocontrol unit (carton)"
+    price_per_unit: {value: 18, source: "carton price estimate", confidence: low, tag: ESTIMATE}
+    variable_cost_per_unit: {value: 9, source: "rearing cost estimate", confidence: low, tag: ESTIMATE}
+    fixed_cost_annual: {value: 6000000, source: "insectary fixed opex (USD/yr)", confidence: low, tag: ESTIMATE}
+    annual_units: {value: 1500000, source: "cartons/yr", confidence: low, tag: ESTIMATE}
+    discount_rate: {value: 0.11, source: "mature-market discount rate", confidence: low, tag: MODEL}
+    cashflows_musd: {value: [-20, 2, 6, 9, 12, 14], source: "illustrative ramp", confidence: low, tag: MODEL}
+    terminal_growth: {value: 0.025, source: "mature-market perpetuity growth ~ GDP-like; modest, < discount rate", confidence: low, tag: MODEL}
+    terminal_method: gordon
+
+  - id: robotic_hive_saas
+    name: "Robotic-hive hardware + SaaS"
+    sector: apiculture_tech
+    unit: "hive-year subscription"
+    price_per_unit: {value: 1200, source: "hive-year subscription est.; cf. Beewise ~$400/mo per 24-colony BeeHome (~$200/colony-yr) [APICULTURE-TECH]", confidence: low, tag: ESTIMATE}
+    variable_cost_per_unit: {value: 500, source: "service cost estimate", confidence: low, tag: ESTIMATE}
+    fixed_cost_annual: {value: 9000000, source: "platform fixed opex (USD/yr)", confidence: low, tag: ESTIMATE}
+    annual_units: {value: 25000, source: "hive-years", confidence: low, tag: ESTIMATE}
+    discount_rate: {value: 0.18, source: "hardware-startup discount rate", confidence: low, tag: MODEL}
+    cashflows_musd: {value: [-35, -15, -2, 10, 25, 40], source: "illustrative ramp", confidence: low, tag: MODEL}
+    terminal_growth: {value: 0.03, source: "perpetuity growth for a scaling SaaS platform; modest, < discount rate", confidence: low, tag: MODEL}
+    terminal_method: gordon
+
+  - id: smart_pest_monitoring_saas
+    name: "IoT smart-trap pest-monitoring SaaS (non-ag)"
+    sector: structural_pest_control
+    unit: "monitored site-year"
+    price_per_unit: {value: 600, source: "site-year subscription estimate", confidence: low, tag: ESTIMATE}
+    variable_cost_per_unit: {value: 250, source: "hardware+service cost estimate", confidence: low, tag: ESTIMATE}
+    fixed_cost_annual: {value: 7000000, source: "platform fixed opex (USD/yr)", confidence: low, tag: ESTIMATE}
+    annual_units: {value: 30000, source: "monitored site-years", confidence: low, tag: ESTIMATE}
+    discount_rate: {value: 0.16, source: "growth-stage discount rate", confidence: low, tag: MODEL}
+    cashflows_musd: {value: [-25, -8, 2, 12, 22, 33], source: "illustrative ramp", confidence: low, tag: MODEL}
+    terminal_growth: {value: 0.03, source: "perpetuity growth for a growth-stage SaaS; modest, < discount rate", confidence: low, tag: MODEL}
+    terminal_method: gordon

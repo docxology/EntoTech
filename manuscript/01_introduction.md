@@ -1,0 +1,122 @@
+# 1. Introduction — What is EntoTech?
+
+**Bottom line:** EntoTech is one analyzable category, not twelve unrelated
+verticals — because a single industrial capability, mass-rearing insects, sits
+upstream of nearly every product in it.
+
+**Entomology Technology (EntoTech)** denotes the full set of technologies whose
+value derives from insects: rearing them, engineering them, harvesting their
+products, deploying them as living tools, or building the equipment and software
+that does any of the above. It is inherently **cross-sector** — the same
+mass-rearing capability that feeds an aquaculture-feed plant also produces the
+sterile males of a vector-control program and the beneficial wasps of a biocontrol
+insectary.
+
+## 1.1 Why insects are an industrial platform, not a set of niches
+
+The reason these markets belong in one analysis is biological, and it runs in three
+steps. **First, the biology converges on one input.** Whether the end product is
+protein meal, a pollination service, a sterile-male release, or a chitosan
+biopolymer, the upstream requirement is the same: grow a large, healthy, uniform
+population of insects on cheap substrate, reliably and at scale. That is a single
+hard problem — feedstock, climate control, disease management, genetics — and
+solving it is what unlocks everything downstream. **Second, the same population
+splits into many products.** A black soldier fly larva is simultaneously a protein
+source (feed), a lipid source (lauric acid for biomaterials), and a chitin source
+(chitosan), with its excrement (frass) sold as fertilizer. One rearing line, several
+revenue streams — the economics of an oil refinery, not a single-product factory.
+**Third, the enabling tools transfer.** Automation, computer-vision monitoring, and
+breeding genetics developed for a feed plant work, with little change, for an
+insectary or a vector-control facility. A capability gain in one sector is an
+input cost reduction in the others.
+
+This is why a vertical-by-vertical reading misleads. It treats as twelve independent
+bets what is structurally one platform bet with twelve product surfaces — and it
+misses that the highest-leverage investment may be in the shared root (rearing,
+bioprocessing) rather than in any single product market.
+
+## 1.2 Why a unified framework
+
+Insect-derived markets are usually analyzed one vertical at a time. That hides the
+structure that matters most to an operator or investor:
+
+- **Shared capabilities.** Mass-rearing, bioprocessing, and automation are common
+  inputs across most sectors. A breakthrough in one propagates — the framework makes
+  this concrete with a computed capability map ([§5](05_tech_tree.md)).
+- **Divergent maturity.** Biocontrol and pollination are decades-mature (TRL 9);
+  insect pharma and recombinant silk are early (TRL 4–5). Risk and time-to-revenue
+  differ by an order of magnitude, so the same dollar buys very different things in
+  different sectors.
+- **Incommensurable numbers.** Published market figures use incompatible scopes — one
+  firm's "silk market" includes surgical sutures, another's does not. A framework that
+  pins units (USD millions, base year 2024) and tags provenance makes them comparable
+  for the first time.
+
+## 1.3 The twelve sectors
+
+| # | Sector | Essence |
+| --- | --- | --- |
+| 1 | Insect-Based Animal Feed | BSF/mealworm protein meal & oils for aquafeed, poultry, pet |
+| 2 | Edible Insects (Human Food) | Cricket flour, protein isolates, snacks |
+| 3 | Biological Control & Beneficial Insects | Predators, parasitoids, sterile-insect technique |
+| 4 | Managed Pollination Services | Honeybee contracts, greenhouse bumblebees |
+| 5 | Sericulture & Silk Biomaterials | Textile silk + biomedical/recombinant fibroin |
+| 6 | Insect-Derived Biomaterials & Chemicals | Chitin/chitosan, insect lipids, frass |
+| 7 | Insect-Derived Pharmaceuticals & Bioactives | AMPs, venom, maggot debridement therapy |
+| 8 | Vector Control Technology | GM mosquitoes, Wolbachia, gene drive |
+| 9 | Apiculture Technology | Precision-beekeeping sensors, robotic hives |
+| 10 | Insect-Farming Infrastructure | Rearing automation, CV monitoring, genetics |
+| 11 | Structural & Urban Pest Control (non-ag) | Acoustic/EMF abatement, IoT smart traps, stored-product protection |
+| 12 | Bioluminescent & Novelty Insect Products | Living-light "bulbs-as-pets", educational kits |
+
+Sectors 11–12 are largely **frontier**: they include speculative, low-TRL
+technologies (acoustic/EMF pest abatement, EMF tree pollination, phototactic
+moth-guidance, engineered bioluminescence) carried at `confidence: speculative`.
+They are mapped in detail in [§10 Frontier Technologies](10_frontier_technologies.md).
+
+Each sector is decomposed into subsectors with their own market size and growth
+rate in [§3](03_sector_landscape.md) and [§4](04_sector_deep_dives.md).
+
+## 1.4 How to read this document
+
+This is a diligence document, but it is also meant to be readable by a smart
+non-specialist. Three things will keep you oriented.
+
+**Read the provenance tags as confidence labels.** Every number carries one of three
+tags, and they mean exactly what they say:
+
+- **FACT** — pinned to a primary source (a peer-reviewed paper, a government dataset,
+  a trade-association figure, a company filing). You can trust the number to the
+  extent you trust the citation.
+- **ESTIMATE** — a triangulated assumption from domain knowledge. Vendor
+  market-research figures live here *even when cited*, because the firms disagree by
+  5–15× and you cannot audit their methods. Treat an ESTIMATE as an informed prior,
+  not a measurement.
+- **MODEL** — computed by the framework from FACT and ESTIMATE inputs (a projection,
+  a Fermi band, an NPV). A MODEL number is only as good as the inputs it was built
+  from; it inherits their uncertainty.
+
+**Separate the framework from the findings.** This document delivers a *tested
+machine* for turning assumptions into consistent projections, sizings, and
+figures — and a *first illustrative run* of that machine on triangulated seed
+inputs. The machinery is the durable contribution; the specific NPV, TAM, and CAGR
+numbers are an example of what it produces, not a recommendation to act on. When you
+see a precise-looking figure, ask which tag it carries and which assumption it rides
+on before you weight it.
+
+**Know where to look for each thing.** The investment thesis is stated in one line in
+the [Executive Summary](00_executive_summary.md) and developed in the
+[Conclusion](12_conclusion.md). The landscape on commensurable axes is
+[§3](03_sector_landscape.md); the sector-by-sector detail is
+[§4](04_sector_deep_dives.md). Where the numbers *come from* — the modeling
+philosophy, the testing, the uncertainty handling — is [§2](02_methodology.md), with
+the Fermi sizings in [§6](06_fermi_estimation.md) and the projections in
+[§7](07_market_projections.md). The honest caveats are concentrated in
+[§9](09_risk_and_diligence.md). Every term a non-specialist might trip on is defined
+in the [Glossary](13_glossary.md).
+
+The manuscript is **modular**: each section stands alone and pulls its numbers from
+the generated variables file (`manuscript/_generated/variables.md`), which is itself
+derived from the YAML corpus. The honest posture on data quality — what is sourced
+vs. modeled — is stated up front and enforced by a **claim ledger**
+(`data/claim_ledger.yaml`).

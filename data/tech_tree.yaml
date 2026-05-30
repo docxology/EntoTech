@@ -1,0 +1,179 @@
+# EntoTech Tech Tree: capability dependency DAG.
+# nodes: capabilities (with TRL provenance + which sectors they enable)
+# edges: derived from each node's `depends_on` (must form a DAG; loader validates)
+# Every `enables` sector id MUST exist in sectors.yaml (loader cross-checks).
+meta:
+  note: "Capability layers from foundational (roots) to product (leaves). TRL = technology readiness 1-9."
+
+nodes:
+  # --- Layer 0: foundations ---
+  - id: feedstock_substrate
+    name: "Feedstock & substrate sourcing"
+    layer: foundation
+    trl: {value: 8, source: "established side-stream feedstock chains", confidence: high, tag: ESTIMATE}
+    depends_on: []
+    enables: [insect_feed, insect_food]
+  - id: mass_rearing
+    name: "Mass rearing at scale"
+    layer: foundation
+    trl: {value: 8, source: "commercial vertical farms operating", confidence: high, tag: ESTIMATE}
+    depends_on: [feedstock_substrate]
+    enables: [insect_feed, insect_food, biocontrol, managed_pollination, vector_control_tech]
+  - id: climate_control
+    name: "Environmental / climate control"
+    layer: foundation
+    trl: {value: 8, source: "standard controlled-environment ag", confidence: high, tag: ESTIMATE}
+    depends_on: []
+    enables: [insect_feed, farming_infrastructure]
+
+  # --- Layer 1: enabling tech ---
+  - id: automation_robotics
+    name: "Automation & robotics"
+    layer: enabling
+    trl: {value: 7, source: "deployed in newer plants", confidence: medium, tag: ESTIMATE}
+    depends_on: [mass_rearing, climate_control]
+    enables: [farming_infrastructure, apiculture_tech]
+  - id: cv_monitoring
+    name: "Computer-vision & AI monitoring"
+    layer: enabling
+    trl: {value: 6, source: "early-commercial CV monitoring", confidence: medium, tag: ESTIMATE}
+    depends_on: [automation_robotics]
+    enables: [farming_infrastructure, apiculture_tech, structural_pest_control]
+  - id: genetics_breeding
+    name: "Genetics & selective breeding"
+    layer: enabling
+    trl: {value: 6, source: "breeding programs maturing", confidence: medium, tag: ESTIMATE}
+    depends_on: [mass_rearing]
+    enables: [farming_infrastructure, insect_feed]
+  - id: bioprocessing
+    name: "Bioprocessing & fractionation"
+    layer: enabling
+    trl: {value: 7, source: "protein/lipid fractionation operating", confidence: medium, tag: ESTIMATE}
+    depends_on: [mass_rearing]
+    enables: [insect_feed, insect_biomaterials, insect_pharma]
+
+  # --- Layer 2: advanced tech ---
+  - id: gene_editing
+    name: "Gene editing & gene drive"
+    layer: advanced
+    trl: {value: 5, source: "field trials; gene drive pre-commercial", confidence: medium, tag: ESTIMATE}
+    depends_on: [genetics_breeding]
+    enables: [vector_control_tech]
+  - id: sterile_insect_tech
+    name: "Sterile Insect Technique"
+    layer: advanced
+    trl: {value: 8, source: "operational SIT programs", confidence: high, tag: ESTIMATE}
+    depends_on: [mass_rearing]
+    enables: [biocontrol, vector_control_tech]
+  - id: wolbachia_tech
+    name: "Wolbachia-based vector control"
+    layer: advanced
+    trl: {value: 7, source: "World Mosquito Program deployments", confidence: medium, tag: ESTIMATE}
+    depends_on: [mass_rearing]
+    enables: [vector_control_tech]
+  - id: chitin_extraction
+    name: "Chitin / chitosan extraction"
+    layer: advanced
+    trl: {value: 6, source: "pilot-to-early-commercial", confidence: medium, tag: ESTIMATE}
+    depends_on: [bioprocessing]
+    enables: [insect_biomaterials]
+  - id: silk_processing
+    name: "Silk fibroin processing"
+    layer: advanced
+    trl: {value: 7, source: "biomedical fibroin in use", confidence: medium, tag: ESTIMATE}
+    depends_on: [bioprocessing]
+    enables: [sericulture_biomaterials]
+  - id: recombinant_expression
+    name: "Recombinant silk-protein expression"
+    layer: advanced
+    trl: {value: 5, source: "scale-up challenges remain", confidence: medium, tag: ESTIMATE}
+    depends_on: [bioprocessing]
+    enables: [sericulture_biomaterials]
+  - id: amp_discovery
+    name: "Antimicrobial-peptide discovery"
+    layer: advanced
+    trl: {value: 4, source: "research-stage", confidence: medium, tag: ESTIMATE}
+    depends_on: [bioprocessing]
+    enables: [insect_pharma]
+  - id: colony_health_sensing
+    name: "Colony-health sensing"
+    layer: advanced
+    trl: {value: 6, source: "in-hive sensors commercial", confidence: medium, tag: ESTIMATE}
+    depends_on: [cv_monitoring]
+    enables: [apiculture_tech, managed_pollination]
+
+  # --- Layer 3: products ---
+  - id: protein_meal_product
+    name: "Insect protein meal product"
+    layer: product
+    trl: {value: 8, source: "on-market feed product", confidence: high, tag: ESTIMATE}
+    depends_on: [bioprocessing, genetics_breeding]
+    enables: [insect_feed]
+  - id: food_ingredient_product
+    name: "Edible-insect food ingredient"
+    layer: product
+    trl: {value: 7, source: "approved novel foods on shelf", confidence: high, tag: ESTIMATE}
+    depends_on: [mass_rearing, bioprocessing]
+    enables: [insect_food]
+  - id: biocontrol_agent_product
+    name: "Beneficial-insect biocontrol agent"
+    layer: product
+    trl: {value: 9, source: "mature commercial product", confidence: high, tag: ESTIMATE}
+    depends_on: [mass_rearing, sterile_insect_tech]
+    enables: [biocontrol]
+  - id: robotic_hive_product
+    name: "Robotic hive product"
+    layer: product
+    trl: {value: 6, source: "early-commercial", confidence: medium, tag: ESTIMATE}
+    depends_on: [automation_robotics, colony_health_sensing]
+    enables: [apiculture_tech]
+  - id: biomedical_silk_product
+    name: "Biomedical silk product"
+    layer: product
+    trl: {value: 7, source: "clinical/commercial use", confidence: medium, tag: ESTIMATE}
+    depends_on: [silk_processing, recombinant_expression]
+    enables: [sericulture_biomaterials]
+  - id: gm_vector_product
+    name: "GM/biological vector-control product"
+    layer: product
+    trl: {value: 7, source: "field deployments operating", confidence: medium, tag: ESTIMATE}
+    depends_on: [gene_editing, sterile_insect_tech, wolbachia_tech]
+    enables: [vector_control_tech]
+
+  # --- FRONTIER capabilities (speculative, low TRL — the emerging edge) ---
+  - id: acoustic_emf_control
+    name: "Acoustic & EMF pest deterrence (FRONTIER)"
+    layer: frontier
+    trl: {value: 2, source: "lab/early-stage; efficacy unproven at scale", confidence: speculative, tag: ESTIMATE}
+    depends_on: [cv_monitoring]
+    enables: [structural_pest_control]
+  - id: phototactic_guidance
+    name: "Phototactic light-guiding of moths (FRONTIER)"
+    layer: frontier
+    trl: {value: 3, source: "phototaxis well-known; controlled guidance early", confidence: speculative, tag: ESTIMATE}
+    depends_on: [cv_monitoring]
+    enables: [structural_pest_control, managed_pollination]
+  - id: electro_pollination
+    name: "EMF / fluctuating-field tree pollination (FRONTIER)"
+    layer: frontier
+    trl: {value: 1, source: "speculative; electrostatic pollen effects studied, field-pollination unproven", confidence: speculative, tag: ESTIMATE}
+    depends_on: [automation_robotics]
+    enables: [managed_pollination]
+  - id: bioluminescence_engineering
+    name: "Bioluminescence engineering (FRONTIER)"
+    layer: frontier
+    trl: {value: 2, source: "lab bioluminescence demonstrated; product-grade unproven", confidence: speculative, tag: ESTIMATE}
+    depends_on: [gene_editing]
+    enables: [bioluminescent_novelty]
+  - id: pest_abatement_device_product
+    name: "Acoustic/EMF pest-abatement device"
+    layer: product
+    trl: {value: 3, source: "prototype devices; field validation pending", confidence: speculative, tag: ESTIMATE}
+    depends_on: [acoustic_emf_control, phototactic_guidance]
+    enables: [structural_pest_control]
+  - id: bioluminescent_product
+    name: "Bioluminescent novelty / living-light product"
+    layer: product
+    trl: {value: 2, source: "novelty prototypes; engineered product unproven", confidence: speculative, tag: ESTIMATE}
+    depends_on: [bioluminescence_engineering]
+    enables: [bioluminescent_novelty]

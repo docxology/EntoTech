@@ -1,0 +1,36 @@
+"""Tests for the validated YAML loader (no mocks; real temp files)."""
+
+import pytest
+
+from entotech.config import load_yaml
+
+
+def test_loads_mapping(tmp_path):
+    p = tmp_path / "ok.yaml"
+    p.write_text("a: 1\nb: 2\n", encoding="utf-8")
+    assert load_yaml(p) == {"a": 1, "b": 2}
+
+
+def test_missing_file_raises(tmp_path):
+    with pytest.raises(FileNotFoundError):
+        load_yaml(tmp_path / "nope.yaml")
+
+
+def test_non_mapping_top_raises(tmp_path):
+    p = tmp_path / "list.yaml"
+    p.write_text("- 1\n- 2\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="must be a mapping"):
+        load_yaml(p)
+
+
+def test_unknown_top_key_raises(tmp_path):
+    p = tmp_path / "x.yaml"
+    p.write_text("meta: {}\nbogus: 1\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="unknown top-level keys"):
+        load_yaml(p, allowed_top_keys={"meta", "sectors"})
+
+
+def test_allowed_keys_pass(tmp_path):
+    p = tmp_path / "x.yaml"
+    p.write_text("meta: {}\nsectors: []\n", encoding="utf-8")
+    assert load_yaml(p, allowed_top_keys={"meta", "sectors"}) == {"meta": {}, "sectors": []}

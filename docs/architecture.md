@@ -1,0 +1,91 @@
+# Architecture
+
+One rule governs the layout: **data and assumptions are configuration, never code.**
+Every quantitative input lives in `data/*.yaml`; `src/entotech/` contains only
+calculations; `scripts/` only do I/O and orchestration.
+
+## Data flow
+
+```
+data/*.yaml ──► provenance.parse_metric (fail-closed)
+     │              │
+     │              ▼
+     │         config.load_yaml (rejects unknown keys)
+     │              │
+     ▼              ▼
+ sectors.py   tech_tree.py   fermi.py   projections.py   business_plan.py
+     └──────────────┴───── corpus.py (integrates + cross-ref validates) ──────┘
+                              │
+            ┌─────────────────┼───────────────────────────┐
+            ▼                 ▼                           ▼
+       analysis.py        figures.py            scripts/generate_manuscript_variables.py
+   (portfolio methods)   (32 figures)        (variables.json + List of Figures)
+                                                          │
+                                                          ▼
+                                          manuscript/*.md ──► scripts/build_manuscript.py
+                                                          ──► output/manuscript.{md,html,pdf}
+```
+
+## Modules (`src/entotech/`)
+
+| Module | Responsibility |
+| --- | --- |
+| `provenance.py` | `Metric`/`Provenance`; fail-closed parser (missing source/confidence/tag raises). |
+| `config.py` | Single validated YAML loader; unknown top-level keys raise. |
+| `sectors.py` | `Sector`/`Subsector` model; aggregate market; `Sector.projected(years)` (the single base-CAGR projection helper). |
+| `tech_tree.py` | DAG build/validate; depth, prerequisites, readiness frontier, leverage. |
+| `fermi.py` | Point estimate (product-of-mids point) + analytic `estimate_mean`, seeded Monte-Carlo, comonotonic band, sensitivity (tornado), per-model `scale`, and `solve_factor_for` (inverse: what factor value hits a target). |
+| `projections.py` | CAGR, logistic adoption + `solve_logistic_floor`, TAM/SAM/SOM (ordered), scenario bands, scenario CAGR multipliers + probability weights. |
+| `learning_curve.py` | Wright's-law experience curve: `wright_cost`, `doublings_to_parity`, `parity_cumulative`, and `LearningCurve` (modeled cost trajectory + parity-year solver) for the price-parity question. |
+| `business_plan.py` | Gross margin, break-even, NPV/IRR/payback/discounted-payback/PI; Gordon `terminal_value` + NPV/IRR/PI-with-terminal (disclosed floor↔ceiling bracket), `mirr`, `npv_profile`. |
+| `analysis.py` | Risk/return, risk-floor + max-weight water-filling allocation, expected returns, fixed-reference attractiveness, growth contribution, aggregate MC (independent + comonotonic), correlation widening, market-HHI vs `portfolio_concentration`, composite-risk frontier, `aggregate_vs_tam` (uncapped vs TAM-capped + breach list), `scenario_expected_value` (probability-weighted EV). |
+| `corpus.py` | Integrates all of the above; validates every cross-reference; gross + `net_total_market_2024` (de-duplicated via `sector_overlap.yaml`); carries scenario probabilities. |
+| `figures.py` | 32 big/bold figures from structured specs (RankedBar/MCDistribution/ScenarioFan/Waterfall) + the `FIGURE_CAPTIONS` registry + List of Figures. |
+
+## Scripts & the build pipeline (`scripts/`)
+
+| Script | Responsibility |
+| --- | --- |
+| `_bootstrap.py` | `sys.path` setup so `import entotech` resolves when scripts run standalone. |
+| `build_corpus.py` | Load + cross-validate the corpus; print a summary. |
+| `generate_manuscript_variables.py` | Derive every headline number from the corpus and write `manuscript/_generated/variables.{json,md}` + `list_of_figures.md`. The **single source of truth** for manuscript numbers. |
+| `render_figures.py` | Render all 32 figures to `output/figures/`. |
+| `build_manuscript.py` | Assemble + render the document (below). |
+
+`build_manuscript.py` is the most-evolved orchestrator. It does five passes so the
+manuscript can never carry a stale or hand-typed number:
+
+1. **Variable auto-insertion** — `{{dotted.key}}` / `{{key:fmt}}` placeholders resolve
+   from `variables.json`; **fail-loud** — any unresolved `{{…}}` aborts the build.
+2. **Generated tables** — `{{table:sectors}}` / `{{table:business_plans}}` expand to
+   engine-derived markdown tables (so §3.1 and §8.1 are injected, not typed).
+3. **Complete captions** — each in-body `*Figure N. …*` line is replaced with the full
+   caption from `FIGURE_CAPTIONS`, and image alt text is stripped so pandoc emits no
+   competing, mis-numbered auto-caption.
+4. **Link rewriting** — inter-section links (`09_risk_and_diligence.md` → `#sec-09`)
+   become in-document anchors via injected section ids, so every cross-reference
+   resolves in the single combined document.
+5. **Layout** — compact, small-margin, **red-hyperlink**, self-contained HTML (CSS)
+   and PDF (`extarticle` 9pt, 0.55in margins, `colorlinks`).
+
+The build is exercised by `tests/test_build.py`, and the resolved tables are bound to
+the engine by `tests/test_manuscript_consistency.py` (which parses the *assembled*
+document).
+
+## Invariants (enforced at load / construction)
+
+- Every numeric input carries `{value, source, confidence, tag}` or fails to load.
+- The Tech Tree is a DAG; a cycle or a dangling sector reference raises.
+- TAM ≥ SAM ≥ SOM; scenario multipliers ordered bear ≤ base ≤ bull.
+- Monte-Carlo runs are seeded and reproducible.
+- No domain figure is hardcoded in a logic module (a generated guard scans all
+  `data/*.yaml` numbers against the source modules).
+- The manuscript's §3.1 and §8.1 tables and the generated variables are bound to the
+  engine by regression tests, so prose numbers cannot drift.
+
+## Provenance model
+
+`FACT` (primary/regulatory/peer-reviewed/exact) · `ESTIMATE` (domain/triangulated;
+vendor figures stay here even when cited) · `MODEL` (computed; derivation named in
+`data/claim_ledger.yaml`). See `docs/market_research_dossier.md` and
+`manuscript/99_references.md`.
