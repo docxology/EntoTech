@@ -1,0 +1,1671 @@
+# Statistical visualization scholarship ledger.
+# These are method/visualization sources, not sector evidence or market inputs.
+meta:
+  as_of: "2026-06-06"
+  note: >-
+    Sources here govern the statistical disclosure contract used by Figures 41-46.
+    They do not update market values, CAGRs, TRLs, or sector-priority data.
+
+sources:
+  - key: CLEVELAND-MCGILL-1984
+    title: "Graphical Perception: Theory, Experimentation, and Application to the Development of Graphical Methods"
+    authors: William S. Cleveland; Robert McGill
+    year: 1984
+    doi: 10.1080/01621459.1984.10478080
+    source_url: https://doi.org/10.1080/01621459.1984.10478080
+    source_type: peer_reviewed
+    checked_date: "2026-06-05"
+    standards: [perceptual_accuracy, empirical_perception]
+    channels: [magnitude_context, sensitivity_or_comparator]
+    contribution: >-
+      Anchors the preference for position/length encodings and against avoidable
+      perceptual burdens when the reader must compare quantities.
+    paper_use: >-
+      Use bar, dot, line, and matrix encodings for ranking/comparison before
+      reaching for area, angle, or decorative encodings.
+
+  - key: HEER-BOSTOCK-2010
+    title: "Crowdsourcing Graphical Perception: Using Mechanical Turk to Assess Visualization Design"
+    authors: Jeffrey Heer; Michael Bostock
+    year: 2010
+    doi: 10.1145/1753326.1753357
+    source_url: https://idl.cs.washington.edu/files/2010-MTurk-CHI.pdf
+    source_type: peer_reviewed
+    checked_date: "2026-06-05"
+    standards: [perceptual_accuracy, empirical_perception]
+    channels: [magnitude_context, sensitivity_or_comparator]
+    contribution: >-
+      Extends graphical-perception evaluation through crowd experiments, keeping
+      perceptual claims empirical rather than taste-based.
+    paper_use: >-
+      Treat visual encodings as decisions that can be evaluated, not as subjective
+      ornament.
+
+  - key: WICKHAM-GOG-2010
+    title: "A Layered Grammar of Graphics"
+    authors: Hadley Wickham
+    year: 2010
+    doi: 10.1198/jcgs.2009.07098
+    source_url: https://doi.org/10.1198/jcgs.2009.07098
+    source_type: peer_reviewed
+    checked_date: "2026-06-05"
+    standards: [grammar_and_layering]
+    channels: [magnitude_context, method_traceability]
+    contribution: >-
+      Supports explicit separation of data, statistical transformation, geometry,
+      scale, and position in each figure spec.
+    paper_use: >-
+      Keep figure builders structured around plotted data and transformations so
+      tests can bind visuals to engine outputs.
+
+  - key: VEGA-LITE-2017
+    title: "Vega-Lite: A Grammar of Interactive Graphics"
+    authors: Arvind Satyanarayan; Dominik Moritz; Kanit Wongsuphasawat; Jeffrey Heer
+    year: 2017
+    doi: 10.1109/TVCG.2016.2599030
+    source_url: https://vis.csail.mit.edu/pubs/vega-lite/
+    source_type: peer_reviewed
+    checked_date: "2026-06-05"
+    standards: [grammar_and_layering, interactive_grammar]
+    channels: [sensitivity_or_comparator, method_traceability]
+    contribution: >-
+      Extends grammar-of-graphics thinking into layered, multi-view, and
+      interaction-ready specifications.
+    paper_use: >-
+      Treat multi-panel and audit figures as composed views with explicit roles,
+      not one-off drawing code.
+
+  - key: ASA-PVALUES-2016
+    title: "The ASA's Statement on p-Values: Context, Process, and Purpose"
+    authors: Ronald L. Wasserstein; Nicole A. Lazar; American Statistical Association
+    year: 2016
+    doi: 10.1080/00031305.2016.1154108
+    source_url: https://www.amstat.org/asa/files/pdfs/P-ValueStatement.pdf
+    source_type: official
+    checked_date: "2026-06-05"
+    standards: [effect_context]
+    channels: [magnitude_context, source_or_provenance, method_traceability]
+    contribution: >-
+      Anchors the rule that quantitative claims need context, full reporting, and
+      effect-size reasoning rather than a thresholded single-number verdict.
+    paper_use: >-
+      Require magnitude, provenance, and method context before treating a ranking
+      or allocation as decision-grade.
+
+  - key: HULLMAN-UNCERTAINTY-2019
+    title: "Why Authors Don't Visualize Uncertainty"
+    authors: Jessica Hullman
+    year: 2019
+    doi: 10.1109/TVCG.2019.2934287
+    source_url: https://doi.org/10.1109/TVCG.2019.2934287
+    source_type: peer_reviewed
+    checked_date: "2026-06-05"
+    standards: [uncertainty_communication]
+    channels: [range_or_distribution, source_or_provenance]
+    contribution: >-
+      Explains why uncertainty is often omitted even when it is decision-relevant,
+      and why omission changes the reader's statistical inference.
+    paper_use: >-
+      Make uncertainty-bearing lanes show ranges, distributions, or explicit
+      scoped gaps instead of hiding uncertainty in captions.
+
+  - key: KAY-BUS-UNCERTAINTY-2016
+    title: "When(ish) is My Bus? User-centered Visualizations of Uncertainty in Everyday, Mobile Predictive Systems"
+    authors: Matthew Kay; Tara Kola; Jessica Hullman; Sean Munson
+    year: 2016
+    doi: 10.1145/2858036.2858558
+    source_url: https://idl.uw.edu/papers/when-ish-is-my-bus
+    source_type: peer_reviewed
+    checked_date: "2026-06-05"
+    standards: [uncertainty_communication, user_centered_uncertainty]
+    channels: [range_or_distribution, sensitivity_or_comparator]
+    contribution: >-
+      Supports discrete, user-centered uncertainty displays when readers need to
+      reason about likely outcomes rather than exact predictions.
+    paper_use: >-
+      Prefer percentile bands, quantile-style summaries, and scenario comparisons
+      over exact point forecasts in uncertainty-heavy sections.
+
+  - key: CORRELL-ERROR-BARS-2014
+    title: "Error Bars Considered Harmful: Exploring Alternate Encodings for Mean and Error"
+    authors: Michael Correll; Michael Gleicher
+    year: 2014
+    doi: 10.1109/TVCG.2014.2346298
+    source_url: https://doi.org/10.1109/TVCG.2014.2346298
+    source_type: peer_reviewed
+    checked_date: "2026-06-05"
+    standards: [interval_encoding, uncertainty_communication]
+    channels: [range_or_distribution, sensitivity_or_comparator]
+    contribution: >-
+      Shows that familiar mean-plus-error encodings can distort general-audience
+      judgments and that richer distribution encodings can improve inference.
+    paper_use: >-
+      Use histograms, scenario fans, brackets, and percentile markers rather than
+      relying on bar-plus-error shorthand.
+
+  - key: MUNZNER-NESTED-2009
+    title: "A Nested Model for Visualization Design and Validation"
+    authors: Tamara Munzner
+    year: 2009
+    doi: 10.1109/TVCG.2009.111
+    source_url: https://pubmed.ncbi.nlm.nih.gov/19834155/
+    source_type: peer_reviewed
+    checked_date: "2026-06-05"
+    standards: [validation_design]
+    channels: [source_or_provenance, method_traceability]
+    contribution: >-
+      Separates domain characterization, data/task abstraction, encoding design,
+      and algorithmic execution as distinct validation layers.
+    paper_use: >-
+      Keep figure claims tied to domain assumptions, data abstractions, tested
+      methods, and render artifacts rather than validating only the drawing.
+
+  - key: ANSCOMBE-GRAPHS-1973
+    title: "Graphs in Statistical Analysis"
+    authors: F. J. Anscombe
+    year: 1973
+    doi: 10.1080/00031305.1973.10478966
+    source_url: https://doi.org/10.1080/00031305.1973.10478966
+    source_type: peer_reviewed
+    checked_date: "2026-06-05"
+    standards: [summary_statistic_skepticism, exploratory_graphics]
+    channels: [magnitude_context, range_or_distribution, sensitivity_or_comparator]
+    contribution: >-
+      Demonstrates that identical summary statistics can conceal materially
+      different visual and inferential structures.
+    paper_use: >-
+      Require distribution, scatter, scenario, or comparator context before a
+      point estimate is treated as sufficient evidence.
+
+  - key: GELMAN-UNWIN-2013
+    title: "Infovis and Statistical Graphics: Different Goals, Different Looks"
+    authors: Andrew Gelman; Antony Unwin
+    year: 2013
+    doi: 10.1080/10618600.2012.761137
+    source_url: https://doi.org/10.1080/10618600.2012.761137
+    source_type: peer_reviewed
+    checked_date: "2026-06-05"
+    standards: [statistical_graphics, model_checking, exploratory_graphics]
+    channels: [range_or_distribution, sensitivity_or_comparator, method_traceability]
+    contribution: >-
+      Separates statistical graphics from infographic polish by emphasizing
+      modeling, inference, exploration, and multiple task-specific views.
+    paper_use: >-
+      Use multi-panel diagnostics and method-bound figures where one compressed
+      graphic would hide statistical structure.
+
+  - key: WASSERSTEIN-BEYOND-2019
+    title: "Moving to a World Beyond p < 0.05"
+    authors: Ronald L. Wasserstein; Allen L. Schirm; Nicole A. Lazar
+    year: 2019
+    doi: 10.1080/00031305.2019.1583913
+    source_url: https://doi.org/10.1080/00031305.2019.1583913
+    source_type: peer_reviewed
+    checked_date: "2026-06-05"
+    standards: [effect_context, inference_context]
+    channels: [magnitude_context, source_or_provenance, method_traceability]
+    contribution: >-
+      Reinforces that statistical claims require context, transparency, and
+      decision relevance rather than bright-line significance labels.
+    paper_use: >-
+      Treat EntoTech ranks and allocations as effect-context claims that need
+      provenance and method disclosure, not thresholded verdicts.
+
+  - key: SPIEGELHALTER-FUTURE-2011
+    title: "Visualizing Uncertainty About the Future"
+    authors: David Spiegelhalter; Mike Pearson; Ian Short
+    year: 2011
+    doi: 10.1126/science.1191181
+    source_url: https://pubmed.ncbi.nlm.nih.gov/21903802/
+    source_type: peer_reviewed
+    checked_date: "2026-06-05"
+    standards: [uncertainty_communication, decision_uncertainty]
+    channels: [range_or_distribution, sensitivity_or_comparator, source_or_provenance]
+    contribution: >-
+      Grounds future-facing visual claims in explicit uncertainty displays rather
+      than deterministic forecasts.
+    paper_use: >-
+      Use scenario fans, percentile bands, and provenance notes for future market
+      projections and Fermi ranges.
+
+  - key: CRAMERI-COLOUR-2020
+    title: "The Misuse of Colour in Science Communication"
+    authors: Fabio Crameri; Grace E. Shephard; Philip J. Heron
+    year: 2020
+    doi: 10.1038/s41467-020-19160-7
+    source_url: https://www.nature.com/articles/s41467-020-19160-7
+    source_type: peer_reviewed
+    checked_date: "2026-06-05"
+    standards: [perceptual_accuracy, color_accessibility]
+    channels: [magnitude_context, source_or_provenance]
+    contribution: >-
+      Shows that non-uniform and inaccessible color choices can distort scientific
+      interpretation even when underlying numbers are correct.
+    paper_use: >-
+      Keep palettes contrast-aware, semantically consistent, and source-labeled so
+      color does not imply unsupported certainty.
+
+  - key: MACKINLAY-APT-1986
+    title: "Automating the Design of Graphical Presentations of Relational Information"
+    authors: Jock Mackinlay
+    year: 1986
+    doi: 10.1145/22949.22950
+    source_url: https://doi.org/10.1145/22949.22950
+    source_type: peer_reviewed
+    checked_date: "2026-06-05"
+    standards: [encoding_appropriateness, perceptual_accuracy]
+    channels: [magnitude_context, sensitivity_or_comparator, method_traceability]
+    contribution: >-
+      Codifies expressiveness and effectiveness criteria for matching graphical
+      encodings to relational data and perceptual capabilities.
+    paper_use: >-
+      Treat each EntoTech figure type as an encoding choice tied to the task and
+      data relation, not as interchangeable decoration.
+
+  - key: D3-DATA-DOCUMENTS-2011
+    title: "D3: Data-Driven Documents"
+    authors: Michael Bostock; Vadim Ogievetsky; Jeffrey Heer
+    year: 2011
+    doi: 10.1109/TVCG.2011.185
+    source_url: https://doi.org/10.1109/TVCG.2011.185
+    source_type: peer_reviewed
+    checked_date: "2026-06-05"
+    standards: [representational_transparency, interactive_grammar, grammar_and_layering]
+    channels: [source_or_provenance, method_traceability]
+    contribution: >-
+      Shows why binding data to inspectable rendered elements improves
+      transparency, debugging, and iteration in visualization systems.
+    paper_use: >-
+      Keep generated figures and manifest rows data-bound, inspectable, and
+      traceable to source keys and method specs.
+
+  - key: WEISSGERBER-BARLINE-2015
+    title: "Beyond Bar and Line Graphs: Time for a New Data Presentation Paradigm"
+    authors: Tracey L. Weissgerber; Natasa M. Milic; Stacey J. Winham; Vesna D. Garovic
+    year: 2015
+    doi: 10.1371/journal.pbio.1002128
+    source_url: https://doi.org/10.1371/journal.pbio.1002128
+    source_type: peer_reviewed
+    checked_date: "2026-06-05"
+    standards: [distribution_first_reporting, summary_statistic_skepticism]
+    channels: [magnitude_context, range_or_distribution, source_or_provenance]
+    contribution: >-
+      Documents how bar and line graphs can hide distributional shape, sample
+      size, and outliers when raw or distributional displays are needed.
+    paper_use: >-
+      Prefer distribution-aware EntoTech figures over summary-only charts for
+      Fermi, projection, and venture-economics uncertainty.
+
+  - key: HO-ESTIMATION-2019
+    title: "Moving Beyond P Values: Data Analysis with Estimation Graphics"
+    authors: Joses Ho; Tayfun Tumkaya; Sameer Aryal; Hyungwon Choi; Adam Claridge-Chang
+    year: 2019
+    doi: 10.1038/s41592-019-0470-3
+    source_url: https://doi.org/10.1038/s41592-019-0470-3
+    source_type: peer_reviewed
+    checked_date: "2026-06-05"
+    standards: [estimation_graphics, effect_context]
+    channels: [magnitude_context, range_or_distribution, method_traceability]
+    contribution: >-
+      Argues for effect-size and uncertainty displays that move interpretation
+      away from dichotomous p-value thinking.
+    paper_use: >-
+      Frame ranked decisions around effect magnitude, intervals, and tested
+      computation rather than binary significance language.
+
+  - key: CUMMING-FINCH-2005
+    title: "Inference by Eye: Confidence Intervals and How to Read Pictures of Data"
+    authors: Geoff Cumming; Sue Finch
+    year: 2005
+    doi: 10.1037/0003-066X.60.2.170
+    source_url: https://doi.org/10.1037/0003-066X.60.2.170
+    source_type: peer_reviewed
+    checked_date: "2026-06-05"
+    standards: [interval_inference, uncertainty_communication]
+    channels: [range_or_distribution, sensitivity_or_comparator, method_traceability]
+    contribution: >-
+      Provides rules of eye for interpreting confidence intervals and error
+      bars, emphasizing design-specific interpretation.
+    paper_use: >-
+      Keep interval-like EntoTech displays tied to the quantity and comparison
+      being interpreted, not generic error-bar shorthand.
+
+  - key: FRANCONERI-WORKS-2021
+    title: "The Science of Visual Data Communication: What Works"
+    authors: Steven L. Franconeri; Lace M. Padilla; Priti Shah; Jeffrey M. Zacks; Jessica Hullman
+    year: 2021
+    doi: 10.1177/15291006211051956
+    source_url: https://doi.org/10.1177/15291006211051956
+    source_type: peer_reviewed
+    checked_date: "2026-06-05"
+    standards: [visual_cognition, perceptual_accuracy]
+    channels: [magnitude_context, sensitivity_or_comparator, source_or_provenance]
+    contribution: >-
+      Synthesizes visual cognition and communication evidence for matching chart
+      design to the intended comparison, message, and reader task.
+    paper_use: >-
+      Use task-specific charts and captions that state the comparison being asked
+      of the reader before making a decision claim.
+
+  - key: MCGILL-BOXPLOTS-1978
+    title: "Variations of Box Plots"
+    authors: Robert McGill; John W. Tukey; Wayne A. Larsen
+    year: 1978
+    doi: 10.1080/00031305.1978.10479236
+    source_url: https://doi.org/10.1080/00031305.1978.10479236
+    source_type: peer_reviewed
+    checked_date: "2026-06-05"
+    standards: [robust_distribution_summary, exploratory_graphics]
+    channels: [magnitude_context, range_or_distribution]
+    contribution: >-
+      Anchors compact distribution summaries that reveal median, hinges, spread,
+      and outlying values instead of a single central estimate.
+    paper_use: >-
+      Support compact distribution summaries where the manuscript needs robust
+      center/spread disclosure without full raw-data plots.
+
+  - key: SEDLMAIR-DESIGN-STUDY-2012
+    title: "Design Study Methodology: Reflections from the Trenches and the Stacks"
+    authors: Michael Sedlmair; Miriah Meyer; Tamara Munzner
+    year: 2012
+    doi: 10.1109/TVCG.2012.213
+    source_url: https://doi.org/10.1109/TVCG.2012.213
+    source_type: peer_reviewed
+    checked_date: "2026-06-05"
+    standards: [design_study_methodology, validation_design]
+    channels: [source_or_provenance, method_traceability]
+    contribution: >-
+      Provides a methodological frame for problem-driven visualization research
+      where domain characterization, abstraction, implementation, and reflection
+      must stay connected.
+    paper_use: >-
+      Keep EntoTech visualization changes tied to domain questions, source
+      ledgers, and tested implementation rather than isolated chart polishing.
+
+  - key: LAM-SEVEN-SCENARIOS-2012
+    title: "Empirical Studies in Information Visualization: Seven Scenarios"
+    authors: Heidi Lam; Enrico Bertini; Petra Isenberg; Catherine Plaisant; Sheelagh Carpendale
+    year: 2012
+    doi: 10.1109/TVCG.2011.279
+    source_url: https://pubmed.ncbi.nlm.nih.gov/22144529/
+    source_type: peer_reviewed
+    checked_date: "2026-06-05"
+    standards: [empirical_evaluation, validation_design]
+    channels: [sensitivity_or_comparator, source_or_provenance, method_traceability]
+    contribution: >-
+      Distinguishes evaluation scenarios for visual analysis, performance,
+      experience, communication, algorithms, and collaborative work.
+    paper_use: >-
+      Treat figure validation as multiple scenarios: rendered legibility,
+      method-value equality, source traceability, and manuscript communication.
+
+  - key: BREHMER-MUNZNER-2013
+    title: "A Multi-Level Typology of Abstract Visualization Tasks"
+    authors: Matthew Brehmer; Tamara Munzner
+    year: 2013
+    doi: 10.1109/TVCG.2013.124
+    source_url: https://doi.org/10.1109/TVCG.2013.124
+    source_type: peer_reviewed
+    checked_date: "2026-06-05"
+    standards: [task_typology, decision_task_alignment]
+    channels: [sensitivity_or_comparator, method_traceability]
+    contribution: >-
+      Separates why, how, and what in visualization tasks so figure design can be
+      tied to task intent rather than only chart form.
+    paper_use: >-
+      Keep each EntoTech figure attached to its decision question, data input,
+      and method lane in the registry.
+
+  - key: GREENLAND-MISINTERPRETATIONS-2016
+    title: "Statistical Tests, P Values, Confidence Intervals, and Power: A Guide to Misinterpretations"
+    authors: Sander Greenland; Stephen J. Senn; Kenneth J. Rothman; John B. Carlin; Charles Poole; Steven N. Goodman; Douglas G. Altman
+    year: 2016
+    doi: 10.1007/s10654-016-0149-3
+    source_url: https://doi.org/10.1007/s10654-016-0149-3
+    source_type: peer_reviewed
+    checked_date: "2026-06-05"
+    standards: [statistical_misinterpretation, inference_context, interval_inference]
+    channels: [magnitude_context, range_or_distribution, source_or_provenance, method_traceability]
+    contribution: >-
+      Catalogues common misreadings of p values, intervals, and power and argues
+      for interpretation that stays tied to assumptions and effect compatibility.
+    paper_use: >-
+      Keep EntoTech interval and scenario graphics framed as compatibility/range
+      displays, not proof of true market values.
+
+  - key: HULLMAN-HOPS-2015
+    title: "Hypothetical Outcome Plots Outperform Error Bars and Violin Plots for Inferences about Reliability of Variable Ordering"
+    authors: Jessica Hullman; Paul Resnick; Eytan Adar
+    year: 2015
+    doi: 10.1371/journal.pone.0142444
+    source_url: https://doi.org/10.1371/journal.pone.0142444
+    source_type: peer_reviewed
+    checked_date: "2026-06-05"
+    standards: [hypothetical_outcome_plots, uncertainty_communication]
+    channels: [magnitude_context, range_or_distribution, sensitivity_or_comparator]
+    contribution: >-
+      Shows that animated hypothetical outcomes can improve judgments about
+      ordering reliability compared with common static uncertainty encodings.
+    paper_use: >-
+      Support scenario and draw-based reasoning where rank stability matters more
+      than a single point estimate.
+
+  - key: FERNANDES-QUANTILE-DOTPLOTS-2018
+    title: "Uncertainty Displays Using Quantile Dotplots or CDFs Improve Transit Decision-Making"
+    authors: Michael Fernandes; Logan Walls; Sean Munson; Jessica Hullman; Matthew Kay
+    year: 2018
+    doi: 10.1145/3173574.3173718
+    source_url: https://doi.org/10.1145/3173574.3173718
+    source_type: peer_reviewed
+    checked_date: "2026-06-05"
+    standards: [quantile_dotplots, decision_uncertainty]
+    channels: [range_or_distribution, sensitivity_or_comparator, source_or_provenance]
+    contribution: >-
+      Demonstrates that quantile dotplots and CDFs can improve decisions under
+      uncertainty by making distributional probability easier to reason about.
+    paper_use: >-
+      Prefer percentile, quantile, and cumulative uncertainty views where EntoTech
+      choices depend on threshold or tail risk.
+
+  - key: PADILLA-DECISION-2018
+    title: "Decision Making with Visualizations: A Cognitive Framework Across Disciplines"
+    authors: Lace M. Padilla; Sarah H. Creem-Regehr; Mary Hegarty; Jeanine K. Stefanucci
+    year: 2018
+    doi: 10.1186/s41235-018-0120-9
+    source_url: https://doi.org/10.1186/s41235-018-0120-9
+    source_type: peer_reviewed
+    checked_date: "2026-06-05"
+    standards: [decision_visual_cognition, visual_cognition, decision_uncertainty]
+    channels: [magnitude_context, sensitivity_or_comparator, source_or_provenance]
+    contribution: >-
+      Synthesizes cognitive mechanisms behind decisions made with visualizations,
+      including fast/intuitive and slower/deliberative processing.
+    paper_use: >-
+      Keep decision figures explicit about task, comparator, uncertainty, and
+      source context so readers do not overread visual salience.
+
+  - key: BUJA-VISUAL-INFERENCE-2009
+    title: "Statistical Inference for Exploratory Data Analysis and Model Diagnostics"
+    authors: Andreas Buja; Dianne Cook; Heike Hofmann; Michael Lawrence; Eun-Kyung Lee; Deborah F. Swayne; Hadley Wickham
+    year: 2009
+    doi: 10.1098/rsta.2009.0120
+    source_url: https://doi.org/10.1098/rsta.2009.0120
+    source_type: peer_reviewed
+    checked_date: "2026-06-05"
+    standards: [visual_inference, model_checking, statistical_graphics, exploratory_graphics]
+    channels: [range_or_distribution, sensitivity_or_comparator, method_traceability]
+    contribution: >-
+      Formalizes visual inference protocols for exploratory graphics and model
+      diagnostics, including comparison against null reference displays.
+    paper_use: >-
+      Treat EntoTech diagnostic visuals as model-checking surfaces that should
+      expose reference alternatives before readers infer structure.
+
+  - key: WICKHAM-GRAPHICAL-INFERENCE-2010
+    title: "Graphical Inference for Infovis"
+    authors: Hadley Wickham; Dianne Cook; Heike Hofmann; Andreas Buja
+    year: 2010
+    doi: 10.1109/TVCG.2010.161
+    source_url: https://doi.org/10.1109/TVCG.2010.161
+    source_type: peer_reviewed
+    checked_date: "2026-06-05"
+    standards: [visual_inference, graphical_null_testing, model_checking]
+    channels: [range_or_distribution, sensitivity_or_comparator, method_traceability]
+    contribution: >-
+      Extends graphical inference to information visualization by using lineup
+      and null-display protocols to test whether visual structure is real.
+    paper_use: >-
+      Keep apparent clusters, trend bands, and frontier patterns framed as
+      diagnostics requiring comparator or null-reference context.
+
+  - key: HARROWER-COLORBREWER-2003
+    title: "ColorBrewer.org: An Online Tool for Selecting Colour Schemes for Maps"
+    authors: Mark Harrower; Cynthia A. Brewer
+    year: 2003
+    doi: 10.1179/000870403235002042
+    source_url: https://doi.org/10.1179/000870403235002042
+    source_type: peer_reviewed
+    checked_date: "2026-06-05"
+    standards: [cartographic_color_design, semantic_color_scales, color_accessibility]
+    channels: [magnitude_context, sensitivity_or_comparator, source_or_provenance]
+    contribution: >-
+      Provides a source-governed basis for matching sequential, diverging, and
+      qualitative color schemes to data semantics and display conditions.
+    paper_use: >-
+      Keep EntoTech heatmaps and categorical palettes tied to data semantics and
+      accessibility constraints rather than arbitrary color ramps.
+
+  - key: SZAFIR-COLOR-DIFFERENCE-2018
+    title: "Modeling Color Difference for Visualization Design"
+    authors: Danielle Albers Szafir
+    year: 2018
+    doi: 10.1109/TVCG.2017.2744359
+    source_url: https://doi.org/10.1109/TVCG.2017.2744359
+    source_type: peer_reviewed
+    checked_date: "2026-06-05"
+    standards: [perceptual_color_modeling, color_accessibility, empirical_perception]
+    channels: [magnitude_context, sensitivity_or_comparator, method_traceability]
+    contribution: >-
+      Shows that perceived color differences vary by mark type and can be modeled
+      empirically for visualization design.
+    paper_use: >-
+      Treat color encodings as perceptual measurements that depend on mark type,
+      not just palette names or aesthetic preference.
+
+  - key: FRIENDLY-CORRGRAMS-2002
+    title: "Corrgrams: Exploratory Displays for Correlation Matrices"
+    authors: Michael Friendly
+    year: 2002
+    doi: 10.1198/000313002533
+    source_url: https://doi.org/10.1198/000313002533
+    source_type: peer_reviewed
+    checked_date: "2026-06-05"
+    standards: [correlation_visualization, matrix_visualization, exploratory_graphics]
+    channels: [magnitude_context, range_or_distribution, sensitivity_or_comparator]
+    contribution: >-
+      Anchors correlation-matrix displays that encode sign, magnitude, and
+      variable ordering so multivariate association structure is visible.
+    paper_use: >-
+      Keep correlation and dependency visuals explicit about sign, magnitude, and
+      ordering rather than treating matrices as generic grids.
+
+  - key: WILKINSON-FRIENDLY-HEATMAP-2009
+    title: "The History of the Cluster Heat Map"
+    authors: Leland Wilkinson; Michael Friendly
+    year: 2009
+    doi: 10.1198/tas.2009.0033
+    source_url: https://doi.org/10.1198/tas.2009.0033
+    source_type: peer_reviewed
+    checked_date: "2026-06-05"
+    standards: [heatmap_design, matrix_visualization, clustering_context]
+    channels: [magnitude_context, sensitivity_or_comparator, source_or_provenance]
+    contribution: >-
+      Traces cluster heat-map conventions and the role of matrix ordering,
+      clustering, and color in making high-dimensional patterns interpretable.
+    paper_use: >-
+      Keep EntoTech heatmaps explicit about ordering, clustering, and color-scale
+      semantics before using them as evidence of structure.
+
+  - key: ALLEN-RAINCLOUD-2019
+    title: "Raincloud Plots: A Multi-Platform Tool for Robust Data Visualization"
+    authors: Micah Allen; Davide Poggiali; Kirstie Whitaker; Tom Rhys Marshall; Jordy van Langen; Rogier A. Kievit
+    year: 2019
+    doi: 10.12688/wellcomeopenres.15191.2
+    source_url: https://doi.org/10.12688/wellcomeopenres.15191.2
+    source_type: peer_reviewed
+    checked_date: "2026-06-05"
+    standards: [raw_data_disclosure, distribution_first_reporting, estimation_graphics]
+    channels: [magnitude_context, range_or_distribution, source_or_provenance]
+    contribution: >-
+      Combines raw observations, distribution shape, and summary/interval
+      information so statistical displays do not hide sample structure.
+    paper_use: >-
+      Prefer raw-data or distribution-rich displays when future EntoTech empirical
+      pilots move beyond model-derived corpus values.
+
+  - key: TALBOT-BARCHARTS-2014
+    title: "Four Experiments on the Perception of Bar Charts"
+    authors: Justin Talbot; Vidya Setlur; Anushka Anand
+    year: 2014
+    doi: 10.1109/TVCG.2014.2346320
+    source_url: https://doi.org/10.1109/TVCG.2014.2346320
+    source_type: peer_reviewed
+    checked_date: "2026-06-05"
+    standards: [bar_chart_perception, perceptual_accuracy, empirical_perception]
+    channels: [magnitude_context, sensitivity_or_comparator]
+    contribution: >-
+      Tests how bar-chart design choices affect comparison accuracy and the
+      sources of reader error.
+    paper_use: >-
+      Keep ranked bar charts aligned, labeled, and comparison-friendly where
+      readers need magnitude ordering rather than decorative variation.
+
+  - key: ARMSTRONG-MIX-EFFECTS-2014
+    title: "Visualizing Statistical Mix Effects and Simpson's Paradox"
+    authors: Zan Armstrong; Martin Wattenberg
+    year: 2014
+    doi: 10.1109/TVCG.2014.2346297
+    source_url: https://doi.org/10.1109/TVCG.2014.2346297
+    source_type: peer_reviewed
+    checked_date: "2026-06-05"
+    standards: [aggregation_bias, simpson_paradox_visualization, inference_context]
+    channels: [magnitude_context, sensitivity_or_comparator, source_or_provenance, method_traceability]
+    contribution: >-
+      Shows how aggregate quantities can mislead when subgroup composition shifts,
+      including Simpson's-paradox-style reversals.
+    paper_use: >-
+      Keep aggregate market and portfolio visuals explicit about composition,
+      overlap, and subgroup contribution before readers infer global direction.
+
+  - key: CORRELL-REGRESSION-BY-EYE-2017
+    title: "Regression by Eye: Estimating Trends in Bivariate Visualizations"
+    authors: Michael Correll; Jeffrey Heer
+    year: 2017
+    doi: 10.1145/3025453.3025922
+    source_url: https://doi.org/10.1145/3025453.3025922
+    source_type: peer_reviewed
+    checked_date: "2026-06-05"
+    standards: [trend_perception, correlation_visualization, model_checking]
+    channels: [magnitude_context, sensitivity_or_comparator, method_traceability]
+    contribution: >-
+      Tests how visual features and data features bias readers' trend estimates
+      in bivariate displays relative to model fits.
+    paper_use: >-
+      Keep scatter, bubble, and trend figures labeled with model context and
+      outlier/comparator cues so visual trend impressions do not overclaim.
+
+  - key: MAJUMDER-LINEAR-VIS-INFERENCE-2013
+    title: "Validation of Visual Statistical Inference, Applied to Linear Models"
+    authors: Mahbubul Majumder; Heike Hofmann; Dianne Cook
+    year: 2013
+    doi: 10.1080/01621459.2013.808157
+    source_url: https://doi.org/10.1080/01621459.2013.808157
+    source_type: peer_reviewed
+    checked_date: "2026-06-05"
+    standards: [visual_inference, graphical_null_testing, model_checking, statistical_graphics]
+    channels: [range_or_distribution, sensitivity_or_comparator, method_traceability]
+    contribution: >-
+      Validates the lineup protocol against conventional linear-model tests,
+      connecting visual inference to statistical testing conditions.
+    paper_use: >-
+      Treat visually discovered structure as a testable claim: lineups, null
+      displays, or model checks should precede strong interpretation.
+
+  - key: AMAR-LOW-LEVEL-TASKS-2005
+    title: "Low-Level Components of Analytic Activity in Information Visualization"
+    authors: Robert Amar; James Eagan; John Stasko
+    year: 2005
+    doi: 10.1109/INFVIS.2005.1532136
+    source_url: https://doi.org/10.1109/INFVIS.2005.1532136
+    source_type: peer_reviewed
+    checked_date: "2026-06-05"
+    standards: [task_typology, decision_task_alignment, encoding_appropriateness]
+    channels: [magnitude_context, sensitivity_or_comparator, method_traceability]
+    contribution: >-
+      Defines low-level analytic tasks that visualization systems should
+      support, moving evaluation from chart categories to user questions.
+    paper_use: >-
+      Bind EntoTech figure choices to concrete tasks such as comparison,
+      characterization, ranking, outlier detection, and correlation assessment.
+
+  - key: MCKENNA-DESIGN-ACTIVITY-2014
+    title: "Design Activity Framework for Visualization Design"
+    authors: Sean McKenna; Dominika Mazur; James Agutter; Miriah Meyer
+    year: 2014
+    doi: 10.1109/TVCG.2014.2346331
+    source_url: https://doi.org/10.1109/TVCG.2014.2346331
+    source_type: peer_reviewed
+    checked_date: "2026-06-05"
+    standards: [design_study_methodology, task_typology, empirical_evaluation]
+    channels: [sensitivity_or_comparator, source_or_provenance, method_traceability]
+    contribution: >-
+      Provides a process model for visualization design activities, including
+      motivations, methods, and outcomes grounded in a real redesign project.
+    paper_use: >-
+      Keep figure redesigns documented as method-bound decisions rather than
+      untethered aesthetic edits.
+
+  - key: NEWMAN-WITHIN-BAR-2012
+    title: "Bar Graphs Depicting Averages Are Perceptually Misinterpreted: The Within-the-Bar Bias"
+    authors: George E. Newman; Brian J. Scholl
+    year: 2012
+    doi: 10.3758/s13423-012-0247-5
+    source_url: https://doi.org/10.3758/s13423-012-0247-5
+    source_type: peer_reviewed
+    checked_date: "2026-06-05"
+    standards: [bar_chart_perception, summary_statistic_skepticism, inference_context]
+    channels: [magnitude_context, range_or_distribution, sensitivity_or_comparator]
+    contribution: >-
+      Demonstrates that bars depicting means can bias readers into treating the
+      bar body as if it contains the underlying data distribution.
+    paper_use: >-
+      Avoid mean-only bars for distributional claims; pair magnitude bars with
+      explicit uncertainty, raw-data, or distribution context when needed.
+
+  - key: PENTONEY-BERGER-CI-BAR-2016
+    title: "Confidence Intervals and the Within-the-Bar Bias"
+    authors: Christopher S. Pentoney; Dale E. Berger
+    year: 2016
+    doi: 10.1080/00031305.2016.1141706
+    source_url: https://doi.org/10.1080/00031305.2016.1141706
+    source_type: peer_reviewed
+    checked_date: "2026-06-05"
+    standards: [interval_encoding, bar_chart_perception, interval_inference]
+    channels: [range_or_distribution, sensitivity_or_comparator, method_traceability]
+    contribution: >-
+      Tests confidence-interval alternatives to mean bars and shows that
+      interval-only displays can reduce within-bar bias.
+    paper_use: >-
+      Prefer interval encodings over salient filled bars when the figure asks
+      readers to reason about uncertainty around a mean or estimate.
+
+  - key: HOFMANN-LETTER-VALUE-2017
+    title: "Letter-Value Plots: Boxplots for Large Data"
+    authors: Heike Hofmann; Hadley Wickham; Karen Kafadar
+    year: 2017
+    doi: 10.1080/10618600.2017.1305277
+    source_url: https://doi.org/10.1080/10618600.2017.1305277
+    source_type: peer_reviewed
+    checked_date: "2026-06-05"
+    standards: [robust_distribution_summary, distribution_first_reporting, raw_data_disclosure, quantile_dotplots]
+    channels: [magnitude_context, range_or_distribution, source_or_provenance]
+    contribution: >-
+      Extends boxplots for large data by showing reliable tail quantiles rather
+      than overemphasizing extreme but expected observations.
+    paper_use: >-
+      When future empirical EntoTech data are large, use robust quantile-rich
+      summaries instead of mean-only or outlier-heavy displays.
+
+  - key: BORLAND-RAINBOW-2007
+    title: "Rainbow Color Map (Still) Considered Harmful"
+    authors: David Borland; Russell M. Taylor II
+    year: 2007
+    doi: 10.1109/MCG.2007.323435
+    source_url: https://doi.org/10.1109/MCG.2007.323435
+    source_type: peer_reviewed
+    checked_date: "2026-06-05"
+    standards: [semantic_color_scales, perceptual_color_modeling, color_accessibility]
+    channels: [magnitude_context, sensitivity_or_comparator, source_or_provenance]
+    contribution: >-
+      Documents why rainbow color maps can introduce false boundaries and
+      nonuniform perceptual steps.
+    paper_use: >-
+      Keep sequential and diverging palettes perceptually ordered and matched to
+      the semantics of the encoded variable.
+
+  - key: EISEN-CLUSTER-HEATMAP-1998
+    title: "Cluster Analysis and Display of Genome-Wide Expression Patterns"
+    authors: Michael B. Eisen; Paul T. Spellman; Patrick O. Brown; David Botstein
+    year: 1998
+    doi: 10.1073/pnas.95.25.14863
+    source_url: https://doi.org/10.1073/pnas.95.25.14863
+    source_type: peer_reviewed
+    checked_date: "2026-06-05"
+    standards: [heatmap_design, clustering_context, matrix_visualization]
+    channels: [magnitude_context, sensitivity_or_comparator, source_or_provenance]
+    contribution: >-
+      Establishes clustered heat-map practice for large matrix displays where
+      ordering and clustering reveal structure across many variables.
+    paper_use: >-
+      Treat heatmap ordering as an analytical choice that must be visible and
+      source-bound, not just a layout convenience.
+
+  - key: PANDEY-DECEPTIVE-VIS-2015
+    title: "How Deceptive Are Deceptive Visualizations?: An Empirical Analysis of Common Distortion Techniques"
+    authors: Anshul Vikram Pandey; Katharina Rall; Margaret L. Satterthwaite; Oded Nov; Enrico Bertini
+    year: 2015
+    doi: 10.1145/2702123.2702608
+    source_url: https://doi.org/10.1145/2702123.2702608
+    source_type: peer_reviewed
+    checked_date: "2026-06-05"
+    standards: [representational_transparency, perceptual_accuracy, empirical_perception]
+    channels: [magnitude_context, sensitivity_or_comparator, source_or_provenance]
+    contribution: >-
+      Empirically tests common visual distortion techniques and the questions
+      for which they mislead readers.
+    paper_use: >-
+      Keep axes, baselines, scale ranges, and visual emphasis transparent in
+      decision figures so the graphic does not exaggerate weak differences.
+
+  - key: MACEACHREN-UNCERTAINTY-2005
+    title: "Visualizing Geospatial Information Uncertainty: What We Know and What We Need to Know"
+    authors: Alan M. MacEachren; Anthony Robinson; Susan Hopper; Steven Gardner; Robert Murray; Mark Gahegan; Elisabeth Hetzler
+    year: 2005
+    doi: 10.1559/1523040054738936
+    source_url: https://doi.org/10.1559/1523040054738936
+    source_type: peer_reviewed
+    checked_date: "2026-06-05"
+    standards: [user_centered_uncertainty, uncertainty_communication, cartographic_color_design, decision_uncertainty]
+    channels: [range_or_distribution, sensitivity_or_comparator, source_or_provenance]
+    contribution: >-
+      Reviews uncertainty-visualization concepts, user control, representation,
+      and evaluation, especially where uncertainty affects decisions.
+    paper_use: >-
+      Keep uncertainty displays tied to reader decisions and disclose what kind
+      of uncertainty a range or band represents.
+
+  - key: PLAISANT-INFOVIS-EVAL-2004
+    title: "The Challenge of Information Visualization Evaluation"
+    authors: Catherine Plaisant
+    year: 2004
+    doi: 10.1145/989863.989880
+    source_url: https://doi.org/10.1145/989863.989880
+    source_type: peer_reviewed
+    checked_date: "2026-06-05"
+    standards: [empirical_evaluation, validation_design, design_study_methodology]
+    channels: [sensitivity_or_comparator, source_or_provenance, method_traceability]
+    contribution: >-
+      Argues that visualization evaluation needs broader measures than short
+      task timing, including adoption, usefulness, benchmarks, and discovery.
+    paper_use: >-
+      Evaluate EntoTech figures as decision support surfaces, not only as
+      isolated chart-rendering outputs.
+
+  - key: SARAIYA-INSIGHT-EVAL-2005
+    title: "An Insight-Based Methodology for Evaluating Bioinformatics Visualizations"
+    authors: Purvi Saraiya; Chris North; Karen Duca
+    year: 2005
+    doi: 10.1109/TVCG.2005.53
+    source_url: https://doi.org/10.1109/TVCG.2005.53
+    source_type: peer_reviewed
+    checked_date: "2026-06-05"
+    standards: [empirical_evaluation, validation_design, task_typology, design_study_methodology]
+    channels: [sensitivity_or_comparator, source_or_provenance, method_traceability]
+    contribution: >-
+      Defines an insight-based evaluation method for expert exploratory
+      visualization tasks, including insight characteristics and coding.
+    paper_use: >-
+      Treat exploratory figures as tools for traceable insight generation,
+      especially when future empirical pilots introduce expert workflows.
+
+  - key: KALE-HOPS-TRENDS-2019
+    title: "Hypothetical Outcome Plots Help Untrained Observers Judge Trends in Ambiguous Data"
+    authors: Alex Kale; Francis Nguyen; Matthew Kay; Jessica Hullman
+    year: 2019
+    doi: 10.1109/TVCG.2018.2864909
+    source_url: https://doi.org/10.1109/TVCG.2018.2864909
+    source_type: peer_reviewed
+    checked_date: "2026-06-05"
+    standards: [hypothetical_outcome_plots, trend_perception, uncertainty_communication]
+    channels: [range_or_distribution, sensitivity_or_comparator, method_traceability]
+    contribution: >-
+      Tests HOPs against static uncertainty displays for trend judgments in
+      ambiguous data, using psychometric models of observer accuracy.
+    paper_use: >-
+      Treat animated uncertainty displays as task-specific decision aids that
+      need empirical backing before being used to support trend claims.
+
+  - key: KALE-EFFECT-SIZE-DECISIONS-2021
+    title: "Visual Reasoning Strategies for Effect Size Judgments and Decisions"
+    authors: Alex Kale; Matthew Kay; Jessica Hullman
+    year: 2021
+    doi: 10.1109/TVCG.2020.3030335
+    source_url: https://doi.org/10.1109/TVCG.2020.3030335
+    source_type: peer_reviewed
+    checked_date: "2026-06-05"
+    standards: [decision_visual_cognition, decision_uncertainty, uncertainty_communication]
+    channels: [magnitude_context, range_or_distribution, sensitivity_or_comparator, method_traceability]
+    contribution: >-
+      Shows that uncertainty-visualization designs that support low-bias effect
+      estimation do not always support the same decisions, because users switch
+      strategies and satisfice under cognitive constraints.
+    paper_use: >-
+      Keep decision figures explicit about the task they support: estimating an
+      effect, choosing between options, and reading uncertainty are different
+      cognitive operations.
+
+  - key: KIEVIT-SIMPSON-GUIDE-2013
+    title: "Simpson's Paradox in Psychological Science: A Practical Guide"
+    authors: Rogier A. Kievit; Willem E. Frankenhuis; Lourens J. Waldorp; Denny Borsboom
+    year: 2013
+    doi: 10.3389/fpsyg.2013.00513
+    source_url: https://doi.org/10.3389/fpsyg.2013.00513
+    source_type: peer_reviewed
+    checked_date: "2026-06-05"
+    standards: [aggregation_bias, simpson_paradox_visualization, statistical_misinterpretation, inference_context]
+    channels: [magnitude_context, sensitivity_or_comparator, source_or_provenance, method_traceability]
+    contribution: >-
+      Reviews how population-level and subgroup-level associations can reverse,
+      why the pattern leads to incorrect interpretation, and how to detect it.
+    paper_use: >-
+      Keep aggregate market, portfolio, and worklist figures explicit about
+      subgroup composition and level-of-analysis before interpreting direction.
+
+  - key: COHEN-EARTH-ROUND-1994
+    title: "The Earth Is Round (p < .05)"
+    authors: Jacob Cohen
+    year: 1994
+    doi: 10.1037/0003-066X.49.12.997
+    source_url: https://doi.org/10.1037/0003-066X.49.12.997
+    source_type: peer_reviewed
+    checked_date: "2026-06-05"
+    standards: [statistical_misinterpretation, inference_context, estimation_graphics]
+    channels: [magnitude_context, range_or_distribution, sensitivity_or_comparator, method_traceability]
+    contribution: >-
+      Critiques mechanical null-hypothesis significance testing, p-value
+      misinterpretation, and the neglect of effect sizes and confidence intervals.
+    paper_use: >-
+      Keep EntoTech claims framed around estimated magnitudes, uncertainty,
+      effect context, and evidence quality rather than thresholded tests.
+
+  - key: WEISSGERBER-REVEAL-2019
+    title: "Reveal, Don't Conceal: Transforming Data Visualization to Improve Transparency"
+    authors: Tracey L. Weissgerber; Stacey J. Winham; Ethan P. Heinzen; Jelena S. Milin-Lazovic; Oscar Garcia-Valencia; Zoran Bukumiric; Marko D. Savic; Vesna D. Garovic; Natasa M. Milic
+    year: 2019
+    doi: 10.1161/CIRCULATIONAHA.118.037777
+    source_url: https://doi.org/10.1161/CIRCULATIONAHA.118.037777
+    source_type: peer_reviewed
+    checked_date: "2026-06-06"
+    standards: [raw_data_disclosure, distribution_first_reporting, summary_statistic_skepticism, bar_chart_perception]
+    channels: [magnitude_context, range_or_distribution, source_or_provenance, method_traceability]
+    contribution: >-
+      Gives biomedical-figure guidance for replacing opaque summary charts with
+      displays that expose raw observations, distributions, sample size, and
+      analysis choices.
+    paper_use: >-
+      Keep bars, summaries, and audit cards from hiding the data structure that
+      would change how a reader interprets an effect or distribution.
+
+  - key: MIDWAY-EFFECTIVE-VIS-2020
+    title: "Principles of Effective Data Visualization"
+    authors: Stephen R. Midway
+    year: 2020
+    doi: 10.1016/j.patter.2020.100141
+    source_url: https://doi.org/10.1016/j.patter.2020.100141
+    source_type: peer_reviewed
+    checked_date: "2026-06-06"
+    standards: [encoding_appropriateness, uncertainty_communication, color_accessibility, distribution_first_reporting, representational_transparency]
+    channels: [magnitude_context, range_or_distribution, sensitivity_or_comparator, method_traceability]
+    contribution: >-
+      Consolidates practical scientific-figure principles, including uncertainty,
+      small multiples, data-versus-model separation, and color semantics.
+    paper_use: >-
+      Treat figure design as a statistical communication layer: expose
+      uncertainty, avoid overloaded encodings, and separate model output from
+      observed or configured data.
+
+  - key: KELLEHER-WAGENER-2011
+    title: "Ten Guidelines for Effective Data Visualization in Scientific Publications"
+    authors: Christa Kelleher; Thorsten Wagener
+    year: 2011
+    doi: 10.1016/j.envsoft.2010.12.006
+    source_url: https://doi.org/10.1016/j.envsoft.2010.12.006
+    source_type: peer_reviewed
+    checked_date: "2026-06-06"
+    standards: [encoding_appropriateness, color_accessibility, cartographic_color_design, semantic_color_scales, representational_transparency]
+    channels: [magnitude_context, sensitivity_or_comparator, source_or_provenance, method_traceability]
+    contribution: >-
+      Provides cross-disciplinary scientific-publication guidelines for choosing
+      encodings, controlling visual clutter, and using color consistently.
+    paper_use: >-
+      Strengthen the manuscript-wide rule that visual form must match the
+      decision question and keep color meaning consistent across figures.
+
+  - key: WASKOM-SEABORN-2021
+    title: "seaborn: statistical data visualization"
+    authors: Michael L. Waskom
+    year: 2021
+    doi: 10.21105/joss.03021
+    source_url: https://doi.org/10.21105/joss.03021
+    source_type: peer_reviewed
+    checked_date: "2026-06-06"
+    standards: [statistical_graphics, grammar_and_layering, interactive_grammar, distribution_first_reporting, raw_data_disclosure]
+    channels: [magnitude_context, range_or_distribution, sensitivity_or_comparator, method_traceability]
+    contribution: >-
+      Describes a dataset-oriented statistical-graphics API that maps data,
+      statistical transformations, facets, labels, and legends into reproducible
+      plots.
+    paper_use: >-
+      Reinforce the repo's spec-driven figure builders: figures should expose
+      data mappings and statistical transformations instead of one-off drawing.
+
+  - key: WARE-COLOR-SEQUENCES-1988
+    title: "Color Sequences for Univariate Maps: Theory, Experiments and Principles"
+    authors: Colin Ware
+    year: 1988
+    doi: 10.1109/38.7760
+    source_url: https://doi.org/10.1109/38.7760
+    source_type: peer_reviewed
+    checked_date: "2026-06-06"
+    standards: [cartographic_color_design, semantic_color_scales, perceptual_color_modeling, color_accessibility]
+    channels: [magnitude_context, sensitivity_or_comparator, method_traceability]
+    contribution: >-
+      Tests color sequences for univariate maps and separates value-reading
+      demands from form-reading demands in color-scale design.
+    paper_use: >-
+      Keep heatmaps and source-governance matrices from treating color as
+      decoration; hue and lightness must support the reader's quantitative task.
+
+  - key: ALIPOURFARD-TREND-2018
+    title: "Can You Trust the Trend? Discovering Simpson's Paradoxes in Social Data"
+    authors: Nazanin Alipourfard; Peter G. Fennell; Kristina Lerman
+    year: 2018
+    doi: 10.1145/3159652.3159684
+    source_url: https://doi.org/10.1145/3159652.3159684
+    source_type: peer_reviewed
+    checked_date: "2026-06-06"
+    standards: [aggregation_bias, simpson_paradox_visualization, trend_perception, statistical_misinterpretation]
+    channels: [magnitude_context, sensitivity_or_comparator, source_or_provenance, method_traceability]
+    contribution: >-
+      Develops and applies a method for finding Simpson's paradox in trend data,
+      showing how aggregate trends can reverse against subgroup trends.
+    paper_use: >-
+      Treat aggregate growth, risk, and source-governance trends as level-of-
+      analysis claims that must stay open to subgroup reversal.
+
+  - key: DIMARA-BIASES-2020
+    title: "A Task-Based Taxonomy of Cognitive Biases for Information Visualization"
+    authors: Evanthia Dimara; Steven Franconeri; Catherine Plaisant; Anastasia Bezerianos; Pierre Dragicevic
+    year: 2020
+    doi: 10.1109/TVCG.2018.2872577
+    source_url: https://doi.org/10.1109/TVCG.2018.2872577
+    source_type: peer_reviewed
+    checked_date: "2026-06-06"
+    standards: [decision_visual_cognition, decision_task_alignment, visual_cognition, statistical_misinterpretation]
+    channels: [magnitude_context, sensitivity_or_comparator, source_or_provenance, method_traceability]
+    contribution: >-
+      Organizes visualization-relevant cognitive biases by task, connecting
+      analysis, communication, and decision-making failure modes.
+    paper_use: >-
+      Keep decision figures explicit about the task they support and the biases
+      a ranking, color, or summary may invite.
+
+  - key: ZACKS-TVERSKY-1999
+    title: "Bars and Lines: A Study of Graphic Communication"
+    authors: Jeff Zacks; Barbara Tversky
+    year: 1999
+    doi: 10.3758/BF03201236
+    source_url: https://doi.org/10.3758/BF03201236
+    source_type: peer_reviewed
+    checked_date: "2026-06-06"
+    standards: [bar_chart_perception, trend_perception, visual_cognition, connected_time_series]
+    channels: [magnitude_context, sensitivity_or_comparator, method_traceability]
+    contribution: >-
+      Shows that bars cue discrete comparisons while lines cue trends, grounding
+      chart-type choice in graph comprehension rather than convention alone.
+    paper_use: >-
+      Use bars for ranked category comparison and connected lines/fans when the
+      claim depends on continuity, direction, or trend over time.
+
+  - key: GARDNER-ALTMAN-CI-1986
+    title: "Confidence Intervals Rather Than P Values: Estimation Rather Than Hypothesis Testing"
+    authors: Martin J. Gardner; Douglas G. Altman
+    year: 1986
+    doi: 10.1136/bmj.292.6522.746
+    source_url: https://doi.org/10.1136/bmj.292.6522.746
+    source_type: peer_reviewed
+    checked_date: "2026-06-06"
+    standards: [interval_encoding, interval_inference, estimation_graphics, statistical_misinterpretation]
+    channels: [magnitude_context, range_or_distribution, sensitivity_or_comparator, method_traceability]
+    contribution: >-
+      Argues for estimation and confidence intervals instead of dichotomized
+      hypothesis-test reporting when the practical effect size is the target.
+    paper_use: >-
+      Keep EntoTech ranges and bands centered on plausible magnitudes rather than
+      binary statistical-significance language.
+
+  - key: HINTZE-VIOLIN-1998
+    title: "Violin Plots: A Box Plot-Density Trace Synergism"
+    authors: Jerry L. Hintze; Ray D. Nelson
+    year: 1998
+    doi: 10.1080/00031305.1998.10480559
+    source_url: https://doi.org/10.1080/00031305.1998.10480559
+    source_type: peer_reviewed
+    checked_date: "2026-06-06"
+    standards: [robust_distribution_summary, distribution_first_reporting, raw_data_disclosure]
+    channels: [magnitude_context, range_or_distribution, sensitivity_or_comparator]
+    contribution: >-
+      Introduces violin plots as a distribution-rich complement to box plots,
+      making shape and density visible alongside robust summaries.
+    paper_use: >-
+      Favor distribution-bearing charts when a mean, median, or range alone would
+      conceal skew, multimodality, or tail risk.
+
+  - key: ENGLE-CLUSTER-HEATMAP-2017
+    title: "Unboxing Cluster Heatmaps"
+    authors: Sophie Engle; Sean Whalen; Alark Joshi; Katherine S. Pollard
+    year: 2017
+    doi: 10.1186/s12859-016-1442-6
+    source_url: https://doi.org/10.1186/s12859-016-1442-6
+    source_type: peer_reviewed
+    checked_date: "2026-06-06"
+    standards: [heatmap_design, clustering_context, matrix_visualization, empirical_evaluation]
+    channels: [magnitude_context, sensitivity_or_comparator, source_or_provenance, method_traceability]
+    contribution: >-
+      Uses qualitative and quantitative studies to examine cluster heatmap
+      interpretation and alternatives that expose hierarchical structure.
+    paper_use: >-
+      Treat heatmaps as dense analytical instruments that need clustering context,
+      source context, and tests for task fit.
+
+  - key: GRAFFELMAN-CORRELATION-2023
+    title: "Improved Approximation and Visualization of the Correlation Matrix"
+    authors: Jan Graffelman; Jan de Leeuw
+    year: 2023
+    doi: 10.1080/00031305.2023.2186952
+    source_url: https://doi.org/10.1080/00031305.2023.2186952
+    source_type: peer_reviewed
+    checked_date: "2026-06-06"
+    standards: [correlation_visualization, matrix_visualization, statistical_graphics]
+    channels: [magnitude_context, sensitivity_or_comparator, source_or_provenance, method_traceability]
+    contribution: >-
+      Reviews and improves statistical methods for representing correlation
+      matrices, comparing PCA, correlogram, multidimensional scaling, and
+      weighted least-squares approaches.
+    paper_use: >-
+      Keep matrix and correlation visuals explicit about what relationship the
+      geometry approximates, rather than letting color blocks imply unsupported
+      structure.
+
+  - key: JAVED-MULTI-TIME-SERIES-2010
+    title: "Graphical Perception of Multiple Time Series"
+    authors: Waqas Javed; Bryan McDonnel; Niklas Elmqvist
+    year: 2010
+    doi: 10.1109/TVCG.2010.162
+    source_url: https://doi.org/10.1109/TVCG.2010.162
+    source_type: peer_reviewed
+    checked_date: "2026-06-06"
+    standards: [connected_time_series, trend_perception, empirical_perception, visual_cognition]
+    channels: [magnitude_context, sensitivity_or_comparator, method_traceability]
+    contribution: >-
+      Empirically compares multiple time-series techniques for comparison, slope,
+      and discrimination tasks, including small multiples and horizon graphs.
+    paper_use: >-
+      Keep projection fans and trend charts explicit about whether the reader is
+      comparing one path over time or many paths across a shared temporal frame.
+
+  - key: AIGNER-TIME-ORIENTED-2008
+    title: "Visual Methods for Analyzing Time-Oriented Data"
+    authors: Wolfgang Aigner; Silvia Miksch; Wolfgang Muller; Heidrun Schumann; Christian Tominski
+    year: 2008
+    doi: 10.1109/TVCG.2007.70415
+    source_url: https://doi.org/10.1109/TVCG.2007.70415
+    source_type: peer_reviewed
+    checked_date: "2026-06-06"
+    standards: [connected_time_series, trend_perception, visual_cognition, task_typology]
+    channels: [magnitude_context, range_or_distribution, sensitivity_or_comparator, method_traceability]
+    contribution: >-
+      Reviews the distinctive analytical requirements of time-oriented data,
+      including temporal structure, visual representation, interaction, and
+      user task fit.
+    paper_use: >-
+      Treat projection and scenario time-series figures as temporal-analysis
+      objects whose continuity, sampling horizon, and comparison task must be
+      explicit.
+
+  - key: HOFMANN-GRAPHICAL-TESTS-2012
+    title: "Graphical Tests for Power Comparison of Competing Designs"
+    authors: Heike Hofmann; Lendie Follett; Mahbubul Majumder; Dianne Cook
+    year: 2012
+    doi: 10.1109/TVCG.2012.230
+    source_url: https://doi.org/10.1109/TVCG.2012.230
+    source_type: peer_reviewed
+    checked_date: "2026-06-06"
+    standards: [graphical_null_testing, visual_inference, validation_design, empirical_evaluation]
+    channels: [sensitivity_or_comparator, source_or_provenance, method_traceability]
+    contribution: >-
+      Uses lineup protocols to compare graphical designs under controlled
+      statistical tests, linking visual inference to power, speed, and design
+      evaluation.
+    paper_use: >-
+      Keep visual-QA figures tied to testable design choices instead of treating
+      a plausible-looking chart as evidence by itself.
+
+  - key: HULLMAN-IMAGINING-REPLICATIONS-2018
+    title: "Imagining Replications: Graphical Prediction and Discrete Visualizations Improve Recall and Estimation of Effect Uncertainty"
+    authors: Jessica Hullman; Matthew Kay; Yea-Seul Kim; Samana Shrestha
+    year: 2018
+    doi: 10.1109/TVCG.2017.2743898
+    source_url: https://doi.org/10.1109/TVCG.2017.2743898
+    source_type: peer_reviewed
+    checked_date: "2026-06-06"
+    standards: [hypothetical_outcome_plots, user_centered_uncertainty, uncertainty_communication, interval_inference]
+    channels: [range_or_distribution, sensitivity_or_comparator, method_traceability]
+    contribution: >-
+      Shows that graphical prediction and discrete uncertainty displays improve
+      recall and estimation of replication uncertainty in experimental results.
+    paper_use: >-
+      Use discrete and draw-based uncertainty language when a reader must reason
+      about possible replications or future outcomes rather than one fitted line.
+
+  - key: FRANS-MEASUREMENT-ERROR-2023
+    title: "Visualizing Uncertainty to Promote Clinicians' Understanding of Measurement Error"
+    authors: Niek Frans; Benjamin Hummelen; Casper J. Albers; Muirne C. S. Paap
+    year: 2023
+    doi: 10.1177/10731911221147042
+    source_url: https://doi.org/10.1177/10731911221147042
+    source_type: peer_reviewed
+    checked_date: "2026-06-06"
+    standards: [quantile_dotplots, user_centered_uncertainty, decision_uncertainty, statistical_misinterpretation]
+    channels: [range_or_distribution, sensitivity_or_comparator, method_traceability]
+    contribution: >-
+      Empirically compares uncertainty formats for clinical score reports and
+      finds quantile dot plots improve accuracy in interpreting measurement
+      uncertainty relative to familiar interval encodings.
+    paper_use: >-
+      Keep threshold and tail-risk visualizations distributional when the reader
+      needs to judge whether uncertainty changes an operational decision.
+
+  - key: ROBINSON-VIS-EXPERIMENTS-2025
+    title: "A Guide to Designing Experiments to Test Statistical Graphics"
+    authors: Emily Robinson; Heike Hofmann; Susan Vanderplas
+    year: 2025
+    doi: 10.1002/wics.70032
+    source_url: https://doi.org/10.1002/wics.70032
+    source_type: peer_reviewed
+    checked_date: "2026-06-06"
+    standards: [validation_design, empirical_evaluation, graphical_null_testing, design_study_methodology]
+    channels: [sensitivity_or_comparator, source_or_provenance, method_traceability]
+    contribution: >-
+      Provides current guidance for designing, piloting, sampling, and analyzing
+      experiments that test statistical graphics and human interpretation.
+    paper_use: >-
+      Treat figure validation as an experimental-design problem with explicit
+      tasks, sampling assumptions, and analysis methods, not only a rendering QA
+      task.
+
+  - key: PEARL-SIMPSON-2014
+    title: "Comment: Understanding Simpson's Paradox"
+    authors: Judea Pearl
+    year: 2014
+    doi: 10.1080/00031305.2014.876829
+    source_url: https://doi.org/10.1080/00031305.2014.876829
+    source_type: peer_reviewed
+    checked_date: "2026-06-06"
+    standards: [aggregation_bias, simpson_paradox_visualization, inference_context]
+    channels: [magnitude_context, sensitivity_or_comparator, method_traceability]
+    contribution: >-
+      Connects Simpson reversals to causal interpretation and shows why aggregate
+      and stratified views can support different inferential claims.
+    paper_use: >-
+      Require aggregate charts to show the grouping assumptions that would change
+      a trend, ranking, or attractiveness comparison.
+
+  - key: GU-COMPLEXHEATMAP-2016
+    title: "Complex Heatmaps Reveal Patterns and Correlations in Multidimensional Genomic Data"
+    authors: Zuguang Gu; Roland Eils; Matthias Schlesner
+    year: 2016
+    doi: 10.1093/bioinformatics/btw313
+    source_url: https://doi.org/10.1093/bioinformatics/btw313
+    source_type: peer_reviewed
+    checked_date: "2026-06-06"
+    standards: [heatmap_design, clustering_context, matrix_visualization]
+    channels: [magnitude_context, sensitivity_or_comparator, source_or_provenance, method_traceability]
+    contribution: >-
+      Demonstrates annotated and parallel heatmap designs for revealing clustered
+      structure in high-dimensional matrices without hiding data provenance.
+    paper_use: >-
+      Keep heatmaps annotated with the ordering, clustering, and source context
+      that make a dense matrix interpretable.
+
+  - key: HEER-HORIZON-2009
+    title: "Sizing the Horizon: The Effects of Chart Size and Layering on the Graphical Perception of Time Series Visualizations"
+    authors: Jeffrey Heer; Nicholas Kong; Maneesh Agrawala
+    year: 2009
+    doi: 10.1145/1518701.1518897
+    source_url: https://doi.org/10.1145/1518701.1518897
+    source_type: peer_reviewed
+    checked_date: "2026-06-06"
+    standards: [connected_time_series, trend_perception, empirical_perception]
+    channels: [magnitude_context, sensitivity_or_comparator, method_traceability]
+    contribution: >-
+      Tests time-series chart size and layering against graphical-perception
+      tasks, including horizon-graph tradeoffs for dense temporal comparison.
+    paper_use: >-
+      Treat projection and scenario time-series views as perceptual tradeoffs
+      among continuity, density, and comparison accuracy.
+
+  - key: MURDOCH-CHOW-CORRMATRIX-1996
+    title: "A Graphical Display of Large Correlation Matrices"
+    authors: Duncan J. Murdoch; Eric D. Chow
+    year: 1996
+    doi: 10.1080/00031305.1996.10474371
+    source_url: https://doi.org/10.1080/00031305.1996.10474371
+    source_type: peer_reviewed
+    checked_date: "2026-06-06"
+    standards: [correlation_visualization, matrix_visualization, statistical_graphics]
+    channels: [magnitude_context, sensitivity_or_comparator, method_traceability]
+    contribution: >-
+      Provides a statistical-graphics approach for large correlation matrices,
+      making the sign and magnitude of pairwise relationships easier to inspect.
+    paper_use: >-
+      Keep correlation and dependency visuals explicit about whether color,
+      geometry, or ordering is carrying the relationship claim.
+
+  - key: SAKET-TASK-EFFECTIVENESS-2019
+    title: "Task-Based Effectiveness of Basic Visualizations"
+    authors: Bahador Saket; Alex Endert; Cagatay Demiralp
+    year: 2019
+    doi: 10.1109/TVCG.2018.2829750
+    source_url: https://doi.org/10.1109/TVCG.2018.2829750
+    source_type: peer_reviewed
+    checked_date: "2026-06-06"
+    standards: [decision_task_alignment, task_typology, encoding_appropriateness, empirical_evaluation]
+    channels: [magnitude_context, sensitivity_or_comparator, method_traceability]
+    contribution: >-
+      Empirically compares basic chart types across common analytical tasks and
+      shows that effectiveness varies by task and data context.
+    paper_use: >-
+      Select chart types from the decision task first, then verify the figure
+      against the method lane it is supposed to support.
+
+  - key: TORY-HUMAN-FACTORS-2004
+    title: "Human Factors in Visualization Research"
+    authors: Melanie Tory; Torsten Moller
+    year: 2004
+    doi: 10.1109/TVCG.2004.1260759
+    source_url: https://doi.org/10.1109/TVCG.2004.1260759
+    source_type: peer_reviewed
+    checked_date: "2026-06-06"
+    standards: [decision_visual_cognition, visual_cognition, empirical_evaluation, validation_design]
+    channels: [sensitivity_or_comparator, source_or_provenance, method_traceability]
+    contribution: >-
+      Reviews why perception, cognition, task design, and evaluation methods are
+      central to visualization research and decision support.
+    paper_use: >-
+      Treat visual decision aids as human-factors instruments, not only plotted
+      outputs from correct computations.
+
+  - key: SULLIVAN-EFFECT-SIZE-2012
+    title: "Using Effect Size-or Why the P Value Is Not Enough"
+    authors: Gail M. Sullivan; Richard Feinn
+    year: 2012
+    doi: 10.4300/JGME-D-12-00156.1
+    source_url: https://doi.org/10.4300/JGME-D-12-00156.1
+    source_type: peer_reviewed
+    checked_date: "2026-06-06"
+    standards: [effect_context, estimation_graphics, statistical_misinterpretation]
+    channels: [magnitude_context, sensitivity_or_comparator, method_traceability]
+    contribution: >-
+      Reinforces that statistical reporting must include effect magnitude and
+      practical importance rather than stopping at a p-value threshold.
+    paper_use: >-
+      Keep ranked sector and allocation claims tied to magnitude and practical
+      scale before drawing decision-grade conclusions.
+
+  - key: BELIA-CI-MISUNDERSTANDING-2005
+    title: "Researchers Misunderstand Confidence Intervals and Standard Error Bars"
+    authors: Sarah Belia; Fiona Fidler; Jennifer Williams; Geoff Cumming
+    year: 2005
+    doi: 10.1037/1082-989X.10.4.389
+    source_url: https://doi.org/10.1037/1082-989X.10.4.389
+    source_type: peer_reviewed
+    checked_date: "2026-06-06"
+    standards: [interval_encoding, interval_inference, statistical_misinterpretation]
+    channels: [range_or_distribution, sensitivity_or_comparator, method_traceability]
+    contribution: >-
+      Documents persistent misinterpretation of confidence intervals and standard
+      error bars, including by research-active readers.
+    paper_use: >-
+      Label intervals as compatibility or uncertainty ranges and avoid letting
+      bars imply categorical thresholds.
+
+  - key: MORELAND-DIVERGING-COLOR-2009
+    title: "Diverging Color Maps for Scientific Visualization"
+    authors: Kenneth Moreland
+    year: 2009
+    doi: 10.1007/978-3-642-10520-3_9
+    source_url: https://doi.org/10.1007/978-3-642-10520-3_9
+    source_type: peer_reviewed
+    checked_date: "2026-06-06"
+    standards: [perceptual_color_modeling, semantic_color_scales, color_accessibility]
+    channels: [magnitude_context, sensitivity_or_comparator, source_or_provenance]
+    contribution: >-
+      Designs diverging scientific color maps around perceptual ordering,
+      neutral midpoints, and avoidance of rainbow-map artifacts.
+    paper_use: >-
+      Use diverging or sequential palettes only when the data semantics justify
+      them, and keep color from manufacturing unsupported contrast.
+
+  - key: HULLMAN-PURSUIT-ERROR-2019
+    title: "In Pursuit of Error: A Survey of Uncertainty Visualization Evaluation"
+    authors: Jessica Hullman; Xiaoli Qiao; Michael Correll; Alex Kale; Matthew Kay
+    year: 2019
+    doi: 10.1109/TVCG.2018.2864889
+    source_url: https://doi.org/10.1109/TVCG.2018.2864889
+    source_type: peer_reviewed
+    checked_date: "2026-06-06"
+    standards: [hypothetical_outcome_plots, quantile_dotplots, uncertainty_communication, empirical_evaluation]
+    channels: [range_or_distribution, sensitivity_or_comparator, source_or_provenance, method_traceability]
+    contribution: >-
+      Surveys uncertainty-visualization evaluation and distinguishes behavioral
+      targets, expected effects, measures, elicitation, and analysis approaches.
+    paper_use: >-
+      Treat uncertainty visuals as evaluated decision aids, especially where
+      quantile, draw-based, or scenario displays change the reader's action.
+
+  - key: HOFMAN-INFERENTIAL-UNCERTAINTY-2020
+    title: "How Visualizing Inferential Uncertainty Can Mislead Readers About Treatment Effects in Scientific Results"
+    authors: Jake M. Hofman; Daniel G. Goldstein; Jessica Hullman
+    year: 2020
+    doi: 10.1145/3313831.3376454
+    source_url: https://doi.org/10.1145/3313831.3376454
+    source_type: peer_reviewed
+    checked_date: "2026-06-06"
+    standards: [hypothetical_outcome_plots, effect_context, interval_encoding, decision_uncertainty]
+    channels: [magnitude_context, range_or_distribution, sensitivity_or_comparator, method_traceability]
+    contribution: >-
+      Shows that visualizing only inferential uncertainty can lead readers to
+      overstate treatment effects relative to prediction intervals or outcome
+      distributions.
+    paper_use: >-
+      Separate uncertainty about estimated means from outcome variability in
+      scenarios, projections, and any decision surface with individual risk.
+
+  - key: BOSTOCK-PROTOVIS-2009
+    title: "Protovis: A Graphical Toolkit for Visualization"
+    authors: Michael Bostock; Jeffrey Heer
+    year: 2009
+    doi: 10.1109/TVCG.2009.174
+    source_url: https://doi.org/10.1109/TVCG.2009.174
+    source_type: peer_reviewed
+    checked_date: "2026-06-06"
+    standards: [interactive_grammar, grammar_and_layering, representational_transparency]
+    channels: [magnitude_context, source_or_provenance, method_traceability]
+    contribution: >-
+      Frames visualization construction as composable graphical marks with
+      data-bound visual properties, bridging expressiveness and specification.
+    paper_use: >-
+      Keep figure code modular and mark-oriented so source data, transforms, and
+      visual encodings remain inspectable.
+
+  - key: HUBERT-ADJUSTED-BOXPLOT-2008
+    title: "An Adjusted Boxplot for Skewed Distributions"
+    authors: Mia Hubert; Ellen Vandervieren
+    year: 2008
+    doi: 10.1016/j.csda.2007.11.008
+    source_url: https://doi.org/10.1016/j.csda.2007.11.008
+    source_type: peer_reviewed
+    checked_date: "2026-06-06"
+    standards: [robust_distribution_summary, summary_statistic_skepticism, distribution_first_reporting]
+    channels: [magnitude_context, range_or_distribution, sensitivity_or_comparator]
+    contribution: >-
+      Adjusts boxplot fences for skewed distributions using robust skewness so
+      skew is not mistaken for outlier structure.
+    paper_use: >-
+      Prefer distribution displays that respect skew and tail behavior over
+      summaries that silently impose symmetric assumptions.
+
+  - key: BLYTH-SIMPSON-1972
+    title: "On Simpson's Paradox and the Sure-Thing Principle"
+    authors: Colin R. Blyth
+    year: 1972
+    doi: 10.1080/01621459.1972.10482387
+    source_url: https://doi.org/10.1080/01621459.1972.10482387
+    source_type: peer_reviewed
+    checked_date: "2026-06-06"
+    standards: [aggregation_bias, simpson_paradox_visualization, inference_context]
+    channels: [magnitude_context, sensitivity_or_comparator, method_traceability]
+    contribution: >-
+      Gives the classical statistical treatment of Simpson reversals and why
+      aggregate and conditional comparisons can point in opposite directions.
+    paper_use: >-
+      Keep aggregate sector rankings paired with the conditioning variables and
+      subgroup structure that could reverse the apparent comparison.
+
+  - key: OLSON-BREWER-COLORVISION-1997
+    title: "An Evaluation of Color Selections to Accommodate Map Users with Color-Vision Impairments"
+    authors: Judy M. Olson; Cynthia A. Brewer
+    year: 1997
+    doi: 10.1111/0004-5608.00043
+    source_url: https://doi.org/10.1111/0004-5608.00043
+    source_type: peer_reviewed
+    checked_date: "2026-06-06"
+    standards: [cartographic_color_design, color_accessibility, semantic_color_scales]
+    channels: [magnitude_context, sensitivity_or_comparator, source_or_provenance]
+    contribution: >-
+      Tests map color selections for readers with color-vision impairments,
+      grounding cartographic palette choice in user-visible discriminability.
+    paper_use: >-
+      Treat map-like and spatial risk colors as accessibility decisions, not
+      merely aesthetic choices.
+
+  - key: BARJOSEPH-LEAFORDER-2001
+    title: "Fast Optimal Leaf Ordering for Hierarchical Clustering"
+    authors: Ziv Bar-Joseph; David K. Gifford; Tommi S. Jaakkola
+    year: 2001
+    doi: 10.1093/bioinformatics/17.suppl_1.S22
+    source_url: https://doi.org/10.1093/bioinformatics/17.suppl_1.S22
+    source_type: peer_reviewed
+    checked_date: "2026-06-06"
+    standards: [clustering_context, heatmap_design, matrix_visualization]
+    channels: [magnitude_context, sensitivity_or_comparator, method_traceability]
+    contribution: >-
+      Shows that dendrogram leaf ordering is an algorithmic choice with visible
+      consequences for clustered matrix and heatmap interpretation.
+    paper_use: >-
+      Require heatmap and matrix figures to disclose ordering and clustering
+      choices when proximity structure drives the visual claim.
+
+  - key: ROBERTSON-TREND-ANIMATION-2008
+    title: "Effectiveness of Animation in Trend Visualization"
+    authors: George Robertson; Roland Fernandez; Danyel Fisher; Bongshin Lee; John Stasko
+    year: 2008
+    doi: 10.1109/TVCG.2008.125
+    source_url: https://doi.org/10.1109/TVCG.2008.125
+    source_type: peer_reviewed
+    checked_date: "2026-06-06"
+    standards: [connected_time_series, trend_perception, empirical_evaluation]
+    channels: [magnitude_context, sensitivity_or_comparator, method_traceability]
+    contribution: >-
+      Compares animation, traces, and small multiples for trend interpretation
+      and finds task-dependent accuracy and speed tradeoffs.
+    paper_use: >-
+      Prefer static traces, small multiples, and explicit comparators when the
+      reader must compare projection paths rather than watch motion.
+
+  - key: FRIENDLY-KWAN-EFFECTORDER-2003
+    title: "Effect Ordering for Data Displays"
+    authors: Michael Friendly; Ernest Kwan
+    year: 2003
+    doi: 10.1016/S0167-9473(02)00290-6
+    source_url: https://doi.org/10.1016/S0167-9473(02)00290-6
+    source_type: peer_reviewed
+    checked_date: "2026-06-06"
+    standards: [correlation_visualization, matrix_visualization, statistical_graphics]
+    channels: [magnitude_context, sensitivity_or_comparator, method_traceability]
+    contribution: >-
+      Formalizes ordering data displays by effects so matrix and association
+      patterns become visible instead of being buried in arbitrary order.
+    paper_use: >-
+      Keep correlation and source-matrix displays ordered by the statistical
+      question they answer, with the ordering rule disclosed.
+
+  - key: BRUMAR-DECISION-TYPOLOGY-2025
+    title: "A Typology of Decision-Making Tasks for Visualization"
+    authors: Camelia D. Brumar; Sam Molnar; Gabriel Appleby; Kristi Potter; Remco Chang
+    year: 2025
+    doi: 10.1109/TVCG.2025.3572842
+    source_url: https://doi.org/10.1109/TVCG.2025.3572842
+    source_type: peer_reviewed
+    checked_date: "2026-06-06"
+    standards: [decision_task_alignment, task_typology, decision_visual_cognition]
+    channels: [sensitivity_or_comparator, source_or_provenance, method_traceability]
+    contribution: >-
+      Distinguishes decision-making tasks for visualization so decision aids can
+      be described above low-level analytic operations.
+    paper_use: >-
+      Bind each EntoTech decision figure to whether it helps choose, activate,
+      or create an investment/diligence action.
+
+  - key: PATTERSON-COGNITION-2014
+    title: "A Human Cognition Framework for Information Visualization"
+    authors: Robert E. Patterson; Leslie M. Blaha; Georges G. Grinstein; Kristen K. Liggett; David E. Kaveney; Kathleen C. Sheldon; Paul R. Havig; Jason A. Moore
+    year: 2014
+    doi: 10.1016/j.cag.2014.03.002
+    source_url: https://doi.org/10.1016/j.cag.2014.03.002
+    source_type: peer_reviewed
+    checked_date: "2026-06-06"
+    standards: [decision_visual_cognition, visual_cognition, validation_design]
+    channels: [sensitivity_or_comparator, source_or_provenance, method_traceability]
+    contribution: >-
+      Frames visualization through attention, chunking, mental models, analogy,
+      and learning, connecting design choices to cognitive mechanisms.
+    paper_use: >-
+      Keep dense diligence figures organized around cognitive load, comparison
+      tasks, and explicit validation rather than visual density alone.
+
+  - key: LI-LINEUP-RESIDUALS-2024
+    title: "A Plot Is Worth a Thousand Tests: Assessing Residual Diagnostics with the Lineup Protocol"
+    authors: Weihao Li; Dianne Cook; Emi Tanaka; Susan VanderPlas
+    year: 2024
+    doi: 10.1080/10618600.2024.2344612
+    source_url: https://doi.org/10.1080/10618600.2024.2344612
+    source_type: peer_reviewed
+    checked_date: "2026-06-06"
+    standards: [graphical_null_testing, visual_inference, model_checking]
+    channels: [range_or_distribution, sensitivity_or_comparator, method_traceability]
+    contribution: >-
+      Uses lineup experiments to compare visual residual diagnostics against
+      conventional tests, showing when graphical tests carry model information.
+    paper_use: >-
+      Treat visual model checks as testable statistical procedures, especially
+      when a plotted residual or scenario structure supports a claim.
+
+  - key: SATYANARAYAN-REACTIVE-VEGA-2016
+    title: "Reactive Vega: A Streaming Dataflow Architecture for Declarative Interactive Visualization"
+    authors: Arvind Satyanarayan; Ryan Russell; Jane Hoffswell; Jeffrey Heer
+    year: 2016
+    doi: 10.1109/TVCG.2015.2467091
+    source_url: https://doi.org/10.1109/TVCG.2015.2467091
+    source_type: peer_reviewed
+    checked_date: "2026-06-06"
+    standards: [interactive_grammar, grammar_and_layering, representational_transparency]
+    channels: [sensitivity_or_comparator, source_or_provenance, method_traceability]
+    contribution: >-
+      Treats interactive visualizations as declarative dataflow systems where
+      input data, scene elements, and events remain inspectable.
+    paper_use: >-
+      Keep any future interactive EntoTech visual surface traceable to dataflow,
+      transforms, and method-bound state rather than opaque UI behavior.
+
+  - key: BUJACK-COLORMAPS-2018
+    title: "The Good, the Bad, and the Ugly: A Theoretical Framework for the Assessment of Continuous Colormaps"
+    authors: Roxana Bujack; Terece L. Turton; Francesca Samsel; Colin Ware; David H. Rogers; James Ahrens
+    year: 2018
+    doi: 10.1109/TVCG.2017.2743978
+    source_url: https://doi.org/10.1109/TVCG.2017.2743978
+    source_type: peer_reviewed
+    checked_date: "2026-06-06"
+    standards: [perceptual_color_modeling, semantic_color_scales, color_accessibility]
+    channels: [magnitude_context, sensitivity_or_comparator, source_or_provenance]
+    contribution: >-
+      Defines a theoretical vocabulary for continuous colormap assessment,
+      including order, uniformity, and discriminative power.
+    paper_use: >-
+      Treat continuous palettes as measurable encodings whose semantics and
+      perceptual ordering must match the plotted quantity.
+
+  - key: HYNDMAN-FAN-QUANTILES-1996
+    title: "Sample Quantiles in Statistical Packages"
+    authors: Rob J. Hyndman; Yanan Fan
+    year: 1996
+    doi: 10.1080/00031305.1996.10473566
+    source_url: https://doi.org/10.1080/00031305.1996.10473566
+    source_type: peer_reviewed
+    checked_date: "2026-06-06"
+    standards: [quantile_dotplots, robust_distribution_summary, distribution_first_reporting]
+    channels: [magnitude_context, range_or_distribution, method_traceability]
+    contribution: >-
+      Documents that sample quantiles have multiple software definitions and
+      that quantile claims need explicit computational conventions.
+    paper_use: >-
+      Tie quantile bands, dotplots, and distribution summaries to a declared
+      quantile convention rather than treating percentiles as self-evident.
+
+  - key: KIRSCHENBAUM-UNCERTAINTY-2014
+    title: "Visualizing Uncertainty: The Impact on Performance"
+    authors: Susan S. Kirschenbaum; J. Gregory Trafton; Christian D. Schunn; Susan B. Trickett
+    year: 2014
+    doi: 10.1177/0018720813498093
+    source_url: https://doi.org/10.1177/0018720813498093
+    source_type: peer_reviewed
+    checked_date: "2026-06-06"
+    standards: [user_centered_uncertainty, decision_uncertainty, decision_visual_cognition]
+    channels: [range_or_distribution, sensitivity_or_comparator, method_traceability]
+    contribution: >-
+      Shows that uncertainty displays can improve task performance when the
+      representation matches the user's decision problem and expertise.
+    paper_use: >-
+      Match uncertainty displays to the decision task and reader role instead of
+      assuming every range visualization supports the same action.

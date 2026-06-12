@@ -1,0 +1,65 @@
+"""Tests for documentation/method/figure traceability audits."""
+
+from __future__ import annotations
+
+import importlib.util
+import sys
+from pathlib import Path
+
+from entotech import analysis as an
+from entotech import figures
+from entotech.corpus import EntoTechCorpus
+
+
+def _load_doc_audit():
+    scripts_dir = Path(__file__).resolve().parents[1] / "scripts"
+    if str(scripts_dir) not in sys.path:
+        sys.path.insert(0, str(scripts_dir))
+    spec = importlib.util.spec_from_file_location(
+        "_audit_documentation_contracts",
+        scripts_dir / "audit_documentation_contracts.py",
+    )
+    if spec is None or spec.loader is None:
+        raise ImportError("could not load audit_documentation_contracts.py")
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules["_audit_documentation_contracts"] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_stale_phrase_scanner_reports_line_and_excerpt(tmp_path):
+    audit = _load_doc_audit()
+    path = tmp_path / "doc.md"
+    path.write_text("good line\nold claim: 35 figures\n", encoding="utf-8")
+    findings = audit.scan_stale_phrases([path])
+    assert len(findings) == 1
+    assert findings[0].contract == "stale_documentation_phrase"
+    assert findings[0].line == 2
+    assert "35 figures" in findings[0].excerpt
+
+
+def test_required_term_scanner_detects_missing_contract(tmp_path):
+    audit = _load_doc_audit()
+    path = tmp_path / "doc.md"
+    path.write_text("mentions only one contract\n", encoding="utf-8")
+    findings = audit.scan_required_terms({path: ("missing method contract",)})
+    assert len(findings) == 1
+    assert findings[0].contract == "required_documentation_terms"
+    assert "missing method contract" in findings[0].message
+
+
+def test_documentation_contract_audit_passes_current_repo():
+    audit = _load_doc_audit()
+    corpus = EntoTechCorpus.load()
+    report = audit.build_report(corpus)
+    method_rows = an.method_validation_matrix(corpus)
+    assert report["all_valid"], report["findings"]
+    assert report["body_figure_count"] == len(figures.FIGURE_ENTRIES)
+    assert report["rendered_figure_count"] == len(figures.RENDERED_FIGURE_ENTRIES)
+    assert report["method_validation_lane_count"] == len(method_rows)
+    assert report["method_validation_figure_count"] == len(figures.FIGURE_ENTRIES)
+    assert report["method_validation_test_module_count"] == len(
+        {module for row in method_rows for module in row.test_modules}
+    )
+    assert "AGENTS.md" in report["docs_checked"]
+    assert "docs/visualization_guide.md" in report["docs_checked"]

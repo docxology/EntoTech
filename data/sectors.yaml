@@ -1,0 +1,320 @@
+# EntoTech sector / subsector corpus.
+# EVERY numeric field is a metric: {value, source, confidence, tag}.
+#   tag: FACT (sourced figure) | ESTIMATE (domain/model-derived) | MODEL (computed downstream)
+#   confidence: high | medium | low | speculative  (speculative = frontier/unproven)
+# Units pinned in meta. To ingest the source literature review: replace `value`
+# and `source`, flip `tag` to FACT — NO code change required.
+meta:
+  unit: USD_millions
+  base_year: 2024
+  horizon_year: 2035
+  note: >-
+    2026-05-29 scholarship-grounding pass: load-bearing anchors are now bound to
+    primary/secondary sources (see manuscript/99_references.md and
+    docs/market_research_dossier.md) and flipped to FACT where a peer-reviewed,
+    government, trade-association or SEC source pins them. Nascent-niche figures
+    with wide vendor dispersion (5-15x across firms) stay ESTIMATE but with a
+    cited, triangulated source string. Treat ESTIMATE numbers as tunable priors.
+
+sectors:
+  - id: insect_feed
+    name: "Insect-Based Animal Feed"
+    description: >-
+      Mass-reared insect biomass (primarily black soldier fly larvae and yellow
+      mealworm) processed into protein meal and oils for aquaculture, poultry,
+      swine and pet food. The nearest-term high-volume EntoTech market.
+    market_size_2024: {value: 1500, source: "triangulated 2024: Mordor insect-feed $1.28B (2025), Credence animal-feed insect-protein $2.53B; mid of $1.0-2.5B vendor range [FEED-MARKET]", confidence: medium, tag: ESTIMATE}
+    cagr: {value: 0.25, source: "recalibrated 2026-06-04: high growth but tempered by Rabobank 500kt demand scenario, Rethink 221kt median dried-capacity model, and IPIFF conditional 650kt EU PAP forecast [RABOBANK-2021][INSECT-FARMING-INVEST][IPIFF-PAP-2030]", confidence: medium, tag: ESTIMATE}
+    trl: {value: 8, source: "InnovaFeed/Ÿnsect commercial plants at scale (Nesle 15kt, Decatur 60kt planned) [BSF-CAPACITY]", confidence: high, tag: ESTIMATE}
+    players: ["Ÿnsect", "InnovaFeed", "Protix", "Enterra", "Nutrition Technologies"]
+    business_models: ["B2B protein-meal supply", "oil/lipid co-products", "frass fertilizer co-product", "tolling/processing"]
+    drivers: ["aquafeed fishmeal substitution", "EU PAP approvals (aquaculture 2017, poultry/swine 2021)", "circular feedstock economics"]
+    risks: ["feedstock cost & regulation", "capex intensity of vertical farms", "price parity vs soy/fishmeal"]
+    subsectors:
+      - id: bsf_aquafeed
+        name: "BSF protein for aquafeed"
+        market_size_2024: {value: 700, source: "domain estimate", confidence: low, tag: ESTIMATE}
+        cagr: {value: 0.30, source: "domain estimate", confidence: low, tag: ESTIMATE}
+      - id: mealworm_petfood
+        name: "Mealworm protein for pet food"
+        market_size_2024: {value: 450, source: "domain estimate", confidence: low, tag: ESTIMATE}
+        cagr: {value: 0.27, source: "domain estimate", confidence: low, tag: ESTIMATE}
+      - id: frass_fertilizer
+        name: "Frass fertilizer co-product"
+        market_size_2024: {value: 200, source: "domain estimate", confidence: low, tag: ESTIMATE}
+        cagr: {value: 0.24, source: "domain estimate", confidence: low, tag: ESTIMATE}
+
+  - id: insect_food
+    name: "Edible Insects (Human Food)"
+    description: >-
+      Insects and insect-derived ingredients (cricket flour, mealworm protein
+      isolates, whole roasted insects) for human consumption — protein bars,
+      snacks, pasta, and functional-food ingredients.
+    market_size_2024: {value: 1200, source: "triangulated 2024: Mordor $0.99B, Grand View $1.35B, Meticulous/IMARC $1.9B; defensible mid-low [EDIBLE-FOOD]", confidence: medium, tag: ESTIMATE}
+    cagr: {value: 0.22, source: "recalibrated 2026-06-04: vendor range 13-30% but adoption remains consumer-behavior constrained; EU permission is not proof of repeat demand [EDIBLE-FOOD][EC-NOVELFOOD][FAO-2013]", confidence: medium, tag: ESTIMATE}
+    trl: {value: 7, source: "EU authorised 4 species (mealworm, locust, house cricket, buffalo worm); on shelf [EC-NOVELFOOD]", confidence: high, tag: FACT}
+    players: ["Entomo Farms", "Aspire", "Jimini's", "Essento", "Cricket One"]
+    business_models: ["branded CPG snacks", "B2B protein ingredient", "white-label flour"]
+    drivers: ["EU novel-food approvals (house cricket, mealworm, locust 2021-23)", "sustainability narrative", "high-protein trend"]
+    risks: ["consumer disgust/acceptance", "price premium", "regulatory pace outside EU"]
+    subsectors:
+      - id: cricket_flour
+        name: "Cricket flour / powder"
+        market_size_2024: {value: 500, source: "domain estimate", confidence: low, tag: ESTIMATE}
+        cagr: {value: 0.25, source: "domain estimate", confidence: low, tag: ESTIMATE}
+      - id: protein_snacks
+        name: "Insect protein snacks/bars"
+        market_size_2024: {value: 400, source: "domain estimate", confidence: low, tag: ESTIMATE}
+        cagr: {value: 0.28, source: "domain estimate", confidence: low, tag: ESTIMATE}
+
+  - id: biocontrol
+    name: "Biological Control & Beneficial Insects"
+    description: >-
+      Mass-reared predators, parasitoids and sterile insects for crop protection
+      and pest suppression — ladybirds, Trichogramma wasps, predatory mites, and
+      Sterile Insect Technique (SIT) programs.
+    market_size_2024: {value: 1800, source: "recalibrated 2026-06-04 to macrobial+SIT+services scope: macrobials standalone ~$0.9-1.0B (M&M beneficial insects $0.877B 2023) plus services/SIT optionality; excludes broad microbial-heavy biological-control scope [BIOCONTROL][APHIS-BIOCONTROL-PERMIT][APHIS-BIOCONTROL-PROGRAM]", confidence: medium, tag: ESTIMATE}
+    cagr: {value: 0.13, source: "M&M beneficial-insects 13.2% (2023-28), single vendor [BIOCONTROL]", confidence: medium, tag: ESTIMATE}
+    trl: {value: 9, source: "Koppert/Biobest: decades of commercial deployment [BIOCONTROL]", confidence: high, tag: ESTIMATE}
+    players: ["Koppert", "Biobest", "Anatis Bioprotection", "BioBee"]
+    business_models: ["beneficial-insect supply", "SIT program services", "IPM consulting bundles"]
+    drivers: ["chemical-pesticide restrictions", "IPM mandates", "organic-acreage growth"]
+    risks: ["shelf-life/logistics of live product", "efficacy variability", "registration timelines"]
+    subsectors:
+      - id: parasitoids_predators
+        name: "Parasitoids & predatory insects/mites"
+        market_size_2024: {value: 2100, source: "domain estimate", confidence: low, tag: ESTIMATE}
+        cagr: {value: 0.12, source: "domain estimate", confidence: low, tag: ESTIMATE}
+      - id: sit_programs
+        name: "Sterile Insect Technique programs"
+        market_size_2024: {value: 900, source: "domain estimate", confidence: low, tag: ESTIMATE}
+        cagr: {value: 0.15, source: "domain estimate", confidence: low, tag: ESTIMATE}
+
+  - id: managed_pollination
+    name: "Managed Pollination Services"
+    description: >-
+      Commercial rearing and deployment of managed pollinators — honeybee
+      pollination contracts, greenhouse bumblebee (Bombus) colonies, and
+      alternative solitary bees (Osmia) for orchard pollination.
+    market_size_2024: {value: 2500, source: "BusinessResearchInsights pollination-services ~$2.5-2.7B (2025-26 base, 4.02% CAGR); $12B outlier discarded; USDA US spend >$400M [POLLINATION-MKT][USDA-POLLINATION-2024]", confidence: medium, tag: ESTIMATE}
+    cagr: {value: 0.06, source: "recalibrated 2026-06-04: mature paid-service market; vendor cluster near 4-6% plus USDA/NASS pollination and honey-income anchors [POLLINATION-MKT][USDA-POLLINATION-2024][USDA-HONEY-2025]", confidence: medium, tag: ESTIMATE}
+    trl: {value: 9, source: "mature commercial market; USDA almond fee $181/colony 2024 [USDA-POLLINATION-2024]", confidence: high, tag: FACT}
+    players: ["Koppert", "Biobest", "Adee Honey Farms", "BeeFlow"]
+    business_models: ["pollination contracts", "bumblebee colony sales", "pollination-as-a-service"]
+    drivers: ["pollinator-dependent crop acreage", "wild-pollinator decline", "greenhouse horticulture growth"]
+    risks: ["colony health (varroa, disease)", "weather-dependent demand", "commoditization"]
+    subsectors:
+      - id: bumblebee_rearing
+        name: "Greenhouse bumblebee colonies"
+        market_size_2024: {value: 900, source: "domain estimate", confidence: low, tag: ESTIMATE}
+        cagr: {value: 0.10, source: "domain estimate", confidence: low, tag: ESTIMATE}
+      - id: honeybee_contracts
+        name: "Honeybee pollination contracts"
+        market_size_2024: {value: 1600, source: "domain estimate", confidence: low, tag: ESTIMATE}
+        cagr: {value: 0.08, source: "domain estimate", confidence: low, tag: ESTIMATE}
+
+  - id: sericulture_biomaterials
+    name: "Sericulture & Silk Biomaterials"
+    description: >-
+      Silk production spanning traditional textile silk and high-value technical
+      and biomedical silk fibroin (sutures, tissue-engineering scaffolds, drug
+      delivery, cosmetics), plus engineered/recombinant silk proteins.
+    market_size_2024: {value: 6000, source: "technical+biomedical+recombinant SUBSET of total silk ~$21-24B (Fortune $24.09B 2025); textile-silk bulk excluded from EntoTech high-value scope [SILK]", confidence: low, tag: ESTIMATE}
+    cagr: {value: 0.08, source: "total silk 7-9% (Fortune 9.2%); blended with higher-growth biomedical/recombinant [SILK][FIBROIN]", confidence: medium, tag: ESTIMATE}
+    trl: {value: 7, source: "biomedical silk fibroin in clinical/commercial use (sutures, scaffolds) [FIBROIN]", confidence: medium, tag: ESTIMATE}
+    players: ["Spiber", "Evolved by Nature", "Sofregen", "Cocoon Bioscience"]
+    business_models: ["biomedical fibroin supply", "engineered-protein licensing", "cosmetic ingredient", "textile silk"]
+    drivers: ["biocompatible-material demand", "petrochemical-textile substitution", "regenerative-medicine growth"]
+    risks: ["scale-up cost of recombinant silk", "competition from synthetics", "labor-intensive traditional silk"]
+    subsectors:
+      - id: biomedical_fibroin
+        name: "Biomedical silk fibroin"
+        # CORRECTED 2026-05-29: seed $1,800M was ~6x too high. DataIntelo medical
+        # silk fibroin $318M (2023) -> $879M (2032). (Silk SUTURES are a separate
+        # ~$3-4B surgical-consumables category, not the fibroin biomaterial.)
+        market_size_2024: {value: 300, source: "DataIntelo medical silk fibroin, single vendor (figure varies ~$320-490M across fetches); a few-hundred-$M market, NOT the $1.8B seed [FIBROIN]", confidence: medium, tag: ESTIMATE}
+        cagr: {value: 0.12, source: "DataIntelo medical silk fibroin ~11-12%, single vendor [FIBROIN]", confidence: medium, tag: ESTIMATE}
+      - id: recombinant_silk
+        name: "Engineered / recombinant silk protein"
+        market_size_2024: {value: 600, source: "domain estimate", confidence: low, tag: ESTIMATE}
+        cagr: {value: 0.20, source: "domain estimate", confidence: low, tag: ESTIMATE}
+      - id: textile_silk
+        name: "Technical textile silk"
+        market_size_2024: {value: 3600, source: "domain estimate", confidence: low, tag: ESTIMATE}
+        cagr: {value: 0.05, source: "domain estimate", confidence: low, tag: ESTIMATE}
+
+  - id: insect_biomaterials
+    name: "Insect-Derived Biomaterials & Chemicals"
+    description: >-
+      Chitin and chitosan extracted from insect exoskeletons, insect lipids
+      (lauric acid), and structural/functional biopolymers — feedstocks for
+      packaging, agriculture, water treatment, and biomedicine.
+    market_size_2024: {value: 2000, source: "insect-derived slice of chitosan market (total ~$2-3B narrow / ~$15-19B broad, ~all crustacean today; insect-chitin pre-commercial) [CHITOSAN][MDPI-INSECT-CHITIN]", confidence: low, tag: ESTIMATE}
+    cagr: {value: 0.15, source: "chitosan market 15-20% (Precedence/IMARC); insect-share growth assumption [CHITOSAN]", confidence: medium, tag: ESTIMATE}
+    trl: {value: 6, source: "insect-chitin pilot-to-early-commercial; academic characterization only [MDPI-INSECT-CHITIN]", confidence: medium, tag: ESTIMATE}
+    players: ["Ÿnsect (chitin)", "Mutatec", "Hexafly"]
+    business_models: ["chitosan ingredient supply", "biopolymer licensing", "lipid co-products"]
+    drivers: ["plastic-replacement demand", "crustacean-chitin supply constraints", "insect-farming byproduct valorization"]
+    risks: ["extraction-cost competitiveness", "purity/consistency", "nascent regulatory pathways"]
+    subsectors:
+      - id: chitosan
+        name: "Insect chitin / chitosan"
+        market_size_2024: {value: 1200, source: "domain estimate", confidence: low, tag: ESTIMATE}
+        cagr: {value: 0.16, source: "domain estimate", confidence: low, tag: ESTIMATE}
+      - id: insect_lipids
+        name: "Insect lipids / lauric acid"
+        market_size_2024: {value: 800, source: "domain estimate", confidence: low, tag: ESTIMATE}
+        cagr: {value: 0.14, source: "domain estimate", confidence: low, tag: ESTIMATE}
+
+  - id: insect_pharma
+    name: "Insect-Derived Pharmaceuticals & Bioactives"
+    description: >-
+      Therapeutics and bioactives sourced from insects — antimicrobial peptides
+      (AMPs), bee venom (apitherapy), medical-grade maggot debridement therapy,
+      and insect-derived enzymes for diagnostics and industry.
+    market_size_2024: {value: 800, source: "composite of small/pre-commercial niches: MDT ~$15M (commercial), insect AMPs pre-commercial, apitherapy/bioactives; mostly aspirational [MDT]", confidence: low, tag: ESTIMATE}
+    cagr: {value: 0.12, source: "blended early-stage growth assumption (MDT 8.6-10.3%, AMP discovery higher) [MDT]", confidence: low, tag: ESTIMATE}
+    trl: {value: 5, source: "research-to-early-clinical; AMPs pre-commercial, MDT a CE/FDA device", confidence: medium, tag: ESTIMATE}
+    players: ["BioMonde (MDT)", "Sanitas", "academic spinouts"]
+    business_models: ["medical-device (MDT)", "AMP drug discovery licensing", "enzyme/reagent supply"]
+    drivers: ["antibiotic-resistance crisis (AMPs)", "wound-care demand", "natural-bioactive interest"]
+    risks: ["long clinical timelines", "manufacturing/purification", "reimbursement"]
+    subsectors:
+      - id: antimicrobial_peptides
+        name: "Insect antimicrobial peptides"
+        # Pre-commercial: literature confirms no large-scale production economics yet.
+        # Value is an aspirational R&D-pipeline placeholder, not a sourced market.
+        market_size_2024: {value: 300, source: "pre-commercial R&D placeholder; no standalone insect-AMP market exists [see dossier]", confidence: speculative, tag: ESTIMATE}
+        cagr: {value: 0.18, source: "speculative drug-discovery growth assumption", confidence: speculative, tag: ESTIMATE}
+      - id: maggot_therapy
+        name: "Maggot debridement therapy"
+        # CORRECTED 2026-05-29: seed $250M was ~16x too high. Mordor $15.5M (2025),
+        # Grand View $14.3M (2024) converge on a ~$14-16M commercial market.
+        market_size_2024: {value: 15, source: "Mordor MDT $15.5M (2025) + Grand View $14.3M (2024) converge ~$14-16M; vendor [MDT]", confidence: medium, tag: ESTIMATE}
+        cagr: {value: 0.09, source: "Mordor 8.6% / Grand View 10.3% (2025-30); vendor [MDT]", confidence: medium, tag: ESTIMATE}
+
+  - id: vector_control_tech
+    name: "Vector Control Technology"
+    description: >-
+      Engineered and biological technologies to suppress disease-vector insects —
+      genetically modified mosquitoes, Wolbachia-based replacement/suppression,
+      gene drives, and next-generation surveillance and trapping.
+    market_size_2024: {value: 1200, source: "engineered/biological vector-control SUBSET; mostly grant/philanthropy-funded (Oxitec, World Mosquito Program in 15 countries), NOT commercial. Total vector-control market incl. insecticides/nets = $21.72B 2024 (M&M) [VECTOR]", confidence: low, tag: ESTIMATE}
+    cagr: {value: 0.11, source: "recalibrated 2026-06-04: total vector-control 6.5% context, engineered/Wolbachia subset grows faster but remains regulated and public-health-program shaped [VECTOR][CDC-WOLBACHIA-2024][WHO-GVCR-2030]", confidence: medium, tag: ESTIMATE}
+    trl: {value: 7, source: "public deployment record (regulatory/programmatic, not vendor): Oxitec Brazil CTNBio approval 2020 + Florida EPA trial 2021; World Mosquito Program operating in 15 countries", confidence: medium, tag: FACT}
+    players: ["Oxitec", "World Mosquito Program", "Verily (debug)"]
+    business_models: ["public-health contracts", "GM-insect product sales", "philanthropic/grant-funded deployment"]
+    drivers: ["dengue/malaria burden", "insecticide resistance", "climate-driven range expansion"]
+    risks: ["regulatory & public acceptance of GM/gene-drive", "grant-funding dependence", "ecological-risk scrutiny"]
+    subsectors:
+      - id: gm_mosquito
+        name: "GM mosquito suppression"
+        market_size_2024: {value: 500, source: "domain estimate", confidence: low, tag: ESTIMATE}
+        cagr: {value: 0.16, source: "domain estimate", confidence: low, tag: ESTIMATE}
+      - id: wolbachia
+        name: "Wolbachia replacement/suppression"
+        market_size_2024: {value: 400, source: "domain estimate", confidence: low, tag: ESTIMATE}
+        cagr: {value: 0.15, source: "domain estimate", confidence: low, tag: ESTIMATE}
+
+  - id: apiculture_tech
+    name: "Apiculture Technology"
+    description: >-
+      Precision-beekeeping hardware and software — in-hive sensors, automated
+      robotic hives, varroa-mite monitoring/treatment, and colony-health
+      analytics layered onto the honey and pollination economy.
+    market_size_2024: {value: 700, source: "broader than smart-beehive niche ($186M 2024, GrowthMarketReports, single-publisher) incl. services/analytics; held as upper-bound estimate [APICULTURE-TECH]", confidence: low, tag: ESTIMATE}
+    cagr: {value: 0.14, source: "recalibrated 2026-06-04: smart-beehive market 13.4% plus USDA colony/honey-income evidence; precision-bee tech remains adoption-constrained [APICULTURE-TECH][USDA-HONEY-2025][USDA-HONEY-BEE-COLONIES-2025]", confidence: medium, tag: ESTIMATE}
+    trl: {value: 6, source: "early-commercial hardware deployed (BeeHero >330k hives, Beewise BeeHome) [APICULTURE-TECH]", confidence: medium, tag: ESTIMATE}
+    players: ["Beewise", "BeeHero", "Pollenity", "ApisProtect"]
+    business_models: ["hardware + SaaS subscription", "robotic-hive-as-a-service", "data/analytics licensing"]
+    drivers: ["colony-loss pressure", "labor scarcity in beekeeping", "pollination-yield optimization"]
+    risks: ["hardware capex/durability", "beekeeper adoption", "connectivity in rural deployment"]
+    subsectors:
+      - id: precision_sensors
+        name: "In-hive sensors & analytics"
+        market_size_2024: {value: 400, source: "domain estimate", confidence: low, tag: ESTIMATE}
+        cagr: {value: 0.17, source: "domain estimate", confidence: low, tag: ESTIMATE}
+      - id: robotic_hives
+        name: "Robotic / automated hives"
+        market_size_2024: {value: 300, source: "domain estimate", confidence: low, tag: ESTIMATE}
+        cagr: {value: 0.20, source: "domain estimate", confidence: low, tag: ESTIMATE}
+
+  - id: farming_infrastructure
+    name: "Insect-Farming Infrastructure (Picks & Shovels)"
+    description: >-
+      Enabling technology for the insect-farming value chain — automated rearing
+      and climate-control systems, AI/computer-vision monitoring, genetics and
+      selective breeding, and bioprocessing equipment sold to insect producers.
+    market_size_2024: {value: 900, source: "insect-farming equipment ~$450M 2024 (Verified Market Reports) + integration/genetics; ~$2.0B cumulative VC into insect farming to mid-2024 (Rethink Priorities) [INSECT-FARMING-INVEST]", confidence: low, tag: ESTIMATE}
+    cagr: {value: 0.20, source: "recalibrated 2026-06-04: equipment 12.5% context, IPIFF conditional EU insect PAP forecast c.650kt by 2030, and Rethink 221kt median dried-capacity model [INSECT-FARMING-INVEST][IPIFF-PAP-2030]", confidence: medium, tag: ESTIMATE}
+    trl: {value: 6, source: "scaling with farm buildout (automation OEMs, AgTech integrators)", confidence: medium, tag: ESTIMATE}
+    players: ["automation OEMs", "Ÿnsect (in-house)", "AgTech integrators"]
+    business_models: ["equipment sales", "turnkey farm engineering", "breeding-genetics licensing", "monitoring SaaS"]
+    drivers: ["insect-farm capex cycle", "yield/automation economics", "genetics for feed-conversion gains"]
+    risks: ["dependence on downstream farm economics", "long sales cycles", "fragmented standards"]
+    subsectors:
+      - id: rearing_automation
+        name: "Automated rearing & climate systems"
+        market_size_2024: {value: 550, source: "domain estimate", confidence: low, tag: ESTIMATE}
+        cagr: {value: 0.23, source: "domain estimate", confidence: low, tag: ESTIMATE}
+      - id: genetics_breeding
+        name: "Insect genetics & breeding"
+        market_size_2024: {value: 350, source: "domain estimate", confidence: low, tag: ESTIMATE}
+        cagr: {value: 0.21, source: "domain estimate", confidence: low, tag: ESTIMATE}
+
+  - id: structural_pest_control
+    name: "Structural & Urban Pest Control Technology (non-agricultural)"
+    description: >-
+      Technology-enabled, non-chemical management of NON-AGRICULTURAL insect pests:
+      wood-destroying insects (termites, carpenter ants, powderpost beetles),
+      urban/public-health pests (cockroaches, bed bugs, fleas), stored-product and
+      textile pests, and invasive species. Frontier physical-control methods —
+      ACOUSTIC and ELECTROMAGNETIC-FIELD (EMF) abatement — sit alongside more mature
+      IoT smart-trap monitoring. Non-ag pest problems are large and chronic: the
+      built environment, food storage, museums/archives, and biosecurity.
+    market_size_2024: {value: 2500, source: "tech-enabled slice of pest-control services (total ~$25-33B 2024; Rollins FY24 rev $3.39B; termite control $5.89B Mordor; EPA: billions in damage + >$2B treatment; NPMA: >$5B property damage) [ROLLINS-2024][TERMITE][EPA-TERMITE]", confidence: low, tag: ESTIMATE}
+    cagr: {value: 0.17, source: "smart-trap/IoT monitoring 7-12.6%; tech-enabled slice assumed faster than ~6% incumbent [SMART-PEST][TERMITE]", confidence: low, tag: ESTIMATE}
+    trl: {value: 5, source: "IoT monitoring mature ($1.0-1.5B 2024); acoustic/EMF abatement frontier, no market data [SMART-PEST]", confidence: low, tag: ESTIMATE}
+    players: ["pest-control majors (Rentokil, Rollins)", "smart-trap startups", "acoustic/EMF R&D groups"]
+    business_models: ["IoT monitoring + service subscription", "device sales (acoustic/EMF emitters)", "biosecurity contracts", "warranty/bond-backed treatment"]
+    drivers: ["chemical-pesticide restrictions indoors", "bed-bug & termite damage costs", "non-toxic demand in homes/food/heritage", "invasive-species spread"]
+    risks: ["acoustic/EMF efficacy unproven at scale", "regulatory/EMF-safety scrutiny", "incumbent chemical lock-in", "false-promise reputational risk"]
+    subsectors:
+      - id: acoustic_emf_abatement
+        name: "Acoustic & EMF termite/ant abatement (FRONTIER)"
+        market_size_2024: {value: 60, source: "early R&D / niche devices", confidence: speculative, tag: ESTIMATE}
+        cagr: {value: 0.35, source: "speculative frontier growth", confidence: speculative, tag: ESTIMATE}
+      - id: smart_trap_monitoring
+        name: "IoT smart-trap pest monitoring"
+        market_size_2024: {value: 900, source: "Precedence smart-pest-monitoring $905.5M (2024); Dataintelo smart-pest-trap $1.48B; lower-cluster point [SMART-PEST]", confidence: medium, tag: ESTIMATE}
+        cagr: {value: 0.19, source: "vendor range 6.07% (Precedence) - 12.6% (Dataintelo); upper end held [SMART-PEST]", confidence: low, tag: ESTIMATE}
+      - id: stored_product_protection
+        name: "Stored-product & textile pest protection tech"
+        market_size_2024: {value: 700, source: "domain estimate", confidence: low, tag: ESTIMATE}
+        cagr: {value: 0.12, source: "domain estimate", confidence: low, tag: ESTIMATE}
+
+  - id: bioluminescent_novelty
+    name: "Bioluminescent & Novelty Insect Products"
+    description: >-
+      Consumer and educational products built on living insects and insect optics:
+      bioluminescent insects/cultures as living "bulbs-as-pets" and ambient light,
+      educational rearing kits, and display/ornamental species. Also captures
+      photonic/structural-color biomimicry. Highly speculative as a market today;
+      included to map the consumer-facing frontier of EntoTech.
+    market_size_2024: {value: 120, source: "novelty/educational niche", confidence: speculative, tag: ESTIMATE}
+    cagr: {value: 0.25, source: "speculative frontier growth", confidence: speculative, tag: ESTIMATE}
+    trl: {value: 3, source: "lab/novelty; engineered biolum unproven as product", confidence: speculative, tag: ESTIMATE}
+    players: ["synthetic-biology novelty startups", "educational-kit vendors", "insectariums"]
+    business_models: ["consumer kits & subscriptions", "engineered-organism licensing", "experiential/retail displays"]
+    drivers: ["novelty & biophilia demand", "STEM-education market", "synthetic-biology cost declines"]
+    risks: ["engineered-bioluminescence not product-ready", "biosafety/escape regulation", "animal-welfare optics", "thin willingness-to-pay"]
+    frontier: true
+    subsectors:
+      - id: biolum_pets
+        name: "Bioluminescent insects as pets / living light (FRONTIER)"
+        market_size_2024: {value: 70, source: "speculative niche", confidence: speculative, tag: ESTIMATE}
+        cagr: {value: 0.28, source: "speculative frontier growth", confidence: speculative, tag: ESTIMATE}
+      - id: edu_rearing_kits
+        name: "Educational insect-rearing & optics kits"
+        market_size_2024: {value: 50, source: "domain estimate", confidence: low, tag: ESTIMATE}
+        cagr: {value: 0.20, source: "domain estimate", confidence: low, tag: ESTIMATE}

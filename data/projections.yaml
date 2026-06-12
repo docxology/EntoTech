@@ -1,0 +1,109 @@
+# Per-sector market projection parameters.
+# Base market size + CAGR are pulled from sectors.yaml at runtime (single source of truth).
+# This file holds the EXTRA projection knobs: TAM/SAM/SOM funnel, logistic adoption
+# ceiling/midpoint/steepness, and bear/base/bull scenario CAGR multipliers.
+meta:
+  note: "TAM>=SAM>=SOM enforced by loader. Scenario multipliers scale the sector CAGR. Projection base/horizon years live in data/methodology.yaml."
+
+defaults:
+  # Each scenario carries a CAGR multiplier AND a subjective probability weight. The
+  # probabilities are an explicit judgment (a heavier bear tail than bull reflects the
+  # execution/regulatory downside §9 emphasizes) and let the framework report a
+  # probability-WEIGHTED expected value, not just the modal base case. Loader enforces
+  # both the multiplier ordering and that the probabilities sum to 1.
+  scenarios:
+    bear:
+      cagr_multiplier: {value: 0.5, source: "downside scenario", confidence: low, tag: MODEL}
+      probability: {value: 0.30, source: "downside scenario probability weight", confidence: low, tag: MODEL}
+    base:
+      cagr_multiplier: {value: 1.0, source: "central scenario", confidence: low, tag: MODEL}
+      probability: {value: 0.50, source: "central scenario probability weight", confidence: low, tag: MODEL}
+    bull:
+      cagr_multiplier: {value: 1.4, source: "upside scenario", confidence: low, tag: MODEL}
+      probability: {value: 0.20, source: "upside scenario probability weight", confidence: low, tag: MODEL}
+
+sectors:
+  insect_feed:
+    tam: {value: 12000, source: "domain estimate", confidence: low, tag: ESTIMATE}
+    sam: {value: 6000, source: "domain estimate", confidence: low, tag: ESTIMATE}
+    som: {value: 1500, source: "= 2024 market", confidence: low, tag: ESTIMATE}
+    adoption_ceiling: {value: 12000, source: "= TAM", confidence: low, tag: MODEL}
+    t50_year: {value: 2031, source: "midpoint of adoption S-curve", confidence: low, tag: ESTIMATE}
+    steepness: {value: 0.45, source: "logistic k", confidence: low, tag: ESTIMATE}
+  insect_food:
+    tam: {value: 9000, source: "domain estimate", confidence: low, tag: ESTIMATE}
+    sam: {value: 4000, source: "domain estimate", confidence: low, tag: ESTIMATE}
+    som: {value: 1200, source: "= 2024 market", confidence: low, tag: ESTIMATE}
+    adoption_ceiling: {value: 9000, source: "= TAM", confidence: low, tag: MODEL}
+    t50_year: {value: 2032, source: "midpoint", confidence: low, tag: ESTIMATE}
+    steepness: {value: 0.40, source: "logistic k", confidence: low, tag: ESTIMATE}
+  biocontrol:
+    tam: {value: 9000, source: "domain estimate", confidence: low, tag: ESTIMATE}
+    sam: {value: 5000, source: "domain estimate", confidence: low, tag: ESTIMATE}
+    som: {value: 3000, source: "= 2024 market", confidence: low, tag: ESTIMATE}
+    adoption_ceiling: {value: 9000, source: "= TAM", confidence: low, tag: MODEL}
+    t50_year: {value: 2029, source: "mature market", confidence: low, tag: ESTIMATE}
+    steepness: {value: 0.35, source: "logistic k", confidence: low, tag: ESTIMATE}
+  managed_pollination:
+    tam: {value: 7000, source: "domain estimate", confidence: low, tag: ESTIMATE}
+    sam: {value: 4000, source: "domain estimate", confidence: low, tag: ESTIMATE}
+    som: {value: 2500, source: "= 2024 market", confidence: low, tag: ESTIMATE}
+    adoption_ceiling: {value: 7000, source: "= TAM", confidence: low, tag: MODEL}
+    t50_year: {value: 2028, source: "mature market", confidence: low, tag: ESTIMATE}
+    steepness: {value: 0.30, source: "logistic k", confidence: low, tag: ESTIMATE}
+  sericulture_biomaterials:
+    tam: {value: 18000, source: "domain estimate", confidence: low, tag: ESTIMATE}
+    sam: {value: 9000, source: "domain estimate", confidence: low, tag: ESTIMATE}
+    som: {value: 6000, source: "= 2024 market", confidence: low, tag: ESTIMATE}
+    adoption_ceiling: {value: 18000, source: "= TAM", confidence: low, tag: MODEL}
+    t50_year: {value: 2030, source: "midpoint", confidence: low, tag: ESTIMATE}
+    steepness: {value: 0.30, source: "logistic k", confidence: low, tag: ESTIMATE}
+  insect_biomaterials:
+    tam: {value: 8000, source: "domain estimate", confidence: low, tag: ESTIMATE}
+    sam: {value: 4000, source: "domain estimate", confidence: low, tag: ESTIMATE}
+    som: {value: 2000, source: "= 2024 market", confidence: low, tag: ESTIMATE}
+    adoption_ceiling: {value: 8000, source: "= TAM", confidence: low, tag: MODEL}
+    t50_year: {value: 2032, source: "midpoint", confidence: low, tag: ESTIMATE}
+    steepness: {value: 0.42, source: "logistic k", confidence: low, tag: ESTIMATE}
+  insect_pharma:
+    tam: {value: 6000, source: "domain estimate", confidence: low, tag: ESTIMATE}
+    sam: {value: 2500, source: "domain estimate", confidence: low, tag: ESTIMATE}
+    som: {value: 800, source: "= 2024 market", confidence: low, tag: ESTIMATE}
+    adoption_ceiling: {value: 6000, source: "= TAM", confidence: low, tag: MODEL}
+    t50_year: {value: 2034, source: "long clinical timeline", confidence: low, tag: ESTIMATE}
+    steepness: {value: 0.50, source: "logistic k", confidence: low, tag: ESTIMATE}
+  vector_control_tech:
+    tam: {value: 7000, source: "domain estimate", confidence: low, tag: ESTIMATE}
+    sam: {value: 3000, source: "domain estimate", confidence: low, tag: ESTIMATE}
+    som: {value: 1200, source: "= 2024 market", confidence: low, tag: ESTIMATE}
+    adoption_ceiling: {value: 7000, source: "= TAM", confidence: low, tag: MODEL}
+    t50_year: {value: 2031, source: "midpoint", confidence: low, tag: ESTIMATE}
+    steepness: {value: 0.45, source: "logistic k", confidence: low, tag: ESTIMATE}
+  apiculture_tech:
+    tam: {value: 5000, source: "domain estimate", confidence: low, tag: ESTIMATE}
+    sam: {value: 2000, source: "domain estimate", confidence: low, tag: ESTIMATE}
+    som: {value: 700, source: "= 2024 market", confidence: low, tag: ESTIMATE}
+    adoption_ceiling: {value: 5000, source: "= TAM", confidence: low, tag: MODEL}
+    t50_year: {value: 2032, source: "midpoint", confidence: low, tag: ESTIMATE}
+    steepness: {value: 0.44, source: "logistic k", confidence: low, tag: ESTIMATE}
+  farming_infrastructure:
+    tam: {value: 8000, source: "domain estimate", confidence: low, tag: ESTIMATE}
+    sam: {value: 3500, source: "domain estimate", confidence: low, tag: ESTIMATE}
+    som: {value: 900, source: "= 2024 market", confidence: low, tag: ESTIMATE}
+    adoption_ceiling: {value: 8000, source: "= TAM", confidence: low, tag: MODEL}
+    t50_year: {value: 2031, source: "tracks farm buildout", confidence: low, tag: ESTIMATE}
+    steepness: {value: 0.46, source: "logistic k", confidence: low, tag: ESTIMATE}
+  structural_pest_control:
+    tam: {value: 9000, source: "domain estimate", confidence: low, tag: ESTIMATE}
+    sam: {value: 4500, source: "domain estimate", confidence: low, tag: ESTIMATE}
+    som: {value: 2500, source: "= 2024 market", confidence: low, tag: ESTIMATE}
+    adoption_ceiling: {value: 9000, source: "= TAM", confidence: low, tag: MODEL}
+    t50_year: {value: 2031, source: "midpoint", confidence: low, tag: ESTIMATE}
+    steepness: {value: 0.40, source: "logistic k", confidence: low, tag: ESTIMATE}
+  bioluminescent_novelty:
+    tam: {value: 1500, source: "speculative novelty ceiling", confidence: speculative, tag: ESTIMATE}
+    sam: {value: 500, source: "speculative", confidence: speculative, tag: ESTIMATE}
+    som: {value: 120, source: "= 2024 market", confidence: speculative, tag: ESTIMATE}
+    adoption_ceiling: {value: 1500, source: "= TAM", confidence: speculative, tag: MODEL}
+    t50_year: {value: 2033, source: "speculative midpoint", confidence: speculative, tag: ESTIMATE}
+    steepness: {value: 0.45, source: "logistic k", confidence: speculative, tag: ESTIMATE}

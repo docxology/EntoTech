@@ -1,0 +1,36 @@
+# Local sector-depth audit configuration.
+# These rows do not introduce market values or external validation claims. They
+# bind existing analytical artifacts to sectors so ento-5 can surface which
+# sectors are deeply modeled and which remain coverage worklists.
+meta:
+  note: >-
+    Methodological thresholds and artifact links for analysis.sector_depth_audit().
+    All quantitative thresholds are MODEL-tagged local audit conventions; they are
+    not market, CAGR, TRL, or evidence facts.
+
+thresholds:
+  min_subsectors: {value: 2, source: "EntoTech sector-depth audit convention: each top-level sector should expose at least two named subsectors", confidence: high, tag: MODEL}
+  min_capabilities: {value: 2, source: "EntoTech sector-depth audit convention: each sector should map to at least two Tech-Tree capabilities before depth is treated as broad", confidence: high, tag: MODEL}
+  min_evidence_records: {value: 3, source: "EntoTech sector-depth audit convention aligned with evidence_gap_priorities()", confidence: high, tag: MODEL}
+  min_evidence_topics: {value: 3, source: "EntoTech sector-depth audit convention aligned with evidence_gap_priorities()", confidence: high, tag: MODEL}
+  min_source_types: {value: 2, source: "EntoTech sector-depth audit convention: evidence should not rely on one source type", confidence: high, tag: MODEL}
+  min_strong_sources: {value: 2, source: "EntoTech sector-depth audit convention: strong means high-confidence official, filing, or peer-reviewed support", confidence: high, tag: MODEL}
+  min_fermi_models: {value: 1, source: "EntoTech sector-depth audit convention: at least one uncertainty model for deeply analyzed sectors", confidence: high, tag: MODEL}
+  min_business_plans: {value: 1, source: "EntoTech sector-depth audit convention: at least one venture archetype for deeply analyzed sectors", confidence: high, tag: MODEL}
+
+fermi_model_sector_links:
+  - model_id: feed_protein_displaceable
+    sector_ids: [insect_feed]
+    rationale: "Feed protein displacement is the top-down uncertainty model for the insect-feed sector."
+  - model_id: bsf_farm_unit_economics
+    sector_ids: [insect_feed, farming_infrastructure]
+    rationale: "The BSF farm model links feed production economics to the enabling infrastructure sector."
+  - model_id: edible_insect_market
+    sector_ids: [insect_food]
+    rationale: "The edible-insect model is the consumer-adoption Fermi surface for human-food demand."
+  - model_id: managed_pollination_addressable
+    sector_ids: [managed_pollination, apiculture_tech]
+    rationale: "Pollination fee capture is a managed-pollination model with apiculture-tech operating-base relevance."
+  - model_id: acoustic_abatement_addressable
+    sector_ids: [structural_pest_control]
+    rationale: "The frontier acoustic/EMF abatement model belongs to structural and urban pest control."

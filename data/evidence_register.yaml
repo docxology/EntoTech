@@ -1,0 +1,1034 @@
+# General evidence register: sourced scientific, regulatory, and diligence facts.
+# This is distinct from claim_ledger.yaml: records here may support risk gates,
+# problem framing, and sector interpretation without being headline market claims.
+meta:
+  note: >-
+    Records are source-backed facts for diligence use. They do not replace the
+    market/CAGR/TRL inputs in sectors.yaml unless explicitly promoted into those
+    data files.
+
+evidence:
+  - id: eu_novel_food_insect_authorizations_2025
+    topic: regulation
+    sector_ids: [insect_food]
+    capability_ids: [food_ingredient_product]
+    statement: >-
+      The European Commission's insect novel-food page lists authorised insect
+      foods including yellow mealworm, migratory locust, house cricket, lesser
+      mealworm/buffalo worm, and UV-treated powder of whole Tenebrio molitor
+      larvae authorised on 20 Jan 2025; it also lists further insect applications
+      under EFSA evaluation.
+    value: 5
+    unit: further_applications_under_efsa_evaluation
+    source_key: EC-NOVELFOOD
+    source_url: https://food.ec.europa.eu/food-safety/novel-food/authorisations/approval-insect-novel-food_en
+    source_type: official
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-04"
+    paper_use: >-
+      Treat EU food authorisation as a cleared regulatory gate for specific
+      species/forms, not as blanket category approval or proof of consumer demand.
+
+  - id: efsa_insect_food_feed_hazard_frame
+    topic: safety
+    sector_ids: [insect_food, insect_feed]
+    capability_ids: [feedstock_substrate, mass_rearing, protein_meal_product, food_ingredient_product]
+    statement: >-
+      EFSA's insect food/feed risk profile frames microbiological and chemical
+      hazards as conditional on production method, substrate, insect species,
+      life stage, processing, and intended use; substrate permission and process
+      control are therefore diligence gates, not background details.
+    source_key: EFSA-INSECT-RISK-2015
+    source_url: https://www.efsa.europa.eu/en/press/news/151008a
+    source_type: official
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-04"
+    paper_use: >-
+      Use as the safety/regulatory reason to underwrite feedstock, processing,
+      allergen, and contaminant controls before accepting food/feed scale claims.
+
+  - id: alltech_feed_scale_2025
+    topic: feed_scale
+    sector_ids: [insect_feed, farming_infrastructure]
+    capability_ids: [feedstock_substrate, mass_rearing, protein_meal_product]
+    statement: >-
+      Alltech's 2025 Agri-Food Outlook reports global feed production at roughly
+      1.396 billion metric tons for 2024, making insect meal a substitution wedge
+      inside a very large incumbent feed system rather than a stand-alone feed
+      category.
+    value: 1.396
+    unit: billion_metric_tons_global_feed_2024
+    source_key: ALLTECH-FEED-2025
+    source_url: https://www.alltech.com/sites/default/files/2025-04/2025%20Alltech%20Agri-Food%20Outlook%20-%20English.pdf
+    source_type: trade_report
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-02"
+    paper_use: >-
+      Keep the feed thesis framed around substitution share, price parity, and
+      offtake access; the denominator is enormous, but capture is the hard part.
+
+  - id: eu_insect_pap_feed_authorization_2021
+    topic: regulation
+    sector_ids: [insect_feed]
+    capability_ids: [feedstock_substrate, protein_meal_product]
+    statement: >-
+      Commission Regulation (EU) 2021/1372 records that insect-derived processed
+      animal protein had already been authorised for aquaculture feed under
+      Regulation (EU) 2017/893 and authorises insect-derived processed animal
+      protein for poultry and porcine animals under feed-ban derogations.
+    value: 2021
+    unit: eu_poultry_swine_insect_pap_authorization_year
+    source_key: EU-PAP-2021
+    source_url: https://eur-lex.europa.eu/eli/reg/2021/1372
+    source_type: official
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-04"
+    paper_use: >-
+      Treat EU feed permission as a real cleared gate for aquaculture, poultry,
+      and swine, while keeping ruminant feed and substrate expansion as separate
+      regulatory risks.
+
+  - id: wwf_bsf_meal_cost_model_2030
+    topic: feed_price_parity
+    sector_ids: [insect_feed, farming_infrastructure]
+    capability_ids: [feedstock_substrate, bioprocessing, protein_meal_product]
+    statement: >-
+      The Tesco/WWF Future of Feed report models that, under scale-up,
+      investment, and regulatory-change assumptions, dry black soldier fly larvae
+      concentrated protein meal could reach about GBP 490 per tonne by 2030
+      after defatting and processing.
+    value: 490
+    unit: gbp_per_tonne_modeled_2030_defatted_bsf_meal_cost
+    source_key: WWF-FUTURE-FEED-2021
+    source_url: https://www.wwf.org.uk/sites/default/files/2021-06/The_future_of_feed_July_2021.pdf
+    source_type: trade_report
+    confidence: medium
+    tag: ESTIMATE
+    checked_date: "2026-06-03"
+    paper_use: >-
+      Use as a parity-path evidence record, not as today's spot price: insect meal
+      becomes investable only if scale, substrate permission, and capex execution
+      move modeled cost toward fishmeal/soy-protein alternatives.
+
+  - id: fao_entomophagy_baseline_2013
+    topic: food_adoption
+    sector_ids: [insect_food]
+    capability_ids: [food_ingredient_product]
+    statement: >-
+      FAO Forestry Paper 171 estimates that insects form part of traditional
+      diets for at least 2 billion people and documents more than 1,900 edible
+      insect species, while noting that Western disgust makes adoption culturally
+      uneven.
+    value: 2
+    unit: billion_people_with_traditional_insect_consumption
+    source_key: FAO-2013
+    source_url: https://www.fao.org/4/i3253e/i3253e.pdf
+    source_type: official
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-03"
+    paper_use: >-
+      Separate global historical/cultural legitimacy from near-term Western
+      repeat demand; the former supports plausibility, but the latter remains the
+      commercial adoption bottleneck.
+
+  - id: us_pollination_services_2024
+    topic: pollination_economics
+    sector_ids: [managed_pollination, apiculture_tech]
+    capability_ids: [colony_health_sensing]
+    statement: >-
+      USDA ERS reports that 2024 US producer spending on pollination services
+      exceeded USD 400 million on 1.728 million acres, with almond pollination
+      at about USD 181 per colony and USD 325.8 million in almond receipts.
+    value: 400
+    unit: million_usd_us_pollination_services_spend_floor_2024
+    source_key: USDA-POLLINATION-2024
+    source_url: https://www.ers.usda.gov/data-products/charts-of-note/chart-detail?chartId=112782
+    source_type: official
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-04"
+    paper_use: >-
+      Anchor managed pollination as a real paid service market while preserving
+      the distinction between fee revenue and the much larger crop value dependent
+      on pollinators.
+
+  - id: wmp_wolbachia_deployment_scale_2026
+    topic: vector_control
+    sector_ids: [vector_control_tech]
+    capability_ids: [wolbachia_tech, sterile_insect_tech, gm_vector_product]
+    statement: >-
+      The World Mosquito Program impact page reports Wolbachia deployments across
+      15 countries and more than 16.1 million people protected as of Jan 2026,
+      while also pointing to randomized and observational evidence for dengue
+      reduction.
+    value: 16.1
+    unit: million_people_protected
+    source_key: WMP-IMPACT-2026
+    source_url: https://www.worldmosquitoprogram.org/en/work/wolbachia-method/impact
+    source_type: program_report
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-04"
+    paper_use: >-
+      Treat Wolbachia as a deployed public-health platform with scale evidence,
+      but keep commercial revenue assumptions separate from program impact.
+
+  - id: nejm_male_wolbachia_trial_2026
+    topic: vector_control
+    sector_ids: [vector_control_tech]
+    capability_ids: [wolbachia_tech, sterile_insect_tech, gm_vector_product]
+    statement: >-
+      A 2026 New England Journal of Medicine trial reports dengue suppression
+      from releases of male Wolbachia-infected mosquitoes, strengthening the
+      evidence base for suppression approaches distinct from population-replacement
+      deployments.
+    source_key: NEJM-WOLBACHIA-MALE-2026
+    source_url: https://www.nejm.org/doi/10.1056/NEJMoa2503304
+    source_type: peer_reviewed
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-04"
+    paper_use: >-
+      Split vector-control diligence into efficacy evidence, regulatory permission,
+      deployment model, and payer/revenue model; clinical/public-health success is
+      not automatically commercial capture.
+
+  - id: insect_chitosan_biomedical_review_2024
+    topic: biomaterials
+    sector_ids: [insect_biomaterials, insect_pharma]
+    capability_ids: [bioprocessing, chitin_extraction]
+    statement: >-
+      A 2024 review indexed in PubMed surveys insect-derived chitin and chitosan
+      sources, production, characterization, and emerging biomedical applications,
+      supporting the technical optionality but not yet a mature stand-alone market.
+    source_key: INSECT-CHITOSAN-2024
+    source_url: https://pubmed.ncbi.nlm.nih.gov/38786507/
+    source_type: peer_reviewed
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-02"
+    paper_use: >-
+      Use as scientific support for biomaterials optionality while keeping the
+      current insect-derived chitosan market size tagged as ESTIMATE.
+
+  - id: epa_termite_structural_damage_frame
+    topic: structural_pest_control
+    sector_ids: [structural_pest_control]
+    capability_ids: [pest_abatement_device_product]
+    statement: >-
+      The US EPA termite guidance states that termites cause billions of dollars
+      in structural damage each year and that property owners spend over USD 2
+      billion to treat them.
+    value: 2
+    unit: billion_usd_us_termite_treatment_spend_floor
+    source_key: EPA-TERMITE
+    source_url: https://www.epa.gov/safepestcontrol/termites-how-identify-and-control-them
+    source_type: official
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-03"
+    paper_use: >-
+      Treat structural pest control as a real loss-avoidance budget, but keep
+      acoustic/EMF abatement claims speculative until field efficacy is proven.
+
+  - id: ipbes_global_pollination_dependence_2016
+    topic: pollination_dependence
+    sector_ids: [managed_pollination, apiculture_tech]
+    capability_ids: [colony_health_sensing]
+    statement: >-
+      IPBES estimates that animal pollination directly contributes USD 235-577
+      billion in annual global crop output value in 2015 dollars, and that more
+      than three quarters of leading global food-crop types rely at least partly
+      on animal pollination for yield or quality.
+    value: "235-577"
+    unit: billion_usd_2015_global_crop_output_directly_attributable_to_animal_pollination
+    source_key: IPBES-2016
+    source_url: https://files.ipbes.net/ipbes-web-prod-public-files/downloads/pdf/2017_pollination_full_report_book_v12_pages.pdf
+    source_type: official
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-04"
+    paper_use: >-
+      Keep crop-dependence value separate from paid pollination-service revenue;
+      it frames system exposure, not the immediately capturable market.
+
+  - id: iffo_fishmeal_substitution_target_2025
+    topic: feed_scale
+    sector_ids: [insect_feed, farming_infrastructure]
+    capability_ids: [feedstock_substrate, protein_meal_product]
+    statement: >-
+      IFFO reports that 2025 global marine-ingredient estimates are consistent
+      with 5.6 million tons of fishmeal and 1.2-1.3 million tons of fish oil,
+      giving insect meal a concrete incumbent protein target rather than an
+      undefined "feed" category.
+    value: 5.6
+    unit: million_tons_global_fishmeal_2025_estimate
+    source_key: IFFO-FISHMEAL
+    source_url: https://www.iffo.com/global-fishmeal-and-fish-oil-production-well-track
+    source_type: trade_report
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-04"
+    paper_use: >-
+      Use fishmeal tonnage as the premium substitution denominator for insect
+      meal; capture still depends on price parity, amino-acid performance, and
+      offtake.
+
+  - id: rabobank_insect_protein_demand_2030
+    topic: feed_demand
+    sector_ids: [insect_feed, farming_infrastructure]
+    capability_ids: [mass_rearing, protein_meal_product]
+    statement: >-
+      Rabobank's 2021 insect-protein outlook stated that demand mainly for animal
+      feed and pet-food ingredients could reach about half a million metric tons
+      by 2030, up from an approximately 10,000-tonne market.
+    value: 500000
+    unit: metric_tons_insect_protein_demand_possible_by_2030
+    source_key: RABOBANK-2021
+    source_url: https://www.rabobank.com/knowledge/q011329132-no-longer-crawling-insect-protein-to-come-of-age-in-the-2020s
+    source_type: trade_report
+    confidence: medium
+    tag: ESTIMATE
+    checked_date: "2026-06-04"
+    paper_use: >-
+      Treat the 2030 tonnage as an external forecast to stress, not a measured
+      demand fact; compare it with the more cautious Rethink capacity model.
+
+  - id: rethink_insect_farming_investment_2024
+    topic: capital_formation
+    sector_ids: [insect_feed, farming_infrastructure]
+    capability_ids: [feedstock_substrate, mass_rearing, protein_meal_product]
+    statement: >-
+      Rethink Priorities' 2024 review reports just under USD 2 billion of publicly
+      disclosed insect-farming investment through June 2024, with a median model
+      projection of roughly 221,000 tonnes of dried-insect production capacity by
+      2030 and explicit caveats about failures and struggling large firms.
+    value: 2.0
+    unit: billion_usd_publicly_disclosed_insect_farming_investment_to_june_2024
+    source_key: INSECT-FARMING-INVEST
+    source_url: https://rethinkpriorities.org/research-area/investments-into-insect-farming/
+    source_type: trade_report
+    confidence: medium
+    tag: ESTIMATE
+    checked_date: "2026-06-04"
+    paper_use: >-
+      Use as the capital-cycle reality check: funding and capacity have grown,
+      but execution failures make straight-line capacity optimism suspect.
+
+  - id: rollins_incumbent_pest_control_revenue_2024
+    topic: incumbent_scale
+    sector_ids: [structural_pest_control]
+    capability_ids: [pest_abatement_device_product]
+    statement: >-
+      Rollins' 2024 Form 10-K reports total revenues of USD 3.388708 billion,
+      including USD 688.186 million from termite completions, bait monitoring,
+      renewals, and ancillary services.
+    value: 3.388708
+    unit: billion_usd_fy2024_total_revenue
+    source_key: ROLLINS-2024
+    source_url: https://www.rollins.com/investors/financial-information/sec-filings/content/0000084839-25-000024/rol-20241231.htm
+    source_type: filing
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-04"
+    paper_use: >-
+      Anchor pest-control incumbent scale and keep acoustic/EMF abatement framed
+      as a speculative wedge inside an already large service market.
+
+  - id: epa_ipm_structural_control_principles_2025
+    topic: ipm_practice
+    sector_ids: [structural_pest_control]
+    capability_ids: [cv_monitoring, pest_abatement_device_product]
+    statement: >-
+      EPA's Integrated Pest Management principles state that IPM applies in
+      non-agricultural settings such as homes, gardens, and workplaces, is not a
+      single pest-control method, and uses a four-step evaluation/control process
+      before intervention.
+    value: 4
+    unit: epa_ipm_steps
+    source_key: EPA-IPM-2025
+    source_url: https://www.epa.gov/safepestcontrol/integrated-pest-management-ipm-principles
+    source_type: official
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-04"
+    paper_use: >-
+      Make structural-pest technologies prove their place inside an IPM workflow;
+      a device claim is insufficient unless monitoring, thresholds, controls, and
+      evaluation are credible.
+
+  - id: cdc_public_health_ipm_components_2024
+    topic: ipm_practice
+    sector_ids: [structural_pest_control, vector_control_tech]
+    capability_ids: [cv_monitoring, sterile_insect_tech, wolbachia_tech, pest_abatement_device_product]
+    statement: >-
+      CDC frames IPM for disease vectors and public-health pests as a
+      science-based approach built on inspection/monitoring, identification,
+      threshold setting, implementation of multiple control measures, and
+      measurement/evaluation.
+    value: 5
+    unit: cdc_ipm_components
+    source_key: CDC-IPM-2024
+    source_url: https://www.cdc.gov/environmental-health-services/php/vector-control-resources/what-is-ipm.html
+    source_type: official
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-04"
+    paper_use: >-
+      Use IPM components as an operating checklist for vector and structural
+      pest ventures; efficacy claims need monitoring, thresholds, multi-modal
+      control, and follow-up measurement.
+
+  - id: bsf_lauric_acid_lipid_optionality_2023
+    topic: biomaterials
+    sector_ids: [insect_feed, insect_biomaterials]
+    capability_ids: [bioprocessing, protein_meal_product]
+    statement: >-
+      A 2023 Sustainability review reports that BSF larvae/prepupae can have
+      lipid content up to 57.8%, that BSF lipids are dominated by lauric acid,
+      and that one cited substrate study found lauric acid levels of 32.4-57.4%
+      in BSF larvae fatty acids.
+    value: "32.4-57.4"
+    unit: pct_lauric_acid_in_bsf_larvae_fatty_acids_reported_range
+    source_key: MDPI-BSF-LIPID
+    source_url: https://www.mdpi.com/2071-1050/15/13/10383
+    source_type: peer_reviewed
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-04"
+    paper_use: >-
+      Treat lipid/lauric-acid co-products as real technical optionality, but not
+      as a standalone market until revenue or offtake data separates them from
+      the feed plant.
+
+  - id: usda_biological_control_program_frame
+    topic: biocontrol_regulation
+    sector_ids: [biocontrol]
+    capability_ids: [biocontrol_agent_product, mass_rearing]
+    statement: >-
+      USDA NIFA defines biological control as deliberate use of natural enemies
+      to suppress target pests and describes classical, conservation, and mass
+      production plus periodic release approaches, grounding beneficial-insect
+      ventures in an established IPM practice rather than a novelty claim.
+    source_key: USDA-NIFA-BIOCONTROL
+    source_url: https://www.nifa.usda.gov/grants/programs/biological-control-program
+    source_type: official
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-04"
+    paper_use: >-
+      Anchor biocontrol as an official agricultural practice; diligence should
+      still test agent specificity, rearing reliability, release logistics, and
+      post-release monitoring before treating production scale as solved.
+
+  - id: india_sericulture_raw_silk_2025
+    topic: sericulture_scale
+    sector_ids: [sericulture_biomaterials]
+    capability_ids: [silk_processing, biomedical_silk_product]
+    statement: >-
+      India's Press Information Bureau reports Ministry of Textiles data showing
+      India as the second-largest silk producer/consumer globally and raw silk
+      production of 38,913 metric tonnes in 2023-24, with mulberry area rising
+      to 263,352 hectares.
+    value: 38913
+    unit: metric_tonnes_india_raw_silk_2023_24
+    source_key: INDIA-SILK-2025
+    source_url: https://www.pib.gov.in/PressReleasePage.aspx?PRID=2120877&noshow=1
+    source_type: official
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-04"
+    paper_use: >-
+      Use as a production-scale anchor for sericulture and conventional silk;
+      keep biomedical silk-fibroin and insect-derived biomaterials as narrower
+      estimates unless clinical/offtake evidence pins those submarkets.
+
+  - id: inserco_sericulture_global_footprint_2026
+    topic: sericulture_geography
+    sector_ids: [sericulture_biomaterials]
+    capability_ids: [silk_processing]
+    statement: >-
+      The International Sericultural Commission describes silk as less than 0.2%
+      of the global textile market, with a production base spread over more than
+      60 countries and Asian producers dominating mulberry and non-mulberry silk.
+    value: 60
+    unit: countries_with_sericulture_production_base
+    source_key: INSERCO-SILK-STATS
+    source_url: https://www.inserco.org/en/statistics
+    source_type: official
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-04"
+    paper_use: >-
+      Prevent silk narratives from implying a large textile-share category:
+      sericulture has broad rural footprint but tiny textile share and concentrated
+      production geography.
+
+  - id: faostat_cocoon_time_series_boundary_2024
+    topic: sericulture_scale
+    sector_ids: [sericulture_biomaterials]
+    capability_ids: [silk_processing]
+    statement: >-
+      UNdata's FAOSTAT record for "silk-worm cocoons suitable for reeling" lists
+      the FAO source, 57 countries or areas, production as an available element,
+      and observations through 2021, making the conventional cocoon-production
+      baseline official but not current enough to pin a 2024 market value.
+    value: 57
+    unit: faostat_countries_or_areas_in_cocoon_item
+    source_key: FAOSTAT-COCOONS-2021
+    source_url: https://data.un.org/Data.aspx?d=FAO&f=itemCode%3A1185
+    source_type: official
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-04"
+    paper_use: >-
+      Use FAOSTAT as an official historical-production lane for sericulture, while
+      relying on newer country or trade records for current-year claims.
+
+  - id: silk_fibroin_tissue_engineering_review_2022
+    topic: silk_biomaterials
+    sector_ids: [sericulture_biomaterials, insect_biomaterials]
+    capability_ids: [silk_processing, biomedical_silk_product]
+    statement: >-
+      A 2022 peer-reviewed review of silk-fibroin tissue-engineering applications
+      describes silk fibroin as mechanically strong, biodegradable, biocompatible,
+      bio-absorbable, and processable into films, mats, hydrogels, and sponges
+      for scaffold applications.
+    source_key: SILK-FIBROIN-TE-2022
+    source_url: https://pubmed.ncbi.nlm.nih.gov/35566110/
+    source_type: peer_reviewed
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-04"
+    paper_use: >-
+      Ground biomedical silk optionality in material properties and fabrication
+      formats, without promoting the vendor-sized fibroin niche to a FACT market.
+
+  - id: firefly_luciferase_biotech_platform_2018
+    topic: bioluminescence_biotech
+    sector_ids: [bioluminescent_novelty]
+    capability_ids: [bioluminescence_engineering, bioluminescent_product, recombinant_expression]
+    statement: >-
+      A peer-reviewed firefly/click-beetle genome study notes that firefly
+      luciferase is widely used in biotechnology and biomedical research, while
+      also framing insect bioluminescence as a technical platform rather than a
+      proven consumer-products market.
+    source_key: FIREFLY-GENOMES-2018
+    source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6191289/
+    source_type: peer_reviewed
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-04"
+    paper_use: >-
+      Use as scientific support for bioluminescence engineering optionality; do
+      not treat it as evidence that novelty insect products have scaled demand.
+
+  - id: bioluminescent_biosensors_drug_discovery_2024
+    topic: bioluminescence_biotech
+    sector_ids: [bioluminescent_novelty, insect_pharma]
+    capability_ids: [bioluminescence_engineering, bioluminescent_product, amp_discovery]
+    statement: >-
+      A 2024 Biosensors review describes fluorescence- and bioluminescence-based
+      biosensors, including BRET, NanoBRET, and NanoBiT, as tools for high-throughput
+      screening, validation, and real-time monitoring in cancer drug discovery.
+    source_key: BIOLUM-BIOSENSORS-2024
+    source_url: https://pubmed.ncbi.nlm.nih.gov/39727835/
+    source_type: peer_reviewed
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-04"
+    paper_use: >-
+      Reframe bioluminescence as a research-tool platform first; any consumer
+      living-light thesis must clear a separate product, safety, and demand burden.
+
+  - id: bioluminescent_systems_undercharacterized_2019
+    topic: bioluminescence_biotech
+    sector_ids: [bioluminescent_novelty]
+    capability_ids: [bioluminescence_engineering, bioluminescent_product]
+    statement: >-
+      A 2019 peer-reviewed review states that at least 40 bioluminescent systems
+      are thought to exist in nature, but molecular components are known for only
+      seven light-emitting reactions and full biochemical pathways for only two.
+    value: 7
+    unit: known_molecular_component_systems_out_of_at_least_40
+    source_key: BIOLUM-SYSTEMS-2019
+    source_url: https://pubmed.ncbi.nlm.nih.gov/30850867/
+    source_type: peer_reviewed
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-04"
+    paper_use: >-
+      Use as a red-team constraint on bioluminescent product narratives: the
+      tool family is scientifically rich but the biochemical design space remains
+      undercharacterized.
+
+  - id: aphis_modified_organism_regulatory_gate_2025
+    topic: biosafety_regulation
+    sector_ids: [bioluminescent_novelty, vector_control_tech]
+    capability_ids: [gene_editing, bioluminescence_engineering, bioluminescent_product, gm_vector_product]
+    statement: >-
+      USDA APHIS explains that Biotechnology Regulatory Services oversees certain
+      genetically modified organisms under the Plant Protection Act and that
+      covered introductions, including importation, interstate movement, or
+      environmental release, need authorization before proceeding.
+    source_key: APHIS-GE-ORGANISM-REG-2025
+    source_url: https://www.aphis.usda.gov/am-i-regulated
+    source_type: official
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-04"
+    paper_use: >-
+      Add a biosafety/regulatory gate to engineered living-light and GM-vector
+      claims; organism introduction is a permissioned pathway, not merely a
+      product-design problem.
+
+  - id: aphis_biocontrol_permit_gate_2026
+    topic: biocontrol_regulation
+    sector_ids: [biocontrol]
+    capability_ids: [biocontrol_agent_product, mass_rearing]
+    statement: >-
+      USDA APHIS states that a PPQ 526 permit is required for the importation,
+      interstate movement, and environmental release of biological control
+      organisms of plant pests and weeds, including invertebrate predators,
+      parasites/parasitoids, competitors, and some microbial control organisms.
+    value: 526
+    unit: ppq_permit_form_number
+    source_key: APHIS-BIOCONTROL-PERMIT
+    source_url: https://www.aphis.usda.gov/organism-soil-imports/biological-control-organism-permits
+    source_type: official
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-04"
+    paper_use: >-
+      Treat biocontrol scale-up as a permitted live-organism pathway, not just a
+      rearing/logistics problem; first environmental releases require regulatory
+      process before commercial assumptions can be trusted.
+
+  - id: aphis_biocontrol_program_release_monitoring_2026
+    topic: biocontrol_regulation
+    sector_ids: [biocontrol]
+    capability_ids: [biocontrol_agent_product, mass_rearing]
+    statement: >-
+      USDA APHIS describes PPQ biological-control work as importing, screening,
+      developing, releasing, implementing, monitoring, and transferring biological
+      control technologies for pests of economic, environmental, or regulatory
+      significance.
+    source_key: APHIS-BIOCONTROL-PROGRAM
+    source_url: https://www.aphis.usda.gov/plant-pests-diseases/biocontrol
+    source_type: official
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-04"
+    paper_use: >-
+      Add post-release monitoring and technology-transfer gates to the biocontrol
+      diligence ladder; rearing capacity alone does not clear ecological fit.
+
+  - id: ipiff_insect_pap_capacity_forecast_2030
+    topic: feed_demand
+    sector_ids: [insect_feed, farming_infrastructure]
+    capability_ids: [feedstock_substrate, mass_rearing, protein_meal_product]
+    statement: >-
+      IPIFF's 2023 member factsheet forecasts that European insect processed
+      animal protein production capacity may reach about 650,000 tonnes by 2030
+      if appropriate market and regulatory conditions are met.
+    value: 650000
+    unit: tonnes_eu_insect_pap_capacity_forecast_2030
+    source_key: IPIFF-PAP-2030
+    source_url: https://ipiff.org/wp-content/uploads/2023/11/ipiff_market_factsheet_2023-1-1.pdf
+    source_type: trade_report
+    confidence: medium
+    tag: ESTIMATE
+    checked_date: "2026-06-04"
+    paper_use: >-
+      Use as a conditional capacity upside, not measured output; pair it with the
+      more conservative Rethink median capacity model before compounding feed or
+      infrastructure forecasts.
+
+  - id: usda_honey_income_colony_base_2025
+    topic: apiculture_scale
+    sector_ids: [managed_pollination, apiculture_tech]
+    capability_ids: [colony_health_sensing]
+    statement: >-
+      USDA NASS reports that US 2024 honey production totaled 134 million pounds
+      from 2.60 million honey-producing colonies, with average honey prices of
+      USD 2.69 per pound and pollination income of USD 226 million.
+    value: 226
+    unit: million_usd_us_pollination_income_2024
+    source_key: USDA-HONEY-2025
+    source_url: https://www.nass.usda.gov/Publications/Todays_Reports/reports/hony0325.pdf
+    source_type: official
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-04"
+    paper_use: >-
+      Anchor apiculture monetization with official honey and pollination income;
+      do not infer a high-growth technology market from colony-health pressure
+      alone.
+
+  - id: usda_honey_bee_colony_losses_2025
+    topic: colony_health
+    sector_ids: [managed_pollination, apiculture_tech]
+    capability_ids: [colony_health_sensing]
+    statement: >-
+      USDA NASS reports that US operations with five or more colonies had 2.63
+      million honey bee colonies on 1 Jan 2025 and 2.99 million on 1 Apr 2025;
+      quarterly losses were 10% in both Jan-Mar and Apr-Jun 2025, and CCD-symptom
+      losses rose 110% from the same Jan-Mar quarter in 2024.
+    value: 2.63
+    unit: million_us_honey_bee_colonies_jan_1_2025
+    source_key: USDA-HONEY-BEE-COLONIES-2025
+    source_url: https://www.nass.usda.gov/Publications/Todays_Reports/reports/hcny0825.pdf
+    source_type: official
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-04"
+    paper_use: >-
+      Support colony-health sensing as a real operational need while preserving
+      the distinction between need, hardware adoption, and recurring SaaS revenue.
+
+  - id: fda_medical_maggots_device_clearance_2004
+    topic: pharma_regulation
+    sector_ids: [insect_pharma]
+    capability_ids: [amp_discovery]
+    statement: >-
+      FDA's 510(k) entry BK251209 lists Medical Maggots, applicant Ronald A.
+      Sherman, with a decision date of 12 Jan 2004, establishing that maggot
+      debridement therapy has an official device-clearance pathway in the US.
+    value: 2004
+    unit: fda_510k_decision_year
+    source_key: FDA-MEDICAL-MAGGOTS-2004
+    source_url: https://www.fda.gov/vaccines-blood-biologics/substantially-equivalent-510k-device-information/bk251209-medical-maggots
+    source_type: official
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-04"
+    paper_use: >-
+      Split insect pharma into an already-cleared MDT device niche and a much more
+      speculative AMP/bioactive discovery pipeline.
+
+  - id: clinicaltrials_maggot_phase3_debridement_2010
+    topic: clinical_evidence
+    sector_ids: [insect_pharma]
+    capability_ids: [amp_discovery]
+    statement: >-
+      ClinicalTrials.gov record NCT01211236 describes a completed randomized,
+      triple-masked, parallel, phase III multicenter trial of maggot therapy for
+      wound debridement with 120 actual participants and a derived Arch Dermatol
+      trial citation.
+    value: 120
+    unit: actual_trial_participants
+    source_key: CLINICALTRIALS-MAGGOT-NCT01211236
+    source_url: https://clinicaltrials.gov/study/NCT01211236
+    source_type: official
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-04"
+    paper_use: >-
+      Separate the MDT niche from speculative insect pharmaceuticals: MDT has
+      device clearance and human trial evidence, while AMP discovery still needs
+      clinical and manufacturing proof.
+
+  - id: insect_amp_review_discovery_stage_2021
+    topic: pharmaceutical_discovery
+    sector_ids: [insect_pharma]
+    capability_ids: [amp_discovery]
+    statement: >-
+      A peer-reviewed review on insect antimicrobial peptides and proteins surveys
+      their functional diversity and antimicrobial potential, supporting discovery
+      optionality but not proving a mature standalone insect-AMP market.
+    source_key: INSECT-AMP-REVIEW-2021
+    source_url: https://pubmed.ncbi.nlm.nih.gov/34543628/
+    source_type: peer_reviewed
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-04"
+    paper_use: >-
+      Keep AMP therapeutics in the frontier/research bucket unless clinical,
+      manufacturing, or revenue evidence is added.
+
+  - id: who_global_vector_control_response_2030
+    topic: vector_control
+    sector_ids: [vector_control_tech]
+    capability_ids: [wolbachia_tech, sterile_insect_tech, gm_vector_product]
+    statement: >-
+      WHO's Global Vector Control Response 2017-2030 frames vector control around
+      strengthened capacity, improved surveillance, better coordination, and
+      integrated action across sectors and diseases.
+    value: "2017-2030"
+    unit: strategy_period
+    source_key: WHO-GVCR-2030
+    source_url: https://www.who.int/publications/b/33362
+    source_type: official
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-04"
+    paper_use: >-
+      Treat vector-control ventures as public-health systems businesses; efficacy
+      must be paired with surveillance, integration, procurement, and governance.
+
+  - id: cdc_wolbachia_targeted_release_regulation_2024
+    topic: vector_control
+    sector_ids: [vector_control_tech]
+    capability_ids: [wolbachia_tech, sterile_insect_tech]
+    statement: >-
+      CDC states that mosquitoes with Wolbachia are not genetically modified, can
+      reduce numbers of target Aedes species, should complement integrated
+      mosquito management, and require EPA experimental-use permits plus local
+      approval before release in the United States.
+    source_key: CDC-WOLBACHIA-2024
+    source_url: https://www.cdc.gov/mosquitoes/mosquito-control/mosquitoes-with-wolbachia.html
+    source_type: official
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-04"
+    paper_use: >-
+      Add specificity and permission gates to Wolbachia claims: targeted species,
+      release continuity, EPA/local approval, and integration with other control
+      methods all matter.
+
+  - id: usda_screwworm_sit_infrastructure_2026
+    topic: sit_infrastructure
+    sector_ids: [biocontrol, vector_control_tech]
+    capability_ids: [sterile_insect_tech, mass_rearing]
+    statement: >-
+      USDA APHIS reports up to USD 100 million for the New World Screwworm Grand
+      Challenge and investments to approach approximately 500 million sterile
+      flies per week, illustrating that SIT scale can be infrastructure-heavy and
+      program-funded rather than purely commercial.
+    value: 500
+    unit: million_sterile_flies_per_week_target
+    source_key: USDA-SCREWWORM-SIT-2026
+    source_url: https://www.aphis.usda.gov/animals/animal-health/livestock-and-poultry-disease/stop-screwworm
+    source_type: official
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-04"
+    paper_use: >-
+      Use SIT as proven-scale infrastructure evidence while keeping standalone
+      SIT market revenue tagged as an estimate until program budgets or contracts
+      are separated by use case.
+
+  - id: who_vector_borne_disease_burden_2024
+    topic: vector_disease_burden
+    sector_ids: [vector_control_tech]
+    capability_ids: [wolbachia_tech, sterile_insect_tech, gm_vector_product, gene_editing]
+    statement: >-
+      WHO's 26 Sep 2024 vector-borne diseases fact sheet reports that
+      vector-borne diseases account for more than 17% of all infectious diseases
+      and cause more than 700,000 deaths annually; it also reports that more than
+      3.9 billion people in over 132 countries are at risk of dengue.
+    value: 700000
+    unit: annual_vector_borne_disease_deaths_lower_bound
+    source_key: WHO-VECTOR-BORNE-2024
+    source_url: https://www.who.int/news-room/fact-sheets/detail/vector-borne-diseases
+    source_type: official
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-05"
+    paper_use: >-
+      Ground vector-control demand in public-health burden while keeping revenue
+      capture separate: disease burden justifies mission need, not a private TAM.
+
+  - id: epa_biopesticide_registration_gate_2026
+    topic: biopesticide_registration
+    sector_ids: [biocontrol, structural_pest_control, vector_control_tech]
+    capability_ids: [biocontrol_agent_product, pest_abatement_device_product, gm_vector_product]
+    statement: >-
+      EPA's biopesticides page states that FIFRA requires EPA evaluation before a
+      pesticide can be marketed and used in the United States, and defines
+      biopesticides as including biochemical pesticides, microbial pesticides,
+      and plant-incorporated protectants.
+    source_key: EPA-BIOPESTICIDES-2026
+    source_url: https://www.epa.gov/pesticides/biopesticides
+    source_type: official
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-05"
+    paper_use: >-
+      Add a US pesticide-registration gate for biocontrol, vector, and structural
+      pest-control claims; proof of biological mechanism is not proof of product
+      permission.
+
+  - id: fda_animal_food_ingredient_premarket_2026
+    topic: feed_regulation
+    sector_ids: [insect_feed, farming_infrastructure]
+    capability_ids: [feedstock_substrate, bioprocessing, protein_meal_product]
+    statement: >-
+      FDA's animal-food-ingredient page, current as of 23 Jan 2026, states that
+      the FD&C Act requires animal-food substances to be used under a food-additive
+      regulation unless GRAS for the intended use, and lists food-additive
+      petitions, GRAS notices, investigational food-additive files, and animal
+      food ingredient consultations as premarket pathways.
+    source_key: FDA-ANIMAL-FOOD-INGREDIENTS-2026
+    source_url: https://www.fda.gov/animal-veterinary/animal-foods-feeds/animal-food-ingredients
+    source_type: official
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-05"
+    paper_use: >-
+      Make US insect-feed diligence check the intended-use animal-food pathway
+      instead of assuming that EU PAP authorisation or general sustainability
+      logic carries into US feed ingredients.
+
+  - id: usda_honey_2026_operating_base
+    topic: apiculture_scale
+    sector_ids: [managed_pollination, apiculture_tech]
+    capability_ids: [colony_health_sensing, robotic_hive_product]
+    statement: >-
+      USDA NASS's Honey report released 13 Mar 2026 reports US 2025 honey
+      production of 116 million pounds from 2.41 million honey-producing colonies,
+      average honey prices of USD 3.05 per pound, USD 225 million of pollination
+      income, and 27,000 apiary workers.
+    value: 225
+    unit: million_usd_us_pollination_income_2025
+    source_key: USDA-HONEY-2026
+    source_url: https://www.nass.usda.gov/Publications/Todays_Reports/reports/hony0326.pdf
+    source_type: official
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-05"
+    paper_use: >-
+      Refresh the apiculture operating-base anchor with the latest official honey,
+      pollination-income, and labor data while preserving smart-hive market values
+      as adoption-constrained estimates.
+
+  - id: aphis_live_insects_mites_permit_boundary_2025
+    topic: live_insect_permits
+    sector_ids: [bioluminescent_novelty]
+    capability_ids: [bioluminescence_engineering, bioluminescent_product]
+    statement: >-
+      USDA APHIS's Insects and Mites page, last modified 31 Oct 2025, states that
+      PPQ 526 permits are required for importation, interstate movement, and
+      environmental release of most insects and mites that feed upon or infest
+      plants or plant products; it also lists public-display butterflies and
+      moths, zoo and museum insects, Drosophila, genetically modified organisms,
+      animal-disease vectors, and human-disease vectors as separate permit lanes.
+    value: 526
+    unit: ppq_permit_form_number
+    source_key: APHIS-LIVE-INSECTS-2025
+    source_url: https://www.aphis.usda.gov/organism-soil-imports/insects-mites
+    source_type: official
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-05"
+    paper_use: >-
+      Treat bioluminescent/living-light products as permissioned live-organism
+      deployments before demand is modeled; product proofs must clear species,
+      movement, containment, GM, and vector-boundary questions.
+
+  - id: cordis_chitin_bioplastic_bsf_project_2023
+    topic: chitin_bioplastics
+    sector_ids: [insect_biomaterials]
+    capability_ids: [bioprocessing, chitin_extraction]
+    statement: >-
+      The European Commission CORDIS fact sheet for ChitinBioPlastic records grant
+      agreement 101108572, an EU contribution of EUR 210,911.04, a 1 Nov 2023
+      start date, and an objective to convert black soldier fly industry waste
+      such as dead flies and pupae exuviae into chitin and bioplastics using
+      greener extraction and processing methods.
+    value: 210911.04
+    unit: eur_eu_contribution
+    source_key: CORDIS-CHITINBIOPLASTIC-2023
+    source_url: https://cordis.europa.eu/project/id/101108572
+    source_type: official
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-05"
+    paper_use: >-
+      Add official project-level support for insect chitin/bioplastic optionality,
+      while keeping market-size values as estimates because the grant validates a
+      development lane rather than commercial revenue.
+
+  - id: edible_insect_acceptance_marketing_review_2023
+    topic: consumer_acceptance
+    sector_ids: [insect_food]
+    capability_ids: [food_ingredient_product]
+    statement: >-
+      A 2023 Foods systematic review of 85 papers from 2010-2020, selected using
+      PRISMA and SPIDER criteria, identifies consumer acceptance and
+      commercialization as major edible-insect challenges, with disgust, food
+      neophobia, familiarity, insect visibility, and taste among the most important
+      barriers to acceptance.
+    value: 85
+    unit: reviewed_papers_2010_2020
+    source_key: EDIBLE-INSECT-ACCEPTANCE-2023
+    source_url: https://www.mdpi.com/2304-8158/12/4/886
+    source_type: peer_reviewed
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-05"
+    paper_use: >-
+      Make consumer acceptance a first-class food-sector diligence gate rather
+      than treating regulatory authorization or global entomophagy history as
+      evidence of Western repeat demand.
+
+  - id: proactive_biological_control_review_2024
+    topic: biocontrol_release_readiness
+    sector_ids: [biocontrol]
+    capability_ids: [biocontrol_agent_product, sterile_insect_tech, mass_rearing]
+    statement: >-
+      Hoddle's 2024 BioControl review frames introduction biological control as a
+      deliberate collection, importation, release, and establishment of
+      host-specific natural enemies, and argues that reactive programs can take
+      years while invasive pests continue spreading and causing damage.
+    source_key: BIOCONTROL-PROACTIVE-2024
+    source_url: https://link.springer.com/article/10.1007/s10526-023-10206-5
+    source_type: peer_reviewed
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-05"
+    paper_use: >-
+      Add peer-reviewed support for host-specificity, release planning, and
+      horizon-scanning gates in biocontrol; permit legitimacy still needs
+      field-fit, establishment, monitoring, and economics.
+
+  - id: plos_honey_bee_virus_vector_colony_loss_2026
+    topic: colony_loss_pathogens
+    sector_ids: [managed_pollination, apiculture_tech]
+    capability_ids: [colony_health_sensing]
+    statement: >-
+      A 2026 PLOS Pathogens study of severe US commercial honey-bee colony losses
+      around the 2025 almond-pollination season reports average losses exceeding
+      60% since the prior spring, high viral loads in collapsing apiaries, higher
+      deformed-wing-virus strain loads in morbid bees, and an amitraz-resistance
+      genetic trait in all collected Varroa mites.
+    value: 60
+    unit: pct_reported_loss_floor_since_prior_spring
+    source_key: PLOS-HONEY-BEE-LOSS-2026
+    source_url: https://journals.plos.org/plospathogens/article?id=10.1371/journal.ppat.1013939
+    source_type: peer_reviewed
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-05"
+    paper_use: >-
+      Ground apiculture and managed-pollination technology in pathogen/vector
+      pressure without converting colony-loss evidence directly into smart-hive or
+      pollination-service revenue.
+
+  - id: gallai_pollination_value_evidence_2009
+    topic: pollination_value
+    sector_ids: [managed_pollination, apiculture_tech]
+    capability_ids: [colony_health_sensing]
+    statement: >-
+      Gallai, Salles, Settele, and Vaissiere estimate that the total economic
+      value of insect pollination worldwide was EUR 153 billion in 2005,
+      representing 9.5% of the value of world agricultural production used for
+      human food; the study explicitly treats this as a valuation, not a market
+      revenue figure.
+    value: 153
+    unit: eur_billion_2005_global_insect_pollination_value
+    source_key: GALLAI-2009
+    source_url: https://doi.org/10.1016/j.ecolecon.2008.06.014
+    source_type: peer_reviewed
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-05"
+    paper_use: >-
+      Keep ecosystem-service value separate from paid pollination services and
+      apiculture technology revenue; valuation supports system importance, not a
+      capturable TAM by itself.

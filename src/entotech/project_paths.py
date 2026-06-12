@@ -1,0 +1,34 @@
+"""Canonical filesystem paths for the EntoTech project.
+
+Single source of truth for where data, output, and manuscript live. Nothing
+hardcodes a path elsewhere.
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+# project_paths.py lives at src/entotech/ -> project root is two parents up.
+PROJECT_ROOT: Path = Path(__file__).resolve().parents[2]
+DATA_DIR: Path = PROJECT_ROOT / "data"
+OUTPUT_DIR: Path = PROJECT_ROOT / "output"
+FIGURES_DIR: Path = OUTPUT_DIR / "figures"
+MANUSCRIPT_DIR: Path = PROJECT_ROOT / "manuscript"
+
+SECTORS_YAML: Path = DATA_DIR / "sectors.yaml"
+TECH_TREE_YAML: Path = DATA_DIR / "tech_tree.yaml"
+FERMI_YAML: Path = DATA_DIR / "fermi_models.yaml"
+PROJECTIONS_YAML: Path = DATA_DIR / "projections.yaml"
+METHODOLOGY_YAML: Path = DATA_DIR / "methodology.yaml"
+BUSINESS_PLANS_YAML: Path = DATA_DIR / "business_plans.yaml"
+CLAIM_LEDGER_YAML: Path = DATA_DIR / "claim_ledger.yaml"
+SECTOR_OVERLAP_YAML: Path = DATA_DIR / "sector_overlap.yaml"
+SECTOR_DEPTH_YAML: Path = DATA_DIR / "sector_depth.yaml"
+EVIDENCE_REGISTER_YAML: Path = DATA_DIR / "evidence_register.yaml"
+RECALIBRATION_DECISIONS_YAML: Path = DATA_DIR / "recalibration_decisions.yaml"
+VISUALIZATION_SCHOLARSHIP_YAML: Path = DATA_DIR / "visualization_scholarship.yaml"
+
+
+def ensure_output_dirs() -> None:
+    """Create output directories if absent (idempotent)."""
+    FIGURES_DIR.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,169 @@
+# Fermi estimation models. Each model is a combination (product | sum) of factors.
+# Each factor has low/mid/high (defines a triangular/lognormal band for Monte Carlo).
+# point_method: geometric (product of mids, geo-mean for sums) | linear (use mids).
+# Units documented per model. Outputs are MODEL-tagged downstream.
+meta:
+  note: >-
+    Fermi models decompose a hard-to-source headline into multiplicative drivers,
+    each an explicit low/mid/high assumption. Tune the factor bands; the engine
+    propagates uncertainty. Seed values are ESTIMATE-tagged.
+
+models:
+  - id: feed_protein_displaceable
+    name: "Addressable insect-feed protein revenue"
+    description: >-
+      Top-down: global compound-feed protein tonnage that insect meal could
+      plausibly displace, valued at insect-meal price.
+    combine: product
+    point_method: geometric
+    unit: USD_millions
+    factors:
+      - id: global_feed_protein_mt
+        name: "Global feed protein (Mt/yr)"
+        # Anchored to Alltech 1.39 Bt compound feed (2024); protein-ingredient share
+        # ~18-29% -> ~250-400 Mt. Mid 320 = ~23% of 1.39 Bt.
+        low: {value: 250, source: "Alltech 1.39Bt feed x ~18% protein share [ALLTECH-FEED-2024]", confidence: medium, tag: ESTIMATE}
+        mid: {value: 320, source: "Alltech 1.39Bt feed x ~23% protein share [ALLTECH-FEED-2024]", confidence: medium, tag: ESTIMATE}
+        high: {value: 400, source: "Alltech 1.39Bt feed x ~29% protein share [ALLTECH-FEED-2024]", confidence: medium, tag: ESTIMATE}
+      - id: insect_substitution_share
+        name: "Plausible insect-meal substitution share"
+        low: {value: 0.005, source: "conservative adoption", confidence: low, tag: ESTIMATE}
+        mid: {value: 0.02, source: "domain estimate", confidence: low, tag: ESTIMATE}
+        high: {value: 0.05, source: "optimistic adoption", confidence: low, tag: ESTIMATE}
+      - id: insect_meal_price_usd_per_t
+        name: "Insect-meal price (USD/tonne)"
+        # Unit check: Mt (1e6 t) x share x USD/t, divided by 1e6 (USD->USD millions),
+        # = Mt x share x (USD/t). So the raw product of mids is already in USD millions.
+        # Verified spot range $2,000-3,500/t (Global Seafood Alliance, MDPI shrimp-diet
+        # studies); vs fishmeal benchmark ~$1,500/t (IFFO). High = premium/early-market.
+        low: {value: 2000, source: "verified BSF-meal spot floor (USD/t) [FEED-MARKET]", confidence: medium, tag: ESTIMATE}
+        mid: {value: 3500, source: "verified BSF-meal spot ceiling ~$3,500/t [FEED-MARKET]", confidence: medium, tag: ESTIMATE}
+        high: {value: 5000, source: "premium/early-market price (USD/t)", confidence: low, tag: ESTIMATE}
+
+  - id: edible_insect_market
+    name: "Edible-insect human-food addressable market"
+    description: >-
+      Bottom-up: addressable consumers x adoption rate x annual per-capita spend.
+    combine: product
+    point_method: geometric
+    unit: USD_millions
+    factors:
+      - id: addressable_consumers_m
+        name: "Addressable consumers (millions)"
+        low: {value: 200, source: "early-adopter base (low)", confidence: low, tag: ESTIMATE}
+        mid: {value: 500, source: "domain estimate", confidence: low, tag: ESTIMATE}
+        high: {value: 900, source: "broad acceptance (high)", confidence: low, tag: ESTIMATE}
+      - id: adoption_rate
+        name: "Active-buyer adoption rate"
+        low: {value: 0.02, source: "low acceptance", confidence: low, tag: ESTIMATE}
+        mid: {value: 0.06, source: "domain estimate", confidence: low, tag: ESTIMATE}
+        high: {value: 0.15, source: "high acceptance", confidence: low, tag: ESTIMATE}
+      - id: annual_spend_usd
+        name: "Annual per-buyer spend (USD)"
+        low: {value: 30, source: "occasional buyer", confidence: low, tag: ESTIMATE}
+        mid: {value: 60, source: "domain estimate", confidence: low, tag: ESTIMATE}
+        high: {value: 120, source: "regular buyer", confidence: low, tag: ESTIMATE}
+
+  - id: bsf_farm_unit_economics
+    name: "Single BSF farm annual protein revenue"
+    description: >-
+      Per-facility: substrate throughput x bioconversion x protein fraction x price.
+    combine: product
+    point_method: geometric
+    unit: USD_millions
+    factors:
+      - id: substrate_kt_per_yr
+        name: "Substrate input (kilotonnes/yr)"
+        low: {value: 20, source: "small plant", confidence: low, tag: ESTIMATE}
+        mid: {value: 50, source: "domain estimate", confidence: low, tag: ESTIMATE}
+        high: {value: 100, source: "large plant", confidence: low, tag: ESTIMATE}
+      - id: bioconversion_ratio
+        name: "Substrate->FRESH larval biomass ratio"
+        low: {value: 0.10, source: "low conversion (fresh/wet basis)", confidence: low, tag: ESTIMATE}
+        mid: {value: 0.18, source: "domain estimate (fresh/wet basis)", confidence: low, tag: ESTIMATE}
+        high: {value: 0.25, source: "high conversion (fresh/wet basis)", confidence: low, tag: ESTIMATE}
+      - id: larval_dry_matter_fraction
+        name: "Larval dry-matter fraction (fresh->dry)"
+        # BSF larvae are ~60-70% moisture; dry matter is ~30-40% of fresh mass. Converts
+        # FRESH larval biomass (bioconversion output) to DRY mass BEFORE the dry-basis
+        # protein fraction is applied. Without this step the chain conflated fresh larvae
+        # with dry meal and overstated protein-meal output (and revenue) ~2.5-3x.
+        low: {value: 0.30, source: "BSF larvae ~70% moisture", confidence: low, tag: ESTIMATE}
+        mid: {value: 0.35, source: "BSF larvae ~65% moisture (domain estimate)", confidence: low, tag: ESTIMATE}
+        high: {value: 0.40, source: "BSF larvae ~60% moisture", confidence: low, tag: ESTIMATE}
+      - id: protein_fraction
+        name: "Protein-meal fraction of biomass (dry basis)"
+        low: {value: 0.30, source: "low yield", confidence: low, tag: ESTIMATE}
+        mid: {value: 0.40, source: "domain estimate", confidence: low, tag: ESTIMATE}
+        high: {value: 0.50, source: "high yield", confidence: low, tag: ESTIMATE}
+      - id: meal_price_k_usd_per_t
+        name: "Meal price (thousand-USD/tonne)"
+        low: {value: 2.0, source: "price floor", confidence: low, tag: ESTIMATE}
+        mid: {value: 3.5, source: "domain estimate", confidence: low, tag: ESTIMATE}
+        high: {value: 5.0, source: "premium", confidence: low, tag: ESTIMATE}
+
+  - id: managed_pollination_addressable
+    name: "Managed-pollination fee-addressable value"
+    description: >-
+      Fee revenue a managed-pollination business can capture. The IPBES figure is a
+      *dependence* value (gross output of pollinator-reliant crops), NOT an at-risk
+      loss or a revenue pool — so the chain makes the two conversions explicit
+      instead of hiding them in one "share": (1) the fraction of dependent value
+      genuinely at risk without pollinators, then (2) the fee captured as a share of
+      that protected value. The product triangulates independently to the observed
+      ~$2.5B managed-services market (§4.4), validating the decomposition rather than
+      asserting the gross $235-577B as a market.
+    combine: product
+    point_method: geometric
+    unit: USD_millions
+    scale: {value: 1000, source: "USD billions to USD millions deterministic unit conversion", confidence: high, tag: MODEL}
+    factors:
+      - id: pollinator_dependent_crop_value_busd
+        name: "Pollinator-dependent crop value (USD billions)"
+        # FACT-anchored to IPBES 2016 ($235-577B/yr dependence) and Gallai 2009
+        # (€153B = 9.5% of world ag output). Low/high are the IPBES band. This is
+        # DEPENDENCE (gross output), not at-risk loss — the deficit factor converts it.
+        low: {value: 235, source: "IPBES 2016 lower bound (dependence) [IPBES-2016]", confidence: high, tag: FACT}
+        mid: {value: 400, source: "midpoint of IPBES band; cf. Gallai 2009 €153B [GALLAI-2009][IPBES-2016]", confidence: medium, tag: ESTIMATE}
+        high: {value: 577, source: "IPBES 2016 upper bound (dependence) [IPBES-2016]", confidence: high, tag: FACT}
+      - id: pollination_deficit_fraction
+        name: "Share of dependent value genuinely at risk (pollination deficit)"
+        # Output actually LOST without pollinators is a fraction of dependent value
+        # (most pollinator-dependent crops set some fruit without managed bees); the
+        # literature deficit band is wide. This is the dependence->at-risk conversion.
+        low: {value: 0.05, source: "low pollination deficit (most output retained) [IPBES-2016]", confidence: low, tag: ESTIMATE}
+        mid: {value: 0.20, source: "central pollination-deficit estimate", confidence: low, tag: ESTIMATE}
+        high: {value: 0.40, source: "high pollination deficit (strongly dependent crops)", confidence: low, tag: ESTIMATE}
+      - id: managed_fee_capture_rate
+        name: "Fee captured as a share of at-risk protected value"
+        # Pollination fees as a fraction of the value pollination protects. US almonds:
+        # ~$181/colony (USDA 2024) against high per-acre crop value implies a low-
+        # single-digit-percent capture; band brackets the observed $2.5B market.
+        low: {value: 0.01, source: "low fee capture [USDA-POLLINATION-2024]", confidence: low, tag: ESTIMATE}
+        mid: {value: 0.03, source: "fee capture implied by ~$2.5B market / at-risk value [POLLINATION-MKT]", confidence: low, tag: ESTIMATE}
+        high: {value: 0.05, source: "high fee capture", confidence: low, tag: ESTIMATE}
+
+  - id: acoustic_abatement_addressable
+    name: "Acoustic/EMF termite-abatement addressable revenue (FRONTIER)"
+    description: >-
+      Speculative: at-risk structures x frontier adoption x annual device/service
+      price. Encodes how unproven this is via wide bands and speculative confidence.
+    combine: product
+    point_method: geometric
+    unit: USD_millions
+    factors:
+      - id: structures_at_risk_m
+        name: "Structures at termite/ant risk (millions)"
+        low: {value: 50, source: "conservative", confidence: speculative, tag: ESTIMATE}
+        mid: {value: 120, source: "speculative", confidence: speculative, tag: ESTIMATE}
+        high: {value: 250, source: "broad", confidence: speculative, tag: ESTIMATE}
+      - id: frontier_adoption
+        name: "Frontier acoustic/EMF adoption share"
+        low: {value: 0.001, source: "barely adopted", confidence: speculative, tag: ESTIMATE}
+        mid: {value: 0.01, source: "speculative", confidence: speculative, tag: ESTIMATE}
+        high: {value: 0.05, source: "optimistic", confidence: speculative, tag: ESTIMATE}
+      - id: annual_price_usd
+        name: "Annual device/service price (USD)"
+        low: {value: 100, source: "low", confidence: speculative, tag: ESTIMATE}
+        mid: {value: 300, source: "speculative", confidence: speculative, tag: ESTIMATE}
+        high: {value: 600, source: "premium", confidence: speculative, tag: ESTIMATE}

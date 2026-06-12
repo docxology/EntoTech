@@ -1,0 +1,27 @@
+# Pairwise sector overlaps for net (de-double-counted) aggregate TAM.
+# The headline aggregate market is a GROSS sum of per-sector figures; some sectors
+# monetize the same underlying activity, so a naive sum double-counts. Each entry is
+# the fraction of the SMALLER sector's market that is already counted inside the
+# larger — a judgment ESTIMATE (these are not sourced market figures, they are
+# de-duplication priors). net = Σ mᵢ − Σ_{pairs} fraction · min(mᵢ, mⱼ).
+# Edit a fraction to 0 to remove an overlap; the net total recomputes. Sectors not
+# listed here are treated as disjoint (overlap 0).
+meta:
+  note: >-
+    Overlap fractions are de-duplication ESTIMATEs, not market sizes. They make the
+    no-double-count assumption auditable instead of silent. Conservative/modest by
+    design — the point is to show gross AND net, not to maximize the haircut.
+
+overlaps:
+  - a: managed_pollination
+    b: apiculture_tech
+    fraction: {value: 0.15, source: "both monetize the managed-bee economy (pollination contracts vs hive tech)", confidence: low, tag: ESTIMATE}
+  - a: biocontrol
+    b: vector_control_tech
+    fraction: {value: 0.10, source: "shared Sterile Insect Technique programs span both", confidence: low, tag: ESTIMATE}
+  - a: farming_infrastructure
+    b: insect_feed
+    fraction: {value: 0.20, source: "picks-and-shovels equipment revenue is partly the feed sector's capex", confidence: low, tag: ESTIMATE}
+  - a: insect_biomaterials
+    b: insect_feed
+    fraction: {value: 0.10, source: "insect lipids/chitin are co-products of feed-plant biomass", confidence: low, tag: ESTIMATE}

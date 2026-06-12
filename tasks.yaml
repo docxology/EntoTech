@@ -1,0 +1,168 @@
+# tasks.yaml — task + Gantt source of truth for this project.
+# Managed by the projects/taskboard server (live read-write) and seed_tasks.py.
+# status: todo | in_progress | blocked | done. dates: YYYY-MM-DD. progress: 0-100.
+project:
+  name: EntoTech
+  title: EntoTech — cross-sector entomology-tech analysis
+  status: active
+  color: '#8172B3'
+  lead: DAF
+tasks:
+- id: ento-1
+  title: Bind plotted spec values to engine output (close oracle gap)
+  status: done
+  start: '2026-05-28'
+  end: '2026-05-30'
+  progress: 100
+  milestone: false
+  deps: []
+  tags:
+  - oracle
+  notes: ''
+- id: ento-2
+  title: Harden visuals + evidence QA
+  status: done
+  start: '2026-06-02'
+  end: '2026-06-03'
+  progress: 100
+  milestone: false
+  deps:
+  - ento-1
+  tags:
+  - figures
+  notes: ''
+- id: ento-3
+  title: Improve docs + visualization coverage
+  status: done
+  start: '2026-06-03'
+  end: '2026-06-03'
+  progress: 100
+  milestone: false
+  deps:
+  - ento-2
+  tags:
+  - docs
+  notes: ''
+- id: ento-4
+  title: Provenance + source-governance figures
+  status: done
+  start: '2026-06-05'
+  end: '2026-06-05'
+  progress: 100
+  milestone: false
+  deps:
+  - ento-3
+  tags:
+  - provenance
+  notes: ''
+- id: ento-5
+  title: Expand sector coverage + analysis depth
+  status: in_progress
+  start: '2026-06-06'
+  end: '2026-06-18'
+  progress: 70
+  milestone: false
+  deps:
+  - ento-4
+  tags:
+  - analysis
+  notes: 'Parent remains open for source-dossier/source-evidence work. The
+    local sector-depth tranche is complete: MODEL-tagged `data/sector_depth.yaml`,
+    `analysis.sector_depth_audit()`, generated sector-depth variables/tables,
+    and local coverage/worklist wording are in place. The 2026-06-12 verifier
+    hardening tranche repaired raw-token scanning, audited `AGENTS.md`, cleaned
+    stale slide byproducts, moved methodology constants to `data/methodology.yaml`,
+    metric-wrapped scenario/scale assumptions, tightened nested YAML schemas,
+    rejected future checked dates, and expanded claim-ledger bindings. Remaining
+    work is the source dossier: insect-meal spot pricing, standalone insect-chitin
+    and BSF-lipid markets, SIT/parasitoid/predatory-mite submarkets, private-company
+    revenue/plant economics, and acoustic/EMF efficacy. Vendor market estimates
+    stay ESTIMATE unless a source truly supports FACT.'
+- id: ento-5a
+  title: Local sector-depth audit tranche
+  status: done
+  start: '2026-06-09'
+  end: '2026-06-12'
+  progress: 100
+  milestone: false
+  deps:
+  - ento-4
+  tags:
+  - analysis
+  - oracle
+  notes: 'Completed local sector-depth audit and verifier/provenance hardening; parent ento-5 stays open for external source dossier work.'
+- id: ento-5b
+  title: Source dossier backlog and absence documentation
+  status: in_progress
+  start: '2026-06-12'
+  end: '2026-06-18'
+  progress: 15
+  milestone: false
+  deps:
+  - ento-5a
+  tags:
+  - source
+  - evidence
+  notes: 'Document or source: insect-meal spot pricing; standalone insect-chitin and BSF-lipid markets; SIT and parasitoid/predatory-mite submarkets; private-company revenues/plant economics; acoustic/EMF efficacy. Preserve mixed-provenance posture.'
+- id: ento-5c
+  title: Add Fermi uncertainty models for six sector-depth gaps
+  status: todo
+  start: '2026-06-12'
+  end: '2026-06-18'
+  progress: 0
+  milestone: false
+  deps:
+  - ento-5a
+  tags:
+  - fermi
+  - analysis
+  notes: 'Sectors: bioluminescent_novelty, insect_pharma, insect_biomaterials, sericulture_biomaterials, vector_control_tech, biocontrol.'
+- id: ento-5d
+  title: Add managed-pollination business-plan archetype
+  status: todo
+  start: '2026-06-12'
+  end: '2026-06-18'
+  progress: 0
+  milestone: false
+  deps:
+  - ento-5a
+  tags:
+  - business-plan
+  - analysis
+  notes: 'Close the generated sector-depth next lane for managed_pollination with a provenance-bearing archetype.'
+- id: ento-5e
+  title: Add strong-source depth for farming infrastructure
+  status: todo
+  start: '2026-06-12'
+  end: '2026-06-18'
+  progress: 0
+  milestone: false
+  deps:
+  - ento-5a
+  tags:
+  - source
+  - evidence
+  notes: 'Close the generated sector-depth next lane for farming_infrastructure with stronger source diversity/depth.'
+- id: ento-6
+  title: Pre-publication release audit (Cross-Forge + Advisor sign-off)
+  status: blocked
+  start: '2026-06-18'
+  end: '2026-06-24'
+  progress: 0
+  milestone: false
+  deps:
+  - ento-5
+  tags:
+  - release
+  notes: 'Blocked until ento-5 source-dossier work is complete and all release gates pass. Historical ISA ISC-42/43 audits are complete in the ISA ledger; this is the next release audit.'
+- id: ento-m1
+  title: EntoTech report v1
+  status: todo
+  start: '2026-06-25'
+  end: '2026-06-25'
+  progress: 0
+  milestone: true
+  deps:
+  - ento-6
+  tags: []
+  notes: ''

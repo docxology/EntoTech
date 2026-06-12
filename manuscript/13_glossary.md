@@ -1,0 +1,214 @@
+# 13. Glossary
+
+Terms and metrics used throughout this document, with where each is defined or
+computed in the framework. Entries are grouped by theme; a non-specialist can read
+this section first as an orientation. Related terms mentioned within an entry are
+shown in *italics* and are themselves defined in this section.
+
+## Provenance tags
+
+- **FACT** — a figure bound to a primary, regulatory, peer-reviewed, trade-association,
+  or SEC source (or an exact unit conversion). See [§2.1](02_methodology.md),
+  [§99](99_references.md).
+- **ESTIMATE** — a domain-knowledge / triangulated assumption. Vendor market-research
+  figures are ESTIMATE even when cited, because firms disagree 5–15× and their
+  methodologies are unauditable.
+- **MODEL** — a value computed by the framework from FACT/ESTIMATE inputs (its
+  derivation is named in `data/claim_ledger.yaml`).
+- **Evidence register** — the source-backed layer for facts that matter to
+  diligence but are not necessarily market/model inputs: regulatory pages, safety
+  frames, deployment records, field trials, and scientific reviews. Records live in
+  `data/evidence_register.yaml`, link to sectors and Tech-Tree capabilities, and are
+  rendered into [§2.1a](02_methodology.md).
+
+## Market-sizing terms
+
+- **TAM / SAM / SOM** — Total / Serviceable / Serviceable-Obtainable Addressable
+  Market. A nested funnel that narrows from "every dollar the problem represents
+  anywhere" (TAM), to "the slice your product and business model could actually serve"
+  (SAM), to "the slice you can realistically win in the near term" (SOM, here anchored
+  to the 2024 market). The loader enforces TAM ≥ SAM ≥ SOM
+  ([§7.3](07_market_projections.md)).
+- **CAGR** — Compound Annual Growth Rate. The single steady percentage that, applied
+  every year, takes a market from its start value to its end value:
+  `market × (1 + CAGR)^years`. The base projection engine
+  ([§7](07_market_projections.md), `cagr_project`). It compounds without limit, which
+  makes it the optimistic upper rail of a projection — realistic near-term, overstated
+  if extrapolated past saturation (compare *Logistic (Bass-style) adoption*).
+- **Logistic (Bass-style) adoption** — a saturating S-curve rising from the 2024
+  market toward an adoption ceiling; the bounded alternative to unbounded CAGR
+  ([§7.5–7.6](07_market_projections.md), `logistic_adoption`).
+- **Scenario band (bear/base/bull)** — three trajectories scaling the base CAGR by
+  configurable multipliers (×0.5 / ×1.0 / ×1.4).
+- **Time-to-TAM-saturation** — the year a sector's *logistic (Bass-style) adoption*
+  curve first reaches 90% of its TAM ceiling — a maturity-timing readout, not a growth
+  rate. A sector with a steep S-curve saturates early; a flat one may not saturate
+  within the search horizon at all (reported as undefined). Computed by
+  `time_to_tam_saturation` ([§7](07_market_projections.md)).
+
+## Uncertainty terms
+
+- **Fermi estimate** — estimating a hard-to-source number by breaking it into a
+  product (or sum) of explicit low/mid/high factors you *can* reason about, then
+  propagating the uncertainty. Named for physicist Enrico Fermi. The discipline:
+  never Fermi-size an effect whose underlying mechanism is itself unproven — that
+  manufactures precision the knowledge doesn't support
+  ([§6](06_fermi_estimation.md), [§10](10_frontier_technologies.md)).
+- **Monte-Carlo (seeded)** — repeated random sampling (triangular per factor) to
+  produce a reproducible distribution; reported as **P10 / P50 / P90** percentiles.
+- **Tornado / sensitivity** — ranking factors by the output swing each produces when
+  varied low→high with others held at mid.
+- **Comonotonic vs independent** — two correlation extremes used to *bracket* an
+  uncertain band rather than guess its width. *Independent* draws assume the factors
+  (or sectors) move unrelatedly, so highs and lows partly cancel — this diversifies
+  and gives the narrowest, lower-bound spread. *Comonotonic* draws assume the factors
+  all move together off one shared quantile (when one is high, all are high) — the
+  widest, upper-bound spread. Reality lies between; their ratio is the
+  **correlation-widening factor** (a computed {{aggregate_correlation_widening}}× at the corpus level,
+  `aggregate_correlation_widening`). Reporting both is the alternative to inventing a
+  single correlation number ([§2.5](02_methodology.md), [§6.4](06_fermi_estimation.md)).
+- **Scenario fan vs Monte-Carlo band** — both bracket a projection, but differently. A
+  **scenario fan** is a small set of hand-chosen what-if cases (bear/base/bull) built
+  by scaling the growth rate; its width measures how much the answer depends on the
+  growth assumption, and it is *not* a probability statement. A **Monte-Carlo band** is
+  a probabilistic spread (P10–P90) from thousands of random draws — but only valid
+  *within the model's assumptions*, so an independence assumption makes it a lower
+  bound on true spread ([§7.0](07_market_projections.md)).
+- **Right-skew (long upper tail)** — a distribution where the mean sits above the
+  median because rare large outcomes pull the average up. Multiplying several positive
+  uncertain factors (as a Fermi product does) produces this shape, so a point estimate
+  *understates* upside optionality ([§6.3](06_fermi_estimation.md)).
+
+## Capability / readiness terms
+
+- **TRL** — Technology Readiness Level, a 1–9 scale: 1 is basic research (an idea or
+  observed principle), 9 is mature, routinely-deployed commercial technology. A rough
+  proxy for how much technology risk is left. Originated at NASA.
+- **DAG** — Directed Acyclic Graph: a network of arrows that never loops back on
+  itself. The Tech Tree is a DAG because a capability cannot, directly or indirectly,
+  be its own prerequisite ([§5](05_tech_tree.md)).
+- **Tech Tree** — the capability dependency *DAG*; **critical depth** is its longest
+  prerequisite chain (the deepest a product sits below the foundational roots, hence
+  the most upstream risk it inherits); **leverage** ranks capabilities by
+  sectors-unlocked + *betweenness centrality* ([§5](05_tech_tree.md)).
+- **Betweenness centrality** — a graph metric counting how often a node lies on the
+  shortest path between other nodes. A high score marks a structural bottleneck —
+  improvement there propagates furthest. In the Tech Tree, mass-rearing has the
+  highest betweenness, the quantitative restatement of the platform thesis
+  ([§5.3](05_tech_tree.md)).
+- **Readiness frontier** — the set of capabilities whose every prerequisite already
+  clears a given TRL bar — i.e. what is *unblocked* to advance next.
+- **Capability reach** — a capability's count of *transitive descendants* in the Tech
+  Tree *DAG*: how many downstream capabilities and sectors it ultimately enables
+  (via `networkx.descendants`). A cleaner structural-bottleneck measure than
+  *betweenness centrality* on a strict DAG — it counts reachability, not appearances on
+  shortest paths. `feedstock_substrate` tops the ranking (reach 25), the root the whole
+  pipeline depends on (`capability_reach_scores`, [§5.4](05_tech_tree.md)).
+
+## Business / portfolio terms
+
+- **Gross margin** — the share of each sales dollar left after the direct cost of the
+  unit sold: `(price − variable cost) / price`. Higher up the value chain (brand,
+  software) it rises; commodity products (feed meal) sit low.
+- **Contribution (per unit)** — `price − variable cost`: the dollars each unit throws
+  off toward covering fixed costs and profit. A high *percentage* margin on a
+  low-price unit can still be a small absolute contribution.
+- **Break-even units** — the volume at which contribution covers fixed cost:
+  `fixed cost / contribution per unit`.
+- **NPV** — Net Present Value: the sum of a venture's future cash flows, each
+  discounted back to today by the cost of capital, minus the upfront outlay. Positive
+  NPV means the project earns more than its hurdle rate; negative means it destroys
+  value at that rate ([§8](08_business_plans.md)).
+- **Discount rate / cost of capital** — the annual rate used to translate future
+  dollars into present value; a future dollar is worth less than one today, and a
+  riskier or later dollar is discounted harder.
+- **IRR** — Internal Rate of Return: the discount rate at which a project's NPV is
+  exactly zero — its implied annualized return. Computed here by bisection. Its known
+  flaw is the optimistic assumption that interim cash is reinvested *at the IRR itself*
+  (see *MIRR*).
+- **MIRR** — Modified Internal Rate of Return: an IRR variant that assumes interim cash
+  is reinvested at the cost of capital rather than at the (often unrealistically high)
+  IRR. For strong performers MIRR sits below the headline IRR — the more honest figure
+  ([§8.3](08_business_plans.md)).
+- **Experience curve / Wright's law** — the empirical regularity that unit cost falls
+  by a fixed fraction (the *learning rate*) for every doubling of *cumulative*
+  production: `cost(cum) = cost_0·(cum/cum_0)^log2(1−learning_rate)`. Used to model when
+  insect meal reaches price parity with fishmeal as a dated milestone rather than an
+  assumed substitution share ([§6.6](06_fermi_estimation.md)).
+- **Scenario expected value** — the probability-weighted mean of the bear/base/bull
+  endpoints (`Σ p_s·value_s`), distinct from the *modal* base case. For a right-skewed
+  scenario set the expected value can exceed the mode ([§7.7](07_market_projections.md)).
+- **Fermi inverse (`solve_factor_for`)** — running a Fermi model backward: the value a
+  single factor must take (others at mid) to hit a target output, e.g. "what
+  substitution share justifies the $22.4B headline?" ([§6.2](06_fermi_estimation.md)).
+- **Payback period** — undiscounted years to recover the initial outlay, interpolated
+  within the crossing year. Simple and intuitive but blind to the time value of money
+  and to cash beyond the recovery point.
+- **PI (Profitability Index)** — present value of future flows per dollar of initial
+  outlay: `1 + NPV / absolute outlay`. PI > 1 is equivalent to NPV > 0; useful for ranking
+  projects of different sizes ([§8](08_business_plans.md)).
+- **Terminal value (Gordon-growth)** — the estimated worth of a business *beyond* the
+  explicit forecast window, often a growing perpetuity on the final modeled cash flow.
+  Including it is aggressive (it assumes steady-state too early); excluding it is
+  conservative (it assumes the business is worthless after the window). The framework
+  reports both as a bracket ([§8.3](08_business_plans.md)).
+- **J-curve** — the cash-flow shape of a capital-heavy venture: deep negative early
+  (build-out, ramp) before turning up. The depth and length of the dip drive how much
+  financing the venture must survive before it clears its cost of capital.
+- **Composite risk** — a 0–1 score blending technology immaturity and provenance
+  confidence: `w·(9−TRL)/8 + (1−w)·confidence-risk`. Read as a tier, not a precise
+  measurement ([§11.1](11_portfolio_and_capital_allocation.md)).
+- **Sector attractiveness** — a tunable composite `w·normalized-return + (1−w)·(1−risk)`;
+  a triage judgment, not an objective ranking ([§11.3](11_portfolio_and_capital_allocation.md)).
+- **Risk-adjusted (Sharpe-like) allocation** — weighting each sector by return per
+  unit of risk. Rewards growth-per-risk, but is an "error-maximizer" on noisy estimated
+  inputs (the Michaud critique): it tilts hardest into whichever assumptions are most
+  optimistic. Equal-weight is the honest baseline ([§11.2](11_portfolio_and_capital_allocation.md)).
+- **HHI (Herfindahl–Hirschman Index)** — a concentration measure: `Σ shareᵢ²`, summing
+  the squared market shares. Higher means more concentrated. Its inverse is the
+  **effective number of equal-size sectors** — a HHI of {{market_concentration.hhi:.2f}} means the landscape
+  behaves like ~{{market_concentration.effective_sectors:.0f}} equal sectors, i.e. diversified
+  ([§11.2](11_portfolio_and_capital_allocation.md)).
+
+## Domain (biology & regulatory) terms
+
+- **BSF** — Black Soldier Fly (*Hermetia illucens*): the workhorse species of insect
+  farming, reared on organic waste and processed into protein meal, lipids (lauric
+  acid), chitin, and *frass*.
+- **Frass** — insect excrement plus shed exoskeleton and substrate residue; a
+  nitrogen-rich co-product of insect rearing sold as fertilizer/soil amendment.
+- **PAP** — Processed Animal Protein: the EU regulatory category for animal-derived
+  feed proteins. Insect PAP is approved for aquaculture (2017) and poultry/swine
+  (2021); ruminant use remains blocked by BSE/TSE ("mad cow") rules
+  ([§9.7](09_risk_and_diligence.md)).
+- **Novel food** — the EU regulatory status required for foods without a significant
+  pre-1997 consumption history, including most edible insects. Approval is
+  species-by-species after an EFSA safety assessment ([§4.2](04_sector_deep_dives.md),
+  [§9.7](09_risk_and_diligence.md)).
+- **SIT (Sterile Insect Technique)** — releasing mass-reared sterilized males to crash
+  a pest population by causing failed matings; a shared capability across biocontrol
+  and vector control ([§4.3](04_sector_deep_dives.md), [§4.8](04_sector_deep_dives.md)).
+- **Wolbachia** — a naturally occurring bacterium that, when introduced into
+  mosquitoes, blocks transmission of dengue and related viruses or suppresses the
+  population; a non-GM vector-control approach ([§4.8](04_sector_deep_dives.md)).
+- **Gene drive** — a genetic system engineered to spread a trait through a wild
+  population faster than normal inheritance. Powerful for vector suppression but with
+  no commercial regulatory framework anywhere yet ([§9.7](09_risk_and_diligence.md)).
+- **AMP (Antimicrobial Peptide)** — short antibacterial proteins produced by insect
+  immune systems; an early-stage drug-discovery interest given antibiotic resistance
+  ([§4.7](04_sector_deep_dives.md)).
+- **MDT (Maggot Debridement Therapy)** — the clinical use of sterile fly larvae to
+  clean non-healing wounds; a small approved medical-device market
+  ([§4.7](04_sector_deep_dives.md)).
+- **Fibroin** — the structural protein of silk; the biomaterial relevant to biomedical
+  and recombinant-silk applications (distinct from silk surgical sutures)
+  ([§4.5](04_sector_deep_dives.md)).
+- **Chitin / chitosan** — the structural polymer of insect exoskeletons (chitin) and
+  its deacetylated derivative (chitosan), used as a biopolymer and plastic alternative
+  ([§4.6](04_sector_deep_dives.md)).
+- **Macrobials vs microbials** — in biological control, *macrobials* are living
+  beneficial insects (predators, parasitoids); *microbials* are microbial agents. The
+  two are sized as different market scopes and should not be averaged
+  ([§4.3](04_sector_deep_dives.md)).
+- **Phototaxis** — the movement of organisms toward or away from light; the mechanism
+  behind proposed light-guidance of moths ([§10.3](10_frontier_technologies.md)).

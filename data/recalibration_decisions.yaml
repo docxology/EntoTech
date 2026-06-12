@@ -1,0 +1,170 @@
+# Recalibration decision register.
+# Captures explicit "prior -> current" decisions made after the June 2026 source
+# refresh. Rows with decision: revised must match the live value in data/sectors.yaml.
+meta:
+  as_of: "2026-06-04"
+  note: >-
+    Recalibration rows separate evidence discovery from corpus mutation. Source
+    keys point to references/evidence records; market values stay ESTIMATE unless
+    a source directly pins the exact value.
+
+decisions:
+  - id: feed_cagr_recalibrated_capacity_reality
+    target: sectors.insect_feed.cagr
+    sector_id: insect_feed
+    metric: cagr
+    prior_value: 0.28
+    revised_value: 0.25
+    unit: ratio
+    source_keys: [RABOBANK-2021, INSECT-FARMING-INVEST, IPIFF-PAP-2030]
+    source_type: trade_report
+    confidence: medium
+    tag: ESTIMATE
+    decision: revised
+    rationale: >-
+      The old 28% feed CAGR was BSF-weighted against optimistic vendor forecasts.
+      Rabobank's 500k t demand scenario, Rethink's 221k t median dried-capacity
+      model, and IPIFF's conditional 650k t EU PAP forecast support high growth
+      but argue for a lower central CAGR until substrate, capex, and offtake gates
+      clear.
+
+  - id: edible_food_cagr_recalibrated_to_adoption_drag
+    target: sectors.insect_food.cagr
+    sector_id: insect_food
+    metric: cagr
+    prior_value: 0.26
+    revised_value: 0.22
+    unit: ratio
+    source_keys: [EDIBLE-FOOD, EC-NOVELFOOD, FAO-2013]
+    source_type: official
+    confidence: medium
+    tag: ESTIMATE
+    decision: revised
+    rationale: >-
+      EU novel-food authorizations and the FAO edible-insect baseline support
+      permission and cultural plausibility, but permission is not proof of repeat
+      Western demand. The old 26% CAGR over-weighted vendor-growth ranges; a 22%
+      central estimate keeps the sector high-growth while acknowledging adoption
+      drag.
+
+  - id: biocontrol_market_recalibrated_to_macrobial_scope
+    target: sectors.biocontrol.market_size_2024
+    sector_id: biocontrol
+    metric: market_size_2024
+    prior_value: 3000
+    revised_value: 1800
+    unit: USD_millions
+    source_keys: [BIOCONTROL, USDA-NIFA-BIOCONTROL, APHIS-BIOCONTROL-PERMIT, APHIS-BIOCONTROL-PROGRAM]
+    source_type: trade_report
+    confidence: medium
+    tag: ESTIMATE
+    decision: revised
+    rationale: >-
+      The sector definition emphasizes mass-reared predators, parasitoids, and SIT,
+      not the full microbial biological-control market. A macrobial anchor near
+      $0.9-1.0B plus services/SIT optionality is more defensible than carrying a
+      broad $3B midpoint.
+
+  - id: managed_pollination_cagr_recalibrated_to_mature_service
+    target: sectors.managed_pollination.cagr
+    sector_id: managed_pollination
+    metric: cagr
+    prior_value: 0.09
+    revised_value: 0.06
+    unit: ratio
+    source_keys: [POLLINATION-MKT, USDA-POLLINATION-2024, USDA-HONEY-2025]
+    source_type: official
+    confidence: medium
+    tag: ESTIMATE
+    decision: revised
+    rationale: >-
+      Official US pollination and honey-income data show a real, mature fee market,
+      while the market-research CAGR cluster sits closer to 4-6% than the old 9%
+      upside assumption.
+
+  - id: vector_control_cagr_recalibrated_to_public_health_revenue
+    target: sectors.vector_control_tech.cagr
+    sector_id: vector_control_tech
+    metric: cagr
+    prior_value: 0.14
+    revised_value: 0.11
+    unit: ratio
+    source_keys: [VECTOR, CDC-WOLBACHIA-2024, WHO-GVCR-2030, WMP-IMPACT-2026]
+    source_type: official
+    confidence: medium
+    tag: ESTIMATE
+    decision: revised
+    rationale: >-
+      Wolbachia and SIT/GM-mosquito evidence support deployment readiness, but WHO
+      and CDC sources frame vector control as integrated public-health practice
+      with regulated releases; revenue capture should not compound like a private
+      software-like market.
+
+  - id: apiculture_tech_cagr_recalibrated_to_smart_hive_anchor
+    target: sectors.apiculture_tech.cagr
+    sector_id: apiculture_tech
+    metric: cagr
+    prior_value: 0.16
+    revised_value: 0.14
+    unit: ratio
+    source_keys: [APICULTURE-TECH, USDA-HONEY-2025, USDA-HONEY-BEE-COLONIES-2025]
+    source_type: official
+    confidence: medium
+    tag: ESTIMATE
+    decision: revised
+    rationale: >-
+      Colony-health pressure remains real, but the cited smart-beehive market
+      grows near 13.4% and USDA colony data point to a hard operational base
+      rather than a clean high-growth technology market.
+
+  - id: farming_infrastructure_cagr_recalibrated_to_capacity_forecast
+    target: sectors.farming_infrastructure.cagr
+    sector_id: farming_infrastructure
+    metric: cagr
+    prior_value: 0.22
+    revised_value: 0.20
+    unit: ratio
+    source_keys: [INSECT-FARMING-INVEST, IPIFF-PAP-2030]
+    source_type: trade_report
+    confidence: medium
+    tag: ESTIMATE
+    decision: revised
+    rationale: >-
+      The old source string cited an 870k t IPIFF capacity figure. The opened IPIFF
+      factsheet points to a conditional 650k t EU PAP forecast by 2030, while
+      Rethink's median model is materially lower; infrastructure remains a growth
+      market but the central CAGR is tempered.
+
+  - id: insect_pharma_trl_held_after_fda_mdt_anchor
+    target: sectors.insect_pharma.trl
+    sector_id: insect_pharma
+    metric: trl
+    prior_value: 5
+    revised_value: 5
+    unit: trl
+    source_keys: [FDA-MEDICAL-MAGGOTS-2004, INSECT-AMP-REVIEW-2021, MDT]
+    source_type: official
+    confidence: medium
+    tag: ESTIMATE
+    decision: held
+    rationale: >-
+      FDA-cleared medical maggots prove one commercial device pathway, but insect
+      AMPs and broader bioactives remain pre-commercial. The blended sector TRL
+      stays at 5 until the non-MDT pipeline has stronger clinical/commercial proof.
+
+  - id: bioluminescent_market_held_speculative_after_source_scan
+    target: sectors.bioluminescent_novelty.market_size_2024
+    sector_id: bioluminescent_novelty
+    metric: market_size_2024
+    prior_value: 120
+    revised_value: 120
+    unit: USD_millions
+    source_keys: [FIREFLY-GENOMES-2018]
+    source_type: peer_reviewed
+    confidence: speculative
+    tag: ESTIMATE
+    decision: held
+    rationale: >-
+      Peer-reviewed luciferase/genome evidence supports bioluminescence as a
+      biotech platform, not a consumer novelty market. The number remains a
+      speculative landscape placeholder rather than a sourced market claim.

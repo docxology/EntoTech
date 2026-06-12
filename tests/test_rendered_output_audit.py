@@ -1,0 +1,83 @@
+"""Tests for rendered-output hygiene auditing."""
+
+from __future__ import annotations
+
+import importlib.util
+import sys
+from pathlib import Path
+
+
+def _load_audit():
+    scripts_dir = Path(__file__).resolve().parents[1] / "scripts"
+    if str(scripts_dir) not in sys.path:
+        sys.path.insert(0, str(scripts_dir))
+    spec = importlib.util.spec_from_file_location(
+        "_audit_rendered_outputs",
+        scripts_dir / "audit_rendered_outputs.py",
+    )
+    if spec is None or spec.loader is None:
+        raise ImportError("could not load audit_rendered_outputs.py")
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules["_audit_rendered_outputs"] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_unresolved_token_scanner_detects_raw_placeholder(tmp_path):
+    audit = _load_audit()
+    p = tmp_path / "rendered.md"
+    p.write_text("headline {{sector_count}} still raw\n", encoding="utf-8")
+    findings = audit.scan_unresolved_tokens([p])
+    assert len(findings) == 1
+    assert findings[0].kind == "unresolved_token"
+    assert "{{sector_count}}" in findings[0].excerpt
+
+
+def test_unresolved_token_scanner_ignores_pandoc_latex_macro_args(tmp_path):
+    audit = _load_audit()
+    p = tmp_path / "rendered.tex"
+    p.write_text(r"\gdef\global@pandoccrossref@subfigures@footnotes{{##1}}%", encoding="utf-8")
+    assert audit.scan_unresolved_tokens([p]) == []
+
+
+def test_bare_pipe_scanner_detects_pandoc_hostile_prose_and_ignores_tables(tmp_path):
+    audit = _load_audit()
+    p = tmp_path / "source.md"
+    p.write_text(
+        "| col | col |\n| --- | --- |\n| ok | row |\n\nFormula: 1 + NPV/|outlay|.\n",
+        encoding="utf-8",
+    )
+    findings = audit.scan_bare_pipe_patterns([p])
+    assert len(findings) == 1
+    assert findings[0].kind == "bare_pipe_pattern"
+    assert "|outlay|" in findings[0].excerpt
+
+
+def test_current_rendered_outputs_have_no_raw_tokens():
+    audit = _load_audit()
+    files = audit.rendered_text_files()
+    assert files, "expected rendered text outputs to audit"
+    assert audit.scan_unresolved_tokens(files) == []
+
+
+def test_current_rendered_markdown_starts_with_cover_graphical_abstract():
+    project_root = Path(__file__).resolve().parents[1]
+    rendered = (project_root / "output" / "manuscript.md").read_text(encoding="utf-8")
+    assert "# Entomology Technology (EntoTech):" in rendered
+    assert "figures/00_graphical_abstract.png" in rendered
+    assert "_generated/list_of_figures.md" not in rendered
+    assert "# List of Figures" in rendered
+    assert rendered.index("figures/00_graphical_abstract.png") < rendered.index(
+        "# Executive Summary"
+    )
+
+
+def test_current_html_title_is_project_title_when_rendered():
+    project_root = Path(__file__).resolve().parents[1]
+    html_path = project_root / "output" / "manuscript.html"
+    if not html_path.exists():
+        return
+    html = html_path.read_text(encoding="utf-8")
+    normalized = " ".join(html.split())
+    assert "<title>Entomology Technology (EntoTech):" in normalized
+    assert "<title>manuscript</title>" not in html

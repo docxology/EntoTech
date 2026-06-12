@@ -1,0 +1,118 @@
+# Methodological assumptions used by EntoTech engines.
+# These are not market facts; they are disclosed model conventions and audit thresholds.
+meta:
+  schema_version: 1
+  note: >-
+    Provenance-bearing methodology constants. Values tagged MODEL are local
+    analysis conventions; they are config so the manuscript horizon, portfolio
+    policy, and evidence thresholds do not live as hidden Python literals.
+
+time:
+  base_year:
+    value: 2024
+    source: "EntoTech manuscript and corpus snapshot base-year convention"
+    confidence: high
+    tag: MODEL
+  horizon_year:
+    value: 2035
+    source: "EntoTech manuscript projection horizon convention"
+    confidence: high
+    tag: MODEL
+
+portfolio:
+  confidence_risk:
+    high: {value: 0.0, source: "confidence-to-risk scoring convention", confidence: high, tag: MODEL}
+    medium: {value: 0.33, source: "confidence-to-risk scoring convention", confidence: medium, tag: MODEL}
+    low: {value: 0.66, source: "confidence-to-risk scoring convention", confidence: medium, tag: MODEL}
+    speculative: {value: 1.0, source: "confidence-to-risk scoring convention", confidence: high, tag: MODEL}
+  maturity_weight_default:
+    value: 0.5
+    source: "default blend weight for maturity risk in composite risk scoring"
+    confidence: medium
+    tag: MODEL
+  return_weight_default:
+    value: 0.5
+    source: "default blend weight for return versus risk in attractiveness scoring"
+    confidence: medium
+    tag: MODEL
+  risk_epsilon:
+    value: 0.000001
+    source: "epsilon floor for risk-normalized algebra"
+    confidence: high
+    tag: MODEL
+  one_percentage_point_shock:
+    value: 0.01
+    source: "aggregate CAGR sensitivity shock convention"
+    confidence: high
+    tag: MODEL
+  risk_floor_default:
+    value: 0.08
+    source: "irreducible execution and market risk floor for risk-adjusted weighting"
+    confidence: medium
+    tag: MODEL
+  max_weight_default:
+    value: 0.35
+    source: "single-sector portfolio concentration cap"
+    confidence: medium
+    tag: MODEL
+  return_ceiling_default:
+    value: 0.35
+    source: "fixed CAGR normalization ceiling for attractiveness scoring"
+    confidence: medium
+    tag: MODEL
+
+projection:
+  saturation_horizon_year:
+    value: 2100
+    source: "far-future cap for logistic saturation scans"
+    confidence: medium
+    tag: MODEL
+
+evidence:
+  source_stale_after_days:
+    value: 365
+    source: "source freshness warning threshold"
+    confidence: medium
+    tag: MODEL
+  source_type_rank:
+    official: {value: 5, source: "source-strength ordering convention", confidence: medium, tag: MODEL}
+    peer_reviewed: {value: 4, source: "source-strength ordering convention", confidence: medium, tag: MODEL}
+    filing: {value: 4, source: "source-strength ordering convention", confidence: medium, tag: MODEL}
+    program_report: {value: 3, source: "source-strength ordering convention", confidence: medium, tag: MODEL}
+    trade_report: {value: 2, source: "source-strength ordering convention", confidence: medium, tag: MODEL}
+  confidence_rank:
+    high: {value: 4, source: "confidence-strength ordering convention", confidence: high, tag: MODEL}
+    medium: {value: 3, source: "confidence-strength ordering convention", confidence: high, tag: MODEL}
+    low: {value: 2, source: "confidence-strength ordering convention", confidence: high, tag: MODEL}
+    speculative: {value: 1, source: "confidence-strength ordering convention", confidence: high, tag: MODEL}
+  diligence_gate_topics:
+    values: [regulation, safety, vector_control, structural_pest_control]
+    source: "diligence topic set used by method-lane coverage checks"
+    confidence: medium
+    tag: MODEL
+  recalibration_decisions:
+    values: [revised, held]
+    source: "allowed recalibration-decision classes"
+    confidence: high
+    tag: MODEL
+  depth_thresholds:
+    min_records_per_sector:
+      value: 3
+      source: "sector-depth evidence sufficiency threshold"
+      confidence: medium
+      tag: MODEL
+    min_topics_per_sector:
+      value: 3
+      source: "sector-depth topic breadth threshold"
+      confidence: medium
+      tag: MODEL
+    min_source_types_per_sector:
+      value: 2
+      source: "sector-depth source-diversity threshold"
+      confidence: medium
+      tag: MODEL
+    min_high_confidence_per_sector:
+      value: 2
+      source: "sector-depth high-confidence-source threshold"
+      confidence: medium
+      tag: MODEL
