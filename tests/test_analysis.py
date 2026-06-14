@@ -651,9 +651,18 @@ def test_sector_depth_audit_scores_local_analysis_coverage(corpus):
 
     frontier = by_id["bioluminescent_novelty"]
     assert frontier.frontier_burden_count > 0
-    assert frontier.fermi_model_count == 0
+    assert frontier.fermi_model_count == 1
     assert frontier.business_plan_count == 0
-    assert frontier.next_depth_lane == "Fermi uncertainty model"
+    assert frontier.next_depth_lane == "business-plan archetype"
+
+    pollination = by_id["managed_pollination"]
+    assert pollination.fermi_model_count == 1
+    assert pollination.business_plan_count == 1
+    assert pollination.next_depth_lane == "monitor"
+
+    farming = by_id["farming_infrastructure"]
+    assert farming.strong_source_count >= 2
+    assert farming.next_depth_lane == "business-plan archetype"
 
 
 def test_sector_depth_config_validates_links_and_thresholds(corpus, tmp_path):

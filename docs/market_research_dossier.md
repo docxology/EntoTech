@@ -295,10 +295,14 @@ hardening pass:
 - **Frontier acoustic/EMF efficacy** — require field trials with false-positive/
   false-negative rates before any market sizing moves beyond speculative option
   value.
-- **Generated sector-depth next-lane tasks** — add Fermi uncertainty models for
+- **Residual generated sector-depth next-lane tasks** — the 2026-06-12 modeling
+  pass added Fermi uncertainty models for bioluminescent novelty, insect pharma,
+  insect biomaterials, sericulture biomaterials, vector-control technology, and
+  biocontrol; added a managed-pollination business-plan archetype; and linked the
+  existing EFSA production-method/substrate/process-control safety record to farming
+  infrastructure. The live generated lane is now business-plan archetypes for
   bioluminescent novelty, insect pharma, insect biomaterials, sericulture
-  biomaterials, vector-control technology, and biocontrol; add a managed-pollination
-  business-plan archetype; add stronger source depth for farming infrastructure.
+  biomaterials, vector-control technology, and farming infrastructure.
 
 The ento-5 local sector-depth audit in `data/sector_depth.yaml` and
 `analysis.sector_depth_audit()` is a separate internal coverage worklist. It tracks

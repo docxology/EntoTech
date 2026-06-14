@@ -45,6 +45,7 @@ uv run python scripts/generate_manuscript_variables.py # derive numbers + List o
 uv run python scripts/build_manuscript.py              # assemble output/manuscript.{md,html,pdf} (needs pandoc)
 uv run python scripts/audit_rendered_outputs.py --check        # fail on raw tokens / render-hostile prose
 uv run python scripts/audit_documentation_contracts.py --check # fail on docs/method/figure traceability drift
+lake build                                             # prove Lean structural-invariant scaffold
 ```
 
 The two audit scripts are **release gates**: documentation here is audited, not

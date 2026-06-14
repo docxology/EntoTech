@@ -68,6 +68,13 @@ follows six rules. Treat the exact coverage percentage as a run artifact from
    assembled manuscript table. The audit is a local coverage/worklist surface, not a
    promotion of ESTIMATE market priors into external validation claims.
 
+8. **Formal methods stay structural.** `lake build` compiles the Lean 4 scaffold in
+   `EntoTechFormal/`, and `tests/test_formal_methods.py` scans the formal sources for
+   proof placeholders or custom axiom declarations. These proofs cover generic
+   invariants such as provenance preservation, TAM/SAM/SOM transitivity, low/mid/high
+   band ordering, and sector-depth lane completeness; they do not certify any market
+   assumption as true.
+
 ## Why coverage % is not the headline
 
 A green suite proves the code computes **what was specified** — not that the

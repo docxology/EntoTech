@@ -173,6 +173,18 @@ def test_load_real_models():
     assert models["feed_protein_displaceable"].estimate() == pytest.approx(22400.0, rel=1e-9)
     # edible: 500 * 0.06 * 60 = 1800
     assert models["edible_insect_market"].estimate() == pytest.approx(1800.0, rel=1e-9)
+    assert {
+        "bioluminescent_novelty_product_option",
+        "insect_pharma_bioactive_option",
+        "insect_chitosan_byproduct_revenue",
+        "silk_biomaterial_technical_revenue",
+        "vector_control_program_revenue",
+        "biocontrol_specialty_crop_revenue",
+    } <= set(models)
+    # biocontrol: 10 Mha * 40% adoption * $250/ha = $1.0B
+    assert models["biocontrol_specialty_crop_revenue"].estimate() == pytest.approx(1000.0)
+    # vector control: 400M people * 20% coverage * $6/person-year = $480M
+    assert models["vector_control_program_revenue"].estimate() == pytest.approx(480.0)
 
 
 # --- Item 4: estimate_mean (product of triangular MEANS, not modes) -------------

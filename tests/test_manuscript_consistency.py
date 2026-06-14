@@ -24,8 +24,8 @@ BP_MD = MANUSCRIPT_DIR / "08_business_plans.md"
 SECTOR_MD = MANUSCRIPT_DIR / "03_sector_landscape.md"
 FERMI_MD = MANUSCRIPT_DIR / "06_fermi_estimation.md"
 
-# The §6.1 "The models" table lists four Fermi models, in this order. The fifth
-# engine model (acoustic_abatement, FRONTIER) is intentionally not in that table.
+# The §6.1 "The models" table lists the four headline Fermi models in this order.
+# Additional engine models are sector-depth worklist surfaces, not headline rows.
 _FERMI_ROW_MODEL_IDS = [
     "feed_protein_displaceable",
     "edible_insect_market",
@@ -78,6 +78,31 @@ def test_manuscript_business_plan_table_matches_engine():
         )
         assert _num(pi) == pytest.approx(round(plan.profitability_index(), 2), abs=0.005), (
             f"{plan.id} PI"
+        )
+
+
+def test_manuscript_terminal_value_table_matches_engine():
+    # §8.3 is now a generated {{table:terminal_value}} include, so the terminal-value
+    # bracket cannot drift away from the business-plan engine.
+    md = _assembled()
+    plans = list(bp.load_business_plans().values())
+    plan_names = {plan.name for plan in plans}
+    rows = [row for row in _table_rows(md) if len(row) == 5 and row[0] in plan_names]
+    assert len(rows) == len(plans), "could not locate every §8.3 terminal-value row"
+    by_name = {row[0]: row for row in rows}
+    for plan in plans:
+        _venture, floor, ceiling, mirr, irr = by_name[plan.name]
+        assert _num(floor) == pytest.approx(round(plan.npv(), 1), abs=0.05), (
+            f"{plan.id} terminal floor"
+        )
+        assert _num(ceiling) == pytest.approx(round(plan.npv_with_terminal(), 1), abs=0.05), (
+            f"{plan.id} terminal ceiling"
+        )
+        assert _num(mirr) == pytest.approx(round(plan.mirr() * 100, 1), abs=0.05), (
+            f"{plan.id} MIRR"
+        )
+        assert _num(irr) == pytest.approx(round(plan.irr() * 100, 1), abs=0.05), (
+            f"{plan.id} headline IRR"
         )
 
 
@@ -231,9 +256,14 @@ def test_generated_variables_scalars_match_corpus():
     v = mod.build_variables(corpus)
     from entotech import figures
 
+    business_plans = list(bp.load_business_plans().values())
     recalibration_rows = an.recalibration_decision_table(corpus)
 
     assert v["figure_count"] == len(figures.FIGURE_ENTRIES)
+    assert v["business_plan_count"] == len(business_plans)
+    assert v["business_plan_negative_npv_count"] == sum(
+        1 for plan in business_plans if plan.npv() < 0
+    )
     assert v["total_market_2024_busd"] == pytest.approx(round(corpus.total_market_2024() / 1000, 2))
     assert v["base_expansion_multiple"] == pytest.approx(
         round(corpus.total_market_2035_base() / corpus.total_market_2024(), 1)

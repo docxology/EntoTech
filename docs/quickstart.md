@@ -10,6 +10,7 @@ uv run python scripts/validate_figures.py                 # write source-keyed f
 uv run python scripts/build_manuscript.py                 # assemble output/manuscript.{md,html,pdf}
 uv run python scripts/audit_rendered_outputs.py --check   # fail on raw tokens or render-hostile prose
 uv run python scripts/audit_documentation_contracts.py --check # fail on docs/method/figure traceability drift
+lake build                                                # prove the Lean structural-invariant scaffold
 ```
 
 ## The one workflow that matters: ingest a sourced figure
@@ -46,6 +47,9 @@ capabilities; the generated evidence table is inserted into §2.1a.
   `output/manuscript.{md,html,pdf}` plus hydrated `output/web`/`output/pdf` inputs —
   the built document.
 - `docs/market_research_dossier.md` — sourcing dossier with triangulation + honest gaps.
+- `EntoTechFormal/` + `lakefile.lean` — Lean 4 scaffold for structural invariants
+  such as provenance preservation and TAM/SAM/SOM transitivity; see
+  [formal_methods.md](formal_methods.md).
 
 The figure suite is not a separate art layer: `analysis.method_validation_matrix()`
 defines the method-validation matrix, and Figure 4 renders that matrix so each

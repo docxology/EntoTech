@@ -137,7 +137,7 @@ claims:
 
   - id: sector_depth_lowest_score_pct
     statement: "Lowest sector-depth audit score"
-    value: 78.0
+    value: 89.0
     unit: percent
     source: "analysis.sector_depth_audit(corpus)"
     confidence: high
@@ -146,7 +146,7 @@ claims:
 
   - id: sector_depth_complete_sector_count
     statement: "Number of sectors whose local depth next lane is monitor"
-    value: 4
+    value: 6
     unit: count
     source: "analysis.sector_depth_audit(corpus)"
     confidence: high
@@ -155,7 +155,7 @@ claims:
 
   - id: sector_depth_live_gap_sector_count
     statement: "Number of sectors with a non-monitor local depth next lane"
-    value: 8
+    value: 6
     unit: count
     source: "analysis.sector_depth_audit(corpus)"
     confidence: high

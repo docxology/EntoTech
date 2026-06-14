@@ -8,7 +8,8 @@ Thin orchestrator (I/O + templating only; no analysis logic). It:
 2. **auto-inserts every variable** — ``{{dotted.key}}`` (optionally ``{{key:fmt}}``)
    placeholders are resolved from ``manuscript/_generated/variables.json`` (the
    single engine-derived source of truth), and ``{{table:sectors}}`` /
-   ``{{table:business_plans}}`` / ``{{table:sector_depth}}`` expand to
+   ``{{table:business_plans}}`` / ``{{table:terminal_value}}`` /
+   ``{{table:sector_depth}}`` expand to
    engine-generated tables. An unresolved ``{{...}}`` aborts the build (fail-loud
    — no silent stale number);
 3. **auto-inserts complete figure captions** from ``figures.FIGURE_CAPTIONS`` so the
@@ -184,6 +185,25 @@ def _business_plan_table(raw: dict) -> str:
     return "\n".join([head, *rows])
 
 
+def _terminal_value_table(raw: dict) -> str:
+    """The §8.3 terminal-value bracket table, generated from engine business plans."""
+    head = (
+        "| Venture | NPV floor (no continuing value) | NPV ceiling (+ Gordon TV) "
+        "| MIRR | Headline IRR |\n| --- | ---: | ---: | ---: | ---: |"
+    )
+    rows = []
+    for p in raw["business_plans"]:
+        floor = p["npv_musd"]
+        ceiling = p["npv_with_terminal_musd"]
+        floor_s = f"−${abs(floor):g}M" if floor < 0 else f"${floor:g}M"
+        ceiling_s = f"−${abs(ceiling):g}M" if ceiling < 0 else f"${ceiling:g}M"
+        rows.append(
+            f"| {p['name']} | {floor_s} | {ceiling_s} "
+            f"| {p['mirr_pct']:g}% | {p['irr_pct']:g}% |"
+        )
+    return "\n".join([head, *rows])
+
+
 def _sector_depth_table(raw: dict) -> str:
     """The ento-5 sector-depth audit table, generated from analysis output."""
     head = (
@@ -206,6 +226,7 @@ def _sector_depth_table(raw: dict) -> str:
 def _expand_tables(text: str, raw_nested: dict) -> str:
     text = text.replace("{{table:sectors}}", _sector_table(raw_nested))
     text = text.replace("{{table:business_plans}}", _business_plan_table(raw_nested))
+    text = text.replace("{{table:terminal_value}}", _terminal_value_table(raw_nested))
     text = text.replace("{{table:sector_depth}}", _sector_depth_table(raw_nested))
     evidence = GENERATED / "evidence_register.md"
     if "{{table:evidence_register}}" in text:

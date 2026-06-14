@@ -52,6 +52,11 @@ stores MODEL-tagged audit thresholds and Fermi-model-to-sector links so
 `analysis.sector_depth_audit()` can score local analytical coverage without
 creating new market values or external diligence claims.
 
+`EntoTechFormal/` is a Lean 4 companion package for structural invariants only:
+provenance preservation, TAM/SAM/SOM transitivity, low/mid/high band ordering, and
+sector-depth lane completeness. It does not assert domain values; `data/*.yaml`
+remains the sole source for quantitative assumptions.
+
 ## Scripts & the build pipeline (`scripts/`)
 
 | Script | Responsibility |
@@ -64,15 +69,17 @@ creating new market values or external diligence claims.
 | `build_manuscript.py` | Assemble + render the document (below). |
 | `audit_rendered_outputs.py` | Fail on unresolved `{{...}}` tokens in generated outputs and Pandoc-hostile bare-pipe prose in source docs/manuscript. |
 | `audit_documentation_contracts.py` | Fail when required docs disappear, stale public-facing phrases return, generated method variables drift from `analysis.method_validation_matrix()`, the rendered manuscript loses method-grounding text, or `figure_manifest.json` no longer carries method lane/engine/test metadata for every figure. |
+| `lake build` | Compile the Lean structural-invariant scaffold when Lean/Lake is available. |
 
 `build_manuscript.py` is the most-evolved orchestrator. It does five passes so the
 manuscript can never carry a stale or hand-typed number:
 
 1. **Variable auto-insertion** — `{{dotted.key}}` / `{{key:fmt}}` placeholders resolve
    from `variables.json`; **fail-loud** — any unresolved `{{…}}` aborts the build.
-2. **Generated tables** — `{{table:sectors}}` / `{{table:business_plans}}` expand to
-   engine-derived markdown tables, and `{{table:evidence_register}}` expands to the
-   generated evidence table (so §3.1, §8.1, and §2.1a are injected, not typed).
+2. **Generated tables** — `{{table:sectors}}`, `{{table:business_plans}}`,
+   `{{table:terminal_value}}`, and `{{table:sector_depth}}` expand to engine-derived
+   markdown tables, and `{{table:evidence_register}}` expands to the generated
+   evidence table (so §3.1, §8.1, §8.3, §3.2, and §2.1a are injected, not typed).
 3. **Complete captions** — each in-body `*Figure N. …*` line is replaced with the full
    caption from `FIGURE_CAPTIONS`, and image alt text is stripped so pandoc emits no
    competing, mis-numbered auto-caption.
@@ -138,6 +145,8 @@ document).
   and Fermi model IDs, then scores only local coverage surfaces: subsectors,
   capabilities, evidence records/topics/source types, strong sources, projection
   coverage, Fermi links, and business-plan archetypes.
+- `lake build` proves the Lean structural core without custom axioms or sorries;
+  the pytest formal-methods gate skips only when Lake is unavailable.
 
 ## Provenance model
 

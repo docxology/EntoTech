@@ -52,7 +52,10 @@ def test_assemble_includes_all_sections_and_lof():
     # Sector-depth table resolved from generated variables.
     assert "{{table:sector_depth}}" not in combined
     assert "Sector depth audit" in combined
-    assert "Fermi uncertainty model" in combined
+    assert "business-plan archetype" in combined
+    # Terminal-value table resolved from generated business-plan variables.
+    assert "{{table:terminal_value}}" not in combined
+    assert "NPV ceiling (+ Gordon TV)" in combined
     # Figure paths rewritten for output/ (no manuscript-relative ../ prefix remains).
     assert "../output/figures/" not in combined
     assert "figures/06_sector_market_bar.png" in combined

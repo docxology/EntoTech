@@ -101,6 +101,7 @@ def build_variables(corpus: EntoTechCorpus) -> dict:
     frontier_sectors = corpus.frontier_sectors()
     frontier_subsectors = _frontier_subsectors(corpus)
     speculative_subsectors = _speculative_subsectors(corpus)
+    business_plans = list(bp.load_business_plans().values())
     return {
         "sector_count": len(corpus.sectors),
         "figure_count": len(fig_registry.FIGURE_ENTRIES),
@@ -109,6 +110,8 @@ def build_variables(corpus: EntoTechCorpus) -> dict:
         "speculative_subsector_count": len(speculative_subsectors),
         "frontier_capability_count": len(corpus.frontier_capabilities()),
         "evidence_records_count": len(corpus.evidence_records),
+        "business_plan_count": len(business_plans),
+        "business_plan_negative_npv_count": sum(1 for plan in business_plans if plan.npv() < 0),
         "source_type_count_official": source_counts["official"],
         "source_type_count_peer_reviewed": source_counts["peer_reviewed"],
         "source_type_count_filing": source_counts["filing"],
@@ -332,7 +335,7 @@ def build_variables(corpus: EntoTechCorpus) -> dict:
                 "npv_with_terminal_musd": round(p.npv_with_terminal(), 1),
                 "pi_with_terminal": round(p.profitability_index_with_terminal(), 2),
             }
-            for p in bp.load_business_plans().values()
+            for p in business_plans
         ],
         "aggregate_scenario_2035_busd": {
             k: round(v / 1000, 1)

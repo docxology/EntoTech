@@ -32,7 +32,7 @@ evidence:
 
   - id: efsa_insect_food_feed_hazard_frame
     topic: safety
-    sector_ids: [insect_food, insect_feed]
+    sector_ids: [insect_food, insect_feed, farming_infrastructure]
     capability_ids: [feedstock_substrate, mass_rearing, protein_meal_product, food_ingredient_product]
     statement: >-
       EFSA's insect food/feed risk profile frames microbiological and chemical

@@ -60,7 +60,7 @@ tasks:
   status: in_progress
   start: '2026-06-06'
   end: '2026-06-18'
-  progress: 70
+  progress: 85
   milestone: false
   deps:
   - ento-4
@@ -74,10 +74,12 @@ tasks:
     stale slide byproducts, moved methodology constants to `data/methodology.yaml`,
     metric-wrapped scenario/scale assumptions, tightened nested YAML schemas,
     rejected future checked dates, and expanded claim-ledger bindings. Remaining
-    work is the source dossier: insect-meal spot pricing, standalone insect-chitin
-    and BSF-lipid markets, SIT/parasitoid/predatory-mite submarkets, private-company
-    revenue/plant economics, and acoustic/EMF efficacy. Vendor market estimates
-    stay ESTIMATE unless a source truly supports FACT.'
+    work is the source dossier and residual generated sector-depth business-plan
+    archetypes: insect-meal spot pricing, standalone insect-chitin and BSF-lipid
+    markets, SIT/parasitoid/predatory-mite submarkets, private-company revenue/plant
+    economics, acoustic/EMF efficacy, and business-plan archetypes for sectors whose
+    Fermi lane is now closed. Vendor market estimates stay ESTIMATE unless a source
+    truly supports FACT.'
 - id: ento-5a
   title: Local sector-depth audit tranche
   status: done
@@ -106,43 +108,58 @@ tasks:
   notes: 'Document or source: insect-meal spot pricing; standalone insect-chitin and BSF-lipid markets; SIT and parasitoid/predatory-mite submarkets; private-company revenues/plant economics; acoustic/EMF efficacy. Preserve mixed-provenance posture.'
 - id: ento-5c
   title: Add Fermi uncertainty models for six sector-depth gaps
-  status: todo
+  status: done
   start: '2026-06-12'
-  end: '2026-06-18'
-  progress: 0
+  end: '2026-06-12'
+  progress: 100
   milestone: false
   deps:
   - ento-5a
   tags:
   - fermi
   - analysis
-  notes: 'Sectors: bioluminescent_novelty, insect_pharma, insect_biomaterials, sericulture_biomaterials, vector_control_tech, biocontrol.'
+  notes: 'Completed with six ESTIMATE-tagged Fermi surfaces and sector-depth links: bioluminescent_novelty, insect_pharma, insect_biomaterials, sericulture_biomaterials, vector_control_tech, biocontrol.'
 - id: ento-5d
   title: Add managed-pollination business-plan archetype
-  status: todo
+  status: done
   start: '2026-06-12'
-  end: '2026-06-18'
-  progress: 0
+  end: '2026-06-12'
+  progress: 100
   milestone: false
   deps:
   - ento-5a
   tags:
   - business-plan
   - analysis
-  notes: 'Close the generated sector-depth next lane for managed_pollination with a provenance-bearing archetype.'
+  notes: 'Completed with pollination_logistics_platform, generated business-plan count variables, and generated §8.3 terminal-value table.'
 - id: ento-5e
   title: Add strong-source depth for farming infrastructure
-  status: todo
+  status: done
   start: '2026-06-12'
-  end: '2026-06-18'
-  progress: 0
+  end: '2026-06-12'
+  progress: 100
   milestone: false
   deps:
   - ento-5a
   tags:
   - source
   - evidence
-  notes: 'Close the generated sector-depth next lane for farming_infrastructure with stronger source diversity/depth.'
+  notes: 'Completed by linking the existing EFSA production-method/substrate/process-control safety record to farming_infrastructure, raising strong-source depth without inventing a weak new source.'
+- id: ento-5f
+  title: Add residual sector-depth business-plan archetypes
+  status: todo
+  start: '2026-06-13'
+  end: '2026-06-18'
+  progress: 0
+  milestone: false
+  deps:
+  - ento-5c
+  - ento-5d
+  - ento-5e
+  tags:
+  - business-plan
+  - analysis
+  notes: 'Next generated sector-depth lane after the Fermi/source tranche: add provenance-bearing archetypes for bioluminescent_novelty, insect_pharma, insect_biomaterials, farming_infrastructure, sericulture_biomaterials, and vector_control_tech, or explicitly justify why a sector should remain a no-plan monitor.'
 - id: ento-6
   title: Pre-publication release audit (Cross-Forge + Advisor sign-off)
   status: blocked

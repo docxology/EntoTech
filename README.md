@@ -33,6 +33,7 @@ uv run python scripts/generate_manuscript_variables.py  # derive manuscript numb
 uv run python scripts/build_manuscript.py     # assemble output/manuscript.{md,html,pdf} (needs pandoc)
 uv run python scripts/audit_rendered_outputs.py --check # fail on raw tokens or render-hostile prose
 uv run python scripts/audit_documentation_contracts.py --check # fail on docs/method/figure traceability drift
+lake build                                   # prove the Lean structural-invariant scaffold
 ```
 
 ## Layout
@@ -72,6 +73,8 @@ output/figures/        Generated PNGs (46 figures plus cover graphical abstract,
 output/manuscript.*    Assembled manuscript (markdown + self-contained HTML + PDF)
 docs/                  quickstart, architecture, visualization_guide, testing_philosophy, market_research_dossier
 tests/                 No-mocks tests against hand-computed values (manuscript tables bound to engine)
+EntoTechFormal/        Lean 4 structural-invariant scaffold (no domain numbers)
+lakefile.lean          Lake package for the formal core
 ```
 
 ## The drop-in contract — ingesting sourced figures
@@ -138,6 +141,9 @@ adding or redesigning a chart, see [`docs/visualization_guide.md`](docs/visualiz
    `analysis.sector_depth_audit()` score local analytical coverage only; they do
    not promote market priors, certify external diligence, or make release claims.
 8. **Thin orchestrator** — scripts coordinate; `src/entotech/` computes.
+9. **Formal scaffolding stays structural** — Lean proves generic loader/audit
+   invariants in [`docs/formal_methods.md`](docs/formal_methods.md); YAML remains
+   the only place for domain assumptions.
 
 ## License
 

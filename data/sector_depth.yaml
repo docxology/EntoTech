@@ -31,6 +31,24 @@ fermi_model_sector_links:
   - model_id: managed_pollination_addressable
     sector_ids: [managed_pollination, apiculture_tech]
     rationale: "Pollination fee capture is a managed-pollination model with apiculture-tech operating-base relevance."
+  - model_id: bioluminescent_novelty_product_option
+    sector_ids: [bioluminescent_novelty]
+    rationale: "The living-light product option model makes the frontier adoption gate explicit."
+  - model_id: insect_pharma_bioactive_option
+    sector_ids: [insect_pharma]
+    rationale: "The bioactive option model is the uncertainty surface for pre-commercial insect pharma."
+  - model_id: insect_chitosan_byproduct_revenue
+    sector_ids: [insect_biomaterials]
+    rationale: "The insect-chitosan model links biomaterials upside to recoverable byproduct economics."
+  - model_id: silk_biomaterial_technical_revenue
+    sector_ids: [sericulture_biomaterials]
+    rationale: "The high-value silk biomaterial model covers the specialty fibroin and technical-silk route."
+  - model_id: vector_control_program_revenue
+    sector_ids: [vector_control_tech]
+    rationale: "The vector-control program model keeps public-health coverage and procurement assumptions explicit."
+  - model_id: biocontrol_specialty_crop_revenue
+    sector_ids: [biocontrol]
+    rationale: "The beneficial-insect treatment model isolates macrobial crop-protection revenue drivers."
   - model_id: acoustic_abatement_addressable
     sector_ids: [structural_pest_control]
     rationale: "The frontier acoustic/EMF abatement model belongs to structural and urban pest control."
