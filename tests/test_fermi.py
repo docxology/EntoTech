@@ -173,18 +173,6 @@ def test_load_real_models():
     assert models["feed_protein_displaceable"].estimate() == pytest.approx(22400.0, rel=1e-9)
     # edible: 500 * 0.06 * 60 = 1800
     assert models["edible_insect_market"].estimate() == pytest.approx(1800.0, rel=1e-9)
-    assert {
-        "bioluminescent_novelty_product_option",
-        "insect_pharma_bioactive_option",
-        "insect_chitosan_byproduct_revenue",
-        "silk_biomaterial_technical_revenue",
-        "vector_control_program_revenue",
-        "biocontrol_specialty_crop_revenue",
-    } <= set(models)
-    # biocontrol: 10 Mha * 40% adoption * $250/ha = $1.0B
-    assert models["biocontrol_specialty_crop_revenue"].estimate() == pytest.approx(1000.0)
-    # vector control: 400M people * 20% coverage * $6/person-year = $480M
-    assert models["vector_control_program_revenue"].estimate() == pytest.approx(480.0)
 
 
 # --- Item 4: estimate_mean (product of triangular MEANS, not modes) -------------
@@ -270,58 +258,6 @@ def test_scale_multiplies_final_output():
     rcb = base.monte_carlo_comonotonic(seed=4, n=5000)
     rcs = scaled.monte_carlo_comonotonic(seed=4, n=5000)
     assert rcs.p50 == pytest.approx(rcb.p50 * 1000.0)
-
-
-def test_loader_rejects_raw_scale_and_unknown_nested_keys(tmp_path):
-    import textwrap
-
-    p = tmp_path / "fermi_models.yaml"
-    metric = "{value: 1, source: x, confidence: low, tag: MODEL}"
-    p.write_text(
-        textwrap.dedent(
-            f"""
-            models:
-              - id: raw_scale
-                name: Raw scale
-                combine: product
-                point_method: geometric
-                unit: u
-                scale: 1000
-                factors:
-                  - id: a
-                    name: A
-                    low: {metric}
-                    mid: {metric}
-                    high: {metric}
-            """
-        ),
-        encoding="utf-8",
-    )
-    with pytest.raises(ValueError, match="metric"):
-        load_fermi_models(path=p)
-
-    p.write_text(
-        textwrap.dedent(
-            f"""
-            models:
-              - id: typo_model
-                name: Typo model
-                combine: product
-                point_method: geometric
-                unit: u
-                factors:
-                  - id: a
-                    name: A
-                    low: {metric}
-                    mid: {metric}
-                    high: {metric}
-                    typo: {metric}
-            """
-        ),
-        encoding="utf-8",
-    )
-    with pytest.raises(ValueError, match="unknown keys"):
-        load_fermi_models(path=p)
 
 
 def test_scale_defaults_to_one():

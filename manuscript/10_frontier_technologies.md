@@ -12,13 +12,6 @@ forecast. The framework includes them so the speculative frontier is mapped on t
 same commensurable axes as the established sectors — and so a reader can stress
 each idea by editing one YAML value.
 
-The current taxonomy is deliberately narrow: **{{frontier_sector_count}} top-level
-frontier sector**, **{{frontier_subsector_count}} frontier/speculative subsectors**,
-and **{{frontier_capability_count}} low-TRL frontier capabilities**. Structural pest
-control is therefore not counted as a frontier sector; its acoustic/EMF abatement
-subsector and `acoustic_emf_control` capability are frontier items inside an
-otherwise nearer-term sector.
-
 **The one rule that governs this tier: do not Fermi-size unproven physics.** A Fermi
 estimate ([§6](06_fermi_estimation.md)) is only honest when every factor is something
 you can actually reason about — a feed tonnage, a price, an adoption share. When the
@@ -35,13 +28,13 @@ size for a possibly-impossible effect would be false precision dressed as analys
 The distinction between "we don't know if people will buy it" and "we don't know if it
 works at all" is the line this tier is built to hold.
 
-![Capability dependency map](../output/figures/10_capability_dependency_map.png)
+![Tech Tree with frontier ring](../output/figures/03_tech_tree.png)
 
-*Figure 10. Caption supplied by registry.*
+*Figure 3. The capability dependency DAG: foundational (left) to product (right), TRL-colored, frontier nodes red-ringed.*
 
-![Capability readiness distribution](../output/figures/29_trl_readiness.png)
+![Capability readiness distribution](../output/figures/09_trl_readiness.png)
 
-*Figure 29. Caption supplied by registry.*
+*Figure 9. Tech-Tree capability readiness (TRL) distribution.*
 
 ## 10.1 Acoustic & EMF abatement of termites and ants
 
@@ -59,13 +52,9 @@ revenue at a ~${{fermi_frontier_point_musd:.0f}}M point with a wide P10–P90 ba
 (~${{fermi_frontier_p10_busd:.1f}}B–${{fermi_frontier_p90_busd:.1f}}B), dominated by
 the adoption-share assumption.
 
-![Frontier Fermi — acoustic abatement](../output/figures/30_frontier_fermi.png)
+![Frontier Fermi — acoustic abatement](../output/figures/11_frontier_fermi.png)
 
-*Figure 30. Caption supplied by registry.*
-
-![Frontier diligence ladder](../output/figures/39_frontier_diligence_ladder.png)
-
-*Figure 39. Caption supplied by registry.*
+*Figure 11. Frontier Fermi distribution — acoustic/EMF termite-abatement addressable revenue (speculative).*
 
 ### Other non-agricultural pest problems (the broader opportunity)
 

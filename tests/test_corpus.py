@@ -85,15 +85,6 @@ def test_claims_loaded(corpus):
     assert "fastest_growing_sector" in ids
 
 
-def test_evidence_records_loaded(corpus):
-    ids = {e.id for e in corpus.evidence_records}
-    assert "efsa_insect_food_feed_hazard_frame" in ids
-    assert "wmp_wolbachia_deployment_scale_2026" in ids
-    assert corpus.evidence_by_topic("vector_control")
-    assert corpus.evidence_for_sector("insect_feed")
-    assert corpus.evidence_for_capability("mass_rearing")
-
-
 def test_frontier_sectors_present(corpus):
     frontier = corpus.frontier_sectors()
     ids = {s.id for s in frontier}

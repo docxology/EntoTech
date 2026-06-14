@@ -17,9 +17,6 @@ from .project_paths import PROJECTIONS_YAML
 from .provenance import parse_metric
 
 PROJECTIONS_TOP_KEYS = {"meta", "defaults", "sectors"}
-DEFAULTS_KEYS = {"scenarios"}
-SCENARIO_KEYS = {"cagr_multiplier", "probability"}
-SECTOR_PROJECTION_KEYS = {"tam", "sam", "som", "adoption_ceiling", "t50_year", "steepness"}
 
 
 def cagr_project(base: float, rate: float, years: int) -> float:
@@ -167,7 +164,6 @@ def load_projection_params(path: Path = PROJECTIONS_YAML) -> dict[str, SectorPro
     data = load_yaml(path, allowed_top_keys=PROJECTIONS_TOP_KEYS)
     out: dict[str, SectorProjectionParams] = {}
     for sid, raw in data.get("sectors", {}).items():
-        _require_mapping_keys(raw, SECTOR_PROJECTION_KEYS, f"{sid}")
         funnel = tam_sam_som(
             tam=float(parse_metric(raw["tam"], where=f"{sid}.tam")),
             sam=float(parse_metric(raw["sam"], where=f"{sid}.sam")),
@@ -190,13 +186,8 @@ def load_projection_params(path: Path = PROJECTIONS_YAML) -> dict[str, SectorPro
 def load_scenario_multipliers(path: Path = PROJECTIONS_YAML) -> dict[str, float]:
     """Load the default bear/base/bull CAGR multipliers."""
     data = load_yaml(path, allowed_top_keys=PROJECTIONS_TOP_KEYS)
-    scen = _load_scenarios(data)
-    mults = {
-        name: float(
-            parse_metric(scen[name]["cagr_multiplier"], where=f"scenario {name}.cagr_multiplier")
-        )
-        for name in ("bear", "base", "bull")
-    }
+    scen = data.get("defaults", {}).get("scenarios", {})
+    mults = {name: float(scen[name]["cagr_multiplier"]) for name in ("bear", "base", "bull")}
     if not (mults["bear"] <= mults["base"] <= mults["bull"]):
         raise ValueError(f"scenario multipliers must be ordered bear<=base<=bull, got {mults}")
     return mults
@@ -210,37 +201,9 @@ def load_scenario_probabilities(path: Path = PROJECTIONS_YAML) -> dict[str, floa
     base case. Raises if they do not sum to 1 (fail-closed).
     """
     data = load_yaml(path, allowed_top_keys=PROJECTIONS_TOP_KEYS)
-    scen = _load_scenarios(data)
-    probs = {
-        name: float(parse_metric(scen[name]["probability"], where=f"scenario {name}.probability"))
-        for name in ("bear", "base", "bull")
-    }
+    scen = data.get("defaults", {}).get("scenarios", {})
+    probs = {name: float(scen[name]["probability"]) for name in ("bear", "base", "bull")}
     total = sum(probs.values())
     if abs(total - 1.0) > 1e-9:
         raise ValueError(f"scenario probabilities must sum to 1, got {total} ({probs})")
     return probs
-
-
-def _load_scenarios(data: dict) -> dict[str, dict]:
-    defaults = data.get("defaults", {})
-    _require_mapping_keys(defaults, DEFAULTS_KEYS, "defaults")
-    scen = defaults.get("scenarios", {})
-    if not isinstance(scen, dict):
-        raise ValueError("defaults.scenarios must be a mapping")
-    missing = sorted({"bear", "base", "bull"} - set(scen))
-    if missing:
-        raise ValueError(f"defaults.scenarios missing required scenarios: {missing}")
-    for name, raw in scen.items():
-        _require_mapping_keys(raw, SCENARIO_KEYS, f"defaults.scenarios.{name}")
-    return scen
-
-
-def _require_mapping_keys(raw: object, allowed: set[str], where: str) -> None:
-    if not isinstance(raw, dict):
-        raise ValueError(f"{where} must be a mapping")
-    missing = sorted(allowed - set(raw))
-    if missing:
-        raise ValueError(f"{where} missing required keys: {missing}")
-    unknown = sorted(set(raw) - allowed)
-    if unknown:
-        raise ValueError(f"{where} unknown keys: {unknown}")

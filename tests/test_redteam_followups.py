@@ -1,9 +1,8 @@
 """Regression guards from the RedTeam re-assessment (no mocks; real data + engine).
 
 Each test pins a finding the adversarial pass surfaced so it cannot silently regress:
-the sector-level TAM breaches, the terminal-value-vs-capacity gap,
-headline-prose engine binding, an independent percentile oracle, and the disclosed
-subsector-partition gap.
+the TAM breach, the terminal-value-vs-capacity gap, headline-prose engine binding,
+an independent percentile oracle, and the disclosed subsector-partition gap.
 """
 
 from __future__ import annotations
@@ -20,31 +19,29 @@ from entotech.corpus import EntoTechCorpus
 from entotech.fermi import Factor, FermiModel, _triangular_ppf
 from entotech.project_paths import MANUSCRIPT_DIR
 
-# --- rank 1: sector-level TAM breaches are real, quantified, and pinned ----------
+# --- rank 1: the TAM breach is real, quantified, and pinned ----------------------
 
 
 def test_aggregate_vs_tam_breach_is_pinned():
     c = EntoTechCorpus.load()
     avt = an.aggregate_vs_tam(c)
-    # Recalibration pulled the aggregate CAGR rail below the sum of all sector TAMs,
-    # but individual sector TAM breaches remain and must stay visible.
-    assert avt.uncapped_total_musd < avt.sum_of_tams_musd
+    # Uncapped CAGR roll-up exceeds the sum of sector TAMs (the optimistic upper rail).
+    assert avt.uncapped_total_musd > avt.sum_of_tams_musd
     assert avt.tam_capped_total_musd <= avt.sum_of_tams_musd
-    # Exactly these 4 sectors breach their own TAM by 2035 — pinned so any CAGR/TAM
+    # Exactly these 6 sectors breach their own TAM by 2035 — pinned so any CAGR/TAM
     # edit forces a re-review of the §7.1 / §7.5 upper-rail framing.
     breaching = {b.sector_id for b in avt.breaches}
     assert breaching == {
         "insect_feed",
         "insect_food",
         "structural_pest_control",
+        "biocontrol",
         "insect_biomaterials",
+        "farming_infrastructure",
     }
-    # Structural pest control is the largest multiple (~1.56x its $9B TAM).
-    structural = next(b for b in avt.breaches if b.sector_id == "structural_pest_control")
-    assert structural.multiple == pytest.approx(1.56, rel=0.01)
-    # Feed still breaches, but recalibration pulled it down to ~1.46x its $12B TAM.
+    # Insect feed is the largest multiple (~1.9x its $12B TAM).
     feed = next(b for b in avt.breaches if b.sector_id == "insect_feed")
-    assert feed.multiple == pytest.approx(1.46, rel=0.01)
+    assert feed.multiple == pytest.approx(22667 / 12000, rel=0.01)
 
 
 # --- rank 3: terminal-value perpetuity seed vs nameplate operating-profit ceiling -

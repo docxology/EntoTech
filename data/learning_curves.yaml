@@ -17,4 +17,4 @@ curves:
     learning_rate: {value: 0.15, source: "experience-curve learning rate ~15%/doubling (typical manufacturing/biomanufacturing)", confidence: low, tag: ESTIMATE}
     cumulative_2024_kt: {value: 200, source: "cumulative insect-meal produced to 2024 (kt) — domain estimate", confidence: speculative, tag: ESTIMATE}
     annual_2024_kt: {value: 50, source: "current annual insect-meal production (kt) — domain estimate", confidence: speculative, tag: ESTIMATE}
-    volume_cagr: {value: 0.25, source: "= recalibrated insect-feed sector CAGR (sectors.yaml); production grows with the market", confidence: low, tag: ESTIMATE}
+    volume_cagr: {value: 0.28, source: "= insect-feed sector CAGR (sectors.yaml); production grows with the market", confidence: low, tag: ESTIMATE}

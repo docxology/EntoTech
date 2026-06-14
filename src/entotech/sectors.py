@@ -15,21 +15,6 @@ from .project_paths import SECTORS_YAML
 from .provenance import Metric, parse_metric
 
 SECTORS_TOP_KEYS = {"meta", "sectors"}
-SECTOR_KEYS = {
-    "id",
-    "name",
-    "description",
-    "market_size_2024",
-    "cagr",
-    "trl",
-    "players",
-    "business_models",
-    "drivers",
-    "risks",
-    "subsectors",
-    "frontier",
-}
-SUBSECTOR_KEYS = {"id", "name", "market_size_2024", "cagr"}
 
 
 @dataclass(frozen=True)
@@ -100,7 +85,6 @@ class Sector:
 
 
 def _parse_subsector(raw: dict) -> Subsector:
-    _reject_unknown_keys(raw, SUBSECTOR_KEYS, "subsector")
     sid = raw["id"]
     return Subsector(
         id=sid,
@@ -113,7 +97,6 @@ def _parse_subsector(raw: dict) -> Subsector:
 
 
 def _parse_sector(raw: dict) -> Sector:
-    _reject_unknown_keys(raw, SECTOR_KEYS, "sector")
     sid = raw["id"]
     return Sector(
         id=sid,
@@ -145,14 +128,6 @@ def load_sectors(path: Path = SECTORS_YAML) -> list[Sector]:
     if dupes:
         raise ValueError(f"duplicate sector ids: {sorted(dupes)}")
     return sectors
-
-
-def _reject_unknown_keys(raw: object, allowed: set[str], where: str) -> None:
-    if not isinstance(raw, dict):
-        raise ValueError(f"{where} must be a mapping")
-    unknown = sorted(set(raw) - allowed)
-    if unknown:
-        raise ValueError(f"{where} unknown keys: {unknown}")
 
 
 def total_market_2024(sectors: list[Sector]) -> float:

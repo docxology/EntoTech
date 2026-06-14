@@ -8,14 +8,9 @@ authors:
     orcid: "0000-0001-6232-9096"
     email: "daniel@activeinference.institute"
     affiliations:
-      - "EntoTech"
+      - "Active Inference Institute"
+      - "FractAI"
     corresponding: true
-  - name: "Joel Dietz"
-    affiliations:
-      - "EntoTech"
-  - name: "Tucker Cahill Chambers"
-    affiliations:
-      - "EntoTech"
 
 keywords:
   - entomology technology
@@ -30,12 +25,9 @@ keywords:
 
 abstract_source: 00_executive_summary.md
 
-cover:
-  graphical_abstract: "../output/figures/00_graphical_abstract.png"
-
 # Provenance posture for the whole document. Every headline number is generated
 # from the YAML corpus (see manuscript/_generated/variables.md) and tagged
 # FACT / ESTIMATE / MODEL. Seed values are ESTIMATE pending drop-in of sourced
 # figures; nothing here is investment advice.
 provenance:
-  note: "Mixed-provenance corpus (2026-06 recalibration/source-governance pass): primary anchors tagged FACT across IPBES, Gallai, USDA/ERS/NASS/APHIS, Alltech, IFFO, EFSA, EU/EUR-Lex/European Commission/CORDIS, FAO, India Ministry of Textiles, Rollins filings, FDA, CDC, WHO, WMP, NEJM, PLOS Pathogens, Foods, and BioControl; vendor figures triangulated ESTIMATE; derived numbers MODEL. See manuscript/99_references.md, data/recalibration_decisions.yaml, and docs/market_research_dossier.md. Not investment advice."
+  note: "Mixed-provenance corpus (2026-05-29): primary anchors tagged FACT (IPBES, Gallai, USDA, Alltech, FAO, EU novel-food); vendor figures triangulated ESTIMATE; derived numbers MODEL. See manuscript/99_references.md + docs/market_research_dossier.md. Not investment advice."

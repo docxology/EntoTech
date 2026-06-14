@@ -8,10 +8,9 @@ Each sector below lists its subsectors (with 2024 market and CAGR), business
 models, demand drivers, and key risks — the formal-diligence unit of analysis,
 laid out as a scannable attribute table so the twelve sectors can be compared
 across any single dimension (e.g. "every sector's top risk") without re-reading
-prose. Figures come from `sectors.yaml`; as of the 2026-06-04 source-governance
-pass, anchors are sourced (FACT) where a primary/trade source pins them and
-triangulated (ESTIMATE) otherwise, with separate freshness and coverage views in
-[§9](09_risk_and_diligence.md) — see also
+prose. Figures come from `sectors.yaml`; as of the 2026-05-29 grounding pass,
+anchors are sourced (FACT) where a primary/trade source pins them and triangulated
+(ESTIMATE) otherwise — see [§9](09_risk_and_diligence.md) and
 [`docs/market_research_dossier.md`](../docs/market_research_dossier.md). Citation
 keys (e.g. [FEED-MARKET], [GALLAI-2009]) resolve in
 [§99 References](99_references.md). **Listed subsectors are illustrative slices, not
@@ -19,17 +18,9 @@ an exhaustive partition** — they need not sum to the bolded sector headline (t
 authoritative figure); sectors with low-TRL or pre-commercial scope list only their
 nameable components.
 
-The diligence question below each sector is not "is this an insect business?" but
-"what must be true for this sector to earn durable margin?" For this pass, the
-new evidence register adds general facts that sharpen those truth tests without
-rebuilding every market estimate: EU food approvals, EFSA's substrate/process safety
-frame, global feed scale, FDA animal-food premarket pathways, EPA biopesticide
-registration, WHO vector-borne disease burden, Wolbachia deployment/trial evidence,
-USDA/NASS honey operating-base data, and insect chitin/chitosan technical optionality.
-
 ---
 
-## 4.1 Insect-Based Animal Feed — $1.5B · 25% CAGR · TRL 8
+## 4.1 Insect-Based Animal Feed — $1.5B · 28% CAGR · TRL 8
 
 The nearest-term high-volume market: mass-reared BSF and mealworm processed into
 protein meal and oils.
@@ -40,7 +31,6 @@ protein meal and oils.
 | **Business models** | B2B protein-meal supply · oil/lipid co-products · frass co-product · tolling |
 | **Drivers** | aquafeed fishmeal substitution · EU PAP approvals (aquaculture 2017; poultry/swine 2021) · circular feedstock economics |
 | **Key risks** | feedstock cost & regulation · capex intensity of vertical farms · price parity vs soy/fishmeal |
-| **What must be true** | Low-cost permitted substrate and process controls must survive EFSA-style safety scrutiny and the intended-use FDA/US feed-ingredient lane; the business is a substitution wedge inside a massive incumbent feed system, so price parity and offtake matter more than total feed tonnage. |
 | **Players** | Ÿnsect, InnovaFeed, Protix, Enterra, Nutrition Technologies |
 
 ## 4.2 Edible Insects (Human Food) — $1.2B · 26% CAGR · TRL 7
@@ -53,20 +43,17 @@ Insect ingredients for human consumption.
 | **Business models** | branded CPG snacks · B2B protein ingredient · white-label flour |
 | **Drivers** | EU novel-food approvals (house cricket, mealworm, locust 2021–23) · sustainability narrative · high-protein trend |
 | **Key risks** | consumer disgust/acceptance · price premium · regulatory pace outside the EU |
-| **What must be true** | Specific species/forms must keep clearing novel-food gates, and the product must earn repeat consumer demand after the sustainability story is stripped away. Approval is necessary evidence of permission, not proof of market pull. |
 | **Players** | Entomo Farms, Aspire, Jimini's, Essento |
 
-## 4.3 Biological Control & Beneficial Insects — $1.8B · 13% CAGR · TRL 9
+## 4.3 Biological Control & Beneficial Insects — $3.0B · 13% CAGR · TRL 9
 
 Mass-reared predators, parasitoids, and sterile insects for crop protection.
 
-**Scope note (recalibrated):** the *macrobials* (living beneficial insects) market
-is ~$0.9–1.0B (MarketsandMarkets beneficial insects $0.877B 2023, 13.2% CAGR
+**Scope note (sourced):** the *macrobials* (living beneficial insects) market is
+~$0.9–1.0B (MarketsandMarkets beneficial insects $0.877B 2023, 13.2% CAGR
 [BIOCONTROL]); the *broad* biological-control market including microbials is ~$4.0B
-(Mordor). The source-refresh pass now carries **$1.8B** as the macrobial + SIT +
-services estimate and explicitly excludes the broad microbial-heavy market. APHIS
-permitting and program records add regulatory and release/monitoring gates, not a
-higher market value.
+(Mordor). The $3.0B figure sits between these scopes (macrobials + SIT + services)
+and should not be averaged across them.
 
 | | |
 | --- | --- |
@@ -76,7 +63,7 @@ higher market value.
 | **Key risks** | live-product shelf-life/logistics · efficacy variability · registration timelines |
 | **Players** | Koppert, Biobest, BioBee |
 
-## 4.4 Managed Pollination Services — $2.5B · 6% CAGR · TRL 9
+## 4.4 Managed Pollination Services — $2.5B · 9% CAGR · TRL 9
 
 Commercial deployment of managed pollinators.
 
@@ -124,7 +111,6 @@ Chitin/chitosan, insect lipids, structural biopolymers.
 | **Business models** | chitosan ingredient supply · biopolymer licensing · lipid co-products |
 | **Drivers** | plastic replacement · crustacean-chitin supply constraints · insect-farm byproduct valorization |
 | **Key risks** | extraction-cost competitiveness · purity/consistency · nascent regulation |
-| **What must be true** | Insect-derived chitin/chitosan must beat crustacean supply on a buyer-relevant axis — allergen profile, sustainability, purity, traceability, or co-product economics — because the science supports optionality but not yet a mature standalone market. |
 | **Players** | Ÿnsect (chitin), Mutatec, Hexafly |
 
 ## 4.7 Insect-Derived Pharmaceuticals & Bioactives — $0.8B · 12% CAGR · TRL 5
@@ -139,7 +125,7 @@ Therapeutics from insects.
 | **Key risks** | long clinical timelines · manufacturing/purification · reimbursement |
 | **Players** | BioMonde, academic spinouts |
 
-## 4.8 Vector Control Technology — $1.2B · 11% CAGR · TRL 7
+## 4.8 Vector Control Technology — $1.2B · 14% CAGR · TRL 7
 
 Engineered/biological suppression of disease vectors.
 
@@ -149,10 +135,9 @@ Engineered/biological suppression of disease vectors.
 | **Business models** | public-health contracts · GM-insect product sales · philanthropic/grant-funded deployment |
 | **Drivers** | dengue/malaria burden · insecticide resistance · climate-driven range expansion |
 | **Key risks** | GM/gene-drive regulation & acceptance · grant dependence · ecological-risk scrutiny |
-| **What must be true** | Efficacy, permission, deployment logistics, and payer model must all clear separately. WHO disease-burden data strengthens the need case and Wolbachia evidence strengthens technical readiness, but public-health impact still has to become durable contract revenue. |
 | **Players** | Oxitec, World Mosquito Program, Verily |
 
-## 4.9 Apiculture Technology — $0.7B · 14% CAGR · TRL 6
+## 4.9 Apiculture Technology — $0.7B · 16% CAGR · TRL 6
 
 Precision-beekeeping hardware/software.
 
@@ -162,10 +147,9 @@ Precision-beekeeping hardware/software.
 | **Business models** | hardware + SaaS · robotic-hive-as-a-service · data/analytics licensing |
 | **Drivers** | colony-loss pressure · labor scarcity · pollination-yield optimization |
 | **Key risks** | hardware capex/durability · beekeeper adoption · rural connectivity |
-| **What must be true** | The 2026 USDA/NASS honey and pollination-income base shows a real operating system to instrument, but smart-hive hardware still has to prove that it lowers colony losses, labor, or pollination variance enough to win beekeeper adoption. |
 | **Players** | Beewise, BeeHero, Pollenity, ApisProtect |
 
-## 4.10 Insect-Farming Infrastructure (Picks & Shovels) — $0.9B · 20% CAGR · TRL 6
+## 4.10 Insect-Farming Infrastructure (Picks & Shovels) — $0.9B · 22% CAGR · TRL 6
 
 Enabling technology sold to insect producers.
 
@@ -189,7 +173,6 @@ abatement is a frontier subsector detailed in
 | **Business models** | IoT monitoring + service subscription · device sales · biosecurity contracts · bond-backed treatment |
 | **Drivers** | indoor pesticide restrictions · termite/bed-bug damage costs · non-toxic demand in homes/food/heritage · invasive-species spread |
 | **Key risks** | acoustic/EMF efficacy unproven at scale · EMF-safety scrutiny · incumbent chemical lock-in · false-promise reputational risk |
-| **What must be true** | Mature IoT monitoring can be underwritten like route-density software plus devices; acoustic/EMF claims need field efficacy, safety, and false-positive/false-negative evidence before they deserve more than option-value capital. |
 | **Players** | smart-trap IoT vendors, pest-control majors, biosecurity contractors |
 
 ## 4.12 Bioluminescent & Novelty Insect Products — $0.12B · 25% CAGR · TRL 3 (frontier)

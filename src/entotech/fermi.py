@@ -18,9 +18,6 @@ from .project_paths import FERMI_YAML
 from .provenance import parse_metric
 
 FERMI_TOP_KEYS = {"meta", "models"}
-FERMI_MODEL_REQUIRED_KEYS = {"id", "name", "factors"}
-FERMI_MODEL_OPTIONAL_KEYS = {"description", "combine", "point_method", "unit", "scale"}
-FERMI_FACTOR_KEYS = {"id", "name", "low", "mid", "high"}
 
 
 def _triangular_ppf(u: np.ndarray, low: float, mid: float, high: float) -> np.ndarray:
@@ -224,7 +221,6 @@ class FermiModel:
 
 
 def _parse_factor(raw: dict) -> Factor:
-    _require_mapping_keys(raw, FERMI_FACTOR_KEYS, "fermi factor")
     fid = raw["id"]
     return Factor(
         id=fid,
@@ -240,13 +236,7 @@ def load_fermi_models(path: Path = FERMI_YAML) -> dict[str, FermiModel]:
     data = load_yaml(path, allowed_top_keys=FERMI_TOP_KEYS)
     models: dict[str, FermiModel] = {}
     for raw in data.get("models", []):
-        _require_mapping_keys(
-            raw, FERMI_MODEL_REQUIRED_KEYS, "fermi model", optional=FERMI_MODEL_OPTIONAL_KEYS
-        )
         mid = raw["id"]
-        scale = (
-            float(parse_metric(raw["scale"], where=f"model {mid}.scale")) if "scale" in raw else 1.0
-        )
         models[mid] = FermiModel(
             id=mid,
             name=raw["name"],
@@ -255,22 +245,8 @@ def load_fermi_models(path: Path = FERMI_YAML) -> dict[str, FermiModel]:
             point_method=raw.get("point_method", "geometric"),
             unit=raw.get("unit", ""),
             factors=[_parse_factor(f) for f in raw["factors"]],
-            scale=scale,
+            scale=float(raw.get("scale", 1.0)),
         )
     if not models:
         raise ValueError(f"{path.name}: no Fermi models defined")
     return models
-
-
-def _require_mapping_keys(
-    raw: object, required: set[str], where: str, *, optional: set[str] | None = None
-) -> None:
-    if not isinstance(raw, dict):
-        raise ValueError(f"{where} must be a mapping")
-    optional = optional or set()
-    missing = sorted(required - set(raw))
-    if missing:
-        raise ValueError(f"{where} missing required keys: {missing}")
-    unknown = sorted(set(raw) - required - optional)
-    if unknown:
-        raise ValueError(f"{where} unknown keys: {unknown}")

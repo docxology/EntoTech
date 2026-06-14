@@ -15,11 +15,6 @@ shown in *italics* and are themselves defined in this section.
   methodologies are unauditable.
 - **MODEL** — a value computed by the framework from FACT/ESTIMATE inputs (its
   derivation is named in `data/claim_ledger.yaml`).
-- **Evidence register** — the source-backed layer for facts that matter to
-  diligence but are not necessarily market/model inputs: regulatory pages, safety
-  frames, deployment records, field trials, and scientific reviews. Records live in
-  `data/evidence_register.yaml`, link to sectors and Tech-Tree capabilities, and are
-  rendered into [§2.1a](02_methodology.md).
 
 ## Market-sizing terms
 
@@ -64,7 +59,7 @@ shown in *italics* and are themselves defined in this section.
   and gives the narrowest, lower-bound spread. *Comonotonic* draws assume the factors
   all move together off one shared quantile (when one is high, all are high) — the
   widest, upper-bound spread. Reality lies between; their ratio is the
-  **correlation-widening factor** (a computed {{aggregate_correlation_widening}}× at the corpus level,
+  **correlation-widening factor** (a computed 2.63× at the corpus level,
   `aggregate_correlation_widening`). Reporting both is the alternative to inventing a
   single correlation number ([§2.5](02_methodology.md), [§6.4](06_fermi_estimation.md)).
 - **Scenario fan vs Monte-Carlo band** — both bracket a projection, but differently. A
@@ -145,7 +140,7 @@ shown in *italics* and are themselves defined in this section.
   within the crossing year. Simple and intuitive but blind to the time value of money
   and to cash beyond the recovery point.
 - **PI (Profitability Index)** — present value of future flows per dollar of initial
-  outlay: `1 + NPV / absolute outlay`. PI > 1 is equivalent to NPV > 0; useful for ranking
+  outlay: `1 + NPV/|outlay|`. PI > 1 is equivalent to NPV > 0; useful for ranking
   projects of different sizes ([§8](08_business_plans.md)).
 - **Terminal value (Gordon-growth)** — the estimated worth of a business *beyond* the
   explicit forecast window, often a growing perpetuity on the final modeled cash flow.
@@ -166,8 +161,8 @@ shown in *italics* and are themselves defined in this section.
   optimistic. Equal-weight is the honest baseline ([§11.2](11_portfolio_and_capital_allocation.md)).
 - **HHI (Herfindahl–Hirschman Index)** — a concentration measure: `Σ shareᵢ²`, summing
   the squared market shares. Higher means more concentrated. Its inverse is the
-  **effective number of equal-size sectors** — a HHI of {{market_concentration.hhi:.2f}} means the landscape
-  behaves like ~{{market_concentration.effective_sectors:.0f}} equal sectors, i.e. diversified
+  **effective number of equal-size sectors** — a HHI of 0.14 means the landscape
+  behaves like ~7 equal sectors, i.e. diversified
   ([§11.2](11_portfolio_and_capital_allocation.md)).
 
 ## Domain (biology & regulatory) terms

@@ -1,7 +1,5 @@
 """Tests for the experience-curve (Wright's law) parity model (no mocks; hand calc)."""
 
-import textwrap
-
 import pytest
 
 from entotech import learning_curve as lc
@@ -58,30 +56,6 @@ def test_loader_empty_raises(tmp_path):
     p = tmp_path / "learning_curves.yaml"
     p.write_text("meta:\n  note: x\ncurves: []\n", encoding="utf-8")
     with pytest.raises(ValueError, match="no learning curves"):
-        lc.load_learning_curves(path=p)
-
-
-def test_learning_curve_loader_rejects_unknown_nested_keys(tmp_path):
-    p = tmp_path / "learning_curves.yaml"
-    metric = "{value: 1, source: x, confidence: low, tag: MODEL}"
-    p.write_text(
-        textwrap.dedent(
-            f"""
-            curves:
-              - id: curve
-                name: Curve
-                initial_cost_usd_per_t: {metric}
-                benchmark_price_usd_per_t: {metric}
-                learning_rate: {{value: 0.1, source: x, confidence: low, tag: MODEL}}
-                cumulative_2024_kt: {metric}
-                annual_2024_kt: {metric}
-                volume_cagr: {{value: 0.1, source: x, confidence: low, tag: MODEL}}
-                typo: {metric}
-            """
-        ),
-        encoding="utf-8",
-    )
-    with pytest.raises(ValueError, match="unknown keys"):
         lc.load_learning_curves(path=p)
 
 

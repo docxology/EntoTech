@@ -1,15 +1,14 @@
 # 8. Business Plans (Illustrative Unit Economics)
 
 **Bottom line:** margin rises as you move up the value chain, but so does the capital
-required — and on a strict six-year window {{business_plan_negative_npv_count}} of
-the {{business_plan_count}} model ventures destroy value, which is the point, not a
-flaw.
+required — and on a strict six-year window two of the five model ventures destroy
+value, which is the point, not a flaw.
 
-{{business_plan_count}} archetypal ventures model the unit economics that turn a
-market opportunity into a business. **These are illustrative MODEL/ESTIMATE figures,
-not investment advice.** All inputs live in `business_plans.yaml`; the engine
-(`business_plan.py`) computes gross margin, break-even, NPV, IRR, **payback period,
-and profitability index** from the cash-flow series.
+Five archetypal ventures — one per sector cluster — model the unit economics that
+turn a market opportunity into a business. **These are illustrative MODEL/ESTIMATE
+figures, not investment advice.** All inputs live in `business_plans.yaml`; the
+engine (`business_plan.py`) computes gross margin, break-even, NPV, IRR, **payback
+period, and profitability index** from the cash-flow series.
 
 ## 8.1 Summary
 
@@ -26,15 +25,15 @@ dollar of initial outlay) is the discount-rate-aware sibling of NPV: PI > 1 ⇔
 NPV > 0. **Payback** is undiscounted years-to-recover, interpolated within the
 crossing period.
 
-![Venture economics — NPV, IRR, payback](../output/figures/24_business_plan_comparison.png)
+![Venture economics — NPV, IRR, payback](../output/figures/19_business_plan_comparison.png)
 
-*Figure 24. Caption supplied by registry.*
+*Figure 19. Archetypal venture economics — NPV, IRR, payback period.*
 
-![Cumulative cash flow & payback](../output/figures/25_payback_curves.png)
+![Cumulative cash flow & payback](../output/figures/20_payback_curves.png)
 
-*Figure 25. Caption supplied by registry.*
+*Figure 20. Venture cumulative cash flow and payback crossings.*
 
-### The model ventures
+### The five ventures
 
 - **BSF feed plant** — a $60M+ capital project selling defatted protein meal (~$3,500/t)
   B2B into aquafeed; the binding assumption is meal price holding above the
@@ -48,9 +47,6 @@ crossing period.
 - **Robotic-hive hardware + SaaS** — capital-heavy precision-beekeeping platform
   (hardware + subscription); deepest J-curve, negative 6-year NPV (PI 0.64) — needs a
   steeper ramp or lower cost of capital to clear.
-- **Managed-pollination logistics platform** — a service-and-dispatch layer over
-  colony movements and grower contracts; lower gross margin than pure software, but
-  it turns the mature pollination fee base into a positive-NPV operating plan.
 - **IoT smart-trap monitoring SaaS** — non-agricultural pest monitoring sold per
   site-year; software-like margins (58%) with a healthy IRR (20.5%) and positive NPV.
 
@@ -61,14 +57,13 @@ crossing period.
   capital required moves the same way — the high-margin hardware models carry the
   heaviest upfront outlay (the robotic-hive plan has the deepest J-curve and a
   negative 6-year NPV at an 18% discount rate, PI 0.64).
-- **The mature service sectors win on near-term return.** The biocontrol insectary
-  and managed-pollination platform are not the flashiest opportunities, but they
-  convert established operating demand into positive-NPV cash-flow ramps.
-- **NPV and PI agree on which plans destroy value at their hurdle rate.**
-  {{business_plan_negative_npv_count}} of the {{business_plan_count}} — the
-  edible-insect brand and the robotic-hive platform — return less than their cost of
-  capital *on this illustrative ramp*: high gross
-  margin does not rescue a slow, capital-heavy ramp discounted at 15–18%. The
+- **The mature sector wins on near-term return.** The biocontrol insectary, in a
+  TRL-9 market, posts the highest IRR (24%), the fastest payback (3.2 y), and the
+  highest PI (1.47) — the cash-generative base that funds the high-growth bets.
+- **NPV and PI agree on which plans destroy value at their hurdle rate.** Two of the
+  five — the edible-insect brand (PI 0.87) and the robotic-hive platform (PI 0.64) —
+  return less than their cost of capital *on this illustrative ramp*: high gross
+  margin does not rescue a slow, capital-heavy ramp discounted at 15–18%. The two
   hardware/brand plays need either a steeper ramp or a lower discount rate to clear.
 - **Break-even scales with contribution per unit.** The feed plant breaks even at
   ~13.8k tonnes (contribution $1,300/t against $18M fixed); the brand needs ~136k kg
@@ -84,15 +79,24 @@ six explicit years and assign **zero continuing value** beyond year 5. That is a
 floor, not the truth — every one of these ventures is still *growing* in year 5, so a
 business worth nothing after the forecast window is as unrealistic as it is
 conservative. The opposite extreme is a Gordon-growth perpetuity on the year-5 flow,
-which is **aggressive for a concrete reason**: it capitalizes a year-5 cash flow that
-can exceed the venture's own unit-economics steady-state operating-profit ceiling.
-So the "ceiling" is an *unfalsifiable upper bound disconnected from modeled
-capacity*, not a capacity-anchored one. The honest move is to report **both bounds**
-— the same independent↔comonotonic bracketing the framework applies to Fermi
-estimates (§6.4) — and read the ceiling as "what an exit-multiple optimist might
-pay," not a derived value:
+which is **aggressive for a concrete reason**: it capitalizes a year-5 cash flow that,
+for *every* venture, **exceeds that venture's own unit-economics steady-state
+operating-profit ceiling** — BSF's $48M/yr perpetuity seed vs an $8.0M/yr nameplate
+operating profit (6×; the implied perpetuity would need ~2.6× the stated 20,000 t/yr
+capacity), smart-pest 9.4×, robotic-hive 4.7×. So the "ceiling" is an *unfalsifiable
+upper bound disconnected from modeled capacity*, not a capacity-anchored one, and the
+terminal value drives 90%+ of each ceiling NPV. The honest move is to report **both
+bounds** — the same independent↔comonotonic bracketing the framework applies to Fermi
+estimates (§6.4) — and read the ceiling as "what an exit-multiple optimist might pay,"
+not a derived value:
 
-{{table:terminal_value}}
+| Venture | NPV floor (no continuing value) | NPV ceiling (+ Gordon TV) | MIRR | Headline IRR |
+| --- | ---: | ---: | ---: | ---: |
+| BSF feed plant | $2.6M | $296.5M | 12.8% | 13.1% |
+| Edible-insect CPG brand | −$1.6M | $49.7M | 12.6% | 11.9% |
+| Beneficial-insect insectary | $9.5M | $109.7M | 19.9% | 24.2% |
+| Robotic-hive hardware + SaaS | −$12.7M | $107.4M | 11.2% | 9.5% |
+| IoT smart-trap monitoring SaaS | $5.1M | $129.6M | 19.5% | 20.5% |
 
 Two readings matter. First, **the accept/reject verdict is bracket-dependent**: the
 edible-insect brand and the robotic-hive platform are value-*destroying* on the
@@ -110,23 +114,22 @@ standard diligence sensitivity), so the breakeven discount rate is one call away
 > rates. Pre-commercial, capital-intensive insect ventures of the kind §11.7
 > describes (Ÿnsect's >$600M-into-distress; Bolt Threads' wind-down) would
 > conventionally be underwritten at **25–40%**. The published floor IRRs (9.5–24.2%)
-> are exactly the breakeven rates: at a 30% early-stage hurdle, **all
-> {{business_plan_count}}** plans —
-> not just the negative-floor plans flagged here — post negative floor NPV. The
-> negative-NPV verdict is therefore specific to these mature-rate anchors; underwrite to your own
-> stage-appropriate rate using Figure 24 / `npv_profile()`.
+> are exactly the breakeven rates: at a 30% early-stage hurdle, **all five** plans —
+> not just the two flagged here — post negative floor NPV. The "two of five destroy
+> value" verdict is therefore specific to these mature-rate anchors; underwrite to
+> your own stage-appropriate rate using Figure 24 / `npv_profile()`.
 
-![Terminal-value bracket](../output/figures/26_terminal_value_bracket.png)
+![Terminal-value bracket](../output/figures/25_terminal_value_bracket.png)
 
-*Figure 26. Caption supplied by registry.*
+*Figure 25. Each venture's NPV from the truncated floor to the Gordon-perpetuity ceiling, against the NPV=0 line — two ventures straddle accept/reject.*
 
 ![MIRR vs IRR](../output/figures/27_mirr_vs_irr.png)
 
-*Figure 27. Caption supplied by registry.*
+*Figure 27. Headline IRR vs MIRR (interim cash reinvested at the cost of capital, not at the IRR) — IRR overstates return for the strong performers.*
 
-![NPV vs discount rate](../output/figures/28_npv_discount_sensitivity.png)
+![NPV vs discount rate](../output/figures/24_npv_discount_sensitivity.png)
 
-*Figure 28. Caption supplied by registry.*
+*Figure 24. NPV-vs-discount-rate curves with the NPV=0 hurdle; where a curve crosses zero is its IRR, and the steepest, latest-crossing ventures are the most discount-rate-sensitive.*
 
 ## 8.4 Tuning a plan
 
@@ -143,7 +146,7 @@ change. Pricing and capacity anchors are now cited where available (BSF meal
 > break-even and operating profit are internally consistent); the cash-flow series
 > for NPV/IRR/payback/PI is a separate self-contained series in USD millions.
 
-{{business_plan_negative_npv_count}} of these {{business_plan_count}} ventures return
-below their cost of capital on the illustrative ramp, and every input is an estimate
-— which is exactly why the next section is a **risk register and diligence
-checklist** ([§9](09_risk_and_diligence.md)) rather than a recommendation.
+Two of these five ventures return below their cost of capital on the illustrative
+ramp, and every input is an estimate — which is exactly why the next section is a
+**risk register and diligence checklist** ([§9](09_risk_and_diligence.md)) rather
+than a recommendation.

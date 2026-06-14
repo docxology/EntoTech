@@ -64,19 +64,6 @@ plans:
     terminal_growth: {value: 0.03, source: "perpetuity growth for a scaling SaaS platform; modest, < discount rate", confidence: low, tag: MODEL}
     terminal_method: gordon
 
-  - id: pollination_logistics_platform
-    name: "Managed-pollination logistics platform"
-    sector: managed_pollination
-    unit: "colony-service season"
-    price_per_unit: {value: 190, source: "managed-pollination service fee anchor; USDA almond fee $181/colony 2024 plus blended specialty-crop logistics [USDA-POLLINATION-2024][USDA-HONEY-2025]", confidence: medium, tag: ESTIMATE}
-    variable_cost_per_unit: {value: 130, source: "beekeeper pass-through, routing labor, and colony handling cost estimate", confidence: low, tag: ESTIMATE}
-    fixed_cost_annual: {value: 5000000, source: "regional dispatch, grower sales, insurance, and data-platform fixed opex (USD/yr)", confidence: low, tag: ESTIMATE}
-    annual_units: {value: 120000, source: "colony-service seasons managed by a scaled regional platform", confidence: low, tag: ESTIMATE}
-    discount_rate: {value: 0.11, source: "mature service-platform discount rate", confidence: low, tag: MODEL}
-    cashflows_musd: {value: [-10, -1, 2, 5, 7, 9], source: "illustrative ramp", confidence: low, tag: MODEL}
-    terminal_growth: {value: 0.025, source: "mature service-platform perpetuity growth ~ GDP-like; modest, < discount rate", confidence: low, tag: MODEL}
-    terminal_method: gordon
-
   - id: smart_pest_monitoring_saas
     name: "IoT smart-trap pest-monitoring SaaS (non-ag)"
     sector: structural_pest_control

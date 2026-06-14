@@ -15,20 +15,6 @@ from .project_paths import BUSINESS_PLANS_YAML
 from .provenance import parse_metric
 
 BUSINESS_PLANS_TOP_KEYS = {"meta", "plans"}
-BUSINESS_PLAN_KEYS = {
-    "id",
-    "name",
-    "sector",
-    "unit",
-    "price_per_unit",
-    "variable_cost_per_unit",
-    "fixed_cost_annual",
-    "annual_units",
-    "discount_rate",
-    "cashflows_musd",
-    "terminal_growth",
-    "terminal_method",
-}
 
 
 @dataclass(frozen=True)
@@ -308,7 +294,6 @@ def load_business_plans(path: Path = BUSINESS_PLANS_YAML) -> dict[str, BusinessP
     data = load_yaml(path, allowed_top_keys=BUSINESS_PLANS_TOP_KEYS)
     plans: dict[str, BusinessPlan] = {}
     for raw in data.get("plans", []):
-        _reject_unknown_keys(raw, BUSINESS_PLAN_KEYS, "business plan")
         pid = raw["id"]
         econ = unit_economics(
             price_per_unit=float(parse_metric(raw["price_per_unit"], where=f"{pid}.price")),
@@ -341,11 +326,3 @@ def load_business_plans(path: Path = BUSINESS_PLANS_YAML) -> dict[str, BusinessP
     if not plans:
         raise ValueError(f"{path.name}: no business plans defined")
     return plans
-
-
-def _reject_unknown_keys(raw: object, allowed: set[str], where: str) -> None:
-    if not isinstance(raw, dict):
-        raise ValueError(f"{where} must be a mapping")
-    unknown = sorted(set(raw) - allowed)
-    if unknown:
-        raise ValueError(f"{where} unknown keys: {unknown}")

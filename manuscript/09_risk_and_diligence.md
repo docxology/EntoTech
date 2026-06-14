@@ -29,93 +29,40 @@ failed on execution, not on demand.
 
 ## 9.2 Data-quality posture (read this first)
 
-After the 2026-06-04 scholarship and source-governance pass the corpus is **mixed-provenance**:
-**{{provenance_fact_pct}}% of sector metrics are FACT** (conservatively scoped to primary/regulatory
-sources), with further primary anchors (Gallai, IPBES, USDA, Alltech, IFFO, EFSA,
-EUR-Lex, India Ministry of Textiles, International Sericultural Commission,
-FAOSTAT/UNdata, Rollins, APHIS, CDC, WHO, FDA, ClinicalTrials.gov, WMP, NEJM,
-FAO, and PubMed/PMC reviews) grounding the Fermi factors, evidence register, and claim ledger — see
-[§99](99_references.md) and
+After the 2026-05-29 scholarship-grounding pass the corpus is **mixed-provenance**:
+**~3% of sector metrics are FACT** (conservatively scoped to primary/regulatory
+sources), with further primary anchors (Gallai, IPBES, USDA, Alltech, FAO) grounding
+the Fermi factors and claim ledger — see [§99](99_references.md) and
 [`docs/market_research_dossier.md`](../docs/market_research_dossier.md). Vendor
 market-research figures stay ESTIMATE with *cited, triangulated* source strings. The
 honest consequences:
 
 - **Treat only FACT-tagged anchors as sourced; everything else is a tunable prior.**
   The `provenance_breakdown()` in the corpus reports the live FACT/ESTIMATE/MODEL
-  split (rendered in [figure 2](../output/figures/02_provenance.png)), and the claim
+  split (rendered in [figure 18](../output/figures/18_provenance.png)), and the claim
   ledger (`data/claim_ledger.yaml`) records the basis of every headline number.
 - **Vendor market sizes for nascent niches disagree 5–15×.** Where firms diverge,
   the source string names the triangulated range rather than a single number, and
-  the tag stays ESTIMATE. Earlier source work corrected two materially wrong seed
-  values (biomedical fibroin $1.8B→$0.3B; maggot-debridement therapy
-  $0.25B→$0.015B). The current recalibration table revises
-  {{recalibrated_metric_count}} additional corpus metrics and holds
-  {{held_recalibration_count}} reviewed frontier metrics after the source scan; the
-  largest live change is {{largest_recalibration_abs_pct}}% from the old seed.
+  the tag stays ESTIMATE. Two seed values that were materially wrong were corrected
+  this pass (biomedical fibroin $1.8B→$0.3B; maggot-debridement therapy
+  $0.25B→$0.015B).
 - **The framework's primary value is still structural.** It is correct *machinery*
   for turning assumptions into consistent projections and figures; the FACT anchors
-  now ground a growing share of the inputs, and the evidence register tracks
-  {{evidence_records_count}} non-market diligence facts without confusing them for
-  market-size priors. Figure 37 separates source-type and tag mix, topic depth, and
-  the residual sector worklist with source-type and strong-source counts, so a high
-  record count cannot masquerade as independent primary-source depth. The current
-  worklist has **{{live_source_gap_count}} live gap**: **{{highest_evidence_gap_sector}}**
-  (score {{highest_evidence_gap_score}}), now a field/product-proof lane rather than
-  a generic sourcing deficit. Figure
-  38 shows which quantitative assumptions actually moved.
-
-![Source freshness and coverage heatmap](../output/figures/36_source_freshness_heatmap.png)
-
-*Figure 36. Caption supplied by registry.*
-
-![Evidence source mix audit](../output/figures/37_source_mix_audit.png)
-
-*Figure 37. Caption supplied by registry.*
-
-![Recalibration delta chart](../output/figures/38_recalibration_delta.png)
-
-*Figure 38. Caption supplied by registry.*
-
-## 9.2a Diligence decision tree
-
-The quickest way to misuse this paper is to start at the CAGR table. Start instead
-with the gate that can kill the sector before growth matters.
-
-| Gate | Ask first | Failure mode | Register / model surface |
-| --- | --- | --- | --- |
-| **Source quality** | Is the value FACT, triangulated ESTIMATE, or a MODEL output? | A vendor midpoint is mistaken for a measured market. | `claim_ledger.yaml`, `evidence_register.yaml`, Fig 2 |
-| **Regulatory permission** | Can this species, substrate, product form, or deployment legally move in the target jurisdiction? | Smooth adoption curves ignore a binary approval gate. | EU novel-food, EU-PAP, and EFSA evidence records; §9.7 |
-| **Substrate and safety** | Is the feedstock permitted, consistent, and process-controlled for the intended use? | Low-cost substrate creates contaminant, allergen, or approval risk. | EFSA insect food/feed risk frame; §4.1-4.2 |
-| **Unit economics** | Does the plan survive parity pricing and realistic ramp capex? | Market size is real, but margins collapse before scale. | §6.6, §8, §11.5 |
-| **Adoption bottleneck** | Who changes behavior, and what are they paid to do differently? | Technical viability fails to become repeat demand. | FAO/USDA evidence records + sector "what must be true" rows in §4 |
-| **Falsification trigger** | Which single observed fact would make the thesis wrong? | The committee keeps funding an unfalsifiable story. | §9.5 plus editable YAML sensitivity runs |
-
-Operationally, this is a decision tree: fail a hard gate and stop; pass a hard gate
-and move to the next uncertainty. Feed should fail or pass on substrate permission,
-price parity, and offtake. Food should fail or pass on authorisation plus repeat
-consumer demand. Vector control should fail or pass on efficacy, public permission,
-deployment logistics, and payer model as four distinct branches. Biomaterials should
-fail or pass on whether insect-derived material is better than crustacean or
-synthetic alternatives on a buyer-relevant axis.
+  now ground a growing share of the inputs, and the remaining evidence layer is the
+  reader's to supply.
 
 ## 9.3 Diligence checklist (per sector)
 
-1. **Replace ESTIMATE with FACT where a market/input number is sourced** — drop
-   sourced market size, CAGR, and TRL into `sectors.yaml`; flip the tag. Re-run;
-   everything updates.
-2. **Add non-market evidence to the register** — regulatory facts, safety frames,
-   trial evidence, and deployment records belong in `evidence_register.yaml`, not
-   as unsupported prose.
-3. **Validate the Tech-Tree prerequisites** — is the lowest-TRL node in the
+1. **Replace ESTIMATE with FACT** — drop sourced market size, CAGR, and TRL into
+   `sectors.yaml`; flip the tag. Re-run; everything updates.
+2. **Validate the Tech-Tree prerequisites** — is the lowest-TRL node in the
    sector's chain actually the binding constraint? (§5.3)
-4. **Stress the Fermi binding variable** — for feed, the substitution share; vary
+3. **Stress the Fermi binding variable** — for feed, the substitution share; vary
    its band and read the P10/P90 swing (§6.2).
-5. **Pressure-test the business plan** — adjust price/cost/ramp; confirm the venture
+4. **Pressure-test the business plan** — adjust price/cost/ramp; confirm the venture
    survives a bear-scenario CAGR (§7, §8).
-6. **Check the claim ledger and evidence register together** — every number used in a
-   decision should resolve to a FACT entry or a clearly labeled ESTIMATE, and every
-   non-market scientific/regulatory fact should resolve to a source key before
-   capital is committed.
+5. **Check the claim ledger** — every number used in a decision should resolve to a
+   FACT entry before capital is committed.
 
 ## 9.4 Methodological limitations (read before using the methods)
 
@@ -133,8 +80,7 @@ the inputs:
   (§2.5); estimating real factor correlations would narrow the band.
 - **The aggregate Monte-Carlo samples sectors independently** (§7.4), so its band is
   a *lower bound* on spread — a fully-correlated cross-sector shock widens the
-  P10–P90 band by a **computed {{aggregate_correlation_widening}}×**
-  (`aggregate_correlation_widening()`), not an
+  P10–P90 band by a **computed 2.63×** (`aggregate_correlation_widening()`), not an
   asserted figure. The same independence honesty applied within Fermi models applies here.
 - **Logistic projections hinge on the saturation ceiling K** (= sector TAM in
   `projections.yaml`), an authored assumption — vary it to test sensitivity.

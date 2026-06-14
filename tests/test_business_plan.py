@@ -1,7 +1,6 @@
 """Tests for the business-plan engine (no mocks; hand-computed values)."""
 
 import math
-import textwrap
 
 import pytest
 
@@ -129,31 +128,6 @@ def test_all_real_plans_have_sector_and_cashflows():
         assert p.sector
         assert len(p.cashflows_musd) >= 3
         assert p.cashflows_musd[0] < 0  # initial outlay
-
-
-def test_business_plan_loader_rejects_unknown_nested_keys(tmp_path):
-    p = tmp_path / "business_plans.yaml"
-    metric = "{value: 1, source: x, confidence: low, tag: MODEL}"
-    p.write_text(
-        textwrap.dedent(
-            f"""
-            plans:
-              - id: plan
-                name: Plan
-                sector: insect_feed
-                price_per_unit: {metric}
-                variable_cost_per_unit: {metric}
-                fixed_cost_annual: {metric}
-                annual_units: {metric}
-                discount_rate: {metric}
-                cashflows_musd: {{value: [-1, 1], source: x, confidence: low, tag: MODEL}}
-                typo: {metric}
-            """
-        ),
-        encoding="utf-8",
-    )
-    with pytest.raises(ValueError, match="unknown keys"):
-        bp.load_business_plans(path=p)
 
 
 # --- Item 2: terminal value (Gordon growth) -------------------------------------

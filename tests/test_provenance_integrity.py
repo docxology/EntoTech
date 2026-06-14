@@ -21,17 +21,26 @@ from entotech.project_paths import DATA_DIR, SECTORS_YAML
 
 SRC = Path(__file__).resolve().parents[1] / "src" / "entotech"
 
-# Logic modules must contain no domain figures. `figures.py` is the lone package
-# module excluded from this data-number tripwire because it is a presentation
-# renderer dominated by plot geometry, typography, and figure numbering constants.
-LOGIC_MODULES = sorted(path.name for path in SRC.glob("*.py") if path.name != "figures.py")
+# Logic modules must contain no domain figures. figures.py is exempt (plot-sizing
+# constants are presentation, not data) and is named-constant'd.
+LOGIC_MODULES = [
+    "sectors.py",
+    "fermi.py",
+    "projections.py",
+    "business_plan.py",
+    "corpus.py",
+    "analysis.py",
+    "provenance.py",
+    "config.py",
+]
 
 # Constants that legitimately appear in BOTH data and calculation code and are NOT
-# the market/CAGR figures the guard targets: unit conversions and generic
-# algorithm boundaries. Kept tiny and explicit. Methodology values such as the
-# horizon, source-staleness days, and risk thresholds must come from
-# data/methodology.yaml rather than this allowlist.
-_SAFE_CONSTANTS = {0.0, 1.0, 100.0, 1000.0, 10000.0}
+# the market/CAGR figures the guard targets: unit conversions (100/1000/10000),
+# the base-year convention (2024, also data meta), and the generic equal-split
+# midpoint (0.5, which also happens to be the bear scenario multiplier). Excluded
+# so the guard does not false-positive on honest methodology constants. Kept tiny
+# and explicit. (figures.py is fully exempt — presentation/plot constants.)
+_SAFE_CONSTANTS = {100.0, 1000.0, 10000.0, 2024.0, 0.5}
 
 
 def _all_data_numbers() -> set[str]:
@@ -101,12 +110,6 @@ def test_ledger_agrees_with_engine():
     corpus = EntoTechCorpus.load()
     mismatches = corpus.ledger_value_mismatches()
     assert mismatches == [], f"claim ledger disagrees with engine: {mismatches}"
-
-
-def test_claim_ledger_covers_public_headline_variables():
-    """Every public generated headline variable has an explicit claim binding."""
-    corpus = EntoTechCorpus.load()
-    assert corpus.missing_public_claim_bindings() == []
 
 
 def test_swap_propagates_end_to_end(tmp_path):

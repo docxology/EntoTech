@@ -12,14 +12,6 @@ mass-rearing capability that feeds an aquaculture-feed plant also produces the
 sterile males of a vector-control program and the beneficial wasps of a biocontrol
 insectary.
 
-The first-principles decomposition is sharper than the label. The investable
-functions are **mass-rearing**, **substrate conversion**, **biological deployment**,
-**bioprocessing**, and **regulatory permission**. "Insects" are the chassis. Value
-accrues when a company controls a scarce input (feedstock or colonies), converts it
-reliably, deploys the organism into a paying workflow, and clears the jurisdictional
-gate that lets the product move. This matters because diligence should underwrite
-those functions directly rather than averaging unrelated insect-themed markets.
-
 ## 1.1 Why insects are an industrial platform, not a set of niches
 
 The reason these markets belong in one analysis is biological, and it runs in three
@@ -37,15 +29,6 @@ revenue streams — the economics of an oil refinery, not a single-product facto
 breeding genetics developed for a feed plant work, with little change, for an
 insectary or a vector-control facility. A capability gain in one sector is an
 input cost reduction in the others.
-
-Two additional constraints decide whether that biology becomes a business. **The
-substrate must be permissible and safe**: food/feed regulators evaluate insect
-products in relation to species, substrate, production method, life stage, and
-processing, so feedstock choice is a safety variable, not just a cost variable.
-**The deployment channel must be legitimate**: EU novel-food authorisations, feed
-rules, public-health vector-control approvals, and pest-control claims all define
-where revenue can legally appear. That is why the framework tracks evidence and
-regulatory gates alongside market sizes.
 
 This is why a vertical-by-vertical reading misleads. It treats as twelve independent
 bets what is structurally one platform bet with twelve product surfaces — and it

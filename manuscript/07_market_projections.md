@@ -1,8 +1,7 @@
 # 7. Market Projections
 
-**Bottom line:** the base case takes EntoTech from ~${{total_market_2024_busd:.1f}}B
-to ~${{total_market_2035_base_busd:.1f}}B by 2035, but that single number is the
-*middle* of a wide fan — read the band, not the point.
+**Bottom line:** the base case takes EntoTech from ~$22.4B to ~$114.1B by 2035, but
+that single number is the *middle* of a wide fan — read the band, not the point.
 
 Each sector is projected from its 2024 base to **2035** (11 years) under three
 scenarios that scale the base CAGR by configurable multipliers (bear ×0.5,
@@ -16,7 +15,7 @@ difference between reading a projection and being misled by one.
 **CAGR is compounding, and it never stops.** A compound annual growth rate applies
 the same percentage gain every year — `market × (1 + CAGR)^years`. It is the right
 model for a market still early in its run, where each year's base is bigger than the
-last. Its flaw is that it never saturates: a {{fastest_growing_cagr_pct:g}}% CAGR taken to 2050 implies a market
+last. Its flaw is that it never saturates: a 28% CAGR taken to 2050 implies a market
 larger than the planet's feed budget, which is obviously wrong. CAGR is the
 *optimistic upper rail* — useful near-term, dangerous if extrapolated forever.
 
@@ -48,28 +47,29 @@ as a *lower bound on the true spread*, never as the last word.
 
 ## 7.1 Aggregate
 
-Summed across sectors, the base scenario takes EntoTech from **${{total_market_2024_busd:.1f}}B (2024)** to
-**${{total_market_2035_base_busd:.1f}}B (2035)** — a ~{{base_expansion_multiple:.1f}}× expansion driven disproportionately by the high-CAGR
+Summed across sectors, the base scenario takes EntoTech from **$22.4B (2024)** to
+**$114.1B (2035)** — a ~5× expansion driven disproportionately by the high-CAGR
 feed, food, and infrastructure sectors. (Aggregating per-sector CAGRs is a
 deliberately simple roll-up; the logistic-adoption knobs in `projections.yaml`
 support an S-curve alternative where a sector saturates toward its TAM rather than
 compounding indefinitely.) The deterministic **scenario fan** brackets that base
-path between bear (~${{aggregate_scenario_2035_busd.bear:.0f}}B) and bull (~${{aggregate_scenario_2035_busd.bull:.0f}}B) aggregates; the growth is concentrated —
-Insect Feed alone supplies ~{{top_growth_share.0.growth_share_pct:g}}% of the expansion (decomposed in
+path between bear (~$50B) and bull (~$223B) aggregates; the growth is concentrated —
+Insect Feed alone supplies ~23% of the expansion (decomposed in
 [§11.4](11_portfolio_and_capital_allocation.md)).
 
 > **This base case is the optimistic upper rail — and it breaches the corpus's own
-> TAMs.** The unbounded-CAGR roll-up (${{total_market_2035_base_busd:.1f}}B) is compared
-> directly with the sum of all twelve sector TAMs (${{sum_of_tams_busd:.1f}}B), and
-> **{{tam_breach_count}} of 12 sectors compound past their own adoption ceilings by
-> 2035**. Read the CAGR roll-up as the upper rail, **not** a TAM-respecting estimate;
-> the TAM-capped aggregate is **~${{tam_capped_2035_busd:.1f}}B**, and the saturating logistic of §7.5/§7.6 (Fig 21) is the
+> TAMs.** The unbounded-CAGR roll-up ($114.1B) **exceeds the sum of all twelve sector
+> TAMs ($99.5B) by ~15%**, and **6 of 12 sectors compound past their own adoption
+> ceilings by 2035** — notably Insect Feed ($22.7B vs a $12.0B TAM, 1.9×), Edible
+> Insects (1.7×), and Structural Pest Control (1.6×). Read $114.1B as the CAGR upper
+> rail, **not** a TAM-respecting estimate; the TAM-capped (logistic-saturated)
+> aggregate is **~$88.3B**, and the saturating logistic of §7.5/§7.6 (Fig 15) is the
 > defensible 2030+ lens. `analysis.aggregate_vs_tam()` computes this gap; the figures
 > below now draw the TAM ceiling so the overshoot is visible, not buried.
 
-![Aggregate scenario fan](../output/figures/17_aggregate_scenario_fan.png)
+![Aggregate scenario fan](../output/figures/23_aggregate_scenario_fan.png)
 
-*Figure 17. Caption supplied by registry.*
+*Figure 23. Corpus-level bear/base/bull aggregate scenario fan to 2035.*
 
 ## 7.2 Scenario fan — Insect-Based Animal Feed
 
@@ -77,9 +77,9 @@ The fastest grower illustrates scenario spread: by 2035 the bear/base/bull
 trajectories diverge widely, because compounding amplifies the CAGR-multiplier
 difference over 11 years. The fan chart shows the base path and the bear–bull band.
 
-![Projection fan — insect feed](../output/figures/18_projection_fan.png)
+![Projection fan — insect feed](../output/figures/06_projection_fan.png)
 
-*Figure 18. Caption supplied by registry.*
+*Figure 6. Bear/base/bull projection fan for Insect-Based Animal Feed to 2035.*
 
 ## 7.3 TAM / SAM / SOM
 
@@ -88,16 +88,16 @@ For each sector, `projections.yaml` carries a funnel: **TAM** (total addressable
 2024 market). The loader enforces TAM ≥ SAM ≥ SOM. The funnel for Insect-Based
 Animal Feed:
 
-![TAM/SAM/SOM — insect feed](../output/figures/19_tam_sam_som.png)
+![TAM/SAM/SOM — insect feed](../output/figures/07_tam_sam_som.png)
 
-*Figure 19. Caption supplied by registry.*
+*Figure 7. TAM/SAM/SOM funnel for Insect-Based Animal Feed.*
 
 The SOM-to-SAM and SAM-to-TAM ratios quantify headroom: a small SOM/SAM ratio with
 a large SAM signals a market early in its penetration curve.
 
 ## 7.4 Aggregate uncertainty (corpus-level Monte-Carlo)
 
-The single ${{total_market_2035_base_busd:.1f}}B base figure is a point. `aggregate_projection_mc()` instead
+The single $114.1B base figure is a point. `aggregate_projection_mc()` instead
 samples *every* sector's CAGR from its scenario band on each of 40,000 draws and
 sums — yielding a distribution for the whole-corpus 2035 market. The base point
 falls inside the P10–P90 band, and the spread quantifies how the aggregate inherits
@@ -109,15 +109,15 @@ sampled independently, so the aggregate band benefits from diversification and i
 feedstock event hitting several sectors at once) would widen the band materially.
 The framework now **computes** that factor rather than asserting it:
 `aggregate_correlation_widening()` runs a fully-correlated (comonotonic) aggregate
-draw against the independent one and returns a **{{aggregate_correlation_widening}}× P10–P90 widening** (seeded,
+draw against the independent one and returns a **2.63× P10–P90 widening** (seeded,
 reproducible). This is the same independence caveat the Fermi layer brackets
 ([§2.5](02_methodology.md), [§6.4](06_fermi_estimation.md)); read the independent
 band as the honest *lower-spread* companion to the point roll-up, not a calibrated
 interval, and the comonotonic band as the upper bound.
 
-![Aggregate Monte-Carlo](../output/figures/20_aggregate_mc.png)
+![Aggregate Monte-Carlo](../output/figures/14_aggregate_mc.png)
 
-*Figure 20. Caption supplied by registry.*
+*Figure 14. Corpus-level 2035 aggregate-market Monte-Carlo distribution.*
 
 ## 7.5 CAGR vs logistic — bracketing the trajectory
 
@@ -127,9 +127,9 @@ ceiling). They bracket the plausible path: CAGR is the optimistic upper rail,
 logistic the saturating lower rail. For insect feed the two diverge sharply by
 2035, making the model-choice sensitivity explicit rather than hidden.
 
-![CAGR vs logistic](../output/figures/21_cagr_vs_logistic.png)
+![CAGR vs logistic](../output/figures/15_cagr_vs_logistic.png)
 
-*Figure 21. Caption supplied by registry.*
+*Figure 15. CAGR vs logistic projection for Insect-Based Animal Feed.*
 
 ## 7.6 Logistic adoption (alternative model)
 
@@ -154,9 +154,9 @@ distribution's expected value; it is the single most-likely path, which is a dif
 statistic. Tune the probabilities and the EV moves; they are an explicit judgment, not
 a derived quantity.
 
-![Scenario expected value](../output/figures/22_scenario_expected_value.png)
+![Scenario expected value](../output/figures/29_scenario_expected_value.png)
 
-*Figure 22. Caption supplied by registry.*
+*Figure 29. Bear/base/bull 2035 aggregates with probability weights, against the probability-weighted expected value.*
 
 ## 7.8 Time to TAM saturation — when the realistic rail hits the ceiling
 
@@ -164,8 +164,8 @@ a derived quantity.
 
 `time_to_tam_saturation()` reports the first year each sector's logistic projection crosses 90% of its TAM ceiling. With the shipped parameters, the earliest-saturating sector is **{{saturation_soonest_sector}}** (reaching 90% of its TAM in **{{saturation_soonest_year}}**), and no sector in the corpus fails to saturate within the 2100 horizon ({{saturation_none_count}} of {{saturation_total_sectors}} non-saturating). Sectors that saturate earliest face a near-term market-ceiling risk regardless of CAGR assumption: the logistic bound, not the growth rate, is the binding constraint on their realistic upside.
 
-This is the bounded complement to the aggregate-vs-TAM analysis ([§7.1](07_market_projections.md)). Where §7.1 asks how the uncapped CAGR rail compares with the aggregate and sector-level TAM ceilings, §7.8 asks *when* the realistic bounded rail arrives at 90% of that ceiling for each sector individually. Together they bracket the saturation story.
+This is the bounded complement to the aggregate-vs-TAM analysis ([§7.1](07_market_projections.md)). Where §7.1 asks *whether* the uncapped CAGR rail overshoots the TAM sum, §7.8 asks *when* the realistic bounded rail arrives at 90% of that ceiling for each sector individually. Together they bracket the saturation story.
 
-![Time to TAM saturation](../output/figures/23_time_to_tam_saturation.png)
+![Time to TAM saturation](../output/figures/30_time_to_tam_saturation.png)
 
-*Figure 23. Caption supplied by registry.*
+*Figure 30. Horizontal bars show the year each sector's logistic projection first reaches 90% of its TAM ceiling, sorted soonest first. Sectors reaching saturation within the projection decade face near-term market-ceiling risk; late-saturating sectors retain runway beyond 2035.*

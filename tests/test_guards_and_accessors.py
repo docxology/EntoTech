@@ -93,15 +93,9 @@ def test_load_scenario_multipliers_bad_order_raises(tmp_path):
             """
             defaults:
               scenarios:
-                bear:
-                  cagr_multiplier: {value: 1.5, source: x, confidence: low, tag: MODEL}
-                  probability: {value: 0.3, source: x, confidence: low, tag: MODEL}
-                base:
-                  cagr_multiplier: {value: 1.0, source: x, confidence: low, tag: MODEL}
-                  probability: {value: 0.5, source: x, confidence: low, tag: MODEL}
-                bull:
-                  cagr_multiplier: {value: 0.5, source: x, confidence: low, tag: MODEL}
-                  probability: {value: 0.2, source: x, confidence: low, tag: MODEL}
+                bear: {cagr_multiplier: 1.5}
+                base: {cagr_multiplier: 1.0}
+                bull: {cagr_multiplier: 0.5}
             """
         ),
         encoding="utf-8",

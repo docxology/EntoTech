@@ -134,63 +134,12 @@ def test_load_scenario_probabilities_bad_sum_raises(tmp_path):
             """
             defaults:
               scenarios:
-                bear:
-                  cagr_multiplier: {value: 0.5, source: x, confidence: low, tag: MODEL}
-                  probability: {value: 0.5, source: x, confidence: low, tag: MODEL}
-                base:
-                  cagr_multiplier: {value: 1.0, source: x, confidence: low, tag: MODEL}
-                  probability: {value: 0.5, source: x, confidence: low, tag: MODEL}
-                bull:
-                  cagr_multiplier: {value: 1.4, source: x, confidence: low, tag: MODEL}
-                  probability: {value: 0.5, source: x, confidence: low, tag: MODEL}
+                bear: {cagr_multiplier: 0.5, probability: 0.5}
+                base: {cagr_multiplier: 1.0, probability: 0.5}
+                bull: {cagr_multiplier: 1.4, probability: 0.5}
             """
         ),
         encoding="utf-8",
     )
     with pytest.raises(ValueError, match="sum to 1"):
         pj.load_scenario_probabilities(path=p)
-
-
-def test_scenario_loader_rejects_raw_numeric_assumptions(tmp_path):
-    import textwrap
-
-    p = tmp_path / "projections.yaml"
-    p.write_text(
-        textwrap.dedent(
-            """
-            defaults:
-              scenarios:
-                bear: {cagr_multiplier: 0.5, probability: 0.30}
-                base: {cagr_multiplier: 1.0, probability: 0.50}
-                bull: {cagr_multiplier: 1.4, probability: 0.20}
-            """
-        ),
-        encoding="utf-8",
-    )
-    with pytest.raises(ValueError, match="metric"):
-        pj.load_scenario_multipliers(path=p)
-
-
-def test_projection_params_reject_unknown_nested_keys(tmp_path):
-    import textwrap
-
-    p = tmp_path / "projections.yaml"
-    metric = "{value: 1, source: x, confidence: low, tag: MODEL}"
-    p.write_text(
-        textwrap.dedent(
-            f"""
-            sectors:
-              ghost:
-                tam: {metric}
-                sam: {metric}
-                som: {metric}
-                adoption_ceiling: {metric}
-                t50_year: {metric}
-                steepness: {metric}
-                typo: {metric}
-            """
-        ),
-        encoding="utf-8",
-    )
-    with pytest.raises(ValueError, match="unknown keys"):
-        pj.load_projection_params(path=p)

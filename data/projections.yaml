@@ -3,7 +3,9 @@
 # This file holds the EXTRA projection knobs: TAM/SAM/SOM funnel, logistic adoption
 # ceiling/midpoint/steepness, and bear/base/bull scenario CAGR multipliers.
 meta:
-  note: "TAM>=SAM>=SOM enforced by loader. Scenario multipliers scale the sector CAGR. Projection base/horizon years live in data/methodology.yaml."
+  base_year: 2024
+  horizon_year: 2035
+  note: "TAM>=SAM>=SOM enforced by loader. Scenario multipliers scale the sector CAGR."
 
 defaults:
   # Each scenario carries a CAGR multiplier AND a subjective probability weight. The
@@ -12,15 +14,9 @@ defaults:
   # probability-WEIGHTED expected value, not just the modal base case. Loader enforces
   # both the multiplier ordering and that the probabilities sum to 1.
   scenarios:
-    bear:
-      cagr_multiplier: {value: 0.5, source: "downside scenario", confidence: low, tag: MODEL}
-      probability: {value: 0.30, source: "downside scenario probability weight", confidence: low, tag: MODEL}
-    base:
-      cagr_multiplier: {value: 1.0, source: "central scenario", confidence: low, tag: MODEL}
-      probability: {value: 0.50, source: "central scenario probability weight", confidence: low, tag: MODEL}
-    bull:
-      cagr_multiplier: {value: 1.4, source: "upside scenario", confidence: low, tag: MODEL}
-      probability: {value: 0.20, source: "upside scenario probability weight", confidence: low, tag: MODEL}
+    bear: {cagr_multiplier: 0.5, probability: 0.30, source: "downside scenario", confidence: low, tag: MODEL}
+    base: {cagr_multiplier: 1.0, probability: 0.50, source: "central scenario", confidence: low, tag: MODEL}
+    bull: {cagr_multiplier: 1.4, probability: 0.20, source: "upside scenario", confidence: low, tag: MODEL}
 
 sectors:
   insect_feed:

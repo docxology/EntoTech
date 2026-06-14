@@ -8,10 +8,8 @@ Thin orchestrator (I/O + templating only; no analysis logic). It:
 2. **auto-inserts every variable** — ``{{dotted.key}}`` (optionally ``{{key:fmt}}``)
    placeholders are resolved from ``manuscript/_generated/variables.json`` (the
    single engine-derived source of truth), and ``{{table:sectors}}`` /
-   ``{{table:business_plans}}`` / ``{{table:terminal_value}}`` /
-   ``{{table:sector_depth}}`` expand to
-   engine-generated tables. An unresolved ``{{...}}`` aborts the build (fail-loud
-   — no silent stale number);
+   ``{{table:business_plans}}`` expand to engine-generated tables. An unresolved
+   ``{{...}}`` aborts the build (fail-loud — no silent stale number);
 3. **auto-inserts complete figure captions** from ``figures.FIGURE_CAPTIONS`` so the
    in-body captions and the List of Figures share one complete source;
 4. **rewrites inter-section links** (``09_risk_and_diligence.md`` →
@@ -19,8 +17,7 @@ Thin orchestrator (I/O + templating only; no analysis logic). It:
    single combined HTML/PDF;
 5. rewrites relative figure paths, writes ``output/manuscript.md``, and — if
    ``pandoc`` (+ a LaTeX engine) is present — renders a compact, small-margin,
-   red-hyperlinked, self-contained ``manuscript.html`` and ``manuscript.pdf`` with
-   the generated cover as the first page.
+   red-hyperlinked, self-contained ``manuscript.html`` and ``manuscript.pdf``.
 """
 
 from __future__ import annotations
@@ -32,8 +29,6 @@ import subprocess
 import sys
 from pathlib import Path
 
-import yaml
-
 import _bootstrap  # noqa: F401  (sys.path setup so `entotech` imports)
 from entotech.figures import FIGURE_CAPTIONS
 
@@ -42,7 +37,6 @@ MANUSCRIPT_DIR = ROOT / "manuscript"
 GENERATED = MANUSCRIPT_DIR / "_generated"
 OUT_DIR = ROOT / "output"
 VARIABLES_JSON = GENERATED / "variables.json"
-CONFIG_YAML = MANUSCRIPT_DIR / "config.yaml"
 
 _PLACEHOLDER = re.compile(r"\{\{\s*([a-zA-Z0-9_.]+)\s*(?::([^}]+))?\}\}")
 # Strip image alt text so pandoc's implicit_figures does NOT emit a second,
@@ -99,55 +93,6 @@ def _load_variables() -> dict[str, object]:
     return _flatten(json.loads(VARIABLES_JSON.read_text(encoding="utf-8")))
 
 
-def _load_config() -> dict:
-    """Load manuscript metadata used for the generated cover page."""
-    if not CONFIG_YAML.exists():
-        raise FileNotFoundError(f"{CONFIG_YAML} missing")
-    data = yaml.safe_load(CONFIG_YAML.read_text(encoding="utf-8")) or {}
-    if not isinstance(data, dict):
-        raise TypeError(f"{CONFIG_YAML} must contain a mapping")
-    return data
-
-
-def _author_records(authors: object) -> list[dict]:
-    """Return well-formed author mappings from the config author block."""
-    if not isinstance(authors, list):
-        return []
-    return [author for author in authors if isinstance(author, dict) and author.get("name")]
-
-
-def _author_line(authors: object) -> str:
-    """Return the ordered author display line for the generated cover."""
-    return " · ".join(str(author["name"]).strip() for author in _author_records(authors))
-
-
-def _affiliation_line(authors: object) -> str:
-    """Return unique affiliations in first-seen order across all authors."""
-    affiliations: list[str] = []
-    for author in _author_records(authors):
-        raw_affiliations = author.get("affiliations", [])
-        if not isinstance(raw_affiliations, list):
-            continue
-        for affiliation in raw_affiliations:
-            affiliation_text = str(affiliation).strip()
-            if affiliation_text and affiliation_text not in affiliations:
-                affiliations.append(affiliation_text)
-    return " · ".join(affiliations)
-
-
-def _cover_provenance_note(note: object) -> str:
-    """Compress the full provenance note for the cover while preserving its posture."""
-    text = " ".join(str(note).split())
-    if not text:
-        return ""
-    return (
-        "Mixed-provenance corpus: primary anchors are tagged FACT; vendor figures "
-        "remain triangulated ESTIMATE; derived numbers remain MODEL. See "
-        "manuscript/99_references.md, data/recalibration_decisions.yaml, and "
-        "docs/market_research_dossier.md. Not investment advice."
-    )
-
-
 def _sector_table(raw: dict) -> str:
     """The §3.1 landscape table, generated from the corpus sectors (sorted by 2024 $B)."""
     sectors = sorted(raw["sectors"], key=lambda s: s["market_2024_busd"], reverse=True)
@@ -185,56 +130,9 @@ def _business_plan_table(raw: dict) -> str:
     return "\n".join([head, *rows])
 
 
-def _terminal_value_table(raw: dict) -> str:
-    """The §8.3 terminal-value bracket table, generated from engine business plans."""
-    head = (
-        "| Venture | NPV floor (no continuing value) | NPV ceiling (+ Gordon TV) "
-        "| MIRR | Headline IRR |\n| --- | ---: | ---: | ---: | ---: |"
-    )
-    rows = []
-    for p in raw["business_plans"]:
-        floor = p["npv_musd"]
-        ceiling = p["npv_with_terminal_musd"]
-        floor_s = f"−${abs(floor):g}M" if floor < 0 else f"${floor:g}M"
-        ceiling_s = f"−${abs(ceiling):g}M" if ceiling < 0 else f"${ceiling:g}M"
-        rows.append(
-            f"| {p['name']} | {floor_s} | {ceiling_s} "
-            f"| {p['mirr_pct']:g}% | {p['irr_pct']:g}% |"
-        )
-    return "\n".join([head, *rows])
-
-
-def _sector_depth_table(raw: dict) -> str:
-    """The ento-5 sector-depth audit table, generated from analysis output."""
-    head = (
-        "| Sector | Depth score | Lanes | Evidence records | Topics | Source types "
-        "| Fermi models | Business plans | Next lane |\n"
-        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |"
-    )
-    rows = []
-    for row in raw["sector_depth_rows"]:
-        rows.append(
-            f"| {row['name']} | {row['depth_score_pct']:.0f}% | "
-            f"{row['lanes_passed']}/{row['lanes_total']} | "
-            f"{row['evidence_records']} | {row['evidence_topics']} | "
-            f"{row['source_types']} | {row['fermi_models']} | "
-            f"{row['business_plans']} | {row['next_lane']} |"
-        )
-    return "\n".join([head, *rows])
-
-
 def _expand_tables(text: str, raw_nested: dict) -> str:
     text = text.replace("{{table:sectors}}", _sector_table(raw_nested))
     text = text.replace("{{table:business_plans}}", _business_plan_table(raw_nested))
-    text = text.replace("{{table:terminal_value}}", _terminal_value_table(raw_nested))
-    text = text.replace("{{table:sector_depth}}", _sector_depth_table(raw_nested))
-    evidence = GENERATED / "evidence_register.md"
-    if "{{table:evidence_register}}" in text:
-        if not evidence.exists():
-            raise FileNotFoundError(
-                f"{evidence} missing — run generate_manuscript_variables.py first"
-            )
-        text = text.replace("{{table:evidence_register}}", evidence.read_text(encoding="utf-8"))
     return text
 
 
@@ -321,74 +219,12 @@ def _ordered_sections() -> list[Path]:
     return sorted(files, key=lambda p: int(p.name.split("_", 1)[0]))
 
 
-def _cover_page(config: dict, raw: dict) -> str:
-    """Render the manuscript cover page from config metadata and generated variables."""
-    paper = config.get("paper", {})
-    cover = config.get("cover", {})
-    authors = config.get("authors", [])
-    provenance = config.get("provenance", {})
-
-    title = paper.get("title", "EntoTech")
-    subtitle = paper.get("subtitle", "")
-    version = paper.get("version", "")
-    author_names = _author_line(authors)
-    affiliations = _affiliation_line(authors)
-    image = str(cover.get("graphical_abstract", "figures/00_graphical_abstract.png"))
-    image = image.replace("../output/figures/", "figures/")
-
-    snapshot = (
-        f"{raw['sector_count']} sectors; "
-        f"{raw['frontier_sector_count']} frontier sector; "
-        f"{raw['frontier_subsector_count']} frontier/speculative subsectors; "
-        f"{raw['tech_tree_nodes']} Tech Tree nodes; "
-        f"{raw['evidence_records_count']} evidence records; "
-        f"{raw['figure_count']} body figures + cover abstract"
-    )
-
-    lines = [
-        f"# {title}",
-        "",
-    ]
-    if subtitle:
-        lines.extend([f"## {subtitle}", ""])
-    if author_names:
-        lines.extend([f"**Authors:** {author_names}", ""])
-    if affiliations:
-        lines.extend([f"**Affiliation:** {affiliations}", ""])
-    if version:
-        lines.extend([f"**Version:** {version} · **Corpus snapshot:** {snapshot}", ""])
-    else:
-        lines.extend([f"**Corpus snapshot:** {snapshot}", ""])
-    lines.extend(
-        [
-            f"![]({image})",
-            "",
-            "*Graphical abstract. Source-governed evidence anchors feed a configurable "
-            "EntoTech corpus, tested analytical engines, and decision surfaces for "
-            "market, frontier, risk, and portfolio diligence.*",
-            "",
-        ]
-    )
-    note = provenance.get("note")
-    if note:
-        lines.extend([f"> **Provenance posture.** {_cover_provenance_note(note)}", ""])
-    return "\n".join(lines)
-
-
-def _paper_title(config: dict) -> str:
-    """Return the document title for cover and rendered-file metadata."""
-    paper = config.get("paper", {})
-    title = str(paper.get("title", "EntoTech")).strip()
-    return title or "EntoTech"
-
-
 def assemble() -> str:
     """Return the combined, fully-resolved manuscript markdown."""
     raw_nested = json.loads(VARIABLES_JSON.read_text(encoding="utf-8"))
-    config = _load_config()
     flat = _load_variables()
     lof = GENERATED / "list_of_figures.md"
-    parts: list[str] = [_cover_page(config, raw_nested)]
+    parts: list[str] = []
     for i, section in enumerate(_ordered_sections()):
         text = section.read_text(encoding="utf-8")
         text = _inject_section_id(text, section.stem)
@@ -410,38 +246,6 @@ def assemble() -> str:
     return combined
 
 
-def _sync_secondary_outputs(combined_text: str, html_path: Path | None = None) -> None:
-    """Keep secondary web/pdf output trees hydrated or remove stale raw-token files."""
-    web_dir = OUT_DIR / "web"
-    pdf_dir = OUT_DIR / "pdf"
-    slides_dir = OUT_DIR / "slides"
-    web_dir.mkdir(parents=True, exist_ok=True)
-    pdf_dir.mkdir(parents=True, exist_ok=True)
-    (web_dir / "_combined_manuscript.md").write_text(combined_text, encoding="utf-8")
-    (pdf_dir / "_combined_manuscript.md").write_text(combined_text, encoding="utf-8")
-
-    for stale in web_dir.glob("manuscript__*.html"):
-        stale.unlink(missing_ok=True)
-
-    web_index = web_dir / "index.html"
-    if html_path is not None and html_path.exists():
-        shutil.copyfile(html_path, web_index)
-    else:
-        web_index.unlink(missing_ok=True)
-
-    # This report is produced by the broader template pipeline, not by this standalone
-    # builder. Remove it here so an old pre-render warning cannot contradict the
-    # current standalone build after the source has been fixed.
-    (OUT_DIR / "reports" / "diagnostics.json").unlink(missing_ok=True)
-    # Template-rendered slide artifacts are release surfaces when present, but the
-    # standalone manuscript builder cannot safely refresh per-section Beamer outputs
-    # from the hydrated combined source. Remove stale slide byproducts here; a full
-    # template render may regenerate `output/slides/`, after which the output audit
-    # scans it like any other release tree.
-    if slides_dir.exists():
-        shutil.rmtree(slides_dir)
-
-
 # -------------------------------------------------------------------------- render
 
 _HTML_CSS = """
@@ -455,9 +259,6 @@ _HTML_CSS = """
   th, td { padding: 2px 8px; }
   img { max-width: 100%; height: auto; }
   h1, h2, h3 { line-height: 1.2; }
-  body > h1:first-child { margin-top: 0; font-size: 2.15em; max-width: 34em; }
-  body > h1:first-child + h2 { margin-top: 0.35em; font-size: 1.35em; color: #333333; }
-  body > h1:first-child ~ p img:first-child { display: block; margin: 1.1em auto 0.8em; }
 </style>
 """
 
@@ -471,12 +272,8 @@ _PDF_GLYPHS = {
 
 def main() -> int:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    config = _load_config()
-    title = _paper_title(config)
     combined = OUT_DIR / "manuscript.md"
-    combined_text = assemble()
-    combined.write_text(combined_text, encoding="utf-8")
-    _sync_secondary_outputs(combined_text)
+    combined.write_text(assemble(), encoding="utf-8")
     print(combined)
 
     if not shutil.which("pandoc"):
@@ -490,15 +287,13 @@ def main() -> int:
     rc = subprocess.run(
         [
             "pandoc", str(combined), "-o", str(html),
-            "--standalone", "--embed-resources",
-            "-M", f"pagetitle={title}",
+            "--standalone", "--embed-resources", "--toc",
             "-H", str(css_header),
         ],
         cwd=OUT_DIR,
     ).returncode  # fmt: skip
     css_header.unlink(missing_ok=True)
     if rc == 0:
-        _sync_secondary_outputs(combined_text, html)
         print(html)
 
     # --- PDF: smaller font, much smaller margins, red hyperlinks -------------------
@@ -513,8 +308,7 @@ def main() -> int:
         rc = subprocess.run(
             [
                 "pandoc", str(pdf_src), "-o", str(pdf),
-                f"--pdf-engine={engine}",
-                "-M", f"title-meta={title}",
+                f"--pdf-engine={engine}", "--toc",
                 "-V", "documentclass=extarticle",
                 "-V", "fontsize=9pt",
                 "-V", "geometry:margin=0.55in",
@@ -522,6 +316,7 @@ def main() -> int:
                 "-V", "colorlinks=true",
                 "-V", "linkcolor=red",
                 "-V", "urlcolor=red",
+                "-V", "toccolor=red",
             ],
             cwd=OUT_DIR,
         ).returncode  # fmt: skip

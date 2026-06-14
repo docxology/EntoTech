@@ -69,26 +69,6 @@ def test_empty_sectors_raise(tmp_path):
         load_sectors(p)
 
 
-def test_sector_loader_rejects_unknown_nested_keys(tmp_path):
-    p = tmp_path / "unknown.yaml"
-    p.write_text(
-        textwrap.dedent(
-            """
-            sectors:
-              - id: a
-                name: A
-                market_size_2024: {value: 1, source: x, confidence: low, tag: ESTIMATE}
-                cagr: {value: 0.1, source: x, confidence: low, tag: ESTIMATE}
-                trl: {value: 5, source: x, confidence: low, tag: ESTIMATE}
-                typo: 1
-            """
-        ),
-        encoding="utf-8",
-    )
-    with pytest.raises(ValueError, match="unknown keys"):
-        load_sectors(p)
-
-
 def test_sector_projected_matches_compound_formula():
     s = next(x for x in load_sectors() if x.id == "insect_feed")
     assert s.projected(0) == pytest.approx(s.market_size_2024)

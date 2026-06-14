@@ -13,41 +13,15 @@ import networkx as nx
 import pandas as pd
 
 from . import business_plan as bp
-from . import evidence as ev
 from . import fermi as fr
 from . import projections as pj
 from . import sectors as sc
 from . import tech_tree as tt
 from .config import load_yaml
-from .methodology import HORIZON_YEARS
-from .project_paths import CLAIM_LEDGER_YAML, RECALIBRATION_DECISIONS_YAML, SECTOR_OVERLAP_YAML
+from .project_paths import CLAIM_LEDGER_YAML, SECTOR_OVERLAP_YAML
 from .provenance import Metric, parse_metric, provenance_breakdown
 
-PUBLIC_HEADLINE_CLAIM_IDS = frozenset(
-    {
-        "sector_depth_lowest_score_pct",
-        "sector_depth_complete_sector_count",
-        "sector_depth_live_gap_sector_count",
-        "sector_depth_top_next_lane_count",
-        "net_total_market_2024_busd",
-        "net_overlap_haircut_pct",
-        "scenario_ev_2035_busd",
-        "feed_parity_year",
-        "feed_parity_doublings",
-        "saturation_soonest_year",
-        "saturation_none_count",
-        "capability_reach_top_node",
-        "capability_reach_top_score",
-        "risk_adjusted_weights",
-        "risk_adjusted_min_weight_pct",
-        "portfolio_expected_return_pct",
-        "risk_adjusted_return_edge_pct",
-        "statistical_visualization_scholarship_count",
-        "statistical_visualization_standard_count",
-        "statistical_visualization_live_gap_standard_count",
-        "statistical_visualization_gap_priority_count",
-    }
-)
+HORIZON_YEARS = 11  # 2024 -> 2035
 
 
 @dataclass
@@ -63,7 +37,6 @@ class EntoTechCorpus:
     business_plans: dict[str, bp.BusinessPlan]
     claims: list[dict]
     sector_overlaps: list[tuple[str, str, float]]
-    evidence_records: list[ev.EvidenceRecord]
 
     @classmethod
     def load(cls) -> EntoTechCorpus:
@@ -78,10 +51,6 @@ class EntoTechCorpus:
         plans = bp.load_business_plans()
         ledger = load_yaml(CLAIM_LEDGER_YAML, allowed_top_keys={"meta", "claims"})
         overlaps = _load_sector_overlaps(sector_ids)
-        evidence_records = ev.load_evidence_register(
-            valid_sector_ids=sector_ids,
-            valid_capability_ids=set(tree.nodes),
-        )
 
         # Cross-reference validation.
         unknown_proj = set(proj) - sector_ids
@@ -101,7 +70,6 @@ class EntoTechCorpus:
             business_plans=plans,
             claims=ledger.get("claims", []),
             sector_overlaps=overlaps,
-            evidence_records=evidence_records,
         )
 
     # --- aggregate queries ---------------------------------------------------
@@ -201,85 +169,17 @@ class EntoTechCorpus:
         the guard that prevents the ledger silently going stale, e.g. when a sector
         is added). Claims with no ``value`` (pure-derivation entries) are skipped.
         """
-        live = self._live_claim_values()
+        live = {
+            "sector_count": len(self.sectors),
+            "tech_tree_node_count": self.tech_tree.number_of_nodes(),
+            "tech_tree_critical_depth": tt.longest_chain_length(self.tech_tree),
+        }
         mismatches: list[tuple[str, object, object]] = []
         for claim in self.claims:
             cid = claim.get("id")
             if "value" in claim and cid in live and claim["value"] != live[cid]:
                 mismatches.append((cid, claim["value"], live[cid]))
         return mismatches
-
-    def missing_public_claim_bindings(self) -> list[str]:
-        """Required public headline generated variables missing from claim ledger."""
-        present = {str(claim.get("id")) for claim in self.claims}
-        return sorted(PUBLIC_HEADLINE_CLAIM_IDS - present)
-
-    def _live_claim_values(self) -> dict[str, object]:
-        """Live scalar values used to detect stale valued claim-ledger entries."""
-        from . import analysis as an
-        from . import learning_curve as lc
-
-        sector_depth_rows = an.sector_depth_audit(self)
-        sector_depth_live_rows = [
-            row for row in sector_depth_rows if row.next_depth_lane != "monitor"
-        ]
-        sector_depth_lane_counts: dict[str, int] = {}
-        for row in sector_depth_live_rows:
-            sector_depth_lane_counts[row.next_depth_lane] = (
-                sector_depth_lane_counts.get(row.next_depth_lane, 0) + 1
-            )
-        statistical_visual_rows = an.visualization_scholarship_rows()
-        statistical_visual_standard_rows = an.visualization_scholarship_standard_summary()
-        statistical_visual_gap_rows = an.visualization_scholarship_gap_priorities()
-        statistical_visual_live_gap_rows = [
-            row for row in statistical_visual_gap_rows if row.priority_score > 0
-        ]
-        sev = an.scenario_expected_value(self)
-        feed_curve = lc.load_learning_curves()["insect_feed_meal"]
-        sat = an.time_to_tam_saturation(self)
-        reach = an.capability_reach_scores(self)
-        risk_weights = an.portfolio_allocation(self)
-        policy_returns = an.portfolio_expected_returns(self)
-        return {
-            "sector_count": len(self.sectors),
-            "frontier_sector_count": len(self.frontier_sectors()),
-            "evidence_records_count": len(self.evidence_records),
-            "recalibrated_metric_count": _count_recalibration_decisions("revised"),
-            "held_recalibration_count": _count_recalibration_decisions("held"),
-            "tech_tree_node_count": self.tech_tree.number_of_nodes(),
-            "tech_tree_critical_depth": tt.longest_chain_length(self.tech_tree),
-            "sector_depth_lowest_score_pct": round(sector_depth_rows[0].depth_score * 100, 0),
-            "sector_depth_complete_sector_count": sum(
-                1 for row in sector_depth_rows if row.next_depth_lane == "monitor"
-            ),
-            "sector_depth_live_gap_sector_count": len(sector_depth_live_rows),
-            "sector_depth_top_next_lane_count": (
-                max(sector_depth_lane_counts.values()) if sector_depth_lane_counts else 0
-            ),
-            "net_total_market_2024_busd": round(self.net_total_market_2024() / 1000, 2),
-            "net_overlap_haircut_pct": round(
-                (1 - self.net_total_market_2024() / self.total_market_2024()) * 100,
-                1,
-            ),
-            "scenario_ev_2035_busd": round(sev.expected_value_musd / 1000, 1),
-            "feed_parity_year": feed_curve.parity_year(),
-            "feed_parity_doublings": round(feed_curve.doublings_to_parity(), 1),
-            "saturation_soonest_year": sat[0].saturation_year,
-            "saturation_none_count": sum(1 for row in sat if row.saturation_year is None),
-            "capability_reach_top_node": reach[0][0].replace("_", " ").title(),
-            "capability_reach_top_score": reach[0][1],
-            "statistical_visualization_scholarship_count": len(statistical_visual_rows),
-            "statistical_visualization_standard_count": len(statistical_visual_standard_rows),
-            "statistical_visualization_live_gap_standard_count": len(
-                statistical_visual_live_gap_rows
-            ),
-            "statistical_visualization_gap_priority_count": len(statistical_visual_gap_rows),
-            "risk_adjusted_min_weight_pct": round(min(risk_weights.values()) * 100, 1),
-            "risk_adjusted_return_edge_pct": round(
-                (policy_returns["risk_adjusted"] - policy_returns["equal"]) * 100,
-                1,
-            ),
-        }
 
     def scenario_band_for(self, sector_id: str) -> pj.ScenarioBand:
         s = self.sector_by_id(sector_id)
@@ -292,21 +192,6 @@ class EntoTechCorpus:
             base_mult=m["base"],
             bull_mult=m["bull"],
         )
-
-    def evidence_by_topic(self, topic: str) -> list[ev.EvidenceRecord]:
-        """Evidence records matching a topic."""
-        return ev.evidence_by_topic(self.evidence_records, topic)
-
-    def evidence_for_sector(self, sector_id: str) -> list[ev.EvidenceRecord]:
-        """Evidence records attached to a sector."""
-        self.sector_by_id(sector_id)
-        return ev.evidence_for_sector(self.evidence_records, sector_id)
-
-    def evidence_for_capability(self, capability_id: str) -> list[ev.EvidenceRecord]:
-        """Evidence records attached to a Tech-Tree capability."""
-        if capability_id not in self.tech_tree.nodes:
-            raise KeyError(f"unknown capability: {capability_id}")
-        return ev.evidence_for_capability(self.evidence_records, capability_id)
 
 
 def _load_sector_overlaps(valid_sector_ids: set[str]) -> list[tuple[str, str, float]]:
@@ -328,9 +213,3 @@ def _load_sector_overlaps(valid_sector_ids: set[str]) -> list[tuple[str, str, fl
             raise ValueError(f"overlap {a}~{b} fraction must be in [0,1], got {frac}")
         out.append((a, b, frac))
     return out
-
-
-def _count_recalibration_decisions(decision: str) -> int:
-    """Count recalibration-decision rows by decision label without importing analysis."""
-    data = load_yaml(RECALIBRATION_DECISIONS_YAML, allowed_top_keys={"meta", "decisions"})
-    return sum(1 for row in data.get("decisions", []) if row.get("decision") == decision)

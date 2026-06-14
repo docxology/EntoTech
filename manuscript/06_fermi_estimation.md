@@ -35,7 +35,7 @@ challenged, not just read):
 | --- | ---: | ---: | ---: | --- |
 | Global feed protein (Mt/yr) | 250 | 320 | 400 | Alltech 1.39 Bt compound feed × ~18–29% protein share [ALLTECH-FEED-2024]; base is all compound feed — the substitution share is *net* of the BSE/TSE-blocked ruminant fraction (§9.7) |
 | Insect-meal substitution share | 0.5% | 2% | 5% | adoption assumption (the binding variable, §6.2); realistically aqua/poultry/swine/pet + fishmeal displacement |
-| Insect-meal price (USD/t) | 2,000 | 3,500 | 5,000 | triangulated BSF-meal price/cost range, still ESTIMATE; the WWF/Tesco 2030 cost path is parity evidence, not a current spot-price FACT [FEED-MARKET][WWF-FUTURE-FEED-2021] |
+| Insect-meal price (USD/t) | 2,000 | 3,500 | 5,000 | verified BSF-meal spot $2,000–3,500/t [FEED-MARKET] |
 
 Point = 320 Mt × 2% × $3,500/t = **$22.4B** (geometric product of mids). *Cross-check:*
 the 2% mid implies ~6.4 Mt of insect meal — well above current trajectories (~0.5 Mt/yr
@@ -72,9 +72,9 @@ headline?" — solving for the substitution share that yields the $22.4B point r
 the 2% mid (and 4% would double it). It turns any headline into a falsifiable claim
 about its most-binding input.
 
-![Fermi tornado](../output/figures/13_fermi_tornado.png)
+![Fermi tornado](../output/figures/04_fermi_tornado.png)
 
-*Figure 13. Caption supplied by registry.*
+*Figure 4. Fermi tornado — factor sensitivity for addressable insect-feed protein revenue.*
 
 ## 6.3 Distribution
 
@@ -82,9 +82,9 @@ The Monte-Carlo distribution makes the asymmetry visible: the feed-protein estim
 is right-skewed (a long upper tail from the multiplicative combination), so the
 **mean exceeds the median** and point estimates understate upside optionality.
 
-![Fermi distribution](../output/figures/14_fermi_distribution.png)
+![Fermi distribution](../output/figures/05_fermi_distribution.png)
 
-*Figure 14. Caption supplied by registry.*
+*Figure 5. Seeded Monte-Carlo distribution for addressable insect-feed protein revenue (P10/P50/P90).*
 
 ## 6.4 What the bands do and do not mean
 
@@ -102,16 +102,14 @@ extremes**: the independent band (`monte_carlo`) and the perfectly-correlated
 **comonotonic** band (`monte_carlo_comonotonic`, where one shared quantile drives
 every factor). The true band — under whatever partial correlation actually holds —
 lies between them. For the feed-protein model the independent P10–P90 is
-~${{fermi_feed_p10_busd:.1f}}B–${{fermi_feed_p90_busd:.1f}}B while the comonotonic is
-~${{fermi_feed_comonotonic_p10_busd:.1f}}B–${{fermi_feed_comonotonic_p90_busd:.1f}}B
-(the comonotonic *median* also sits ~{{fermi_feed_comonotonic_median_lift_pct:.1f}}%
-higher — perfect correlation removes the averaging that depresses the
+~$13.7B–$44.9B while the comonotonic is ~$10.1B–$60.4B (the comonotonic *median* also
+sits ~3% higher — perfect correlation removes the averaging that depresses the
 independent median); reporting the pair is the honest alternative to asserting one
 invented width.
 
-![Fermi correlation bands](../output/figures/15_fermi_correlation_bands.png)
+![Fermi correlation bands](../output/figures/17_fermi_correlation_bands.png)
 
-*Figure 15. Caption supplied by registry.*
+*Figure 17. Fermi uncertainty bracketing — independent vs comonotonic factor bands.*
 
 ## 6.5 Tuning
 
@@ -136,6 +134,6 @@ assumed share: tune the learning rate, the starting cost, or the volume trajecto
 posture as everywhere else — the inputs are ESTIMATE/speculative, so read the parity
 year as "when parity arrives *if* a 15% learning rate holds," not a forecast.
 
-![Experience curve — insect meal vs fishmeal](../output/figures/16_experience_curve.png)
+![Experience curve — insect meal vs fishmeal](../output/figures/28_experience_curve.png)
 
-*Figure 16. Caption supplied by registry.*
+*Figure 28. Wright's-law cost-down for insect meal vs the fishmeal benchmark, with the modeled parity year.*

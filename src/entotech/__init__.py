@@ -19,12 +19,10 @@ __all__ = [
     "business_plan",
     "config",
     "corpus",
-    "evidence",
     "fermi",
     "figures",
     "projections",
     "provenance",
     "sectors",
     "tech_tree",
-    "visualization_scholarship",
 ]

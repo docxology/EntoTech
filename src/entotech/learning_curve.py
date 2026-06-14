@@ -18,22 +18,11 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .config import load_yaml
-from .methodology import BASE_YEAR, SATURATION_HORIZON_YEAR
 from .project_paths import DATA_DIR
 from .provenance import parse_metric
 
 LEARNING_CURVES_YAML = DATA_DIR / "learning_curves.yaml"
 LEARNING_TOP_KEYS = {"meta", "curves"}
-LEARNING_CURVE_KEYS = {
-    "id",
-    "name",
-    "initial_cost_usd_per_t",
-    "benchmark_price_usd_per_t",
-    "learning_rate",
-    "cumulative_2024_kt",
-    "annual_2024_kt",
-    "volume_cagr",
-}
 
 
 def wright_exponent(learning_rate: float) -> float:
@@ -78,7 +67,7 @@ class LearningCurve:
     cumulative_2024_kt: float
     annual_2024_kt: float
     volume_cagr: float
-    base_year: int = BASE_YEAR
+    base_year: int = 2024
 
     def cost_in_year(self, year: int) -> float:
         """Modeled unit cost in ``year``, via cumulative production under volume growth."""
@@ -102,7 +91,7 @@ class LearningCurve:
             flow = self.annual_2024_kt * t
         return self.cumulative_2024_kt + flow
 
-    def parity_year(self, max_year: int = SATURATION_HORIZON_YEAR) -> int | None:
+    def parity_year(self, max_year: int = 2100) -> int | None:
         """First year the modeled cost reaches/undercuts the benchmark, or ``None``."""
         if self.initial_cost_usd_per_t <= self.benchmark_price_usd_per_t:
             return self.base_year
@@ -118,7 +107,6 @@ class LearningCurve:
 
 
 def _parse(raw: dict) -> LearningCurve:
-    _reject_unknown_keys(raw, LEARNING_CURVE_KEYS, "learning curve")
     cid = raw["id"]
 
     def num(key: str) -> float:
@@ -143,11 +131,3 @@ def load_learning_curves(path: Path = LEARNING_CURVES_YAML) -> dict[str, Learnin
     if not curves:
         raise ValueError(f"{path.name}: no learning curves defined")
     return curves
-
-
-def _reject_unknown_keys(raw: object, allowed: set[str], where: str) -> None:
-    if not isinstance(raw, dict):
-        raise ValueError(f"{where} must be a mapping")
-    unknown = sorted(set(raw) - allowed)
-    if unknown:
-        raise ValueError(f"{where} unknown keys: {unknown}")

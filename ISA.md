@@ -2,12 +2,12 @@
 project: EntoTech
 task: Clean-slate configurable, tested framework + modular diligence/business-plan manuscript for cross-sector entomology-technology analysis
 effort: E4
-phase: active-hardening
-progress: base criteria complete; active backlog in tasks.yaml
+phase: complete
+progress: 132/132
 mode: algorithm
-iteration: verifier-provenance-hardening-2026-06-12
+iteration: methods-viz-writing-2026-05-30
 started: 2026-05-28
-updated: 2026-06-12
+updated: 2026-05-30
 ---
 
 # EntoTech — Cross-Sector Analysis Framework — ISA
@@ -44,61 +44,57 @@ A researcher or investor opens this project, edits one YAML value (a CAGR, a TAM
 - All YAML loads through a single validated loader (schema-checked, typo'd keys rejected loudly).
 - Tech Tree must be a DAG (no cycles) — validated at load.
 - Monte Carlo Fermi runs must be reproducible (seeded) and deterministic across runs.
-- **Invariants pinned:** market-size unit = USD millions; year base and projection horizon come from `data/methodology.yaml`; TAM ≥ SAM ≥ SOM always; every sector node in `tech_tree.yaml` resolves to a sector in `sectors.yaml`.
+- **Invariants pinned:** market-size unit = USD millions; year base = 2024; projection horizon = 2024→2035; TAM ≥ SAM ≥ SOM always; every sector node in `tech_tree.yaml` resolves to a sector in `sectors.yaml`.
 
 ## Goal
 
 Deliver a self-contained, `uv`-runnable EntoTech analysis package whose sectors/subsectors, Tech Tree, Fermi models, projections, and business plans are entirely YAML-configurable; whose calculations are covered by no-mocks tests at ≥90%; whose figures render big/bold/clear from the data; and whose modular manuscript reads as formal due-diligence + business plan — such that swapping the source review's exact figures into the YAML requires zero code changes.
 
-## Historical Base Criteria
+## Criteria
 
-This base block is historical and complete. Active scoped work is tracked in
-`tasks.yaml` (`ento-5` source dossier/source-evidence backlog; `ento-6` blocked
-until `ento-5` and all release gates pass).
-
-- [x] ISC-1: `pyproject.toml` exists; `uv run python -c "import entotech"` succeeds (pythonpath=src).
-- [x] ISC-2: `data/sectors.yaml` enumerates ≥8 sectors, each with ≥2 subsectors, market_size_2024_musd, cagr, trl, players, business_models — every numeric field carries provenance.
-- [x] ISC-3: `data/tech_tree.yaml` defines capability nodes + dependency edges forming a DAG.
-- [x] ISC-4: `data/fermi_models.yaml` defines ≥3 Fermi estimates as factor products with low/mid/high per factor.
-- [x] ISC-5: `data/projections.yaml` defines per-sector projection params (CAGR + logistic adoption + TAM/SAM/SOM).
-- [x] ISC-6: `data/claim_ledger.yaml` binds every headline number to a source string + tag.
-- [x] ISC-7: `provenance.py` — `Provenance` type + loader that rejects a number lacking source/confidence/tag (fail-closed).
-- [x] ISC-8: `config.py` — single schema-validated YAML loader; unknown top-level key raises.
-- [x] ISC-9: `sectors.py` — `Sector`/`Subsector` dataclasses; `load_sectors()` returns typed objects; aggregate total market computed.
-- [x] ISC-10: `tech_tree.py` — builds DiGraph; `validate_dag()` raises on cycle; computes node depth + prerequisites + roots/leaves.
-- [x] ISC-11: `tech_tree.py` — `readiness_frontier()` returns capabilities whose prerequisites are all at/above a TRL threshold.
-- [x] ISC-12: `fermi.py` — `FermiModel.estimate()` returns point (geometric/linear) matching hand-computed value within 1e-9.
-- [x] ISC-13: `fermi.py` — `FermiModel.monte_carlo(seed)` returns reproducible distribution; same seed → identical percentiles.
-- [x] ISC-14: `fermi.py` — `sensitivity()` ranks factors by swing (tornado), largest-swing factor identified correctly on a known case.
-- [x] ISC-15: `projections.py` — `cagr_project(base, rate, years)` matches `base*(1+rate)**years` exactly.
-- [x] ISC-16: `projections.py` — `logistic_adoption()` is monotone increasing, bounded by ceiling, midpoint at t50.
-- [x] ISC-17: `projections.py` — `tam_sam_som()` enforces TAM≥SAM≥SOM; raises otherwise.
-- [x] ISC-18: `projections.py` — `scenario_band(bear,base,bull)` returns ordered low≤mid≤high trajectories.
-- [x] ISC-19: `business_plan.py` — `unit_economics()` computes gross margin, contribution, break-even units matching hand calc.
-- [x] ISC-20: `business_plan.py` — `npv()`/`irr()` match textbook values on a known cash-flow series.
-- [x] ISC-21: `corpus.py` — `EntoTechCorpus.load()` ties sectors+tree+fermi+projections+ledger into one object; cross-refs validated (every tree sector ∈ sectors).
-- [x] ISC-22: `corpus.py` — `summary_table()` returns a per-sector dataframe (market, CAGR, TRL, 2035 projection).
-- [x] ISC-23: Figure: cross-sector market-size bar chart (sorted, value labels) writes PNG.
-- [x] ISC-24: Figure: market-size-vs-CAGR-vs-TRL bubble/quadrant chart writes PNG.
-- [x] ISC-25: Figure: Tech Tree dependency graph (layered) writes PNG.
-- [x] ISC-26: Figure: Fermi tornado chart for a model writes PNG.
-- [x] ISC-27: Figure: Fermi Monte-Carlo distribution (histogram + percentiles) writes PNG.
-- [x] ISC-28: Figure: projection fan chart (bear/base/bull) per sector writes PNG.
-- [x] ISC-29: Figure: TAM/SAM/SOM funnel writes PNG.
-- [x] ISC-30: All figure scripts are thin orchestrators (import from src, no business logic) and print output paths.
-- [x] ISC-31: Manuscript: ≥10 modular markdown sections (exec summary, intro, methodology, sector landscape, deep dives, tech tree, fermi, projections, business plans, risk/diligence, conclusion, references).
-- [x] ISC-32: Manuscript numbers are injected from a generated variables file (single source of truth = the YAML), not hand-typed.
-- [x] ISC-33: `scripts/generate_manuscript_variables.py` writes a variables artifact derived from the corpus.
-- [x] ISC-34: Tests: ≥90% coverage on `src/entotech/` via `uv run pytest --cov`.
-- [x] ISC-35: Tests: no mocking imports anywhere (`grep -r "mock"` in tests returns none).
-- [x] ISC-36: `uv run python scripts/build_corpus.py` runs end-to-end, prints a corpus summary, exits 0.
-- [x] ISC-37: `uv run python scripts/render_figures.py` generates all figures, exits 0.
-- [x] ISC-38: Anti: No quantitative value appears in a `.py` module body (all numbers come from YAML) — `ruff`/grep guard for stray magic numbers in logic modules.
-- [x] ISC-39: Anti: No figure or number is presented as a cited FACT when it is model-derived — every MODEL/ESTIMATE value tagged as such in the ledger and surfaced in captions.
-- [x] ISC-40: Anti: Tech Tree never contains a cycle and never references a non-existent sector (load raises).
-- [x] ISC-41: README documents how to swap the source review's exact figures into the YAML (the drop-in contract).
-- [x] ISC-42: Cross-vendor Forge audit (read-only) returns no unaddressed CRITICAL.
-- [x] ISC-43: Advisor invoked against final artifact set before `phase: complete`.
+- [ ] ISC-1: `pyproject.toml` exists; `uv run python -c "import entotech"` succeeds (pythonpath=src).
+- [ ] ISC-2: `data/sectors.yaml` enumerates ≥8 sectors, each with ≥2 subsectors, market_size_2024_musd, cagr, trl, players, business_models — every numeric field carries provenance.
+- [ ] ISC-3: `data/tech_tree.yaml` defines capability nodes + dependency edges forming a DAG.
+- [ ] ISC-4: `data/fermi_models.yaml` defines ≥3 Fermi estimates as factor products with low/mid/high per factor.
+- [ ] ISC-5: `data/projections.yaml` defines per-sector projection params (CAGR + logistic adoption + TAM/SAM/SOM).
+- [ ] ISC-6: `data/claim_ledger.yaml` binds every headline number to a source string + tag.
+- [ ] ISC-7: `provenance.py` — `Provenance` type + loader that rejects a number lacking source/confidence/tag (fail-closed).
+- [ ] ISC-8: `config.py` — single schema-validated YAML loader; unknown top-level key raises.
+- [ ] ISC-9: `sectors.py` — `Sector`/`Subsector` dataclasses; `load_sectors()` returns typed objects; aggregate total market computed.
+- [ ] ISC-10: `tech_tree.py` — builds DiGraph; `validate_dag()` raises on cycle; computes node depth + prerequisites + roots/leaves.
+- [ ] ISC-11: `tech_tree.py` — `readiness_frontier()` returns capabilities whose prerequisites are all at/above a TRL threshold.
+- [ ] ISC-12: `fermi.py` — `FermiModel.estimate()` returns point (geometric/linear) matching hand-computed value within 1e-9.
+- [ ] ISC-13: `fermi.py` — `FermiModel.monte_carlo(seed)` returns reproducible distribution; same seed → identical percentiles.
+- [ ] ISC-14: `fermi.py` — `sensitivity()` ranks factors by swing (tornado), largest-swing factor identified correctly on a known case.
+- [ ] ISC-15: `projections.py` — `cagr_project(base, rate, years)` matches `base*(1+rate)**years` exactly.
+- [ ] ISC-16: `projections.py` — `logistic_adoption()` is monotone increasing, bounded by ceiling, midpoint at t50.
+- [ ] ISC-17: `projections.py` — `tam_sam_som()` enforces TAM≥SAM≥SOM; raises otherwise.
+- [ ] ISC-18: `projections.py` — `scenario_band(bear,base,bull)` returns ordered low≤mid≤high trajectories.
+- [ ] ISC-19: `business_plan.py` — `unit_economics()` computes gross margin, contribution, break-even units matching hand calc.
+- [ ] ISC-20: `business_plan.py` — `npv()`/`irr()` match textbook values on a known cash-flow series.
+- [ ] ISC-21: `corpus.py` — `EntoTechCorpus.load()` ties sectors+tree+fermi+projections+ledger into one object; cross-refs validated (every tree sector ∈ sectors).
+- [ ] ISC-22: `corpus.py` — `summary_table()` returns a per-sector dataframe (market, CAGR, TRL, 2035 projection).
+- [ ] ISC-23: Figure: cross-sector market-size bar chart (sorted, value labels) writes PNG.
+- [ ] ISC-24: Figure: market-size-vs-CAGR-vs-TRL bubble/quadrant chart writes PNG.
+- [ ] ISC-25: Figure: Tech Tree dependency graph (layered) writes PNG.
+- [ ] ISC-26: Figure: Fermi tornado chart for a model writes PNG.
+- [ ] ISC-27: Figure: Fermi Monte-Carlo distribution (histogram + percentiles) writes PNG.
+- [ ] ISC-28: Figure: projection fan chart (bear/base/bull) per sector writes PNG.
+- [ ] ISC-29: Figure: TAM/SAM/SOM funnel writes PNG.
+- [ ] ISC-30: All figure scripts are thin orchestrators (import from src, no business logic) and print output paths.
+- [ ] ISC-31: Manuscript: ≥10 modular markdown sections (exec summary, intro, methodology, sector landscape, deep dives, tech tree, fermi, projections, business plans, risk/diligence, conclusion, references).
+- [ ] ISC-32: Manuscript numbers are injected from a generated variables file (single source of truth = the YAML), not hand-typed.
+- [ ] ISC-33: `scripts/generate_manuscript_variables.py` writes a variables artifact derived from the corpus.
+- [ ] ISC-34: Tests: ≥90% coverage on `src/entotech/` via `uv run pytest --cov`.
+- [ ] ISC-35: Tests: no mocking imports anywhere (`grep -r "mock"` in tests returns none).
+- [ ] ISC-36: `uv run python scripts/build_corpus.py` runs end-to-end, prints a corpus summary, exits 0.
+- [ ] ISC-37: `uv run python scripts/render_figures.py` generates all figures, exits 0.
+- [ ] ISC-38: Anti: No quantitative value appears in a `.py` module body (all numbers come from YAML) — `ruff`/grep guard for stray magic numbers in logic modules.
+- [ ] ISC-39: Anti: No figure or number is presented as a cited FACT when it is model-derived — every MODEL/ESTIMATE value tagged as such in the ledger and surfaced in captions.
+- [ ] ISC-40: Anti: Tech Tree never contains a cycle and never references a non-existent sector (load raises).
+- [ ] ISC-41: README documents how to swap the source review's exact figures into the YAML (the drop-in contract).
+- [ ] ISC-42: Cross-vendor Forge audit (read-only) returns no unaddressed CRITICAL.
+- [ ] ISC-43: Advisor invoked against final artifact set before `phase: complete`.
 
 ### Iteration: scholarship-grounding (2026-05-29)
 
@@ -153,9 +149,7 @@ Goal: a total review across manuscript prose, visualization, code/tests, and num
 - [x] ISC-74: `market_concentration()` (HHI) surfaced in §11.2 (HHI 0.14, ~7.3 effective sectors, 27% max share — diversified landscape).
 - [x] ISC-75: All three new computed quantities emitted to generated `variables.json` (regenerable, not hand-typed); inter-section transitions added (§5→§6, §8→§9).
 - [x] ISC-76: Suite green — 158 passed, 98% cov; ruff+format+mypy clean; 23 figures; scripts exit 0; prose numbers match generated source (grep-confirmed).
-- [x] ISC-77: §4 deep-dive run-on paragraphs → mini-tables. Originally deferred
-  as cosmetic; closed in ISC-91 when all 12 sector deep dives were reformatted into
-  scannable mini-tables with "what must be true" diligence rows.
+- [ ] ISC-77: [DEFERRED — cosmetic] §4 deep-dive run-on paragraphs → mini-tables; content is complete, deferred as low-value/high-regression-risk (free-form prose reformat across 12 sectors). Follow-up: optional formatting pass.
 
 ### Iteration: distributable build + glossary + docs + guard coverage (2026-05-29)
 
@@ -504,85 +498,6 @@ manuscript, with a DRY refactor, keeping the suite green and every number bound.
   → **296 passed, 99% coverage**; 32 PNGs present; rendered manuscript has 0 unresolved
   placeholders / 0 stale figure-count strings; PDF 64 pp / 5.61 MB with 214 named
   destinations.
-
-### Iteration: evidence-register hardening + diligence additions (2026-06-03)
-
-- [x] ISC-133: Added and hardened a general `evidence_register.yaml` layer for
-  non-market scientific/regulatory/diligence facts (EFSA food/feed hazard framing,
-  EU novel-food status, Alltech feed denominator, Wolbachia deployment/trial
-  evidence, insect chitin/chitosan review). Integrated it into `EntoTechCorpus`
-  with topic/sector/capability lookup; generated a manuscript-ready
-  `evidence_register.md`; inserted `{{table:evidence_register}}` into §2.1a; and
-  added a diligence decision tree plus sector "what must be true" rows. Validation
-  now rejects empty registers, unknown record keys, duplicate ids, bad tags,
-  confidence/source types, malformed URLs/dates, missing reference keys, and
-  unknown sector/capability links. README/docs/glossary/dossier updated to explain
-  the claim-ledger-vs-evidence-register split.
-- [x] ISC-134: Scoped the remaining TODO/source backlog and expanded the evidence
-  register with current internet sources: EU insect-PAP feed authorisation
-  (EUR-Lex Regulation 2021/1372), Tesco/WWF BSF meal cost-down modeling, FAO edible-
-  insect baseline, USDA pollination-service economics, and EPA termite damage/
-  treatment framing. Corrected the termite source wording (EPA supports "billions
-  in damage" + >$2B treatment; NPMA/public outreach supports >$5B property damage),
-  updated the dossier with a concrete TODO backlog, and regenerated manuscript
-  evidence tables.
-
-### Iteration: visualization hardening (2026-06-03)
-
-- [x] ISC-135: Deep visual review of all 32 rendered PNGs via refreshed contact
-  sheets plus individual inspection of the weak charts. Added a reusable label-halo
-  and leader-line helper, improved Fig 02 bubble-label readability and Fig 13
-  risk/return callout placement/headroom, widened/rebalanced Fig 18 provenance
-  layout with the confidence legend outside the data area, wrapped Fig 22 waterfall
-  tick labels, and redesigned Fig 26 from a visually-flat small-delta waterfall
-  into a gross-vs-net bridge plus magnified pairwise-deduction panel. Updated the
-  Figure 26 registry and manuscript caption, added a helper contract test, regenerated
-  all figures and manuscript.{md,html,pdf}, visually rechecked the changed figures
-  and four contact sheets, and verified fresh: `uv run pytest --cov=src/entotech`
-  → **314 passed, 99% coverage**; ruff check + format --check PASS; mypy PASS;
-  `render_figures.py` writes 32 PNGs; image QA found 32 nonblank/non-small PNGs;
-  generated manuscript/list-of-figures includes the updated bridge caption.
-- [x] ISC-136: Second-pass visualization hardening implemented the rich
-  `FigureEntry` registry (number, slug, caption, alt text, section, visual role,
-  renderer key) with `FIGURE_CAPTIONS` preserved as a compatibility view; renumbered
-  the suite into final manuscript order (35 figures); added executive visual
-  summary, evidence maturity matrix, and methods-to-figure decision map; redesigned
-  the tech-tree, market-composition, risk-heatmap, and business-plan comparison
-  surfaces for PDF/HTML readability; and added generated visual QA artifacts:
-  `output/figures/figure_manifest.json` plus four contact sheets under
-  `output/figures/review/`. Stale numbered PNGs are cleaned by `render_all`, and
-  tests now enforce contiguous registry order, nonempty alt text, manuscript image
-  resolution, caption-number alignment, no stale old figure filenames, nonblank PNGs,
-  manifest generation, and contact-sheet generation. Acceptance refreshed:
-  `uv run pytest --cov=src/entotech` → **319 passed, 99% coverage**; `uv run ruff
-  check && uv run ruff format --check` PASS; `uv run mypy src scripts tests` PASS;
-  `render_figures.py` writes 35 PNGs; `validate_figures.py` reports
-  `all_valid=True`; `generate_manuscript_variables.py` and `build_manuscript.py`
-  rebuild `output/manuscript.{md,html,pdf}`; `chrome-devtools-axi` HTML DOM check
-  finds Figure 1/Figure 35/List of Figures/method map and no stale old filename;
-  `pdftotext` confirms Figure 1/Figure 35/List of Figures/35-figure count and no
-  stale old filename in the PDF.
-- [x] ISC-137: Follow-on visual QA hardening added a generated reader-facing rubric
-  report (`output/figures/figure_audit.md`) beside the machine manifest and contact
-  sheets. The validator now scores every FigureEntry-rendered PNG for question
-  clarity, encoding fit, label/caption clarity, provenance footer contract, PDF
-  legibility, HTML legibility, and redundancy; `all_valid` now requires both image
-  checks and rubric checks. Documentation and tests bind the new audit report, and
-  stale renumbering references were cleaned from the manuscript/source comments.
-- [x] ISC-138: Repo-wide documentation and visualization improvement added Fig 36
-  (`36_visual_coverage_matrix.png`), a registry-derived matrix mapping every figure
-  number to manuscript section and visual role; upgraded the generated List of
-  Figures to include section and role columns; added `docs/visualization_guide.md`
-  as the maintained visual contract; moved manuscript figure-count prose onto the
-  generated `figure_count` variable; and added tests for the current docs count,
-  section/role List of Figures, new renderer, and `Visual QA` acronym formatting.
-  Acceptance refreshed: 36 PNGs render; `validate_figures.py` reports
-  `all_valid=True` with no rubric failures; `generate_manuscript_variables.py` and
-  `build_manuscript.py` rebuild `output/manuscript.{md,html,pdf}`; `pdftotext`
-  confirms Figure 36/List of Figures/36-figure text; `chrome-devtools-axi` confirms
-  the loaded HTML contains Figure 36/36 figures/visual coverage text and omits stale
-  `35 figures`; `uv run pytest --cov=src/entotech` -> 320 passed, 98% coverage;
-  ruff check/format and mypy pass.
 
 ## Test Strategy
 

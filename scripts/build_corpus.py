@@ -9,7 +9,6 @@ from __future__ import annotations
 import _bootstrap  # noqa: F401  (sys.path setup)
 from entotech import tech_tree as tt
 from entotech.corpus import HORIZON_YEARS, EntoTechCorpus
-from entotech.methodology import BASE_YEAR, HORIZON_YEAR
 
 
 def _fmt_m(musd: float) -> str:
@@ -33,7 +32,7 @@ def main() -> int:
         f"tech-tree nodes/edges: {corpus.tech_tree.number_of_nodes()}/{corpus.tech_tree.number_of_edges()}"
     )
     print(f"critical depth:        {tt.longest_chain_length(corpus.tech_tree)}")
-    print(f"horizon:               {HORIZON_YEARS} years ({BASE_YEAR}->{HORIZON_YEAR})")
+    print(f"horizon:               {HORIZON_YEARS} years (2024->2035)")
     bd = corpus.provenance_breakdown()
     print(
         f"provenance:            FACT={bd['FACT']:.0%} ESTIMATE={bd['ESTIMATE']:.0%} MODEL={bd['MODEL']:.0%}"
