@@ -9,12 +9,14 @@ sources them from YAML); this module holds only calculations.
 from __future__ import annotations
 
 import math
+from collections import Counter
 from dataclasses import dataclass
 
 import networkx as nx
 import numpy as np
 
 from . import projections as pj
+from . import visualization_scholarship as vs
 from .corpus import HORIZON_YEARS, EntoTechCorpus
 
 # Confidence → risk contribution (more uncertain provenance ⇒ higher risk).
@@ -706,3 +708,314 @@ def capability_reach_scores(corpus: EntoTechCorpus) -> list[tuple[str, int]]:
     G = corpus.tech_tree
     scores = [(node, len(nx.descendants(G, node))) for node in G.nodes()]
     return sorted(scores, key=lambda kv: -kv[1])
+
+
+# --------------------------------------------------------------------------- #
+# Method and visualization traceability contract.
+# --------------------------------------------------------------------------- #
+
+
+@dataclass(frozen=True)
+class MethodValidationRow:
+    """One method-validation lane bound to figures, engines, inputs, and tests."""
+
+    lane: str
+    figure_numbers: tuple[int, ...]
+    engine_methods: tuple[str, ...]
+    data_inputs: tuple[str, ...]
+    test_modules: tuple[str, ...]
+    validation_contract: str
+
+    @property
+    def figure_count(self) -> int:
+        return len(self.figure_numbers)
+
+
+@dataclass(frozen=True)
+class MethodLaneCoverageRow:
+    """Compact coverage summary for a method-validation lane."""
+
+    lane: str
+    figure_numbers: tuple[int, ...]
+    figure_count: int
+    engine_method_count: int
+    data_input_count: int
+    test_module_count: int
+
+
+@dataclass(frozen=True)
+class VisualizationStandardSummaryRow:
+    """Source coverage for one statistical-visualization standard."""
+
+    standard: str
+    source_count: int
+    channel_count: int
+    source_keys: tuple[str, ...]
+    channels: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class StatisticalVisualizationAuditRow:
+    """Disclosure-channel support for one method lane."""
+
+    lane: str
+    figure_numbers: tuple[int, ...]
+    required_channels: tuple[str, ...]
+    source_count: int
+    standard_count: int
+    weakest_channel: str
+
+
+@dataclass(frozen=True)
+class VisualizationDisclosureChannelRow:
+    """Source and lane coverage for one disclosure channel."""
+
+    channel: str
+    source_count: int
+    standard_count: int
+    lane_count: int
+
+
+@dataclass(frozen=True)
+class VisualizationScholarshipGapRow:
+    """Residual visualization-scholarship coverage gap."""
+
+    standard: str
+    source_count: int
+    channel_count: int
+    lane_count: int
+    priority_score: int
+
+
+_SPEC_BUILDERS = {
+    "fig_sector_market_bar": "_build_sector_market_bar_spec",
+    "fig_fermi_distribution": "_build_fermi_distribution_spec",
+    "fig_projection_fan": "_build_projection_fan_spec",
+    "fig_leverage": "_build_leverage_spec",
+    "fig_aggregate_mc": "_build_aggregate_mc_spec",
+    "fig_sector_attractiveness": "_build_sector_attractiveness_spec",
+    "fig_growth_waterfall": "_build_growth_waterfall_spec",
+    "fig_aggregate_scenario_fan": "_build_aggregate_scenario_fan_spec",
+    "fig_aggregate_cagr_sensitivity": "_build_aggregate_cagr_sensitivity_spec",
+    "fig_time_to_tam_saturation": "_build_time_to_tam_saturation_spec",
+    "fig_capability_reach": "_build_capability_reach_spec",
+}
+
+_ROLE_DATA_INPUTS = {
+    "landscape": ("data/sectors.yaml", "data/sector_overlap.yaml"),
+    "frontier": ("data/sectors.yaml", "data/fermi_models.yaml", "data/evidence_register.yaml"),
+    "capability": ("data/tech_tree.yaml", "data/sectors.yaml"),
+    "uncertainty": ("data/fermi_models.yaml", "data/projections.yaml", "data/sectors.yaml"),
+    "projection": ("data/projections.yaml", "data/sectors.yaml", "data/learning_curves.yaml"),
+    "portfolio": ("data/sectors.yaml", "data/projections.yaml", "data/methodology.yaml"),
+    "provenance": ("data/sectors.yaml", "data/claim_ledger.yaml", "data/evidence_register.yaml"),
+    "venture": ("data/business_plans.yaml", "data/sectors.yaml"),
+}
+
+_ROLE_CHANNELS = {
+    "landscape": ("magnitude_context", "source_or_provenance", "method_traceability"),
+    "frontier": ("source_or_provenance", "sensitivity_or_comparator", "method_traceability"),
+    "capability": ("magnitude_context", "source_or_provenance", "method_traceability"),
+    "uncertainty": (
+        "range_or_distribution",
+        "sensitivity_or_comparator",
+        "source_or_provenance",
+        "method_traceability",
+    ),
+    "projection": (
+        "range_or_distribution",
+        "sensitivity_or_comparator",
+        "source_or_provenance",
+        "method_traceability",
+    ),
+    "portfolio": (
+        "magnitude_context",
+        "sensitivity_or_comparator",
+        "source_or_provenance",
+        "method_traceability",
+    ),
+    "provenance": ("source_or_provenance", "method_traceability"),
+    "venture": (
+        "magnitude_context",
+        "sensitivity_or_comparator",
+        "source_or_provenance",
+        "method_traceability",
+    ),
+}
+
+
+def method_validation_matrix(corpus: EntoTechCorpus) -> list[MethodValidationRow]:
+    """Return the body-figure method matrix used by docs and manifest audits."""
+    from . import figures
+
+    sector_ids = {s.id for s in corpus.sectors}
+    rows: list[MethodValidationRow] = []
+    for entry in figures.FIGURE_ENTRIES:
+        renderer = f"figures.{entry.renderer_key}"
+        methods = [renderer]
+        builder = _SPEC_BUILDERS.get(entry.renderer_key)
+        if builder is not None:
+            methods.insert(0, f"figures.{builder}")
+        data_inputs = _ROLE_DATA_INPUTS[entry.role]
+        if entry.role == "projection" and "insect_feed" not in sector_ids:
+            raise ValueError("projection method rows require the insect_feed sector")
+        rows.append(
+            MethodValidationRow(
+                lane=f"{entry.number:02d}_{entry.role}_{entry.slug[3:]}",
+                figure_numbers=(entry.number,),
+                engine_methods=tuple(methods),
+                data_inputs=data_inputs,
+                test_modules=("tests/test_figures.py", "tests/test_analysis.py"),
+                validation_contract=(
+                    "Rendered values, captions, and method metadata are bound to "
+                    "the live corpus, registry, and regression tests."
+                ),
+            )
+        )
+    return rows
+
+
+def method_lane_coverage_summary(corpus: EntoTechCorpus) -> list[MethodLaneCoverageRow]:
+    """Summarize method matrix coverage by lane."""
+    return [
+        MethodLaneCoverageRow(
+            lane=row.lane,
+            figure_numbers=row.figure_numbers,
+            figure_count=row.figure_count,
+            engine_method_count=len(row.engine_methods),
+            data_input_count=len(row.data_inputs),
+            test_module_count=len(row.test_modules),
+        )
+        for row in method_validation_matrix(corpus)
+    ]
+
+
+def visualization_scholarship_rows() -> list[vs.VisualizationScholarshipRecord]:
+    """Return the validated statistical-visualization source ledger."""
+    return vs.load_visualization_scholarship()
+
+
+def visualization_scholarship_standard_summary() -> list[VisualizationStandardSummaryRow]:
+    """Summarize visualization-scholarship source coverage by standard."""
+    records = visualization_scholarship_rows()
+    by_standard: dict[str, list[vs.VisualizationScholarshipRecord]] = {}
+    for record in records:
+        for standard in record.standards:
+            by_standard.setdefault(standard, []).append(record)
+    rows: list[VisualizationStandardSummaryRow] = []
+    for standard, standard_records in by_standard.items():
+        channels = sorted({channel for row in standard_records for channel in row.channels})
+        rows.append(
+            VisualizationStandardSummaryRow(
+                standard=standard,
+                source_count=len(standard_records),
+                channel_count=len(channels),
+                source_keys=tuple(sorted(row.key for row in standard_records)),
+                channels=tuple(channels),
+            )
+        )
+    return sorted(rows, key=lambda row: (-row.source_count, row.standard))
+
+
+def _role_from_lane(lane: str) -> str:
+    parts = lane.split("_", 2)
+    if len(parts) < 2:
+        raise ValueError(f"method lane does not include a role: {lane}")
+    return parts[1]
+
+
+def _channels_for_lane(lane: str) -> tuple[str, ...]:
+    return _ROLE_CHANNELS[_role_from_lane(lane)]
+
+
+def statistical_visualization_audit(corpus: EntoTechCorpus) -> list[StatisticalVisualizationAuditRow]:
+    """Bind method lanes to source-backed disclosure channels."""
+    records = visualization_scholarship_rows()
+    source_count_by_channel = Counter(
+        channel for record in records for channel in record.channels
+    )
+    rows: list[StatisticalVisualizationAuditRow] = []
+    for method_row in method_validation_matrix(corpus):
+        required_channels = _channels_for_lane(method_row.lane)
+        supporting = [
+            record for record in records if set(record.channels).intersection(required_channels)
+        ]
+        weakest_channel = min(
+            required_channels,
+            key=lambda channel: (source_count_by_channel[channel], channel),
+        )
+        rows.append(
+            StatisticalVisualizationAuditRow(
+                lane=method_row.lane,
+                figure_numbers=method_row.figure_numbers,
+                required_channels=required_channels,
+                source_count=len({record.key for record in supporting}),
+                standard_count=len({std for record in supporting for std in record.standards}),
+                weakest_channel=weakest_channel,
+            )
+        )
+    return rows
+
+
+def statistical_visualization_lane_strength(
+    corpus: EntoTechCorpus,
+) -> list[StatisticalVisualizationAuditRow]:
+    """Return lane support rows sorted by source depth."""
+    return sorted(
+        statistical_visualization_audit(corpus),
+        key=lambda row: (-row.source_count, row.lane),
+    )
+
+
+def visualization_disclosure_channel_summary(
+    corpus: EntoTechCorpus,
+) -> list[VisualizationDisclosureChannelRow]:
+    """Summarize source depth and method-lane use by disclosure channel."""
+    records = visualization_scholarship_rows()
+    lanes = method_validation_matrix(corpus)
+    rows: list[VisualizationDisclosureChannelRow] = []
+    for channel in sorted(vs.VALID_DISCLOSURE_CHANNELS):
+        source_records = [record for record in records if channel in record.channels]
+        rows.append(
+            VisualizationDisclosureChannelRow(
+                channel=channel,
+                source_count=len(source_records),
+                standard_count=len({std for record in source_records for std in record.standards}),
+                lane_count=sum(1 for lane in lanes if channel in _channels_for_lane(lane.lane)),
+            )
+        )
+    return sorted(rows, key=lambda row: (-row.source_count, row.channel))
+
+
+def visualization_scholarship_gap_priorities() -> list[VisualizationScholarshipGapRow]:
+    """Rank residual standard-coverage gaps without inventing missing evidence."""
+    standard_rows = visualization_scholarship_standard_summary()
+    lane_rows = statistical_visualization_audit(EntoTechCorpus.load())
+    lane_count_by_standard: Counter[str] = Counter()
+    records = visualization_scholarship_rows()
+    standards_by_channel: dict[str, set[str]] = {
+        channel: set() for channel in vs.VALID_DISCLOSURE_CHANNELS
+    }
+    for record in records:
+        for channel in record.channels:
+            standards_by_channel[channel].update(record.standards)
+    for lane in lane_rows:
+        for channel in lane.required_channels:
+            for standard in standards_by_channel[channel]:
+                lane_count_by_standard[standard] += 1
+
+    rows: list[VisualizationScholarshipGapRow] = []
+    for row in standard_rows:
+        source_gap = max(0, 3 - row.source_count)
+        channel_gap = max(0, 2 - row.channel_count)
+        priority = source_gap * 2 + channel_gap
+        rows.append(
+            VisualizationScholarshipGapRow(
+                standard=row.standard,
+                source_count=row.source_count,
+                channel_count=row.channel_count,
+                lane_count=lane_count_by_standard[row.standard],
+                priority_score=priority,
+            )
+        )
+    return sorted(rows, key=lambda row: (-row.priority_score, row.standard))

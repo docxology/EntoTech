@@ -39,7 +39,7 @@ with the same provenance shape.
 uv sync
 uv run pytest --cov=src/entotech --cov-fail-under=90   # no-mocks; hand-computed expected values; seeded RNG
 uv run python scripts/build_corpus.py                  # load + summarize corpus
-uv run python scripts/render_figures.py                # 46 body figures plus cover graphical abstract
+uv run python scripts/render_figures.py                # 32 body figures plus cover graphical abstract
 uv run python scripts/validate_figures.py              # manifest + audit report + contact sheets
 uv run python scripts/generate_manuscript_variables.py # derive numbers + List of Figures
 uv run python scripts/build_manuscript.py              # assemble output/manuscript.{md,html,pdf} (needs pandoc)

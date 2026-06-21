@@ -624,6 +624,26 @@ def _render_waterfall(spec: WaterfallSpec, path: Path) -> Path:
     return _save(fig, path)
 
 
+# Rich registry rows used by the figure validator. The legacy ``FIGURE_CAPTIONS``
+# dict remains the manuscript-caption compatibility surface.
+@dataclass(frozen=True)
+class FigureEntry:
+    """Metadata for one rendered figure artifact."""
+
+    number: int
+    slug: str
+    caption: str
+    alt_text: str
+    section: str
+    role: str
+    renderer_key: str
+
+    @property
+    def filename(self) -> str:
+        """PNG filename derived from the stable slug."""
+        return f"{self.slug}.png"
+
+
 # Canonical figure registry: number (= filename ordinal) -> (slug, caption). The
 # single source of truth for the manuscript's List of Figures and the numbered
 # captions. Kept in lockstep with render_all() by test_figures (count + slugs).
@@ -647,7 +667,7 @@ FIGURE_CAPTIONS: dict[int, tuple[str, str]] = {
     ),
     3: (
         "03_tech_tree",
-        "Layered capability dependency DAG (foundational left → product right), node color = "
+        "Layered capability dependency diagram (DAG; foundational left → product right), node color = "
         "TRL, frontier nodes red-ringed. Every sector traces back through bioprocessing to "
         "shared mass-rearing roots: an upstream improvement propagates across the portfolio, "
         "and an upstream bottleneck caps multiple sectors at once.",
@@ -823,7 +843,7 @@ FIGURE_CAPTIONS: dict[int, tuple[str, str]] = {
     ),
     28: (
         "28_experience_curve",
-        "Wright's-law cost-down for insect-meal production: unit cost ($/tonne) falls with "
+        "Wright's-law cost-down curve for insect-meal production: unit cost ($/tonne) falls with "
         "cumulative output until it undercuts the fishmeal benchmark, with the parity year marked. "
         "This models the thesis's binding price-parity question mechanistically — the takeaway is "
         "WHEN parity arrives under the stated learning rate, not an assumed substitution share; "
@@ -861,6 +881,190 @@ FIGURE_CAPTIONS: dict[int, tuple[str, str]] = {
     ),
 }
 
+_FIGURE_SECTIONS: dict[int, str] = {
+    1: "00 Executive Summary",
+    2: "03 Sector Landscape",
+    3: "05 Tech Tree",
+    4: "06 Fermi Estimation",
+    5: "06 Fermi Estimation",
+    6: "07 Market Projections",
+    7: "07 Market Projections",
+    8: "03 Sector Landscape",
+    9: "10 Frontier Technologies",
+    10: "03 Sector Landscape",
+    11: "10 Frontier Technologies",
+    12: "05 Tech Tree",
+    13: "11 Portfolio",
+    14: "07 Market Projections",
+    15: "07 Market Projections",
+    16: "11 Portfolio",
+    17: "06 Fermi Estimation",
+    18: "02 Methodology",
+    19: "08 Business Plans",
+    20: "08 Business Plans",
+    21: "11 Portfolio",
+    22: "11 Portfolio",
+    23: "07 Market Projections",
+    24: "08 Business Plans",
+    25: "08 Business Plans",
+    26: "03 Sector Landscape",
+    27: "08 Business Plans",
+    28: "06 Fermi Estimation",
+    29: "07 Market Projections",
+    30: "07 Market Projections",
+    31: "05 Tech Tree",
+    32: "11 Portfolio",
+}
+
+_FIGURE_ROLES: dict[int, str] = {
+    1: "landscape",
+    2: "landscape",
+    3: "capability",
+    4: "uncertainty",
+    5: "uncertainty",
+    6: "projection",
+    7: "projection",
+    8: "frontier",
+    9: "capability",
+    10: "landscape",
+    11: "frontier",
+    12: "capability",
+    13: "portfolio",
+    14: "uncertainty",
+    15: "projection",
+    16: "portfolio",
+    17: "uncertainty",
+    18: "provenance",
+    19: "venture",
+    20: "venture",
+    21: "portfolio",
+    22: "portfolio",
+    23: "projection",
+    24: "venture",
+    25: "venture",
+    26: "landscape",
+    27: "venture",
+    28: "uncertainty",
+    29: "projection",
+    30: "projection",
+    31: "capability",
+    32: "portfolio",
+}
+
+_FIGURE_RENDERERS: dict[int, str] = {
+    1: "fig_sector_market_bar",
+    2: "fig_market_cagr_bubble",
+    3: "fig_tech_tree",
+    4: "fig_fermi_tornado",
+    5: "fig_fermi_distribution",
+    6: "fig_projection_fan",
+    7: "fig_tam_sam_som",
+    8: "fig_frontier_landscape",
+    9: "fig_trl_readiness",
+    10: "fig_market_composition",
+    11: "fig_fermi_distribution",
+    12: "fig_leverage",
+    13: "fig_risk_return",
+    14: "fig_aggregate_mc",
+    15: "fig_cagr_vs_logistic",
+    16: "fig_sector_risk_heatmap",
+    17: "fig_fermi_correlation_bands",
+    18: "fig_provenance",
+    19: "fig_business_plan_comparison",
+    20: "fig_payback_curves",
+    21: "fig_sector_attractiveness",
+    22: "fig_growth_waterfall",
+    23: "fig_aggregate_scenario_fan",
+    24: "fig_npv_discount_sensitivity",
+    25: "fig_terminal_value_bracket",
+    26: "fig_tam_overlap_waterfall",
+    27: "fig_mirr_vs_irr",
+    28: "fig_experience_curve",
+    29: "fig_scenario_expected_value",
+    30: "fig_time_to_tam_saturation",
+    31: "fig_capability_reach",
+    32: "fig_aggregate_cagr_sensitivity",
+}
+
+
+def _make_figure_entries() -> tuple[FigureEntry, ...]:
+    """Build the validator registry from the legacy caption registry."""
+    rows: list[FigureEntry] = []
+    for number in sorted(FIGURE_CAPTIONS):
+        slug, caption = FIGURE_CAPTIONS[number]
+        rows.append(
+            FigureEntry(
+                number=number,
+                slug=slug,
+                caption=caption,
+                alt_text=f"EntoTech Figure {number}: {caption}",
+                section=_FIGURE_SECTIONS[number],
+                role=_FIGURE_ROLES[number],
+                renderer_key=_FIGURE_RENDERERS[number],
+            )
+        )
+    return tuple(rows)
+
+
+FIGURE_ENTRIES: tuple[FigureEntry, ...] = _make_figure_entries()
+COVER_FIGURE_ENTRY = FigureEntry(
+    number=0,
+    slug="00_graphical_abstract",
+    caption=(
+        "Three-panel graphical abstract summarizing the EntoTech corpus: sector count, "
+        "aggregate market scale, provenance mix, and figure/method coverage."
+    ),
+    alt_text=(
+        "Graphical abstract with corpus scale, 2024 and 2035 market totals, "
+        "FACT/ESTIMATE/MODEL provenance share, and the 32-figure method coverage."
+    ),
+    section="Cover",
+    role="executive_synthesis",
+    renderer_key="fig_graphical_abstract",
+)
+RENDERED_FIGURE_ENTRIES: tuple[FigureEntry, ...] = (COVER_FIGURE_ENTRY, *FIGURE_ENTRIES)
+
+
+def expected_figure_filenames() -> list[str]:
+    """Return every PNG filename that is allowed in ``output/figures``."""
+    return [entry.filename for entry in RENDERED_FIGURE_ENTRIES]
+
+
+def corpus_source_keys(corpus: EntoTechCorpus) -> list[str]:
+    """Return stable source labels exposed by corpus metrics and claim ledger rows."""
+    keys = {m.provenance.source for m in corpus.all_metrics() if m.provenance.source}
+    for claim in corpus.claims:
+        for field in ("source", "source_key", "citation"):
+            value = claim.get(field)
+            if isinstance(value, str) and value.strip():
+                keys.add(value.strip())
+    return sorted(keys)
+
+
+def figure_provenance_payload(entry: FigureEntry, corpus: EntoTechCorpus) -> dict[str, object]:
+    """Build the manifest provenance payload for a figure entry."""
+    keys = corpus_source_keys(corpus)
+    if not keys:
+        raise ValueError("figure provenance requires at least one corpus source")
+    return {
+        "source_keys": keys,
+        "source_key_count": len(keys),
+        "provenance_tag_share": {
+            key: round(value, 6) for key, value in corpus.provenance_breakdown().items()
+        },
+        "data_files": [
+            "data/sectors.yaml",
+            "data/tech_tree.yaml",
+            "data/fermi_models.yaml",
+            "data/projections.yaml",
+            "data/business_plans.yaml",
+            "data/claim_ledger.yaml",
+            "data/evidence_register.yaml",
+            "data/visualization_scholarship.yaml",
+        ],
+        "provenance_scope": "cover" if entry.number == 0 else "body",
+    }
+
 
 def list_of_figures_markdown() -> str:
     """Render the manuscript List of Figures from the canonical registry."""
@@ -874,6 +1078,64 @@ def list_of_figures_markdown() -> str:
 # --------------------------------------------------------------------------- #
 # Public figure functions.
 # --------------------------------------------------------------------------- #
+def fig_graphical_abstract(corpus: EntoTechCorpus, path: Path) -> Path:
+    """Cover-only graphical abstract summarizing corpus scale and audit posture."""
+    bd = corpus.provenance_breakdown()
+    fig, axes = plt.subplots(1, 3, figsize=(18, 8), gridspec_kw={"width_ratios": [1.1, 1, 1]})
+    fig.subplots_adjust(left=0.05, right=0.97, top=0.82, bottom=0.16, wspace=0.34)
+    fig.suptitle(
+        "EntoTech Cross-Sector Analysis Framework",
+        fontsize=24,
+        fontweight="bold",
+    )
+
+    ax0, ax1, ax2 = axes
+    ax0.axis("off")
+    scale_lines = [
+        ("Sectors", f"{len(corpus.sectors)}"),
+        ("Tech-tree nodes", f"{corpus.tech_tree.number_of_nodes()}"),
+        ("2024 gross market", _fmt_b(corpus.total_market_2024())),
+        ("2035 base market", _fmt_b(corpus.total_market_2035_base())),
+        ("Body figures", f"{len(FIGURE_ENTRIES)}"),
+    ]
+    y = 0.9
+    for label, value in scale_lines:
+        ax0.text(0.02, y, label.upper(), fontsize=11, color="#555555", fontweight="bold")
+        ax0.text(0.02, y - 0.09, value, fontsize=24, color="#111111", fontweight="bold")
+        y -= 0.18
+    ax0.set_title("Corpus Scale", fontsize=18, fontweight="bold")
+
+    tags = ["FACT", "ESTIMATE", "MODEL"]
+    shares = [bd.get(tag, 0.0) * 100 for tag in tags]
+    colors = ["#1a9850", "#fee08b", "#4393c3"]
+    bars = ax1.bar(tags, shares, color=colors, edgecolor="black")
+    for bar, value in zip(bars, shares, strict=True):
+        ax1.text(
+            bar.get_x() + bar.get_width() / 2,
+            bar.get_height() + 1,
+            _fmt_pct(value, 1),
+            ha="center",
+            fontweight="bold",
+            fontsize=13,
+        )
+    ax1.set_ylabel("Share of sector metrics (%)")
+    ax1.set_ylim(0, max(shares) * 1.25 + 5)
+    ax1.set_title("Provenance Mix", fontsize=18, fontweight="bold")
+
+    roles: dict[str, int] = {}
+    for entry in FIGURE_ENTRIES:
+        roles[entry.role] = roles.get(entry.role, 0) + 1
+    labels = sorted(roles, key=roles.get)
+    vals = [roles[label] for label in labels]
+    ax2.barh([label.replace("_", " ") for label in labels], vals, color=C_ESTABLISHED)
+    for i, value in enumerate(vals):
+        ax2.text(value + 0.05, i, str(value), va="center", fontweight="bold")
+    ax2.set_xlabel("Number of figures")
+    ax2.set_title("Visual Argument Coverage", fontsize=18, fontweight="bold")
+
+    return _save(fig, path)
+
+
 def _build_sector_market_bar_spec(corpus: EntoTechCorpus) -> RankedBarSpec:
     """Build the ranked-bar spec for fig 1 from the corpus summary table.
 

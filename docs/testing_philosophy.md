@@ -1,7 +1,7 @@
 # Testing Philosophy
 
-The suite holds above the project's **≥90% coverage gate** (currently ~99%) and
-follows four rules.
+The suite is expected to hold above the project's **≥90% coverage gate** and
+follows five rules.
 
 1. **No mocks.** Every test uses real numerical examples and real temp files. A
    `grep` guard (in `tests/test_provenance_integrity.py`) fails the build if the
@@ -23,8 +23,16 @@ follows four rules.
    auto-generated `{{table:…}}` includes and the headline numbers are `{{variable}}`
    placeholders, the consistency tests parse the *assembled* manuscript (and the
    build fails loud on any unresolved placeholder). `tests/test_figures.py` binds the
-   figure registry to `render_all()` so the figure count and captions stay in lockstep,
-   and `tests/test_build.py` exercises the assembly/templating pipeline end to end.
+   figure registry to `render_all()` so the 32 body figures and captions stay in
+   lockstep, and `tests/test_build.py` exercises the assembly/templating pipeline
+   end to end.
+
+5. **Traceability is audited as data.** `analysis.method_validation_matrix()` and
+   `analysis.method_lane_coverage_summary()` bind each figure lane to engine
+   methods, data inputs, and regression modules. `scripts/validate_figures.py`
+   writes `figure_manifest.json`, and `scripts/audit_documentation_contracts.py`
+   compares the manifest, generated variables, rendered prose, and public docs
+   against the live analysis contract.
 
 ## Why coverage % is not the headline
 

@@ -38,9 +38,10 @@ data/*.yaml ──► provenance.parse_metric (fail-closed)
 | `projections.py` | CAGR, logistic adoption + `solve_logistic_floor`, TAM/SAM/SOM (ordered), scenario bands, scenario CAGR multipliers + probability weights. |
 | `learning_curve.py` | Wright's-law experience curve: `wright_cost`, `doublings_to_parity`, `parity_cumulative`, and `LearningCurve` (modeled cost trajectory + parity-year solver) for the price-parity question. |
 | `business_plan.py` | Gross margin, break-even, NPV/IRR/payback/discounted-payback/PI; Gordon `terminal_value` + NPV/IRR/PI-with-terminal (disclosed floor↔ceiling bracket), `mirr`, `npv_profile`. |
-| `analysis.py` | Risk/return, risk-floor + max-weight water-filling allocation, expected returns, fixed-reference attractiveness, growth contribution, aggregate MC (independent + comonotonic), correlation widening, market-HHI vs `portfolio_concentration`, composite-risk frontier, `aggregate_vs_tam` (uncapped vs TAM-capped + breach list), `scenario_expected_value` (probability-weighted EV). |
+| `analysis.py` | Risk/return, risk-floor + max-weight water-filling allocation, expected returns, fixed-reference attractiveness, growth contribution, aggregate MC (independent + comonotonic), correlation widening, market-HHI vs `portfolio_concentration`, composite-risk frontier, `aggregate_vs_tam` (uncapped vs TAM-capped + breach list), `scenario_expected_value` (probability-weighted EV), and the audited `analysis.method_validation_matrix()` / `analysis.method_lane_coverage_summary()` traceability contract. |
 | `corpus.py` | Integrates all of the above; validates every cross-reference; gross + `net_total_market_2024` (de-duplicated via `sector_overlap.yaml`); carries scenario probabilities. |
-| `figures.py` | 32 big/bold figures from structured specs (RankedBar/MCDistribution/ScenarioFan/Waterfall) + the `FIGURE_CAPTIONS` registry + List of Figures. |
+| `figures.py` | Cover + 32 big/bold body figures from structured specs (RankedBar/MCDistribution/ScenarioFan/Waterfall) + the `FIGURE_CAPTIONS` / `FIGURE_ENTRIES` registries + List of Figures. |
+| `visualization_scholarship.py` | Fail-closed loader for `data/visualization_scholarship.yaml`, which backs the statistical-visualization audit summaries. |
 
 ## Scripts & the build pipeline (`scripts/`)
 
@@ -49,7 +50,10 @@ data/*.yaml ──► provenance.parse_metric (fail-closed)
 | `_bootstrap.py` | `sys.path` setup so `import entotech` resolves when scripts run standalone. |
 | `build_corpus.py` | Load + cross-validate the corpus; print a summary. |
 | `generate_manuscript_variables.py` | Derive every headline number from the corpus and write `manuscript/_generated/variables.{json,md}` + `list_of_figures.md`. The **single source of truth** for manuscript numbers. |
-| `render_figures.py` | Render all 32 figures to `output/figures/`. |
+| `render_figures.py` | Render the graphical abstract and all 32 body figures to `output/figures/`, removing stale top-level PNGs. |
+| `validate_figures.py` | Validate rendered PNGs against the registry and write `output/figures/figure_manifest.json`, contact sheets, and the figure audit report. |
+| `audit_rendered_outputs.py` | Rendered output audits reject raw placeholders, raw pipe tokens, and prose patterns that break HTML/PDF output. |
+| `audit_documentation_contracts.py` | Release gate for required docs, stale phrases, generated method variables, rendered method-grounding prose, and manifest traceability. |
 | `build_manuscript.py` | Assemble + render the document (below). |
 
 `build_manuscript.py` is the most-evolved orchestrator. It does five passes so the

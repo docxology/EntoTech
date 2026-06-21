@@ -22,6 +22,9 @@ PROJECTIONS_YAML: Path = DATA_DIR / "projections.yaml"
 BUSINESS_PLANS_YAML: Path = DATA_DIR / "business_plans.yaml"
 CLAIM_LEDGER_YAML: Path = DATA_DIR / "claim_ledger.yaml"
 SECTOR_OVERLAP_YAML: Path = DATA_DIR / "sector_overlap.yaml"
+EVIDENCE_REGISTER_YAML: Path = DATA_DIR / "evidence_register.yaml"
+METHODOLOGY_YAML: Path = DATA_DIR / "methodology.yaml"
+VISUALIZATION_SCHOLARSHIP_YAML: Path = DATA_DIR / "visualization_scholarship.yaml"
 
 
 def ensure_output_dirs() -> None:

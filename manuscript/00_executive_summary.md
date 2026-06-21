@@ -64,7 +64,7 @@ test-covered calculations.
 2. **Tested calculations.** Every calculation — CAGR compounding, logistic
    adoption, TAM/SAM/SOM, Fermi Monte-Carlo, NPV/IRR/payback — is covered by
    no-mocks tests against hand-computed expected values, held above the project's
-   **≥90% coverage gate** (currently ~99%), with the manuscript's headline tables
+   **≥90% coverage gate**, with the manuscript's headline tables
    bound to the engine by regression tests so they cannot silently drift.
 3. **Formal-diligence structure.** Sector deep-dives, a capability Tech Tree,
    Fermi bottom-up/top-down sizing, scenario projections, illustrative business

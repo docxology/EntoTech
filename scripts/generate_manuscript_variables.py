@@ -12,6 +12,7 @@ import json
 import _bootstrap  # noqa: F401  (sys.path setup)
 from entotech import analysis as an
 from entotech import business_plan as bp
+from entotech import figures
 from entotech import learning_curve as lc
 from entotech import tech_tree as tt
 from entotech.corpus import HORIZON_YEARS, EntoTechCorpus
@@ -169,6 +170,7 @@ def build_variables(corpus: EntoTechCorpus) -> dict:
         },
         # ── E5 comprehensive pass: saturation timing + capability reach ──────
         **_build_saturation_reach_vars(corpus),
+        **_build_method_visualization_vars(corpus),
     }
 
 
@@ -192,6 +194,97 @@ def _build_saturation_reach_vars(corpus: EntoTechCorpus) -> dict:
         "saturation_total_sectors": len(sat),
         "capability_reach_top_node": top_node.replace("_", " ").title(),
         "capability_reach_top_score": top_score,
+    }
+
+
+def _build_method_visualization_vars(corpus: EntoTechCorpus) -> dict:
+    """Engine-derived variables for method and visualization contract audits."""
+    method_rows = an.method_validation_matrix(corpus)
+    method_engine_methods = {method for row in method_rows for method in row.engine_methods}
+    method_data_inputs = {data_input for row in method_rows for data_input in row.data_inputs}
+    method_coverage_rows = an.method_lane_coverage_summary(corpus)
+    visualization_scholarship_rows = an.visualization_scholarship_rows()
+    visualization_standard_rows = an.visualization_scholarship_standard_summary()
+    visualization_lane_strength_rows = an.statistical_visualization_lane_strength(corpus)
+    visualization_channel_rows = an.visualization_disclosure_channel_summary(corpus)
+    visualization_gap_rows = an.visualization_scholarship_gap_priorities()
+    visualization_live_gap_rows = [row for row in visualization_gap_rows if row.priority_score > 0]
+
+    return {
+        "method_validation_lane_count": len(method_rows),
+        "method_validation_figure_count": len(figures.FIGURE_ENTRIES),
+        "method_validation_test_module_count": len(
+            {module for row in method_rows for module in row.test_modules}
+        ),
+        "method_validation_engine_method_count": len(method_engine_methods),
+        "method_validation_data_input_count": len(method_data_inputs),
+        "method_validation_max_lane_figure_count": max(
+            row.figure_count for row in method_coverage_rows
+        ),
+        "statistical_visualization_scholarship_count": len(visualization_scholarship_rows),
+        "statistical_visualization_channel_count": len(
+            {channel for row in visualization_scholarship_rows for channel in row.channels}
+        ),
+        "statistical_visualization_peer_reviewed_source_count": sum(
+            1 for row in visualization_scholarship_rows if row.source_type == "peer_reviewed"
+        ),
+        "statistical_visualization_official_source_count": sum(
+            1 for row in visualization_scholarship_rows if row.source_type == "official"
+        ),
+        "statistical_visualization_standard_count": len(visualization_standard_rows),
+        "statistical_visualization_three_source_standard_count": sum(
+            1 for row in visualization_standard_rows if row.source_count >= 3
+        ),
+        "statistical_visualization_two_source_floor_standard_count": sum(
+            1 for row in visualization_standard_rows if row.source_count == 2
+        ),
+        "statistical_visualization_four_source_standard_count": sum(
+            1 for row in visualization_standard_rows if row.source_count >= 4
+        ),
+        "statistical_visualization_three_source_floor_standard_count": sum(
+            1 for row in visualization_standard_rows if row.source_count == 3
+        ),
+        "statistical_visualization_five_source_standard_count": sum(
+            1 for row in visualization_standard_rows if row.source_count >= 5
+        ),
+        "statistical_visualization_four_source_floor_standard_count": sum(
+            1 for row in visualization_standard_rows if row.source_count == 4
+        ),
+        "statistical_visualization_top_standard": visualization_standard_rows[
+            0
+        ].standard.replace("_", " "),
+        "statistical_visualization_max_standard_source_count": max(
+            row.source_count for row in visualization_standard_rows
+        ),
+        "statistical_visualization_lane_strength_count": len(visualization_lane_strength_rows),
+        "statistical_visualization_max_lane_source_count": max(
+            row.source_count for row in visualization_lane_strength_rows
+        ),
+        "statistical_visualization_min_lane_source_count": min(
+            row.source_count for row in visualization_lane_strength_rows
+        ),
+        "statistical_visualization_disclosure_channel_depth_count": len(
+            visualization_channel_rows
+        ),
+        "statistical_visualization_max_channel_source_count": max(
+            row.source_count for row in visualization_channel_rows
+        ),
+        "statistical_visualization_min_channel_source_count": min(
+            row.source_count for row in visualization_channel_rows
+        ),
+        "statistical_visualization_deepest_disclosure_channel": visualization_channel_rows[
+            0
+        ].channel.replace("_", " "),
+        "statistical_visualization_gap_priority_count": len(visualization_gap_rows),
+        "statistical_visualization_live_gap_standard_count": len(visualization_live_gap_rows),
+        "statistical_visualization_top_gap_standard": (
+            visualization_live_gap_rows[0].standard.replace("_", " ")
+            if visualization_live_gap_rows
+            else "none"
+        ),
+        "statistical_visualization_top_gap_score": (
+            visualization_live_gap_rows[0].priority_score if visualization_live_gap_rows else 0
+        ),
     }
 
 

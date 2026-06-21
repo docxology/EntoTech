@@ -21,11 +21,14 @@ structured for formal due diligence.
 
 ```bash
 uv sync
-uv run pytest --cov=src/entotech              # no-mocks suite, ≥90% coverage gate (currently ~99%)
+uv run pytest --cov=src/entotech              # no-mocks suite, ≥90% coverage gate
 uv run python scripts/build_corpus.py         # load + summarize the corpus
-uv run python scripts/render_figures.py       # write 32 figures to output/figures/
+uv run python scripts/render_figures.py       # write cover + 32 body figures to output/figures/
+uv run python scripts/validate_figures.py     # write figure_manifest.json + contact sheets
 uv run python scripts/generate_manuscript_variables.py  # derive manuscript numbers + List of Figures
 uv run python scripts/build_manuscript.py     # assemble output/manuscript.{md,html,pdf} (needs pandoc)
+uv run python scripts/audit_rendered_outputs.py --check
+uv run python scripts/audit_documentation_contracts.py --check
 ```
 
 ## Layout
@@ -40,6 +43,7 @@ data/                  All numbers + provenance (the configurable heart)
   claim_ledger.yaml    Every headline number bound to a source + tag
   sector_overlap.yaml  Pairwise sector market-overlap priors (drives net_total_market dedup)
   learning_curves.yaml Wright's-law experience curves (cost-down → price-parity year)
+  visualization_scholarship.yaml Statistical-visualization source ledger (`data/visualization_scholarship.yaml`)
 src/entotech/          Calculations only (no hardcoded numbers)
   project_paths.py     Canonical filesystem paths (single source of truth)
   provenance.py        Metric/Provenance, fail-closed parser

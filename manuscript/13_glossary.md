@@ -140,7 +140,7 @@ shown in *italics* and are themselves defined in this section.
   within the crossing year. Simple and intuitive but blind to the time value of money
   and to cash beyond the recovery point.
 - **PI (Profitability Index)** — present value of future flows per dollar of initial
-  outlay: `1 + NPV/|outlay|`. PI > 1 is equivalent to NPV > 0; useful for ranking
+  outlay: `1 + NPV / absolute initial outlay`. PI > 1 is equivalent to NPV > 0; useful for ranking
   projects of different sizes ([§8](08_business_plans.md)).
 - **Terminal value (Gordon-growth)** — the estimated worth of a business *beyond* the
   explicit forecast window, often a growing perpetuity on the final modeled cash flow.

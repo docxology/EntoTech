@@ -64,7 +64,7 @@ test-covered calculations.
 2. **Tested calculations.** Every calculation — CAGR compounding, logistic
    adoption, TAM/SAM/SOM, Fermi Monte-Carlo, NPV/IRR/payback — is covered by
    no-mocks tests against hand-computed expected values, held above the project's
-   **≥90% coverage gate** (currently ~99%), with the manuscript's headline tables
+   **≥90% coverage gate**, with the manuscript's headline tables
    bound to the engine by regression tests so they cannot silently drift.
 3. **Formal-diligence structure.** Sector deep-dives, a capability Tech Tree,
    Fermi bottom-up/top-down sizing, scenario projections, illustrative business
@@ -94,7 +94,7 @@ pollination** provide the mature, cash-generative base.
 | --- | --- |
 | Figure 1 | Horizontal bars rank the EntoTech sectors by 2024 market size (USD billions). Today's largest sector (sericulture) is not the growth engine: the 2024 ranking inverts by 2035, so size now is a poor guide to where the expansion lands (cf. Fig 6). |
 | Figure 2 | Bubble plot of CAGR (x) versus technology-readiness level (y), bubble area = 2024 market. Insect feed is the rare high-CAGR / high-TRL sweet spot; mature biocontrol and pollination are the low-growth cash base; frontier sectors sit high-growth but low-readiness. |
-| Figure 3 | Layered capability dependency DAG (foundational left → product right), node color = TRL, frontier nodes red-ringed. Every sector traces back through bioprocessing to shared mass-rearing roots: an upstream improvement propagates across the portfolio, and an upstream bottleneck caps multiple sectors at once. |
+| Figure 3 | Layered capability dependency diagram (DAG; foundational left → product right), node color = TRL, frontier nodes red-ringed. Every sector traces back through bioprocessing to shared mass-rearing roots: an upstream improvement propagates across the portfolio, and an upstream bottleneck caps multiple sectors at once. |
 | Figure 4 | Tornado chart ranking each Fermi factor by the output swing it produces for the insect-feed revenue estimate. Substitution share dominates: the binding uncertainty is regulatory/behavioral adoption, not price — that is where the diligence budget should go. |
 | Figure 5 | Seeded Monte-Carlo histogram of addressable insect-feed protein revenue (USD billions) with P10/P50/P90 markers. The multiplicative Fermi structure produces a long upper tail (mean above median), so a single-point estimate understates the upside. |
 | Figure 6 | Bear/base/bull projection fan for Insect-Based Animal Feed from 2024 to 2035 (market size on y, year on x), the shaded band spanning the scenario range. The spread is scenario-driven — bull and bear scale the base CAGR up and down — so the band width is a growth-rate assumption, not measured uncertainty. |
@@ -119,7 +119,7 @@ pollination** provide the mature, cash-generative base.
 | Figure 25 | Horizontal bars span each venture's NPV from the truncated floor to the Gordon-perpetuity ceiling, against an NPV=0 line. The truth lies between truncation and perpetuity, not at either extreme: two ventures (edible CPG and robotic hive) straddle the cost-of-capital line — accept under continuing value, reject without it — which the truncated headline alone would hide. |
 | Figure 26 | Waterfall stepping from the gross 2024 market headline down through each pairwise sector-overlap deduction to the de-double-counted net market (USD billions). Removing the bee-economy, vector-control, and infrastructure-vs-feed overlaps trims the headline only slightly, but reporting gross and net together makes the no-double-count assumption auditable rather than silent. |
 | Figure 27 | Grouped horizontal bars contrast each venture's headline IRR with its MIRR (interim cash reinvested at the cost of capital, not at the IRR). IRR's reinvest-at-IRR assumption overstates return for the strong performers — the insectary's IRR exceeds its MIRR — so MIRR is the honest companion; for weak performers near the hurdle the order flips and MIRR can exceed IRR, since reinvesting at the cost of capital beats their own low IRR. |
-| Figure 28 | Wright's-law cost-down for insect-meal production: unit cost ($/tonne) falls with cumulative output until it undercuts the fishmeal benchmark, with the parity year marked. This models the thesis's binding price-parity question mechanistically — the takeaway is WHEN parity arrives under the stated learning rate, not an assumed substitution share; tune the learning rate or volume trajectory and the crossing moves. |
+| Figure 28 | Wright's-law cost-down curve for insect-meal production: unit cost ($/tonne) falls with cumulative output until it undercuts the fishmeal benchmark, with the parity year marked. This models the thesis's binding price-parity question mechanistically — the takeaway is WHEN parity arrives under the stated learning rate, not an assumed substitution share; tune the learning rate or volume trajectory and the crossing moves. |
 | Figure 29 | Bear/base/bull 2035 aggregates with their subjective probability weights, against the probability-weighted expected value. The base case is the MODAL path; the EV is the MEAN — and for this right-skewed scenario set the EV sits slightly above the modal base, because the large bull magnitude outweighs the heavier bear probability. Makes explicit that the headline base case is not the distribution's expected value. |
 | Figure 30 | Horizontal bars show the year each sector's saturating logistic projection first reaches 90% of its own TAM ceiling, sorted soonest left. Sectors reaching saturation within the projection decade face near-term market-ceiling risk — their realistic upside is bounded regardless of CAGR assumptions — while late-saturating sectors retain runway beyond 2035. |
 | Figure 31 | Horizontal bars rank the top 15 tech-tree capability nodes by downstream reach (transitive descendant count), with value labels. High-reach nodes are foundational bottlenecks: a delay in feedstock supply or mass rearing propagates across essentially every sector in the portfolio, while leaf-level capabilities affect only their immediate downstream node. |
@@ -324,9 +324,7 @@ the live mix.
 
 ![](figures/18_provenance.png)
 
-*Figure 18. Sector-metric provenance breakdown and per-sector confidence mix (the
-3.3% FACT share is computed over the 90 sector market/CAGR/TRL metrics; Fermi,
-business-plan, and claim-ledger FACT anchors are counted separately).*
+*Figure 18. Provenance dashboard: a left panel of the corpus FACT/ESTIMATE/MODEL share and a right panel of each sector's metric-confidence mix (high → speculative). The honesty watermark — a small FACT share, the rest ESTIMATE — shows where the sourced anchors actually exist.*
 
 ## 2.2 The data files {#sec-02-2}
 
@@ -357,7 +355,7 @@ A single validated loader (`config.load_yaml`) rejects unknown top-level keys
 - **Business plans** (`business_plan.py`) — gross margin, contribution,
   break-even units, NPV, IRR (bisection), **payback period** (undiscounted, with
   within-period interpolation), **discounted payback**, **profitability index**
-  (1 + NPV/|outlay|), and cumulative cash flow.
+  (`1 + NPV / absolute initial outlay`), and cumulative cash flow.
 - **Corpus** (`corpus.py`) — integrates all of the above and validates
   cross-references (every Tech-Tree sector, projection sector, and plan sector
   exists in `sectors.yaml`).
@@ -368,13 +366,18 @@ A single validated loader (`config.load_yaml`) rejects unknown top-level keys
 - **Hand-computed expectations.** Calculation tests assert against values worked
   out by hand (e.g. a product Fermi point equals the product of its mids; an IRR of
   `[-100, 110]` equals exactly 10%).
+- **Method traceability.** The release audit binds
+  32 tested method lanes across
+  32 body figures, with
+  2 regression-test modules and a generated
+  figure manifest as the artifact-level check.
 - **Invariants are tested as failures too** — a Tech-Tree cycle raises, a
   `TAM < SAM` raises, a metric missing provenance raises.
 - **Reproducibility.** Monte-Carlo runs are seeded; the same seed yields identical
   percentiles.
 
-Coverage is held above the project's enforced **≥90% gate** (currently ~99% of
-`src/entotech/`). Beyond the calculation tests, regression tests **bind the
+Coverage is held above the project's enforced **≥90% gate** for `src/entotech/`.
+Beyond the calculation tests, regression tests **bind the
 manuscript's headline tables to the engine** — the §3.1 sector table, the §8.1
 business-plan table, the exec-summary/conclusion headline prose, and the generated
 variables are all asserted against live
@@ -742,7 +745,7 @@ dead-end product sounds.
 
 ![](figures/03_tech_tree.png)
 
-*Figure 3. Layered capability dependency DAG (foundational left → product right), node color = TRL, frontier nodes red-ringed. Every sector traces back through bioprocessing to shared mass-rearing roots: an upstream improvement propagates across the portfolio, and an upstream bottleneck caps multiple sectors at once.*
+*Figure 3. Layered capability dependency diagram (DAG; foundational left → product right), node color = TRL, frontier nodes red-ringed. Every sector traces back through bioprocessing to shared mass-rearing roots: an upstream improvement propagates across the portfolio, and an upstream bottleneck caps multiple sectors at once.*
 
 ## 5.1 Layers {#sec-05-1}
 
@@ -950,7 +953,7 @@ year as "when parity arrives *if* a 15% learning rate holds," not a forecast.
 
 ![](figures/28_experience_curve.png)
 
-*Figure 28. Wright's-law cost-down for insect-meal production: unit cost ($/tonne) falls with cumulative output until it undercuts the fishmeal benchmark, with the parity year marked. This models the thesis's binding price-parity question mechanistically — the takeaway is WHEN parity arrives under the stated learning rate, not an assumed substitution share; tune the learning rate or volume trajectory and the crossing moves.*
+*Figure 28. Wright's-law cost-down curve for insect-meal production: unit cost ($/tonne) falls with cumulative output until it undercuts the fishmeal benchmark, with the parity year marked. This models the thesis's binding price-parity question mechanistically — the takeaway is WHEN parity arrives under the stated learning rate, not an assumed substitution share; tune the learning rate or volume trajectory and the crossing moves.*
 
 \newpage
 
@@ -1476,7 +1479,7 @@ works at all" is the line this tier is built to hold.
 
 ![](figures/03_tech_tree.png)
 
-*Figure 3. Layered capability dependency DAG (foundational left → product right), node color = TRL, frontier nodes red-ringed. Every sector traces back through bioprocessing to shared mass-rearing roots: an upstream improvement propagates across the portfolio, and an upstream bottleneck caps multiple sectors at once.*
+*Figure 3. Layered capability dependency diagram (DAG; foundational left → product right), node color = TRL, frontier nodes red-ringed. Every sector traces back through bioprocessing to shared mass-rearing roots: an upstream improvement propagates across the portfolio, and an upstream bottleneck caps multiple sectors at once.*
 
 ![](figures/09_trl_readiness.png)
 
@@ -1979,7 +1982,7 @@ shown in *italics* and are themselves defined in this section.
   within the crossing year. Simple and intuitive but blind to the time value of money
   and to cash beyond the recovery point.
 - **PI (Profitability Index)** — present value of future flows per dollar of initial
-  outlay: `1 + NPV/|outlay|`. PI > 1 is equivalent to NPV > 0; useful for ranking
+  outlay: `1 + NPV / absolute initial outlay`. PI > 1 is equivalent to NPV > 0; useful for ranking
   projects of different sizes ([§8](#sec-08)).
 - **Terminal value (Gordon-growth)** — the estimated worth of a business *beyond* the
   explicit forecast window, often a growing perpetuity on the final modeled cash flow.
@@ -2187,6 +2190,110 @@ shows the FACT share rising.
 - **[BSF-CAPACITY]** InnovaFeed Nesle 15,000 t/yr; Decatur (US, w/ ADM) 60,000 t/yr
   planned; Ÿnsect ~200,000 t/yr full design, >USD 600 M raised.
   https://www.salmonbusiness.com/innovafeed-launches-worlds-largest-insect-factory-announces-new-us-site-and-closes-e140-million-in-new-fundraising/
+
+## Statistical visualization scholarship sources
+
+These sources back `data/visualization_scholarship.yaml` and the visualization
+audit helpers. They govern disclosure standards only; they do not change market
+values, CAGRs, TRLs, or sector-priority data.
+
+- **[CLEVELAND-MCGILL-1984]** Graphical Perception: Theory, Experimentation, and Application to the Development of Graphical Methods. https://doi.org/10.1080/01621459.1984.10478080
+- **[HEER-BOSTOCK-2010]** Crowdsourcing Graphical Perception: Using Mechanical Turk to Assess Visualization Design. https://idl.cs.washington.edu/files/2010-MTurk-CHI.pdf
+- **[WICKHAM-GOG-2010]** A Layered Grammar of Graphics. https://doi.org/10.1198/jcgs.2009.07098
+- **[VEGA-LITE-2017]** Vega-Lite: A Grammar of Interactive Graphics. https://vis.csail.mit.edu/pubs/vega-lite/
+- **[ASA-PVALUES-2016]** The ASA's Statement on p-Values: Context, Process, and Purpose. https://www.amstat.org/asa/files/pdfs/P-ValueStatement.pdf
+- **[HULLMAN-UNCERTAINTY-2019]** Why Authors Don't Visualize Uncertainty. https://doi.org/10.1109/TVCG.2019.2934287
+- **[KAY-BUS-UNCERTAINTY-2016]** When(ish) is My Bus? User-centered Visualizations of Uncertainty in Everyday, Mobile Predictive Systems. https://idl.uw.edu/papers/when-ish-is-my-bus
+- **[CORRELL-ERROR-BARS-2014]** Error Bars Considered Harmful: Exploring Alternate Encodings for Mean and Error. https://doi.org/10.1109/TVCG.2014.2346298
+- **[MUNZNER-NESTED-2009]** A Nested Model for Visualization Design and Validation. https://pubmed.ncbi.nlm.nih.gov/19834155/
+- **[ANSCOMBE-GRAPHS-1973]** Graphs in Statistical Analysis. https://doi.org/10.1080/00031305.1973.10478966
+- **[GELMAN-UNWIN-2013]** Infovis and Statistical Graphics: Different Goals, Different Looks. https://doi.org/10.1080/10618600.2012.761137
+- **[WASSERSTEIN-BEYOND-2019]** Moving to a World Beyond p < 0.05. https://doi.org/10.1080/00031305.2019.1583913
+- **[SPIEGELHALTER-FUTURE-2011]** Visualizing Uncertainty About the Future. https://pubmed.ncbi.nlm.nih.gov/21903802/
+- **[CRAMERI-COLOUR-2020]** The Misuse of Colour in Science Communication. https://www.nature.com/articles/s41467-020-19160-7
+- **[MACKINLAY-APT-1986]** Automating the Design of Graphical Presentations of Relational Information. https://doi.org/10.1145/22949.22950
+- **[D3-DATA-DOCUMENTS-2011]** D3: Data-Driven Documents. https://doi.org/10.1109/TVCG.2011.185
+- **[WEISSGERBER-BARLINE-2015]** Beyond Bar and Line Graphs: Time for a New Data Presentation Paradigm. https://doi.org/10.1371/journal.pbio.1002128
+- **[HO-ESTIMATION-2019]** Moving Beyond P Values: Data Analysis with Estimation Graphics. https://doi.org/10.1038/s41592-019-0470-3
+- **[CUMMING-FINCH-2005]** Inference by Eye: Confidence Intervals and How to Read Pictures of Data. https://doi.org/10.1037/0003-066X.60.2.170
+- **[FRANCONERI-WORKS-2021]** The Science of Visual Data Communication: What Works. https://doi.org/10.1177/15291006211051956
+- **[MCGILL-BOXPLOTS-1978]** Variations of Box Plots. https://doi.org/10.1080/00031305.1978.10479236
+- **[SEDLMAIR-DESIGN-STUDY-2012]** Design Study Methodology: Reflections from the Trenches and the Stacks. https://doi.org/10.1109/TVCG.2012.213
+- **[LAM-SEVEN-SCENARIOS-2012]** Empirical Studies in Information Visualization: Seven Scenarios. https://pubmed.ncbi.nlm.nih.gov/22144529/
+- **[BREHMER-MUNZNER-2013]** A Multi-Level Typology of Abstract Visualization Tasks. https://doi.org/10.1109/TVCG.2013.124
+- **[GREENLAND-MISINTERPRETATIONS-2016]** Statistical Tests, P Values, Confidence Intervals, and Power: A Guide to Misinterpretations. https://doi.org/10.1007/s10654-016-0149-3
+- **[HULLMAN-HOPS-2015]** Hypothetical Outcome Plots Outperform Error Bars and Violin Plots for Inferences about Reliability of Variable Ordering. https://doi.org/10.1371/journal.pone.0142444
+- **[FERNANDES-QUANTILE-DOTPLOTS-2018]** Uncertainty Displays Using Quantile Dotplots or CDFs Improve Transit Decision-Making. https://doi.org/10.1145/3173574.3173718
+- **[PADILLA-DECISION-2018]** Decision Making with Visualizations: A Cognitive Framework Across Disciplines. https://doi.org/10.1186/s41235-018-0120-9
+- **[BUJA-VISUAL-INFERENCE-2009]** Statistical Inference for Exploratory Data Analysis and Model Diagnostics. https://doi.org/10.1098/rsta.2009.0120
+- **[WICKHAM-GRAPHICAL-INFERENCE-2010]** Graphical Inference for Infovis. https://doi.org/10.1109/TVCG.2010.161
+- **[HARROWER-COLORBREWER-2003]** ColorBrewer.org: An Online Tool for Selecting Colour Schemes for Maps. https://doi.org/10.1179/000870403235002042
+- **[SZAFIR-COLOR-DIFFERENCE-2018]** Modeling Color Difference for Visualization Design. https://doi.org/10.1109/TVCG.2017.2744359
+- **[FRIENDLY-CORRGRAMS-2002]** Corrgrams: Exploratory Displays for Correlation Matrices. https://doi.org/10.1198/000313002533
+- **[WILKINSON-FRIENDLY-HEATMAP-2009]** The History of the Cluster Heat Map. https://doi.org/10.1198/tas.2009.0033
+- **[ALLEN-RAINCLOUD-2019]** Raincloud Plots: A Multi-Platform Tool for Robust Data Visualization. https://doi.org/10.12688/wellcomeopenres.15191.2
+- **[TALBOT-BARCHARTS-2014]** Four Experiments on the Perception of Bar Charts. https://doi.org/10.1109/TVCG.2014.2346320
+- **[ARMSTRONG-MIX-EFFECTS-2014]** Visualizing Statistical Mix Effects and Simpson's Paradox. https://doi.org/10.1109/TVCG.2014.2346297
+- **[CORRELL-REGRESSION-BY-EYE-2017]** Regression by Eye: Estimating Trends in Bivariate Visualizations. https://doi.org/10.1145/3025453.3025922
+- **[MAJUMDER-LINEAR-VIS-INFERENCE-2013]** Validation of Visual Statistical Inference, Applied to Linear Models. https://doi.org/10.1080/01621459.2013.808157
+- **[AMAR-LOW-LEVEL-TASKS-2005]** Low-Level Components of Analytic Activity in Information Visualization. https://doi.org/10.1109/INFVIS.2005.1532136
+- **[MCKENNA-DESIGN-ACTIVITY-2014]** Design Activity Framework for Visualization Design. https://doi.org/10.1109/TVCG.2014.2346331
+- **[NEWMAN-WITHIN-BAR-2012]** Bar Graphs Depicting Averages Are Perceptually Misinterpreted: The Within-the-Bar Bias. https://doi.org/10.3758/s13423-012-0247-5
+- **[PENTONEY-BERGER-CI-BAR-2016]** Confidence Intervals and the Within-the-Bar Bias. https://doi.org/10.1080/00031305.2016.1141706
+- **[HOFMANN-LETTER-VALUE-2017]** Letter-Value Plots: Boxplots for Large Data. https://doi.org/10.1080/10618600.2017.1305277
+- **[BORLAND-RAINBOW-2007]** Rainbow Color Map (Still) Considered Harmful. https://doi.org/10.1109/MCG.2007.323435
+- **[EISEN-CLUSTER-HEATMAP-1998]** Cluster Analysis and Display of Genome-Wide Expression Patterns. https://doi.org/10.1073/pnas.95.25.14863
+- **[PANDEY-DECEPTIVE-VIS-2015]** How Deceptive Are Deceptive Visualizations?: An Empirical Analysis of Common Distortion Techniques. https://doi.org/10.1145/2702123.2702608
+- **[MACEACHREN-UNCERTAINTY-2005]** Visualizing Geospatial Information Uncertainty: What We Know and What We Need to Know. https://doi.org/10.1559/1523040054738936
+- **[PLAISANT-INFOVIS-EVAL-2004]** The Challenge of Information Visualization Evaluation. https://doi.org/10.1145/989863.989880
+- **[SARAIYA-INSIGHT-EVAL-2005]** An Insight-Based Methodology for Evaluating Bioinformatics Visualizations. https://doi.org/10.1109/TVCG.2005.53
+- **[KALE-HOPS-TRENDS-2019]** Hypothetical Outcome Plots Help Untrained Observers Judge Trends in Ambiguous Data. https://doi.org/10.1109/TVCG.2018.2864909
+- **[KALE-EFFECT-SIZE-DECISIONS-2021]** Visual Reasoning Strategies for Effect Size Judgments and Decisions. https://doi.org/10.1109/TVCG.2020.3030335
+- **[KIEVIT-SIMPSON-GUIDE-2013]** Simpson's Paradox in Psychological Science: A Practical Guide. https://doi.org/10.3389/fpsyg.2013.00513
+- **[COHEN-EARTH-ROUND-1994]** The Earth Is Round (p < .05). https://doi.org/10.1037/0003-066X.49.12.997
+- **[WEISSGERBER-REVEAL-2019]** Reveal, Don't Conceal: Transforming Data Visualization to Improve Transparency. https://doi.org/10.1161/CIRCULATIONAHA.118.037777
+- **[MIDWAY-EFFECTIVE-VIS-2020]** Principles of Effective Data Visualization. https://doi.org/10.1016/j.patter.2020.100141
+- **[KELLEHER-WAGENER-2011]** Ten Guidelines for Effective Data Visualization in Scientific Publications. https://doi.org/10.1016/j.envsoft.2010.12.006
+- **[WASKOM-SEABORN-2021]** seaborn: statistical data visualization. https://doi.org/10.21105/joss.03021
+- **[WARE-COLOR-SEQUENCES-1988]** Color Sequences for Univariate Maps: Theory, Experiments and Principles. https://doi.org/10.1109/38.7760
+- **[ALIPOURFARD-TREND-2018]** Can You Trust the Trend? Discovering Simpson's Paradoxes in Social Data. https://doi.org/10.1145/3159652.3159684
+- **[DIMARA-BIASES-2020]** A Task-Based Taxonomy of Cognitive Biases for Information Visualization. https://doi.org/10.1109/TVCG.2018.2872577
+- **[ZACKS-TVERSKY-1999]** Bars and Lines: A Study of Graphic Communication. https://doi.org/10.3758/BF03201236
+- **[GARDNER-ALTMAN-CI-1986]** Confidence Intervals Rather Than P Values: Estimation Rather Than Hypothesis Testing. https://doi.org/10.1136/bmj.292.6522.746
+- **[HINTZE-VIOLIN-1998]** Violin Plots: A Box Plot-Density Trace Synergism. https://doi.org/10.1080/00031305.1998.10480559
+- **[ENGLE-CLUSTER-HEATMAP-2017]** Unboxing Cluster Heatmaps. https://doi.org/10.1186/s12859-016-1442-6
+- **[GRAFFELMAN-CORRELATION-2023]** Improved Approximation and Visualization of the Correlation Matrix. https://doi.org/10.1080/00031305.2023.2186952
+- **[JAVED-MULTI-TIME-SERIES-2010]** Graphical Perception of Multiple Time Series. https://doi.org/10.1109/TVCG.2010.162
+- **[AIGNER-TIME-ORIENTED-2008]** Visual Methods for Analyzing Time-Oriented Data. https://doi.org/10.1109/TVCG.2007.70415
+- **[HOFMANN-GRAPHICAL-TESTS-2012]** Graphical Tests for Power Comparison of Competing Designs. https://doi.org/10.1109/TVCG.2012.230
+- **[HULLMAN-IMAGINING-REPLICATIONS-2018]** Imagining Replications: Graphical Prediction and Discrete Visualizations Improve Recall and Estimation of Effect Uncertainty. https://doi.org/10.1109/TVCG.2017.2743898
+- **[FRANS-MEASUREMENT-ERROR-2023]** Visualizing Uncertainty to Promote Clinicians' Understanding of Measurement Error. https://doi.org/10.1177/10731911221147042
+- **[ROBINSON-VIS-EXPERIMENTS-2025]** A Guide to Designing Experiments to Test Statistical Graphics. https://doi.org/10.1002/wics.70032
+- **[PEARL-SIMPSON-2014]** Comment: Understanding Simpson's Paradox. https://doi.org/10.1080/00031305.2014.876829
+- **[GU-COMPLEXHEATMAP-2016]** Complex Heatmaps Reveal Patterns and Correlations in Multidimensional Genomic Data. https://doi.org/10.1093/bioinformatics/btw313
+- **[HEER-HORIZON-2009]** Sizing the Horizon: The Effects of Chart Size and Layering on the Graphical Perception of Time Series Visualizations. https://doi.org/10.1145/1518701.1518897
+- **[MURDOCH-CHOW-CORRMATRIX-1996]** A Graphical Display of Large Correlation Matrices. https://doi.org/10.1080/00031305.1996.10474371
+- **[SAKET-TASK-EFFECTIVENESS-2019]** Task-Based Effectiveness of Basic Visualizations. https://doi.org/10.1109/TVCG.2018.2829750
+- **[TORY-HUMAN-FACTORS-2004]** Human Factors in Visualization Research. https://doi.org/10.1109/TVCG.2004.1260759
+- **[SULLIVAN-EFFECT-SIZE-2012]** Using Effect Size-or Why the P Value Is Not Enough. https://doi.org/10.4300/JGME-D-12-00156.1
+- **[BELIA-CI-MISUNDERSTANDING-2005]** Researchers Misunderstand Confidence Intervals and Standard Error Bars. https://doi.org/10.1037/1082-989X.10.4.389
+- **[MORELAND-DIVERGING-COLOR-2009]** Diverging Color Maps for Scientific Visualization. https://doi.org/10.1007/978-3-642-10520-3_9
+- **[HULLMAN-PURSUIT-ERROR-2019]** In Pursuit of Error: A Survey of Uncertainty Visualization Evaluation. https://doi.org/10.1109/TVCG.2018.2864889
+- **[HOFMAN-INFERENTIAL-UNCERTAINTY-2020]** How Visualizing Inferential Uncertainty Can Mislead Readers About Treatment Effects in Scientific Results. https://doi.org/10.1145/3313831.3376454
+- **[BOSTOCK-PROTOVIS-2009]** Protovis: A Graphical Toolkit for Visualization. https://doi.org/10.1109/TVCG.2009.174
+- **[HUBERT-ADJUSTED-BOXPLOT-2008]** An Adjusted Boxplot for Skewed Distributions. https://doi.org/10.1016/j.csda.2007.11.008
+- **[BLYTH-SIMPSON-1972]** On Simpson's Paradox and the Sure-Thing Principle. https://doi.org/10.1080/01621459.1972.10482387
+- **[OLSON-BREWER-COLORVISION-1997]** An Evaluation of Color Selections to Accommodate Map Users with Color-Vision Impairments. https://doi.org/10.1111/0004-5608.00043
+- **[BARJOSEPH-LEAFORDER-2001]** Fast Optimal Leaf Ordering for Hierarchical Clustering. https://doi.org/10.1093/bioinformatics/17.suppl_1.S22
+- **[ROBERTSON-TREND-ANIMATION-2008]** Effectiveness of Animation in Trend Visualization. https://doi.org/10.1109/TVCG.2008.125
+- **[FRIENDLY-KWAN-EFFECTORDER-2003]** Effect Ordering for Data Displays. https://doi.org/10.1016/S0167-9473(02)00290-6
+- **[BRUMAR-DECISION-TYPOLOGY-2025]** A Typology of Decision-Making Tasks for Visualization. https://doi.org/10.1109/TVCG.2025.3572842
+- **[PATTERSON-COGNITION-2014]** A Human Cognition Framework for Information Visualization. https://doi.org/10.1016/j.cag.2014.03.002
+- **[LI-LINEUP-RESIDUALS-2024]** A Plot Is Worth a Thousand Tests: Assessing Residual Diagnostics with the Lineup Protocol. https://doi.org/10.1080/10618600.2024.2344612
+- **[SATYANARAYAN-REACTIVE-VEGA-2016]** Reactive Vega: A Streaming Dataflow Architecture for Declarative Interactive Visualization. https://doi.org/10.1109/TVCG.2015.2467091
+- **[BUJACK-COLORMAPS-2018]** The Good, the Bad, and the Ugly: A Theoretical Framework for the Assessment of Continuous Colormaps. https://doi.org/10.1109/TVCG.2017.2743978
+- **[HYNDMAN-FAN-QUANTILES-1996]** Sample Quantiles in Statistical Packages. https://doi.org/10.1080/00031305.1996.10473566
+- **[KIRSCHENBAUM-UNCERTAINTY-2014]** Visualizing Uncertainty: The Impact on Performance. https://doi.org/10.1177/0018720813498093
 
 ## Framework provenance
 

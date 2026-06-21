@@ -216,7 +216,7 @@ def _inject_section_id(text: str, stem: str) -> str:
 
 def _ordered_sections() -> list[Path]:
     files = [p for p in MANUSCRIPT_DIR.glob("*.md") if re.match(r"\d+_", p.name)]
-    return sorted(files, key=lambda p: int(p.name.split("_", 1)[0]))
+    return sorted(files, key=lambda p: (int(p.name.split("_", 1)[0]), p.name))
 
 
 def assemble() -> str:

@@ -160,6 +160,19 @@ tasks:
   - business-plan
   - analysis
   notes: 'Next generated sector-depth lane after the Fermi/source tranche: add provenance-bearing archetypes for bioluminescent_novelty, insect_pharma, insect_biomaterials, farming_infrastructure, sericulture_biomaterials, and vector_control_tech, or explicitly justify why a sector should remain a no-plan monitor.'
+- id: ento-5g
+  title: Modular methodology, sector, and projection manuscript split
+  status: done
+  start: '2026-06-19'
+  end: '2026-06-19'
+  progress: 100
+  milestone: false
+  deps:
+  - ento-5a
+  tags:
+  - manuscript
+  - analysis
+  notes: 'Split dense authored methodology, sector deep-dive, and market-projection sections into lexical-order modules while preserving generated variable/table contracts and the non-exhaustive sector-scope caveats. Verified with build, documentation-contract, manuscript-consistency, sector, and projection tests.'
 - id: ento-6
   title: Pre-publication release audit (Cross-Forge + Advisor sign-off)
   status: blocked

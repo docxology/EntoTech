@@ -32,37 +32,27 @@ REQUIRED_DOCS = (
 
 REQUIRED_TERMS: dict[Path, tuple[str, ...]] = {
     PROJECT_ROOT / "AGENTS.md": (
-        "46 body figures plus cover",
+        "32 body figures plus cover",
         "audit_rendered_outputs.py",
         "audit_documentation_contracts.py",
         "data/methodology.yaml",
     ),
     PROJECT_ROOT / "README.md": (
+        "scripts/validate_figures.py",
         "scripts/audit_documentation_contracts.py",
-        "analysis.method_validation_matrix()",
-        "analysis.method_lane_coverage_summary()",
-        "analysis.statistical_visualization_audit()",
-        "analysis.visualization_scholarship_standard_summary()",
-        "analysis.statistical_visualization_lane_strength()",
-        "analysis.visualization_disclosure_channel_summary()",
-        "analysis.visualization_scholarship_gap_priorities()",
         "data/visualization_scholarship.yaml",
         "audit_rendered_outputs.py",
     ),
     DOCS_DIR / "architecture.md": (
+        "validate_figures.py",
         "audit_documentation_contracts.py",
         "analysis.method_validation_matrix()",
-        "analysis.method_lane_coverage_summary()",
-        "analysis.statistical_visualization_audit()",
-        "analysis.visualization_scholarship_standard_summary()",
-        "analysis.statistical_visualization_lane_strength()",
-        "analysis.visualization_disclosure_channel_summary()",
-        "analysis.visualization_scholarship_gap_priorities()",
         "visualization_scholarship.py",
         "Rendered output audits reject raw placeholders",
     ),
     DOCS_DIR / "quickstart.md": (
         "audit_documentation_contracts.py",
+        "audit_rendered_outputs.py",
         "figure_manifest.json",
         "visualization_scholarship.yaml",
         "FACT/ESTIMATE/MODEL",
@@ -71,12 +61,8 @@ REQUIRED_TERMS: dict[Path, tuple[str, ...]] = {
         "audit_documentation_contracts.py",
         "analysis.method_validation_matrix()",
         "analysis.method_lane_coverage_summary()",
-        "Figure 42",
-        "Figure 43",
-        "Figure 44",
-        "Figure 45",
-        "Figure 46",
-        "Figure 4",
+        "figure_manifest.json",
+        "32 body figures",
     ),
     DOCS_DIR / "visualization_guide.md": (
         "audit_documentation_contracts.py",
@@ -91,9 +77,9 @@ REQUIRED_TERMS: dict[Path, tuple[str, ...]] = {
         "figure_manifest.json",
     ),
     DOCS_DIR / "market_research_dossier.md": (
-        "analysis.method_validation_matrix()",
-        "source-freshness summary",
-        "evidence-coverage matrix",
+        "FACT",
+        "ESTIMATE",
+        "Honest gaps",
     ),
 }
 
@@ -101,6 +87,8 @@ STALE_PHRASES = (
     "currently ~99%",
     "35 figures",
     "40 figures",
+    "46 figures",
+    "46 body figures",
     "Methods-to-figure decision map",
     "2 frontier sectors",
 )
@@ -449,14 +437,9 @@ def audit_method_traceability(corpus: EntoTechCorpus) -> list[DocumentationFindi
         rendered = RENDERED_MANUSCRIPT_PATH.read_text(encoding="utf-8")
         required_rendered = (
             "tested method lanes",
-            "Figure 4. Validated methods-to-figure map",
-            "Figure 40. Visual method-coverage matrix",
-            "Figure 41. Statistical visualization audit heatmap",
-            "Figure 42. Visualization scholarship provenance matrix",
-            "Figure 43. Visualization standard-coverage bars",
-            "Figure 44. Statistical visualization lane-strength bars",
-            "Figure 45. Visualization disclosure-channel depth chart",
-            "Figure 46. Visualization scholarship gap-priority audit",
+            "Figure 18. Provenance dashboard",
+            "Figure 32. Horizontal tornado bars",
+            "List of Figures",
         )
         for term in required_rendered:
             if term not in rendered:
