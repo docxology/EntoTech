@@ -35,13 +35,15 @@ challenged, not just read):
 | --- | ---: | ---: | ---: | --- |
 | Global feed protein (Mt/yr) | 250 | 320 | 400 | Alltech 1.39 Bt compound feed × ~18–29% protein share [ALLTECH-FEED-2024]; base is all compound feed — the substitution share is *net* of the BSE/TSE-blocked ruminant fraction (§9.7) |
 | Insect-meal substitution share | 0.5% | 2% | 5% | adoption assumption (the binding variable, §6.2); realistically aqua/poultry/swine/pet + fishmeal displacement |
-| Insect-meal price (USD/t) | 2,000 | 3,500 | 5,000 | verified BSF-meal spot $2,000–3,500/t [FEED-MARKET] |
+| Insect-meal price (USD/t) | 2,000 | 3,500 | 5,000 | BSFLM diet/ROI band, not a public spot index: favorable around $2.00/kg and partially cost-competitive up to $3.50/kg, with modeled producer costs still above fishmeal parity [MDPI-BSFLM-SHRIMP-2023][RETHINK-BSFL-COSTS-2024] |
 
 Point = 320 Mt × 2% × $3,500/t = **$22.4B** (geometric product of mids). *Cross-check:*
 the 2% mid implies ~6.4 Mt of insect meal — well above current trajectories (~0.5 Mt/yr
 by 2030 on most forecasts) and approaching total global fishmeal (~5.6 Mt/yr,
 [IFFO-FISHMEAL]), so the upper bands encode a multi-decade displacement ceiling, not a
-near-term volume. The other three models read the same way: the **edible-insect**
+near-term volume. The price band is a parity-stress input, not an observed commodity
+series: the source pass found diet economics and modeled costs, not a clean public
+defatted-meal index. The other three models read the same way: the **edible-insect**
 market = addressable consumers (200–900 M) × active-buyer adoption (2–15%) × annual
 spend ($30–120) → $1.8B mid; the **single BSF farm** = substrate throughput ×
 bioconversion (fresh larval mass) × larval dry-matter fraction (~35%, since BSF larvae
@@ -124,9 +126,10 @@ The feed thesis ultimately rests on one question the substitution share only enc
 *implicitly*: **can insect meal reach price parity with the incumbent it displaces?**
 `learning_curve.py` models this *mechanistically* via **Wright's law** — unit cost
 falls by a fixed **learning rate** for every doubling of cumulative production,
-`cost(cum) = cost_0·(cum/cum_0)^log2(1−learning_rate)`. Anchored at a modeled at-scale
-production cost (~$2,200/t) against the fishmeal benchmark (~$1,500/t, [IFFO-FISHMEAL])
-at a 15% learning rate, insect meal needs ~2.4 cumulative-volume doublings to reach
+`cost(cum) = cost_0·(cum/cum_0)^log2(1−learning_rate)`. Anchored at an illustrative
+cost base (~$2,200/t) against the fishmeal benchmark (~$1,500/t, [IFFO-FISHMEAL])
+and checked against Rethink's modeled producer-cost gap [RETHINK-BSFL-COSTS-2024],
+insect meal needs ~2.4 cumulative-volume doublings at a 15% learning rate to reach
 parity — which, on the sector's own volume-growth trajectory, arrives **~{{feed_parity_year}}**
 (falling toward ~$1,130/t by 2035). This is a *dated, falsifiable* answer, not an
 assumed share: tune the learning rate, the starting cost, or the volume trajectory in

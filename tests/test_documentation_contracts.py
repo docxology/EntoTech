@@ -63,3 +63,44 @@ def test_documentation_contract_audit_passes_current_repo():
     )
     assert "AGENTS.md" in report["docs_checked"]
     assert "docs/visualization_guide.md" in report["docs_checked"]
+
+
+def test_hierarchical_agent_guidance_contracts_are_present():
+    root = Path(__file__).resolve().parents[1]
+    required_terms = {
+        "data/AGENTS.md": (
+            "source",
+            "confidence",
+            "tag",
+            "evidence_register.yaml",
+        ),
+        "src/entotech/AGENTS.md": (
+            "src/entotech/",
+            "EntoTechCorpus.load",
+            "figures.render_all",
+            "hardcode",
+        ),
+        "scripts/AGENTS.md": (
+            "thin",
+            "src/entotech",
+            "release order",
+            "generated",
+        ),
+        "tests/AGENTS.md": (
+            "no-mocks",
+            "hand-computed",
+            "real YAML",
+            "coverage",
+        ),
+        "manuscript/AGENTS.md": (
+            "{{variable}}",
+            "claim boundaries",
+            "99_references.md",
+            "output/",
+        ),
+    }
+    for relative_path, terms in required_terms.items():
+        text = (root / relative_path).read_text(encoding="utf-8")
+        for term in terms:
+            assert term in text, f"{relative_path} missing {term}"
+    assert not (root / "output" / "AGENTS.md").exists()

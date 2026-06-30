@@ -11,7 +11,10 @@
 > the **Fermi factors and claim ledger** — listed in [§99 References](99_references.md);
 > full triangulation in [`docs/market_research_dossier.md`](../docs/market_research_dossier.md).
 > Vendor market-research figures stay ESTIMATE (cited, triangulated) because they
-> disagree 5–15× across firms. This is not investment advice.
+> disagree 5–15× across firms. The 2026-06-22 source-dossier pass further tightens
+> feed pricing, chitin/lipid, biocontrol, private-capacity, and acoustic/EMF
+> absence boundaries without promoting weak vendor claims to FACT. This is not
+> investment advice.
 
 > **What this is.** A **diligence *framework*, pre-data** — the tested machinery
 > that produces consistent projections, Fermi bands, business-plan economics, and
@@ -74,8 +77,8 @@ test-covered calculations.
    bracketing, computed Tech-Tree leverage, and comonotonic uncertainty bracketing
    (independence caveat turned into a computed pair of bounds — [§11](11_portfolio_and_capital_allocation.md), [§2.5](02_methodology.md)).
 5. **Big, bold, reproducible visuals** — 32 figures generated deterministically
-   from the data (all embedded with numbered captions; see the
-   [List of Figures](_generated/list_of_figures.md)), including a provenance
+   from the data (all embedded with numbered captions; see the generated
+   List of Figures), including a provenance
    dashboard (Figure 18) showing the live FACT/ESTIMATE/MODEL mix and per-sector
    confidence.
 

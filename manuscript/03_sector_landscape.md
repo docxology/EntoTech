@@ -37,9 +37,30 @@ Sectors are split into **established** (TRL ≥ 5, proven markets) and **frontie
 
 ![Market composition](../output/figures/10_market_composition.png)
 
-*Figure 10. Market-composition treemap (area ∝ 2024 market; red = frontier).*
+*Figure 10. Market-composition Pareto view: sorted market-share bars and a cumulative-share curve replace a dense treemap so concentration and frontier share stay legible at PDF size.*
 
-## 3.2 Growth vs. maturity
+## 3.2 Sector depth audit
+
+The `ento-5` expansion adds a local sector-depth audit. It asks a narrower
+question than the market table: for each sector, has the framework built enough
+local analytical surface to support deeper due diligence? The score comes from
+`analysis.sector_depth_audit()` and the MODEL-tagged conventions in
+`data/sector_depth.yaml`: subsector coverage, Tech-Tree capability links, evidence
+records, evidence-topic breadth, independent source-type breadth, strong-source
+depth, projection coverage, Fermi uncertainty-model links, and business-plan
+archetypes. It does **not** promote any market estimate, certify a sector, or make
+an external audit/release claim.
+
+The lowest-scoring live row (alphabetical tie-break when scores match) is
+**{{sector_depth_weakest_sector}}** at **{{sector_depth_weakest_score_pct:.0f}}%**
+of the local depth lanes. Across the corpus,
+**{{sector_depth_complete_count}} of {{sector_depth_total_count}} sectors** clear
+the current local depth lanes; **{{sector_depth_incomplete_count}}** sectors remain
+incomplete under the generated audit. {{sector_depth_status_sentence}}
+
+{{table:sector_depth}}
+
+## 3.3 Growth vs. maturity
 
 The bubble chart maps each sector by **CAGR (x)**, **TRL (y)**, and **2024 market
 (bubble area)**. With high CAGR to the right and high TRL at the top, four quadrants
@@ -62,7 +83,7 @@ emerge:
 
 *Figure 2. Growth-vs-maturity landscape: CAGR (x) against TRL (y), bubble area = 2024 market.*
 
-## 3.3 Reading the landscape
+## 3.4 Reading the landscape
 
 The largest 2024 market (Sericulture & Silk Biomaterials, $6.0B) is **not** the
 fastest grower; the fastest grower (Insect-Based Animal Feed, 28%) is mid-sized

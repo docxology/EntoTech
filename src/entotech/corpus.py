@@ -13,6 +13,7 @@ import networkx as nx
 import pandas as pd
 
 from . import business_plan as bp
+from . import evidence as ev
 from . import fermi as fr
 from . import projections as pj
 from . import sectors as sc
@@ -35,6 +36,7 @@ class EntoTechCorpus:
     scenario_multipliers: dict[str, float]
     scenario_probabilities: dict[str, float]
     business_plans: dict[str, bp.BusinessPlan]
+    evidence_records: list[ev.EvidenceRecord]
     claims: list[dict]
     sector_overlaps: list[tuple[str, str, float]]
 
@@ -49,6 +51,10 @@ class EntoTechCorpus:
         scen = pj.load_scenario_multipliers()
         scen_probs = pj.load_scenario_probabilities()
         plans = bp.load_business_plans()
+        evidence_records = ev.load_evidence_register(
+            valid_sector_ids=sector_ids,
+            valid_capability_ids=set(tree.nodes),
+        )
         ledger = load_yaml(CLAIM_LEDGER_YAML, allowed_top_keys={"meta", "claims"})
         overlaps = _load_sector_overlaps(sector_ids)
 
@@ -68,6 +74,7 @@ class EntoTechCorpus:
             scenario_multipliers=scen,
             scenario_probabilities=scen_probs,
             business_plans=plans,
+            evidence_records=evidence_records,
             claims=ledger.get("claims", []),
             sector_overlaps=overlaps,
         )
@@ -159,6 +166,18 @@ class EntoTechCorpus:
     def speculative_metric_count(self) -> int:
         """Count of sector metrics whose provenance confidence is 'speculative'."""
         return sum(1 for m in self.all_metrics() if m.provenance.confidence == "speculative")
+
+    def evidence_by_topic(self, topic: str) -> list[ev.EvidenceRecord]:
+        return ev.evidence_by_topic(self.evidence_records, topic)
+
+    def evidence_for_sector(self, sector_id: str) -> list[ev.EvidenceRecord]:
+        self.sector_by_id(sector_id)
+        return ev.evidence_for_sector(self.evidence_records, sector_id)
+
+    def evidence_for_capability(self, capability_id: str) -> list[ev.EvidenceRecord]:
+        if capability_id not in self.tech_tree:
+            raise KeyError(f"unknown capability: {capability_id}")
+        return ev.evidence_for_capability(self.evidence_records, capability_id)
 
     def ledger_value_mismatches(self) -> list[tuple[str, object, object]]:
         """Validate every claim-ledger entry that carries a hardcoded ``value``.

@@ -16,10 +16,10 @@ plans:
     name: "Black Soldier Fly feed plant"
     sector: insect_feed
     unit: "tonne of protein meal"
-    price_per_unit: {value: 3500, source: "verified BSF-meal spot ceiling ~$2,000-3,500/t; vs fishmeal ~$1,500/t (IFFO) [FEED-MARKET][IFFO-FISHMEAL]", confidence: medium, tag: ESTIMATE}
-    variable_cost_per_unit: {value: 2200, source: "opex est.; modeled at-scale cost ~$615/t (Tesco/WWF) implies upside [FEED-MARKET]", confidence: low, tag: ESTIMATE}
-    fixed_cost_annual: {value: 18000000, source: "plant fixed opex (USD/yr); cf. InnovaFeed/Ÿnsect 9-figure capex [BSF-CAPACITY]", confidence: low, tag: ESTIMATE}
-    annual_units: {value: 20000, source: "plant output (tonnes); cf. InnovaFeed Nesle 15kt, Decatur 60kt planned [BSF-CAPACITY]", confidence: medium, tag: ESTIMATE}
+    price_per_unit: {value: 3500, source: "diet/ROI band supports USD 2,000-3,500/t for partial replacement; no public defatted-meal spot index [MDPI-BSFLM-SHRIMP-2023][RETHINK-BSFL-COSTS-2024][IFFO-FISHMEAL]", confidence: medium, tag: ESTIMATE}
+    variable_cost_per_unit: {value: 2200, source: "opex est.; Rethink modeled cost gap remains above fishmeal parity for most producers [RETHINK-BSFL-COSTS-2024]", confidence: low, tag: ESTIMATE}
+    fixed_cost_annual: {value: 18000000, source: "plant fixed opex (USD/yr); capacity/capex claims carry pause and distress risk [INNOVAFEED-DECATUR-PAUSE-2025][AGFUNDER-YNSECT-LIQUIDATION-2025]", confidence: low, tag: ESTIMATE}
+    annual_units: {value: 20000, source: "plant output (tonnes); Decatur 60kt planned is not operating output; Protix LLE capacity is live-larvae equivalent [INNOVAFEED-DECATUR-2023][INNOVAFEED-DECATUR-PAUSE-2025][TYSON-PROTIX-2023]", confidence: medium, tag: ESTIMATE}
     discount_rate: {value: 0.12, source: "venture discount rate", confidence: low, tag: MODEL}
     cashflows_musd: {value: [-60, -10, 8, 22, 35, 48], source: "illustrative ramp", confidence: low, tag: MODEL}
     terminal_growth: {value: 0.025, source: "long-run perpetuity growth ~ low single-digit (GDP-like); modest, < discount rate", confidence: low, tag: MODEL}
@@ -76,3 +76,92 @@ plans:
     cashflows_musd: {value: [-25, -8, 2, 12, 22, 33], source: "illustrative ramp", confidence: low, tag: MODEL}
     terminal_growth: {value: 0.03, source: "perpetuity growth for a growth-stage SaaS; modest, < discount rate", confidence: low, tag: MODEL}
     terminal_method: gordon
+
+  - id: pollination_logistics_network
+    name: "Managed-pollination logistics network"
+    sector: managed_pollination
+    unit: "hive-season placement"
+    price_per_unit: {value: 220, source: "almond and honey-bee fee anchors plus pollination-service operating base; USDA almond fee rose to $209/colony in 2025 [USDA-POLLINATION-2024][USDA-POLLINATION-2025][USDA-HONEY-2026][GALLAI-2009]", confidence: low, tag: ESTIMATE}
+    variable_cost_per_unit: {value: 130, source: "transport, colony handling, broker service and loss-adjusted placement cost estimate", confidence: low, tag: ESTIMATE}
+    fixed_cost_annual: {value: 3000000, source: "regional dispatch, beekeeper network, insurance and sales fixed opex estimate", confidence: low, tag: ESTIMATE}
+    annual_units: {value: 50000, source: "regional network placement volume estimate", confidence: low, tag: ESTIMATE}
+    discount_rate: {value: 0.13, source: "asset-light agricultural-services discount rate", confidence: low, tag: MODEL}
+    cashflows_musd: {value: [-8, -2, 1.5, 3.5, 5, 6.5], source: "illustrative ramp", confidence: low, tag: MODEL}
+    terminal_growth: {value: 0.025, source: "mature agricultural-services perpetuity growth; modest, < discount rate", confidence: low, tag: MODEL}
+    terminal_method: gordon
+
+  - id: technical_silk_biomaterial_supplier
+    name: "Technical-silk biomaterial supplier"
+    sector: sericulture_biomaterials
+    unit: "kg technical fibroin equivalent"
+    price_per_unit: {value: 450, source: "specialty technical-silk and fibroin route estimate grounded by sericulture footprint and biomaterials literature [INDIA-SILK-2025][SILK-FIBROIN-TE-2022]", confidence: low, tag: ESTIMATE}
+    variable_cost_per_unit: {value: 230, source: "degumming, purification, QA and formulation cost estimate", confidence: low, tag: ESTIMATE}
+    fixed_cost_annual: {value: 8000000, source: "pilot-to-specialty manufacturing fixed opex estimate", confidence: low, tag: ESTIMATE}
+    annual_units: {value: 45000, source: "specialty technical-material volume estimate", confidence: low, tag: ESTIMATE}
+    discount_rate: {value: 0.14, source: "specialty-materials scale-up discount rate", confidence: low, tag: MODEL}
+    cashflows_musd: {value: [-28, -8, -1, 6, 12, 18], source: "illustrative ramp", confidence: low, tag: MODEL}
+    terminal_growth: {value: 0.025, source: "specialty-materials perpetuity growth; modest, < discount rate", confidence: low, tag: MODEL}
+    terminal_method: gordon
+
+  - id: insect_chitosan_byproduct_processor
+    name: "Insect chitosan byproduct processor"
+    sector: insect_biomaterials
+    unit: "kg chitosan/lipid product"
+    price_per_unit: {value: 18, source: "BSF byproduct and chitin-bioplastic anchors; insect-chitin vendor market signal remains weak and BSF oil has no standalone index [MDPI-BSF-LIPID][CORDIS-CHITINBIOPLASTIC-2023][GMR-INSECT-CHITIN-2024][ENVIROFLIGHT-BSF-OIL]", confidence: low, tag: ESTIMATE}
+    variable_cost_per_unit: {value: 10, source: "fractionation, drying and purification cost estimate", confidence: low, tag: ESTIMATE}
+    fixed_cost_annual: {value: 5000000, source: "co-located processing fixed opex estimate", confidence: low, tag: ESTIMATE}
+    annual_units: {value: 900000, source: "co-product processing volume estimate", confidence: low, tag: ESTIMATE}
+    discount_rate: {value: 0.14, source: "byproduct-processing discount rate", confidence: low, tag: MODEL}
+    cashflows_musd: {value: [-18, -5, 1, 5, 9, 12], source: "illustrative ramp", confidence: low, tag: MODEL}
+    terminal_growth: {value: 0.025, source: "industrial byproduct perpetuity growth; modest, < discount rate", confidence: low, tag: MODEL}
+    terminal_method: gordon
+
+  - id: insect_bioactive_option_studio
+    name: "Insect bioactive option studio"
+    sector: insect_pharma
+    unit: "screened bioactive program"
+    price_per_unit: {value: 600000, source: "medical-maggot device and insect antimicrobial-peptide discovery-stage anchors [FDA-MEDICAL-MAGGOTS-2004][INSECT-AMP-REVIEW-2021]", confidence: speculative, tag: ESTIMATE}
+    variable_cost_per_unit: {value: 250000, source: "screening, assay, IP and partner-enablement cost estimate", confidence: speculative, tag: ESTIMATE}
+    fixed_cost_annual: {value: 10000000, source: "preclinical platform fixed opex estimate", confidence: speculative, tag: ESTIMATE}
+    annual_units: {value: 18, source: "annual screened-program throughput estimate", confidence: speculative, tag: ESTIMATE}
+    discount_rate: {value: 0.22, source: "preclinical bioactive-option discount rate", confidence: low, tag: MODEL}
+    cashflows_musd: {value: [-30, -12, -6, 0, 8, 18], source: "illustrative option-like ramp", confidence: speculative, tag: MODEL}
+    terminal_method: none
+
+  - id: vector_control_program_integrator
+    name: "Vector-control program integrator"
+    sector: vector_control_tech
+    unit: "district-year program"
+    price_per_unit: {value: 1500000, source: "public-health vector-control program and Wolbachia/SIT infrastructure anchors [WHO-GVCR-2030][CDC-WOLBACHIA-2024][USDA-SCREWWORM-SIT-2026]", confidence: low, tag: ESTIMATE}
+    variable_cost_per_unit: {value: 900000, source: "surveillance, release, monitoring and field-operations cost estimate", confidence: low, tag: ESTIMATE}
+    fixed_cost_annual: {value: 12000000, source: "program office, compliance and field-services fixed opex estimate", confidence: low, tag: ESTIMATE}
+    annual_units: {value: 35, source: "district-year operating-volume estimate", confidence: low, tag: ESTIMATE}
+    discount_rate: {value: 0.16, source: "public-health services growth-stage discount rate", confidence: low, tag: MODEL}
+    cashflows_musd: {value: [-25, -8, 3, 9, 16, 22], source: "illustrative ramp", confidence: low, tag: MODEL}
+    terminal_growth: {value: 0.025, source: "public-health services perpetuity growth; modest, < discount rate", confidence: low, tag: MODEL}
+    terminal_method: gordon
+
+  - id: insect_farming_equipment_oem
+    name: "Insect-farming equipment OEM"
+    sector: farming_infrastructure
+    unit: "modular farm line"
+    price_per_unit: {value: 850000, source: "insect-farming investment and BSF capacity anchors, discounted for Decatur pause and Ÿnsect liquidation risk [INSECT-FARMING-INVEST][INNOVAFEED-DECATUR-PAUSE-2025][AGFUNDER-YNSECT-LIQUIDATION-2025]", confidence: low, tag: ESTIMATE}
+    variable_cost_per_unit: {value: 560000, source: "automation, sensors, installation and support cost estimate", confidence: low, tag: ESTIMATE}
+    fixed_cost_annual: {value: 15000000, source: "equipment-platform engineering, sales and support fixed opex estimate", confidence: low, tag: ESTIMATE}
+    annual_units: {value: 65, source: "modular-line shipment volume estimate", confidence: low, tag: ESTIMATE}
+    discount_rate: {value: 0.17, source: "hardware-platform discount rate", confidence: low, tag: MODEL}
+    cashflows_musd: {value: [-40, -12, 4, 14, 24, 34], source: "illustrative ramp", confidence: low, tag: MODEL}
+    terminal_growth: {value: 0.03, source: "equipment-platform perpetuity growth; modest, < discount rate", confidence: low, tag: MODEL}
+    terminal_method: gordon
+
+  - id: bioluminescent_education_kit
+    name: "Bioluminescent education kit"
+    sector: bioluminescent_novelty
+    unit: "kit"
+    price_per_unit: {value: 45, source: "frontier novelty route bounded by live-insect permit and bioluminescent-system uncertainty anchors [APHIS-LIVE-INSECTS-2025][BIOLUM-SYSTEMS-2019]", confidence: speculative, tag: ESTIMATE}
+    variable_cost_per_unit: {value: 22, source: "small-batch culture, packaging, compliance and spoilage cost estimate", confidence: speculative, tag: ESTIMATE}
+    fixed_cost_annual: {value: 2500000, source: "education-channel fixed opex estimate", confidence: speculative, tag: ESTIMATE}
+    annual_units: {value: 180000, source: "education/novelty-channel volume estimate", confidence: speculative, tag: ESTIMATE}
+    discount_rate: {value: 0.20, source: "frontier novelty-product discount rate", confidence: low, tag: MODEL}
+    cashflows_musd: {value: [-7, -3, -1, 1, 2.5, 4], source: "illustrative ramp", confidence: speculative, tag: MODEL}
+    terminal_method: none

@@ -8,6 +8,7 @@ tables and assert every cell matches the engine-generated source of truth.
 from __future__ import annotations
 
 import importlib.util
+import math
 import re
 import sys
 from pathlib import Path
@@ -72,9 +73,12 @@ def test_manuscript_business_plan_table_matches_engine():
         assert _num(gm) == pytest.approx(round(e.gross_margin * 100, 0)), f"{plan.id} GM"
         assert _num(npv) == pytest.approx(round(plan.npv(), 1), abs=0.05), f"{plan.id} NPV"
         assert _num(irr) == pytest.approx(round(plan.irr() * 100, 1), abs=0.05), f"{plan.id} IRR"
-        assert _num(payback) == pytest.approx(round(plan.payback_period(), 1), abs=0.05), (
-            f"{plan.id} payback"
-        )
+        if math.isfinite(plan.payback_period()):
+            assert _num(payback) == pytest.approx(round(plan.payback_period(), 1), abs=0.05), (
+                f"{plan.id} payback"
+            )
+        else:
+            assert payback == "not reached", f"{plan.id} payback"
         assert _num(pi) == pytest.approx(round(plan.profitability_index(), 2), abs=0.005), (
             f"{plan.id} PI"
         )
@@ -175,12 +179,33 @@ def test_generated_variables_business_plans_match_engine():
     corpus = EntoTechCorpus.load()
     variables = mod.build_variables(corpus)
     by_id = {p["id"]: p for p in variables["business_plans"]}
-    for plan in bp.load_business_plans().values():
+    plans = list(bp.load_business_plans().values())
+    for plan in plans:
         v = by_id[plan.id]
         assert v["npv_musd"] == pytest.approx(round(plan.npv(), 1))
         assert v["irr_pct"] == pytest.approx(round(plan.irr() * 100, 1))
-        assert v["payback_years"] == pytest.approx(round(plan.payback_period(), 1))
+        if math.isfinite(plan.payback_period()):
+            assert v["payback_years"] == pytest.approx(round(plan.payback_period(), 1))
+            assert v["payback_label"] == f"{round(plan.payback_period(), 1):g} y"
+        else:
+            assert v["payback_years"] is None
+            assert v["payback_label"] == "not reached"
         assert v["profitability_index"] == pytest.approx(round(plan.profitability_index(), 2))
+    best_irr_plan = max(plans, key=lambda plan: plan.irr())
+    feed_plan = next(plan for plan in plans if plan.id == "bsf_feed_plant")
+    assert variables["best_near_term_plan_name"] == best_irr_plan.name
+    assert variables["best_near_term_sector_name"] == corpus.sector_by_id(best_irr_plan.sector).name
+    assert variables["best_near_term_irr_pct"] == pytest.approx(
+        round(best_irr_plan.irr() * 100, 1)
+    )
+    assert variables["best_near_term_profitability_index"] == pytest.approx(
+        round(best_irr_plan.profitability_index(), 2)
+    )
+    assert variables["best_near_term_payback_label"] == f"{best_irr_plan.payback_period():.1f} y"
+    assert variables["feed_plan_gross_margin_pct"] == pytest.approx(
+        round(feed_plan.economics.gross_margin * 100, 0)
+    )
+    assert variables["feed_plan_irr_pct"] == pytest.approx(round(feed_plan.irr() * 100, 1))
 
 
 def test_generated_fermi_variables_match_engine():
@@ -258,3 +283,29 @@ def test_generated_saturation_reach_variables_match_engine():
     reach_scores = an.capability_reach_scores(corpus)
     _top_node, top_score = reach_scores[0]
     assert v["capability_reach_top_score"] == top_score
+
+
+def test_generated_sector_depth_variables_match_engine():
+    from entotech import analysis as an
+
+    mod = _load_gen_module()
+    corpus = EntoTechCorpus.load()
+    variables = mod.build_variables(corpus)
+    rows = an.sector_depth_audit(corpus)
+    assert variables["sector_depth_total_count"] == len(rows)
+    assert variables["sector_depth_complete_count"] == sum(1 for row in rows if row.complete)
+    by_id = {row["sector_id"]: row for row in variables["sector_depth_rows"]}
+    for row in rows:
+        generated = by_id[row.sector_id]
+        assert generated["depth_score_pct"] == pytest.approx(round(row.depth_score * 100, 0))
+        assert generated["passed_lanes"] == row.passed_lanes
+        assert generated["business_plan_count"] == row.business_plan_count
+
+
+def test_assembled_manuscript_uses_sector_depth_audit():
+    md = _assembled()
+    assert "## 3.2 Sector depth audit" in md
+    assert "analysis.sector_depth_audit()" in md
+    assert "{{table:sector_depth}}" not in md
+    for row in EntoTechCorpus.load().sectors:
+        assert row.name in md

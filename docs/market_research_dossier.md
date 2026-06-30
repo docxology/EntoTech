@@ -28,8 +28,8 @@ methodologies are paywalled and unauditable. Honest practice is therefore to:
 | --- | --- | --- | --- |
 | Global value of insect pollination | **€153 B** (2005), = 9.5% of world ag food output | Gallai, Salles, Settele & Vaissière (2009), *Ecological Economics* 68(3):810-821 | HIGH |
 | Annual global crop output *dependent on* pollinators (a dependence figure, not "at-risk loss") | **USD 235–577 B** | IPBES (2016) Assessment on Pollinators, Pollination & Food Production | HIGH |
-| US almond pollination fee/colony | **USD 181** (2024); $209 projected (UC Davis) | USDA NASS *Cost of Pollination* (2024); UC Davis/West Coast Nut | HIGH |
-| US pollination services spend | **> USD 400 M** on 1.728 M acres; almond receipts $325.8 M | USDA ERS *Cost of Pollination* (2024) | HIGH |
+| US almond pollination fee/colony | **USD 209** (2025), up from $181 (2024) | USDA NASS *Cost of Pollination* report released Feb 2026 | HIGH |
+| US pollination services spend | **> USD 400 M** on 1.728 M acres (2024); Region 6 & 7 almond pollination value $340.67 M (2025) | USDA ERS/NASS *Cost of Pollination* (2024-25) | HIGH |
 | Global compound feed production | **1.39 billion tonnes** (2024) | Alltech 14th Global Feed Survey (2024) | HIGH |
 | Global fishmeal production | **5.6 Mt/yr**; price ~USD 1,400–1,720/t | IFFO (2024–25); Procurement Tactics / World Bank PFISHUSDM | HIGH / MED |
 | EU novel-food authorised insects | **4 species** (yellow mealworm, migratory locust, house cricket, lesser mealworm/buffalo worm); UV-mealworm powder added 20 Jan 2025; 5 more under EFSA review | European Commission, food.ec.europa.eu | HIGH |
@@ -39,7 +39,7 @@ methodologies are paywalled and unauditable. Honest practice is therefore to:
 | Biomedical silk fibroin | **a few-hundred-$M market** (~$300–490 M), ~11–12% CAGR | DataIntelo (single vendor; figure varies across fetches) | MED (single dynamic vendor) |
 | Vector control market (total) | **USD 21.72 B** (2024) → 29.80 B (2029), 6.5% | MarketsandMarkets (fetched) | HIGH |
 | Termite control market | **USD 5.89 B** (2025) → 8.54 B (2031), 6.39% | Mordor (fetched); US damage ~$5 B/yr (EPA) | MED-HIGH |
-| Pest control services (incumbent scale) | Rollins FY2024 revenue **USD 3.389 B** (+10.3%) | Rollins Inc. SEC/PR (fetched) | HIGH |
+| Pest control services (incumbent scale) | Rollins FY2025 revenue **USD 3.761 B**; termite/ancillary **USD 781.5 M** | Rollins Inc. FY2025 Form 10-K (fetched) | HIGH |
 | Beneficial insects (macrobials) | **USD 0.88 B** (2023) → 1.63 B (2028), 13.2% | MarketsandMarkets (fetched) | MED-HIGH |
 
 ## Sector-by-sector triangulation (used to set `source`/`confidence`/`tag`)
@@ -63,7 +63,8 @@ methodologies are paywalled and unauditable. Honest practice is therefore to:
 ### Managed pollination
 - Market ~$2.5 B (BusinessResearchInsights, 4.0% CAGR) – $3.4 B; $12.3 B outlier discarded.
 - Economic value: Gallai €153 B, IPBES $235–577 B (now FACT anchors in the Fermi).
-- USDA receipts >$400 M (US), almond $181/colony.
+- USDA receipts >$400 M (US, 2024), with 2025 Region 6 & 7 almond fees at
+  $209/colony and almond pollination value $340.67M.
 - **Verdict:** sector $2,500 M ESTIMATE; CAGR moderated toward 5–8% range; Fermi fee-addressable model FACT-anchored to the IPBES dependence bounds (the deficit and fee-capture factors remain ESTIMATE).
 
 ### Sericulture & silk biomaterials
@@ -93,22 +94,220 @@ methodologies are paywalled and unauditable. Honest practice is therefore to:
 - **Verdict:** sector $900 M ESTIMATE re-sourced; cumulative-funding + IPIFF capacity added as context.
 
 ### Structural & urban pest control
-- Total pest control services ~$24.7–33 B (2024); Rollins FY2024 $3.39 B (SEC). Termite control $5.89 B (Mordor); US termite damage ~$5 B/yr (EPA). Smart-trap/IoT monitoring ~$1.0–1.5 B (2024) @ 7–12.6%. **Acoustic/EMF abatement: no market data exists — speculative frontier, stays speculative.**
+- Total pest control services ~$24.7–33 B (2024); Rollins FY2025 $3.761 B
+  revenue and $781.5M termite/ancillary revenue (10-K). Termite control $5.89 B
+  (Mordor); US termite damage ~$5 B/yr (EPA). Smart-trap/IoT monitoring
+  ~$1.0–1.5 B (2024) @ 7–12.6%. **Acoustic/EMF abatement: no market data exists —
+  speculative frontier, stays speculative.**
 - **Verdict:** sector + smart_trap subsector re-sourced; frontier subsector unchanged (speculative).
 
 ### Bioluminescent & novelty insect products
 - **No credible public market figure exists.** This is a frontier/novelty category (engineered-bioluminescence pets, educational rearing/optics kits) with no commercial-scale players; the nearest analogues are synthetic-biology novelty startups, educational-kit vendors, and insectariums. The $120 M seed is a domain ESTIMATE at `confidence: speculative`, TRL 3 — included for landscape completeness, not as a sourced market.
 - **Verdict:** sector $120 M ESTIMATE/speculative; carried explicitly as frontier, no source claimed.
 
+## 2026-06-22 source-dossier closure pass
+
+This pass attacks the prior "honest gaps" list rather than trying to polish it
+away. The result is mixed: several lanes now have better anchors, but most still
+do not deserve promotion to FACT.
+
+- **Insect meal price and feed-plant economics:** no defensible public spot index
+  for defatted insect protein meal was found. The better public anchors are a
+  peer-reviewed shrimp-diet ROI band (BSFLM favorable around USD 2.00/kg and
+  partially cost-competitive up to USD 3.50/kg) plus Rethink Priorities' modeled
+  cost gap: fishmeal displacement needs roughly **< USD 1,600/t dried insects**,
+  while modeled producers sit materially above that. Treat the $2,000-3,500/t
+  band as a diet/ROI bracket, not as a commodity quote.
+- **Chitin/chitosan and BSF lipids:** the old "no standalone market" statement
+  was too broad. A single GrowthMarketReports page claims **USD 132.4 M** for
+  insect chitin extract in 2024, but it is a thin vendor estimate, so it remains
+  low-confidence ESTIMATE evidence. BSF oil is productized (EnviroOil), and the
+  lauric-acid literature supports technical optionality, but no standalone BSF
+  lipid/lauric-acid market index was found.
+- **Biocontrol decomposition:** predatory mites now have a clearer public
+  decomposition lane: Mordor reports **34.0%** beneficial-insect revenue share
+  in 2024 and Fortune reports **USD 388.27 M** predatory-mite revenue in 2025.
+  These are vendor estimates. Parasitoids remain unbroken-out. SIT has strong
+  program/business-plan evidence, but the IAEA/IPPC source frames the historical
+  funding model as overwhelmingly public/donor-led rather than a clean private
+  standalone market.
+- **Private-company economics:** the public record is still sparse. InnovaFeed's
+  Decatur release supports planned scale (60 kt protein, 20 kt oils), but the
+  2025 18-month pause means the plan cannot be cited as current output. Ÿnsect
+  liquidation coverage and Rethink's distressed-investment share are now explicit
+  downside anchors. Protix/Tyson support partnership and LLE capacity evidence,
+  while current private revenue remains mostly undisclosed.
+- **Acoustic/EMF pest-control claims:** FTC's ultrasonic-device warning is now a
+  direct false-promise gate. Microwave termite work supports a high-energy
+  thermal treatment mechanism, with energy-consumption drawbacks; electromagnetic
+  induction termite work supports monitoring/detection, not abatement. The
+  acoustic/EMF line therefore stays speculative and cannot absorb the smart-trap
+  monitoring evidence as treatment efficacy.
+
+## 2026-06-29 Perplexity scholarship refresh
+
+This refresh did not justify promoting any syndicated market-size figure to FACT.
+Its value is sharper timing and capture boundaries:
+
+- **Novel food is a timed regulatory funnel, not a yes/no switch.** The EU insect
+  approvals remain real, but a 2025 peer-reviewed analysis of 292 EU novel-food
+  applications reports a mean **2.56 years** from submission to publication, with
+  additional-data requests driving delay. Treat insect-food launches as financing
+  and dossier-quality problems as much as consumer-demand problems.
+- **Wolbachia has moved from deployed-program evidence toward formal global
+  guidance.** WHO's 11 Jun 2026 update says VCAG had concluded epidemiological
+  impact and that WHO is preparing a systematic review, operational manual, and a
+  Guideline Development Group process, with recommendations anticipated in late
+  2027. That strengthens the public-health efficacy lane but still does not
+  create a private product TAM; commercial capture remains implementation,
+  monitoring, rearing, and public-procurement services.
+- **The insect-feed diligence boundary is unchanged.** Perplexity found no better
+  public defatted BSF-meal spot-price index than the existing diet-ROI and
+  modeled-cost anchors. Planned capacity, project pauses, and private-company
+  revenue sparsity therefore stay central to the investment case.
+- **Frontier pest control still separates monitoring from treatment.** Current
+  public material continues to support smart traps and acoustic/EM sensing as
+  detection and operational-efficiency tools, while ultrasonic/EMF abatement
+  remains under FTC-style substantiation risk and cannot be described as proven
+  structural-pest control.
+- **Sustainability is conditional, not automatic.** Peer-reviewed BSF LCA evidence
+  supports the circular-bioeconomy thesis only when substrate, drying energy,
+  nitrogen emissions, process design, and oil/frass co-product displacement are
+  specified. Do not let "insect protein" stand in for an LCA result.
+- **Feedstock circularity has a legal boundary.** EU insect-PAP rules permit only
+  lawful feed substrates and specified Category 3 animal by-products for
+  feed-chain insects; manure, catering waste, and other prohibited feed materials
+  are not investable inputs merely because BSF can digest them. Frass also needs
+  regulated treatment before it becomes a fertiliser revenue stream
+  [EU-INSECT-SUBSTRATES-2017][EU-FRASS-FERTILISER-2021].
+- **Frass is a fertilizer product, not automatic margin.** Frass can carry real
+  nutrient and soil-amendment value, but peer-reviewed evidence makes its quality
+  substrate-, species-, treatment-, and rate-dependent. Composition work supports
+  useful C/N supply but requires pathogen and trace-element QA
+  [INSECT-FRASS-COMPOSITION-2024]; mealworm and BSF field trials support
+  soil-fertility optionality while also showing that phosphorus loading,
+  composting/stabilization, phytotoxicity, and local crop response determine value
+  [MEALWORM-FRASS-FIELD-2025][BSF-FRASS-COMPOSTING-MAIZE-2025].
+- **Food/feed safety is broader than allergy and substrate origin.** A
+  peer-reviewed insect-food supply-chain analysis points to substrate hazards,
+  processing, microbiology, heavy metals, mycotoxins, prion assumptions, species
+  substitution, and feedstock fraud as separate diligence surfaces
+  [INSECT-FOOD-SAFETY-FRAUD-2023]. "Approved ingredient" should not be read as
+  commodity-grade process proof.
+- **Edible insects carry allergen diligence.** EFSA allergenicity scholarship
+  frames cross-reactivity with crustacean, mollusc, and dust-mite allergies as a
+  real consumer-safety and labeling issue. This belongs beside disgust/acceptance
+  in food diligence, not as a footnote after authorization
+  [EFSA-INSECT-ALLERGENICITY-2019].
+- **Food adoption evidence is format-specific.** Western acceptance improves for
+  processed, familiar, less-visible insect ingredients, and tasting/information
+  interventions can lift willingness to try. That is not the same as repeat
+  purchase or mainstream demand; retail velocity by product format remains the
+  missing commercial proof.
+- **Biocontrol and pollination are IPM service businesses.** EPA pollinator BMP
+  guidance turns timing, drift, bloom-stage applications, and managed-pollinator
+  protection into commercial constraints and opportunities; the value is partly in
+  compliance/advisory infrastructure, not only live insects or hives.
+- **Gene-drive/vector control is governance-constrained.** WHO's GMM testing
+  framework and gene-drive policy reviews make phased testing, ecological-risk
+  assessment, community engagement, national biosafety readiness, and post-release
+  monitoring part of the product path. Lab efficacy is not a commercial launch
+  claim.
+- **Vector-control need is rising, but revenue is policy-mediated.** WHO treats
+  insecticide resistance as a threat to malaria-control gains, and Lancet
+  Countdown dengue indicators show rising climatic suitability for *Aedes*
+  transmission [WHO-MALARIA-INSECTICIDE-RESISTANCE-2026][LANCET-COUNTDOWN-DENGUE-2024].
+  That supports surveillance and complementary tools, not automatic private TAM.
+- **Mass-rearing and living products carry welfare and biosecurity optics.**
+  Peer-reviewed insect-pain evidence is suggestive rather than universal, but it is
+  strong enough to require a precautionary diligence lane for density, husbandry,
+  killing method, containment, escape risk, and organism movement.
+- **Mass-rearing also has worker-exposure and escape-control gates.** Official UK
+  risk profiling makes insect processing a species-, batch-, substrate-, harvest-,
+  and treatment-specific microbial/allergen control problem
+  [FSA-EDIBLE-INSECT-RISK-2022]. Peer-reviewed Tenebrio occupational asthma
+  evidence moves insect dust into plant EHS diligence
+  [MEALWORM-OCCUPATIONAL-ASTHMA-2026], while industrial rearing scholarship frames
+  non-native insect escape as a containment, quarantine, monitoring, and response
+  problem [INDUSTRIAL-INSECT-INVASION-2020].
+- **Biomaterials need indication-level translation.** Silk fibroin and insect
+  chitosan have credible material-property literature, while recombinant silk,
+  scaffold indications, and insect chitosan biomedical uses still need clinical
+  validation, GMP consistency, regulatory classification, and offtake proof.
+- **Insect AMPs need burden-linked triage.** WHO's AMR fact sheet supports a real
+  unmet-need and pipeline-gap narrative [WHO-AMR-FACTSHEET-2024], but insect
+  antimicrobial peptides should be scored by target pathogen, route, toxicity,
+  stability, manufacturing, resistance risk, and reimbursement before any market
+  optionality is credited.
+- **Smart pest tech is an IPM workflow bet.** Peer-reviewed IPM scholarship keeps
+  scouting, sampling, traps, thresholds, and recordkeeping at the center; AI, IoT,
+  and remote sensing are useful only when field-validated and connected to a
+  professional response workflow [IPM-MONITORING-AI-IOT-2024].
+- **Structural pest tech splits into different operating sciences.** Bed bugs are
+  resistance-aware public-health IPM [EPA-BED-BUG-IPM-2025]; stored-product pests
+  are commodity, fumigation, and resistance-diagnostic workflows
+  [STORED-GRAIN-PHOSPHINE-RESISTANCE-2024]; heritage/textile pests are
+  preventive-conservation workflows built around trap maps, microclimate,
+  quarantine, and object-safe nonchemical treatment [MUSEUM-HERITAGE-IPM-2015].
+
 ## Honest gaps (no credible public figure — NOT invented)
 
 - Cricket-flour and insect-snack standalone market sizes (vendor estimates span an order of magnitude).
-- Standalone SIT, parasitoid/predatory-mite sub-markets.
-- Insect-derived chitin/chitosan and BSF-lipid standalone $ markets (pre-commercial / unbroken-out).
+- Standalone commercial SIT market revenue and parasitoid submarkets; predatory mites now have vendor decomposition anchors but not FACT-grade submarket truth.
+- Robust insect-derived chitin/chitosan and BSF-lipid standalone $ markets: a weak single-vendor insect-chitin figure exists, while BSF lipid remains productized but unbroken-out.
 - Insect-AMP therapeutic market (pre-commercial).
-- Acoustic/EMF termite abatement market (speculative frontier).
-- Private-company revenues (Koppert, Biobest, BioMonde, Beewise, BeeHero, Ÿnsect plant capex).
-- A defensible $/t price index for *defatted* insect protein meal (biggest business-plan gap).
+- Acoustic/EMF termite abatement market and field efficacy at structural scale (speculative frontier; monitoring and microwave-thermal evidence are not general abatement proof).
+- Private-company current revenues and operating margins (Koppert, Biobest, BioMonde, Beewise, BeeHero, Protix, InnovaFeed, Ÿnsect); a few capacity/revenue floor signals exist, but not a complete financial dossier.
+- A defensible $/t spot-price index for *defatted* insect protein meal; current public anchors are diet/ROI and modeled-cost bands, not an index.
+- Product-level EU insect-food adoption after data-protection expiry and follow-on
+  entry: regulatory approvals are observable, but repeat demand, retail velocity,
+  and follower economics remain thinly public.
+- Industrial-scale LCA results for insect farms using real operating energy mixes,
+  substrate portfolios, drying systems, and monetized frass/oil outlets; pilot and
+  modeled LCAs are not enough to certify a category-wide sustainability premium.
+- Jurisdiction-specific substrate permissions and frass economics for plants that
+  rely on mixed waste, manure-adjacent inputs, or fertiliser co-products; current
+  EU law is clear enough to gate the model, but commercial treatment costs and
+  customer acceptance remain thinly public.
+- Frass product economics by crop and region: guaranteed analysis, pathogen and
+  trace-element QA, stabilized product form, application-rate guidance, transport
+  radius, phosphorus/salinity constraints, and repeat buyer data.
+- Industrial evidence for contaminant transfer, kill-step validation, mycotoxin
+  carry-over, heavy-metal accumulation, AMR carriage, and fraud controls across
+  species, substrates, and processed insect fractions.
+- Product-level allergen incident rates and cross-contact controls for authorized
+  insect foods; EFSA establishes the warning mechanism, not category-wide
+  consumer incidence.
+- Crop-by-crop biocontrol and managed-pollination service economics after IPM
+  labor, monitoring, compliance, and pesticide-compatibility costs are included.
+- Field-scale validation records for AI/IoT smart traps in structural pest and
+  invasive-species programs, especially sensitivity/specificity, false-positive
+  handling, action thresholds, and integration with licensed operators.
+- Domain-specific economics and validation for structural pest tech: bed-bug
+  resistance-management outcomes, stored-product loss prevention and phosphine-
+  resistance decision support, and museum/textile IPM performance over multi-year
+  collection-risk programs.
+- Jurisdiction-specific gene-drive and GM-mosquito approval records that combine
+  environmental-risk assessment, community engagement, and post-release monitoring
+  with any commercial contract terms.
+- Vector-control procurement data that tie insecticide-resistance or
+  climate-suitability indicators to actual purchases of biological, genetic, or
+  surveillance technologies by national programs, cities, tourism operators, or
+  insurers.
+- Insect AMP programs with pathogen-priority mapping, in-vivo efficacy,
+  toxicology, stability, COGS, and clinical-regulatory strategy beyond in-vitro
+  antimicrobial activity.
+- Welfare and biosecurity operating standards for large insect farms and
+  living-insect consumer products; the scientific debate is not settled enough to
+  skip practical controls.
+- Worker-exposure data for insect farms: dust/allergen measurements, task-level
+  exposure, rhinitis/asthma surveillance, PPE effectiveness, and local exhaust or
+  enclosure performance during rearing, separation, drying, milling, and packaging.
+- Facility-level containment records for industrial insect farms: species escape
+  monitoring, quarantine failures, waste-stream controls, and early-response
+  protocols for non-native or high-volume rearing operations.
+- Human clinical and manufacturing evidence for recombinant silk, insect chitosan,
+  and insect-derived bioactives beyond the mature maggot-debridement niche.
 
 ## Sources fetched directly this session (HIGH confidence)
 
@@ -117,8 +316,19 @@ methodologies are paywalled and unauditable. Honest practice is therefore to:
 - Fortune Business Insights — silk market
 - Precedence Research — chitosan market
 - MarketsandMarkets — vector control; beneficial insects
-- Rollins Inc. — FY2024 financial results (SEC/PR)
-- USDA ERS / NASS — Cost of Pollination (2024)
+- Rollins Inc. — FY2025 Form 10-K
+- USDA ERS / NASS — Cost of Pollination (2024-25)
 - Alltech — Global Feed Survey (via World-Grain); IFFO — fishmeal production
 - FAO — Edible Insects (Forestry Paper 171, 2013)
 - InnovaFeed / Ÿnsect coverage (SalmonBusiness, Sifted); Rethink Priorities — insect-farming investment
+- 2026-06-22 closure pass: MDPI/Fishes BSFLM shrimp-diet economics; Rethink Priorities BSFL cost-competitiveness; GrowthMarketReports insect chitin extract; EnviroFlight BSF oil; Mordor/Fortune beneficial insects; IPPC/IAEA SIT business plan; Acarologia predatory mites; InnovaFeed Decatur; PetfoodIndustry Decatur pause; AgFunder Ÿnsect and Protix; Tyson/Protix; FTC ultrasonic warning; Scientific Reports microwave termite control; Applied Sciences EM termite monitoring
+- 2026-06-29 Perplexity refresh: WHO Wolbachia guideline-process update; Nature
+  npj Science of Food novel-food authorization timeline analysis; current FDA/EU
+  animal-feed and novel-food regulatory framing; structural-pest frontier
+  substantiation scan; BSF LCA scholarship; Western edible-insect acceptance
+  review; EPA pollinator-protection BMP guidance; WHO GMM framework and gene-drive
+  policy review; insect welfare/pain review; silk scaffold and insect chitosan
+  translation reviews; UK FSA edible-insect risk profile; Tenebrio occupational
+  asthma/allergen report; industrial edible-insect rearing biosecurity and invasion
+  scholarship; frass composition/safety, mealworm field-fertility, and BSF
+  composted-frass maize field evidence

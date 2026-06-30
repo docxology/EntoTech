@@ -54,6 +54,13 @@
 | `provenance_fact_pct` | 3.3 |
 | `provenance_estimate_pct` | 96.7 |
 | `provenance_model_pct` | 0.0 |
+| `best_near_term_plan_name` | Beneficial-insect insectary |
+| `best_near_term_sector_name` | Biological Control & Beneficial Insects |
+| `best_near_term_irr_pct` | 24.2 |
+| `best_near_term_profitability_index` | 1.47 |
+| `best_near_term_payback_label` | 3.2 y |
+| `feed_plan_gross_margin_pct` | 37.0 |
+| `feed_plan_irr_pct` | 13.1 |
 | `aggregate_scenario_2035_busd` | {'bear': 49.7, 'base': 114.1, 'bull': 223.4} |
 | `aggregate_correlation_widening` | 2.63 |
 | `portfolio_expected_return_pct` | {'equal': 17.1, 'market_cap': 14.1, 'risk_adjusted': 19.4} |
@@ -65,6 +72,14 @@
 | `saturation_total_sectors` | 12 |
 | `capability_reach_top_node` | Feedstock Substrate |
 | `capability_reach_top_score` | 25 |
+| `sector_depth_complete_count` | 12 |
+| `sector_depth_total_count` | 12 |
+| `sector_depth_incomplete_count` | 0 |
+| `sector_depth_weakest_sector` | Apiculture Technology |
+| `sector_depth_weakest_score_pct` | 100.0 |
+| `sector_depth_top_gap_lane` | monitor |
+| `sector_depth_top_gap_count` | 0 |
+| `sector_depth_status_sentence` | No sector currently has a missing local depth lane; `monitor` is the generated status, not a remediation claim. |
 | `method_validation_lane_count` | 32 |
 | `method_validation_figure_count` | 32 |
 | `method_validation_test_module_count` | 2 |
@@ -117,8 +132,32 @@
 
 | venture | gross margin | break-even (units) | NPV ($M) | IRR (%) | payback (yr) | PI |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Black Soldier Fly feed plant | 37% | 13,846 | 2.6 | 13.1 | 4.1 | 1.04 |
-| Edible-insect protein CPG brand | 60% | 136,364 | -1.6 | 11.9 | 4.2 | 0.87 |
-| Beneficial-insect insectary | 50% | 666,667 | 9.5 | 24.2 | 3.2 | 1.47 |
-| Robotic-hive hardware + SaaS | 58% | 12,857 | -12.7 | 9.5 | 4.4 | 0.64 |
-| IoT smart-trap pest-monitoring SaaS (non-ag) | 58% | 20,000 | 5.1 | 20.5 | 3.9 | 1.21 |
+| Black Soldier Fly feed plant | 37% | 13,846 | 2.6 | 13.1 | 4.1 y | 1.04 |
+| Edible-insect protein CPG brand | 60% | 136,364 | -1.6 | 11.9 | 4.2 y | 0.87 |
+| Beneficial-insect insectary | 50% | 666,667 | 9.5 | 24.2 | 3.2 y | 1.47 |
+| Robotic-hive hardware + SaaS | 58% | 12,857 | -12.7 | 9.5 | 4.4 y | 0.64 |
+| IoT smart-trap pest-monitoring SaaS (non-ag) | 58% | 20,000 | 5.1 | 20.5 | 3.9 y | 1.21 |
+| Managed-pollination logistics network | 41% | 33,333 | 0.4 | 14.3 | 4 y | 1.05 |
+| Technical-silk biomaterial supplier | 49% | 36,364 | -15.3 | -0.7 | not reached | 0.45 |
+| Insect chitosan byproduct processor | 44% | 625,000 | -6.7 | 4.1 | 4.7 y | 0.63 |
+| Insect bioactive option studio | 58% | 29 | -33.6 | -13.7 | not reached | -0.12 |
+| Vector-control program integrator | 40% | 20 | -4.6 | 11.4 | 4.2 y | 0.82 |
+| Insect-farming equipment OEM | 34% | 52 | -10.3 | 10.2 | 4.3 y | 0.74 |
+| Bioluminescent education kit | 51% | 108,696 | -6.8 | -9.2 | not reached | 0.03 |
+
+## Sector-depth audit (engine-computed)
+
+| sector | score | lanes | evidence | topics | source types | Fermi models | plans | next lane |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Apiculture Technology | 100% | 9/9 | 9 | 7 | 2 | 1 | 1 | monitor |
+| Biological Control & Beneficial Insects | 100% | 9/9 | 11 | 7 | 3 | 1 | 1 | monitor |
+| Bioluminescent & Novelty Insect Products | 100% | 9/9 | 7 | 5 | 2 | 1 | 1 | monitor |
+| Edible Insects (Human Food) | 100% | 9/9 | 11 | 10 | 2 | 1 | 1 | monitor |
+| Insect-Based Animal Feed | 100% | 9/9 | 29 | 21 | 3 | 2 | 1 | monitor |
+| Insect-Derived Biomaterials & Chemicals | 100% | 9/9 | 13 | 11 | 3 | 1 | 1 | monitor |
+| Insect-Derived Pharmaceuticals & Bioactives | 100% | 9/9 | 7 | 7 | 2 | 1 | 1 | monitor |
+| Insect-Farming Infrastructure (Picks & Shovels) | 100% | 9/9 | 26 | 18 | 3 | 1 | 1 | monitor |
+| Managed Pollination Services | 100% | 9/9 | 9 | 7 | 2 | 1 | 1 | monitor |
+| Sericulture & Silk Biomaterials | 100% | 9/9 | 5 | 3 | 2 | 1 | 1 | monitor |
+| Structural & Urban Pest Control Technology (non-agricultural) | 100% | 9/9 | 13 | 9 | 3 | 1 | 1 | monitor |
+| Vector Control Technology | 100% | 9/9 | 16 | 12 | 3 | 1 | 1 | monitor |

@@ -1,14 +1,37 @@
 """Tests for provenance — fail-closed parsing and tag accounting (no mocks)."""
 
+from pathlib import Path
+
 import pytest
 
+from entotech.config import load_yaml
+from entotech.project_paths import (
+    FERMI_YAML,
+    LEARNING_CURVES_YAML,
+    PROJECTIONS_YAML,
+    SECTORS_YAML,
+)
 from entotech.provenance import (
+    LOW_INFORMATION_SOURCE_PATTERNS,
     Metric,
     Provenance,
     Tag,
     parse_metric,
     provenance_breakdown,
 )
+
+LOW_INFORMATION_SOURCES = {
+    "domain estimate",
+    "midpoint",
+    "midpoint of adoption s-curve",
+    "mature market",
+    "logistic k",
+    "conservative",
+    "speculative",
+    "broad",
+    "low",
+    "premium",
+}
 
 
 def test_valid_metric_parses():
@@ -51,6 +74,20 @@ def test_empty_source_raises():
         Provenance(source="", confidence="high", tag="FACT")
 
 
+@pytest.mark.parametrize(
+    "source",
+    [
+        "domain estimate; vendor anchor follows",
+        "EntoTech prior; not a sourced market CAGR [TEST]",
+        "EntoTech prior; not sourced market adoption [TEST]",
+        "pre-commercial placeholder [see dossier]",
+    ],
+)
+def test_low_information_source_language_raises(source):
+    with pytest.raises(ValueError, match="too vague"):
+        Provenance(source=source, confidence="low", tag="ESTIMATE")
+
+
 def test_list_value_not_scalar():
     m = Metric(value=[1, 2, 3], provenance=Provenance("x", "low", "MODEL"))
     with pytest.raises(TypeError):
@@ -78,3 +115,34 @@ def test_tag_enum_values():
     assert Tag.FACT.value == "FACT"
     assert Tag.ESTIMATE.value == "ESTIMATE"
     assert Tag.MODEL.value == "MODEL"
+
+
+def _metric_sources(value: object, path: str = "") -> list[tuple[str, str]]:
+    if isinstance(value, dict):
+        if {"source", "confidence", "tag"} <= set(value):
+            source = value["source"]
+            return [(path, source)] if isinstance(source, str) else []
+        rows: list[tuple[str, str]] = []
+        for key, child in value.items():
+            child_path = f"{path}.{key}" if path else str(key)
+            rows.extend(_metric_sources(child, child_path))
+        return rows
+    if isinstance(value, list):
+        rows = []
+        for index, child in enumerate(value):
+            rows.extend(_metric_sources(child, f"{path}[{index}]"))
+        return rows
+    return []
+
+
+def test_core_yaml_sources_are_not_bare_placeholders():
+    bad: list[str] = []
+    for path in (SECTORS_YAML, PROJECTIONS_YAML, FERMI_YAML, LEARNING_CURVES_YAML):
+        data = load_yaml(path)
+        for location, source in _metric_sources(data):
+            lowered = source.strip().lower()
+            if lowered in LOW_INFORMATION_SOURCES or any(
+                pattern.search(source) for pattern in LOW_INFORMATION_SOURCE_PATTERNS
+            ):
+                bad.append(f"{Path(path).name}:{location} -> {source!r}")
+    assert bad == []

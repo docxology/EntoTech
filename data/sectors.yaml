@@ -25,24 +25,24 @@ sectors:
       swine and pet food. The nearest-term high-volume EntoTech market.
     market_size_2024: {value: 1500, source: "triangulated 2024: Mordor insect-feed $1.28B (2025), Credence animal-feed insect-protein $2.53B; mid of $1.0-2.5B vendor range [FEED-MARKET]", confidence: medium, tag: ESTIMATE}
     cagr: {value: 0.28, source: "range 14% (Mordor feed market) to 31% (Meticulous BSF); BSF-weighted; Rabobank 500kt/yr by 2030 [FEED-MARKET][BSF-MARKET][RABOBANK-2021]", confidence: medium, tag: ESTIMATE}
-    trl: {value: 8, source: "InnovaFeed/Ÿnsect commercial plants at scale (Nesle 15kt, Decatur 60kt planned) [BSF-CAPACITY]", confidence: high, tag: ESTIMATE}
+    trl: {value: 8, source: "commercial plants at scale, but planned capacity is not operating output: InnovaFeed Decatur 60kt protein planned, pilot paused 18 months in 2025; Ÿnsect liquidation risk [INNOVAFEED-DECATUR-2023][INNOVAFEED-DECATUR-PAUSE-2025][AGFUNDER-YNSECT-LIQUIDATION-2025]", confidence: high, tag: ESTIMATE}
     players: ["Ÿnsect", "InnovaFeed", "Protix", "Enterra", "Nutrition Technologies"]
     business_models: ["B2B protein-meal supply", "oil/lipid co-products", "frass fertilizer co-product", "tolling/processing"]
     drivers: ["aquafeed fishmeal substitution", "EU PAP approvals (aquaculture 2017, poultry/swine 2021)", "circular feedstock economics"]
-    risks: ["feedstock cost & regulation", "capex intensity of vertical farms", "price parity vs soy/fishmeal"]
+    risks: ["feedstock cost & regulation", "capex intensity of vertical farms", "price parity vs soy/fishmeal", "no public defatted-meal spot index"]
     subsectors:
       - id: bsf_aquafeed
         name: "BSF protein for aquafeed"
-        market_size_2024: {value: 700, source: "domain estimate", confidence: low, tag: ESTIMATE}
-        cagr: {value: 0.30, source: "domain estimate", confidence: low, tag: ESTIMATE}
+        market_size_2024: {value: 700, source: "route allocation inside insect_feed ESTIMATE; aquafeed is the nearest substitution lane, but no public BSF-aquafeed submarket index [FEED-MARKET][MDPI-BSFLM-SHRIMP-2023]", confidence: low, tag: ESTIMATE}
+        cagr: {value: 0.30, source: "BSF/aquafeed-weighted growth prior aligned to feed sector CAGR and capacity forecasts [FEED-MARKET][RABOBANK-2021]", confidence: low, tag: ESTIMATE}
       - id: mealworm_petfood
         name: "Mealworm protein for pet food"
-        market_size_2024: {value: 450, source: "domain estimate", confidence: low, tag: ESTIMATE}
-        cagr: {value: 0.27, source: "domain estimate", confidence: low, tag: ESTIMATE}
+        market_size_2024: {value: 450, source: "route allocation inside insect_feed ESTIMATE; pet-food ingredient route lacks standalone public market split [FEED-MARKET]", confidence: low, tag: ESTIMATE}
+        cagr: {value: 0.27, source: "growth prior below BSF aquafeed and aligned to overall insect-feed CAGR [FEED-MARKET]", confidence: low, tag: ESTIMATE}
       - id: frass_fertilizer
         name: "Frass fertilizer co-product"
-        market_size_2024: {value: 200, source: "domain estimate", confidence: low, tag: ESTIMATE}
-        cagr: {value: 0.24, source: "domain estimate", confidence: low, tag: ESTIMATE}
+        market_size_2024: {value: 200, source: "co-product allocation inside insect_feed ESTIMATE; no standalone frass market source in dossier [FEED-MARKET]", confidence: low, tag: ESTIMATE}
+        cagr: {value: 0.24, source: "co-product growth prior tied to insect-farming output rather than a standalone frass CAGR [FEED-MARKET][IPIFF-PAP-2030]", confidence: low, tag: ESTIMATE}
 
   - id: insect_food
     name: "Edible Insects (Human Food)"
@@ -60,12 +60,12 @@ sectors:
     subsectors:
       - id: cricket_flour
         name: "Cricket flour / powder"
-        market_size_2024: {value: 500, source: "domain estimate", confidence: low, tag: ESTIMATE}
-        cagr: {value: 0.25, source: "domain estimate", confidence: low, tag: ESTIMATE}
+        market_size_2024: {value: 500, source: "allocation inside edible-insect vendor range; standalone cricket-flour estimates remain dispersed [EDIBLE-FOOD][EC-NOVELFOOD]", confidence: low, tag: ESTIMATE}
+        cagr: {value: 0.25, source: "ingredient-route growth prior near edible-insect sector CAGR; no consensus cricket-flour CAGR [EDIBLE-FOOD]", confidence: low, tag: ESTIMATE}
       - id: protein_snacks
         name: "Insect protein snacks/bars"
-        market_size_2024: {value: 400, source: "domain estimate", confidence: low, tag: ESTIMATE}
-        cagr: {value: 0.28, source: "domain estimate", confidence: low, tag: ESTIMATE}
+        market_size_2024: {value: 400, source: "allocation inside edible-insect vendor range; branded-snack submarket is not independently sourced [EDIBLE-FOOD]", confidence: low, tag: ESTIMATE}
+        cagr: {value: 0.28, source: "higher-growth CPG route prior within edible-insect vendor CAGR range [EDIBLE-FOOD]", confidence: low, tag: ESTIMATE}
 
   - id: biocontrol
     name: "Biological Control & Beneficial Insects"
@@ -73,8 +73,8 @@ sectors:
       Mass-reared predators, parasitoids and sterile insects for crop protection
       and pest suppression — ladybirds, Trichogramma wasps, predatory mites, and
       Sterile Insect Technique (SIT) programs.
-    market_size_2024: {value: 3000, source: "SCOPE: macrobials standalone ~$0.9-1.0B (M&M beneficial-insects $0.877B 2023) vs broad biological control ~$4.0B incl. microbials (Mordor); $3B = macrobial+SIT+services view, do not average scopes [BIOCONTROL]", confidence: medium, tag: ESTIMATE}
-    cagr: {value: 0.13, source: "M&M beneficial-insects 13.2% (2023-28), single vendor [BIOCONTROL]", confidence: medium, tag: ESTIMATE}
+    market_size_2024: {value: 3000, source: "SCOPE: macrobials standalone ~$0.9-1.0B vs broad biological control ~$4.0B incl. microbials; predatory-mite vendor split 34% / $388M, while SIT remains mostly program-funded [BIOCONTROL][MORDOR-BENEFICIAL-INSECTS-2025][FBI-BENEFICIAL-INSECTS-2025][IPPC-IAEA-SIT-BUSINESS]", confidence: medium, tag: ESTIMATE}
+    cagr: {value: 0.13, source: "M&M beneficial-insects 13.2% (2023-28); Fortune 12.86% for beneficial insects 2026-34; vendor estimates only [BIOCONTROL][FBI-BENEFICIAL-INSECTS-2025]", confidence: medium, tag: ESTIMATE}
     trl: {value: 9, source: "Koppert/Biobest: decades of commercial deployment [BIOCONTROL]", confidence: high, tag: ESTIMATE}
     players: ["Koppert", "Biobest", "Anatis Bioprotection", "BioBee"]
     business_models: ["beneficial-insect supply", "SIT program services", "IPM consulting bundles"]
@@ -83,12 +83,12 @@ sectors:
     subsectors:
       - id: parasitoids_predators
         name: "Parasitoids & predatory insects/mites"
-        market_size_2024: {value: 2100, source: "domain estimate", confidence: low, tag: ESTIMATE}
-        cagr: {value: 0.12, source: "domain estimate", confidence: low, tag: ESTIMATE}
+        market_size_2024: {value: 2100, source: "EntoTech allocation inside beneficial-insect vendor range; predatory mites have vendor anchors (34% revenue share / $388M) but parasitoids remain unbroken-out [MORDOR-BENEFICIAL-INSECTS-2025][FBI-BENEFICIAL-INSECTS-2025][ACAROLOGIA-PREDATORY-MITES-2018]", confidence: low, tag: ESTIMATE}
+        cagr: {value: 0.12, source: "vendor beneficial-insect CAGR range; predatory-mite split is scope support, not FACT [FBI-BENEFICIAL-INSECTS-2025]", confidence: low, tag: ESTIMATE}
       - id: sit_programs
         name: "Sterile Insect Technique programs"
-        market_size_2024: {value: 900, source: "domain estimate", confidence: low, tag: ESTIMATE}
-        cagr: {value: 0.15, source: "domain estimate", confidence: low, tag: ESTIMATE}
+        market_size_2024: {value: 900, source: "EntoTech allocation for SIT program services; standalone commercial SIT market not public, and IAEA/IPPC frames SIT as overwhelmingly public/donor funded [IPPC-IAEA-SIT-BUSINESS][USDA-SCREWWORM-SIT-2026]", confidence: low, tag: ESTIMATE}
+        cagr: {value: 0.15, source: "EntoTech program/service growth assumption; no standalone public market CAGR found [IPPC-IAEA-SIT-BUSINESS]", confidence: low, tag: ESTIMATE}
 
   - id: managed_pollination
     name: "Managed Pollination Services"
@@ -96,9 +96,9 @@ sectors:
       Commercial rearing and deployment of managed pollinators — honeybee
       pollination contracts, greenhouse bumblebee (Bombus) colonies, and
       alternative solitary bees (Osmia) for orchard pollination.
-    market_size_2024: {value: 2500, source: "BusinessResearchInsights pollination-services ~$2.5-2.7B (2025-26 base, 4.02% CAGR); $12B outlier discarded; USDA US spend >$400M [POLLINATION-MKT][USDA-POLLINATION-2024]", confidence: medium, tag: ESTIMATE}
+    market_size_2024: {value: 2500, source: "BusinessResearchInsights pollination-services ~$2.5-2.7B (2025-26 base, 4.02% CAGR); $12B outlier discarded; USDA 2024 US spend >$400M and 2025 almond value $340.67M [POLLINATION-MKT][USDA-POLLINATION-2024][USDA-POLLINATION-2025]", confidence: medium, tag: ESTIMATE}
     cagr: {value: 0.09, source: "vendor range 4-8% (BusinessResearchInsights 4.02%); upper end held for managed-pollinator growth [POLLINATION-MKT]", confidence: medium, tag: ESTIMATE}
-    trl: {value: 9, source: "mature commercial market; USDA almond fee $181/colony 2024 [USDA-POLLINATION-2024]", confidence: high, tag: FACT}
+    trl: {value: 9, source: "mature commercial market; USDA almond fee rose from $181/colony in 2024 to $209/colony in 2025 [USDA-POLLINATION-2024][USDA-POLLINATION-2025]", confidence: high, tag: FACT}
     players: ["Koppert", "Biobest", "Adee Honey Farms", "BeeFlow"]
     business_models: ["pollination contracts", "bumblebee colony sales", "pollination-as-a-service"]
     drivers: ["pollinator-dependent crop acreage", "wild-pollinator decline", "greenhouse horticulture growth"]
@@ -106,12 +106,12 @@ sectors:
     subsectors:
       - id: bumblebee_rearing
         name: "Greenhouse bumblebee colonies"
-        market_size_2024: {value: 900, source: "domain estimate", confidence: low, tag: ESTIMATE}
-        cagr: {value: 0.10, source: "domain estimate", confidence: low, tag: ESTIMATE}
+        market_size_2024: {value: 900, source: "allocation inside managed_pollination ESTIMATE for greenhouse colony sales; public source is total services, not bumblebee-only [POLLINATION-MKT]", confidence: low, tag: ESTIMATE}
+        cagr: {value: 0.10, source: "greenhouse-pollination growth prior slightly above total managed-pollination CAGR [POLLINATION-MKT]", confidence: low, tag: ESTIMATE}
       - id: honeybee_contracts
         name: "Honeybee pollination contracts"
-        market_size_2024: {value: 1600, source: "domain estimate", confidence: low, tag: ESTIMATE}
-        cagr: {value: 0.08, source: "domain estimate", confidence: low, tag: ESTIMATE}
+        market_size_2024: {value: 1600, source: "allocation inside managed_pollination ESTIMATE; USDA contract-fee data anchor US spend and almond-fee movement but not global split [POLLINATION-MKT][USDA-POLLINATION-2024][USDA-POLLINATION-2025]", confidence: low, tag: ESTIMATE}
+        cagr: {value: 0.08, source: "mature honeybee-service growth prior near pollination-services vendor range and USDA almond-fee movement [POLLINATION-MKT][USDA-POLLINATION-2025]", confidence: low, tag: ESTIMATE}
 
   - id: sericulture_biomaterials
     name: "Sericulture & Silk Biomaterials"
@@ -136,12 +136,12 @@ sectors:
         cagr: {value: 0.12, source: "DataIntelo medical silk fibroin ~11-12%, single vendor [FIBROIN]", confidence: medium, tag: ESTIMATE}
       - id: recombinant_silk
         name: "Engineered / recombinant silk protein"
-        market_size_2024: {value: 600, source: "domain estimate", confidence: low, tag: ESTIMATE}
-        cagr: {value: 0.20, source: "domain estimate", confidence: low, tag: ESTIMATE}
+        market_size_2024: {value: 600, source: "technical-silk allocation; recombinant silk remains early-commercial and not separately reported [SILK][SILK-FIBROIN-TE-2022]", confidence: low, tag: ESTIMATE}
+        cagr: {value: 0.20, source: "specialty-growth prior above total silk CAGR for engineered/recombinant route [SILK][FIBROIN]", confidence: low, tag: ESTIMATE}
       - id: textile_silk
         name: "Technical textile silk"
-        market_size_2024: {value: 3600, source: "domain estimate", confidence: low, tag: ESTIMATE}
-        cagr: {value: 0.05, source: "domain estimate", confidence: low, tag: ESTIMATE}
+        market_size_2024: {value: 3600, source: "allocation below total silk market, excluding bulk textile-silk majority from EntoTech high-value scope [SILK][INDIA-SILK-2025]", confidence: low, tag: ESTIMATE}
+        cagr: {value: 0.05, source: "mature technical-textile prior below total silk CAGR and below biomedical/recombinant routes [SILK]", confidence: low, tag: ESTIMATE}
 
   - id: insect_biomaterials
     name: "Insect-Derived Biomaterials & Chemicals"
@@ -149,7 +149,7 @@ sectors:
       Chitin and chitosan extracted from insect exoskeletons, insect lipids
       (lauric acid), and structural/functional biopolymers — feedstocks for
       packaging, agriculture, water treatment, and biomedicine.
-    market_size_2024: {value: 2000, source: "insect-derived slice of chitosan market (total ~$2-3B narrow / ~$15-19B broad, ~all crustacean today; insect-chitin pre-commercial) [CHITOSAN][MDPI-INSECT-CHITIN]", confidence: low, tag: ESTIMATE}
+    market_size_2024: {value: 2000, source: "insect-derived slice of chitosan market (total ~$2-3B narrow / ~$15-19B broad, ~all crustacean today); single-vendor insect-chitin extract claim $132M exists but is weak; BSF oil productized but no standalone market [CHITOSAN][MDPI-INSECT-CHITIN][GMR-INSECT-CHITIN-2024][ENVIROFLIGHT-BSF-OIL]", confidence: low, tag: ESTIMATE}
     cagr: {value: 0.15, source: "chitosan market 15-20% (Precedence/IMARC); insect-share growth assumption [CHITOSAN]", confidence: medium, tag: ESTIMATE}
     trl: {value: 6, source: "insect-chitin pilot-to-early-commercial; academic characterization only [MDPI-INSECT-CHITIN]", confidence: medium, tag: ESTIMATE}
     players: ["Ÿnsect (chitin)", "Mutatec", "Hexafly"]
@@ -159,12 +159,12 @@ sectors:
     subsectors:
       - id: chitosan
         name: "Insect chitin / chitosan"
-        market_size_2024: {value: 1200, source: "domain estimate", confidence: low, tag: ESTIMATE}
-        cagr: {value: 0.16, source: "domain estimate", confidence: low, tag: ESTIMATE}
+        market_size_2024: {value: 1200, source: "EntoTech insect-chitin allocation; standalone insect-chitin vendor estimate $132M exists but is single-source and not FACT-grade [GMR-INSECT-CHITIN-2024]", confidence: low, tag: ESTIMATE}
+        cagr: {value: 0.16, source: "EntoTech growth prior bounded by vendor insect-chitin and broad chitosan growth [GMR-INSECT-CHITIN-2024][CHITOSAN]", confidence: low, tag: ESTIMATE}
       - id: insect_lipids
         name: "Insect lipids / lauric acid"
-        market_size_2024: {value: 800, source: "domain estimate", confidence: low, tag: ESTIMATE}
-        cagr: {value: 0.14, source: "domain estimate", confidence: low, tag: ESTIMATE}
+        market_size_2024: {value: 800, source: "EntoTech co-product allocation; BSF oil is productized, but no standalone BSF-lipid/lauric-acid market index found [MDPI-BSF-LIPID][ENVIROFLIGHT-BSF-OIL]", confidence: low, tag: ESTIMATE}
+        cagr: {value: 0.14, source: "co-product growth assumption inside BSF/feed economics, not standalone market CAGR [ENVIROFLIGHT-BSF-OIL]", confidence: low, tag: ESTIMATE}
 
   - id: insect_pharma
     name: "Insect-Derived Pharmaceuticals & Bioactives"
@@ -183,9 +183,9 @@ sectors:
       - id: antimicrobial_peptides
         name: "Insect antimicrobial peptides"
         # Pre-commercial: literature confirms no large-scale production economics yet.
-        # Value is an aspirational R&D-pipeline placeholder, not a sourced market.
-        market_size_2024: {value: 300, source: "pre-commercial R&D placeholder; no standalone insect-AMP market exists [see dossier]", confidence: speculative, tag: ESTIMATE}
-        cagr: {value: 0.18, source: "speculative drug-discovery growth assumption", confidence: speculative, tag: ESTIMATE}
+        # Value is an aspirational R&D-pipeline option, not a public market datum.
+        market_size_2024: {value: 300, source: "pre-commercial R&D option value; no standalone insect-AMP market exists in public sources [INSECT-AMP-REVIEW-2021]", confidence: speculative, tag: ESTIMATE}
+        cagr: {value: 0.18, source: "speculative drug-discovery growth assumption; no standalone insect-AMP commercial CAGR exists [INSECT-AMP-REVIEW-2021]", confidence: speculative, tag: ESTIMATE}
       - id: maggot_therapy
         name: "Maggot debridement therapy"
         # CORRECTED 2026-05-29: seed $250M was ~16x too high. Mordor $15.5M (2025),
@@ -209,12 +209,12 @@ sectors:
     subsectors:
       - id: gm_mosquito
         name: "GM mosquito suppression"
-        market_size_2024: {value: 500, source: "domain estimate", confidence: low, tag: ESTIMATE}
-        cagr: {value: 0.16, source: "domain estimate", confidence: low, tag: ESTIMATE}
+        market_size_2024: {value: 500, source: "allocation inside engineered/biological vector-control ESTIMATE; commercial GM-mosquito market not separately reported [VECTOR][WHO-VECTOR-BORNE-2024]", confidence: low, tag: ESTIMATE}
+        cagr: {value: 0.16, source: "GM suppression program-growth prior above total vector-control CAGR [VECTOR]", confidence: low, tag: ESTIMATE}
       - id: wolbachia
         name: "Wolbachia replacement/suppression"
-        market_size_2024: {value: 400, source: "domain estimate", confidence: low, tag: ESTIMATE}
-        cagr: {value: 0.15, source: "domain estimate", confidence: low, tag: ESTIMATE}
+        market_size_2024: {value: 400, source: "allocation inside engineered/biological vector-control ESTIMATE; WMP/CDC document deployment method, not market revenue [WMP-IMPACT-2026][CDC-WOLBACHIA-2024]", confidence: low, tag: ESTIMATE}
+        cagr: {value: 0.15, source: "Wolbachia program-growth prior; deployment evidence is programmatic, not commercial CAGR [WMP-IMPACT-2026][CDC-WOLBACHIA-2024]", confidence: low, tag: ESTIMATE}
 
   - id: apiculture_tech
     name: "Apiculture Technology"
@@ -232,12 +232,12 @@ sectors:
     subsectors:
       - id: precision_sensors
         name: "In-hive sensors & analytics"
-        market_size_2024: {value: 400, source: "domain estimate", confidence: low, tag: ESTIMATE}
-        cagr: {value: 0.17, source: "domain estimate", confidence: low, tag: ESTIMATE}
+        market_size_2024: {value: 400, source: "allocation inside apiculture_tech ESTIMATE; smart-beehive source is narrower than total hive analytics [APICULTURE-TECH]", confidence: low, tag: ESTIMATE}
+        cagr: {value: 0.17, source: "precision-sensor growth prior above smart-beehive vendor CAGR [APICULTURE-TECH]", confidence: low, tag: ESTIMATE}
       - id: robotic_hives
         name: "Robotic / automated hives"
-        market_size_2024: {value: 300, source: "domain estimate", confidence: low, tag: ESTIMATE}
-        cagr: {value: 0.20, source: "domain estimate", confidence: low, tag: ESTIMATE}
+        market_size_2024: {value: 300, source: "allocation inside apiculture_tech ESTIMATE for robotic-hive systems; no standalone public submarket [APICULTURE-TECH]", confidence: low, tag: ESTIMATE}
+        cagr: {value: 0.20, source: "robotic-hive growth prior above precision-sensor route because installed base is earlier [APICULTURE-TECH]", confidence: low, tag: ESTIMATE}
 
   - id: farming_infrastructure
     name: "Insect-Farming Infrastructure (Picks & Shovels)"
@@ -245,8 +245,8 @@ sectors:
       Enabling technology for the insect-farming value chain — automated rearing
       and climate-control systems, AI/computer-vision monitoring, genetics and
       selective breeding, and bioprocessing equipment sold to insect producers.
-    market_size_2024: {value: 900, source: "insect-farming equipment ~$450M 2024 (Verified Market Reports) + integration/genetics; ~$2.0B cumulative VC into insect farming to mid-2024 (Rethink Priorities) [INSECT-FARMING-INVEST]", confidence: low, tag: ESTIMATE}
-    cagr: {value: 0.22, source: "equipment 12.5% (VMR), vertical-farming sub-segment ~25%; IPIFF EU capacity 122kt(2025)->870kt(2030) [INSECT-FARMING-INVEST]", confidence: medium, tag: ESTIMATE}
+    market_size_2024: {value: 900, source: "insect-farming equipment ~$450M 2024 (VMR) + integration/genetics; ~$2.0B disclosed investment to mid-2024, but distress/pauses weaken straight-line capex extrapolation [INSECT-FARMING-INVEST][INNOVAFEED-DECATUR-PAUSE-2025][AGFUNDER-YNSECT-LIQUIDATION-2025]", confidence: low, tag: ESTIMATE}
+    cagr: {value: 0.22, source: "equipment 12.5% (VMR), vertical-farming sub-segment ~25%; IPIFF EU capacity forecast is conditional and Rethink median is more cautious [INSECT-FARMING-INVEST][IPIFF-PAP-2030]", confidence: medium, tag: ESTIMATE}
     trl: {value: 6, source: "scaling with farm buildout (automation OEMs, AgTech integrators)", confidence: medium, tag: ESTIMATE}
     players: ["automation OEMs", "Ÿnsect (in-house)", "AgTech integrators"]
     business_models: ["equipment sales", "turnkey farm engineering", "breeding-genetics licensing", "monitoring SaaS"]
@@ -255,12 +255,12 @@ sectors:
     subsectors:
       - id: rearing_automation
         name: "Automated rearing & climate systems"
-        market_size_2024: {value: 550, source: "domain estimate", confidence: low, tag: ESTIMATE}
-        cagr: {value: 0.23, source: "domain estimate", confidence: low, tag: ESTIMATE}
+        market_size_2024: {value: 550, source: "allocation inside farming_infrastructure ESTIMATE; equipment source covers farm equipment, not automation-only [INSECT-FARMING-INVEST]", confidence: low, tag: ESTIMATE}
+        cagr: {value: 0.23, source: "automation-route growth prior tracking conditional farm-capacity expansion [INSECT-FARMING-INVEST][IPIFF-PAP-2030]", confidence: low, tag: ESTIMATE}
       - id: genetics_breeding
         name: "Insect genetics & breeding"
-        market_size_2024: {value: 350, source: "domain estimate", confidence: low, tag: ESTIMATE}
-        cagr: {value: 0.21, source: "domain estimate", confidence: low, tag: ESTIMATE}
+        market_size_2024: {value: 350, source: "allocation inside farming_infrastructure ESTIMATE; genetics/breeding revenue is not separately disclosed [INSECT-FARMING-INVEST]", confidence: low, tag: ESTIMATE}
+        cagr: {value: 0.21, source: "genetics-route growth prior tied to producer scale-up and yield pressure [INSECT-FARMING-INVEST]", confidence: low, tag: ESTIMATE}
 
   - id: structural_pest_control
     name: "Structural & Urban Pest Control Technology (non-agricultural)"
@@ -272,9 +272,9 @@ sectors:
       ACOUSTIC and ELECTROMAGNETIC-FIELD (EMF) abatement — sit alongside more mature
       IoT smart-trap monitoring. Non-ag pest problems are large and chronic: the
       built environment, food storage, museums/archives, and biosecurity.
-    market_size_2024: {value: 2500, source: "tech-enabled slice of pest-control services (total ~$25-33B 2024; Rollins FY24 rev $3.39B; termite control $5.89B Mordor; US termite damage ~$5B/yr EPA) [ROLLINS-2024][TERMITE][EPA-TERMITE]", confidence: low, tag: ESTIMATE}
+    market_size_2024: {value: 2500, source: "tech-enabled slice of pest-control services (total ~$25-33B 2024; Rollins FY25 rev $3.761B and termite/ancillary $781.5M; termite control $5.89B Mordor; US termite damage ~$5B/yr EPA) [ROLLINS-2025][TERMITE][EPA-TERMITE]", confidence: low, tag: ESTIMATE}
     cagr: {value: 0.17, source: "smart-trap/IoT monitoring 7-12.6%; tech-enabled slice assumed faster than ~6% incumbent [SMART-PEST][TERMITE]", confidence: low, tag: ESTIMATE}
-    trl: {value: 5, source: "IoT monitoring mature ($1.0-1.5B 2024); acoustic/EMF abatement frontier, no market data [SMART-PEST]", confidence: low, tag: ESTIMATE}
+    trl: {value: 5, source: "IoT monitoring mature ($1.0-1.5B 2024); acoustic/EMF abatement frontier: FTC substantiation warning, microwave thermal method has energy drawback, EM induction evidence is monitoring not abatement [SMART-PEST][FTC-ULTRASONIC-2001][SCI-REP-MICROWAVE-TERMITE-2020][APPL-SCI-TERMITE-EM-DETECTION-2023]", confidence: low, tag: ESTIMATE}
     players: ["pest-control majors (Rentokil, Rollins)", "smart-trap startups", "acoustic/EMF R&D groups"]
     business_models: ["IoT monitoring + service subscription", "device sales (acoustic/EMF emitters)", "biosecurity contracts", "warranty/bond-backed treatment"]
     drivers: ["chemical-pesticide restrictions indoors", "bed-bug & termite damage costs", "non-toxic demand in homes/food/heritage", "invasive-species spread"]
@@ -282,16 +282,16 @@ sectors:
     subsectors:
       - id: acoustic_emf_abatement
         name: "Acoustic & EMF termite/ant abatement (FRONTIER)"
-        market_size_2024: {value: 60, source: "early R&D / niche devices", confidence: speculative, tag: ESTIMATE}
-        cagr: {value: 0.35, source: "speculative frontier growth", confidence: speculative, tag: ESTIMATE}
+        market_size_2024: {value: 60, source: "speculative early R&D / niche devices; no standalone market data, and efficacy claims need substantiation [FTC-ULTRASONIC-2001][SCI-REP-MICROWAVE-TERMITE-2020][APPL-SCI-TERMITE-EM-DETECTION-2023]", confidence: speculative, tag: ESTIMATE}
+        cagr: {value: 0.35, source: "speculative frontier growth prior; no standalone acoustic/EMF pest-control CAGR found [FTC-ULTRASONIC-2001]", confidence: speculative, tag: ESTIMATE}
       - id: smart_trap_monitoring
         name: "IoT smart-trap pest monitoring"
         market_size_2024: {value: 900, source: "Precedence smart-pest-monitoring $905.5M (2024); Dataintelo smart-pest-trap $1.48B; lower-cluster point [SMART-PEST]", confidence: medium, tag: ESTIMATE}
         cagr: {value: 0.19, source: "vendor range 6.07% (Precedence) - 12.6% (Dataintelo); upper end held [SMART-PEST]", confidence: low, tag: ESTIMATE}
       - id: stored_product_protection
         name: "Stored-product & textile pest protection tech"
-        market_size_2024: {value: 700, source: "domain estimate", confidence: low, tag: ESTIMATE}
-        cagr: {value: 0.12, source: "domain estimate", confidence: low, tag: ESTIMATE}
+        market_size_2024: {value: 700, source: "allocation inside structural_pest_control ESTIMATE; stored-product/textile technology split not separately sourced [SMART-PEST][TERMITE]", confidence: low, tag: ESTIMATE}
+        cagr: {value: 0.12, source: "mature monitoring/protection growth prior below smart-trap and frontier abatement lanes [SMART-PEST]", confidence: low, tag: ESTIMATE}
 
   - id: bioluminescent_novelty
     name: "Bioluminescent & Novelty Insect Products"
@@ -301,8 +301,8 @@ sectors:
       educational rearing kits, and display/ornamental species. Also captures
       photonic/structural-color biomimicry. Highly speculative as a market today;
       included to map the consumer-facing frontier of EntoTech.
-    market_size_2024: {value: 120, source: "novelty/educational niche", confidence: speculative, tag: ESTIMATE}
-    cagr: {value: 0.25, source: "speculative frontier growth", confidence: speculative, tag: ESTIMATE}
+    market_size_2024: {value: 120, source: "speculative novelty/education niche; no standalone bioluminescent-insect market, live-insect movement is permit-gated [APHIS-LIVE-INSECTS-2025]", confidence: speculative, tag: ESTIMATE}
+    cagr: {value: 0.25, source: "speculative frontier growth prior for novelty/education route; no standalone public market CAGR found [APHIS-LIVE-INSECTS-2025]", confidence: speculative, tag: ESTIMATE}
     trl: {value: 3, source: "lab/novelty; engineered biolum unproven as product", confidence: speculative, tag: ESTIMATE}
     players: ["synthetic-biology novelty startups", "educational-kit vendors", "insectariums"]
     business_models: ["consumer kits & subscriptions", "engineered-organism licensing", "experiential/retail displays"]
@@ -312,9 +312,9 @@ sectors:
     subsectors:
       - id: biolum_pets
         name: "Bioluminescent insects as pets / living light (FRONTIER)"
-        market_size_2024: {value: 70, source: "speculative niche", confidence: speculative, tag: ESTIMATE}
-        cagr: {value: 0.28, source: "speculative frontier growth", confidence: speculative, tag: ESTIMATE}
+        market_size_2024: {value: 70, source: "speculative living-light niche; no public market source and engineered-biolum product readiness is unproven [APHIS-LIVE-INSECTS-2025]", confidence: speculative, tag: ESTIMATE}
+        cagr: {value: 0.28, source: "speculative frontier growth prior for living-light concept; no standalone public CAGR found [APHIS-LIVE-INSECTS-2025]", confidence: speculative, tag: ESTIMATE}
       - id: edu_rearing_kits
         name: "Educational insect-rearing & optics kits"
-        market_size_2024: {value: 50, source: "domain estimate", confidence: low, tag: ESTIMATE}
-        cagr: {value: 0.20, source: "domain estimate", confidence: low, tag: ESTIMATE}
+        market_size_2024: {value: 50, source: "education-kit allocation inside novelty sector; public live-insect rules exist, but market size is not separately reported [APHIS-LIVE-INSECTS-2025]", confidence: low, tag: ESTIMATE}
+        cagr: {value: 0.20, source: "education-kit growth prior tied to STEM/novelty route; no standalone insect-kit CAGR found [APHIS-LIVE-INSECTS-2025]", confidence: low, tag: ESTIMATE}

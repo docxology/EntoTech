@@ -57,29 +57,22 @@ tasks:
   notes: ''
 - id: ento-5
   title: Expand sector coverage + analysis depth
-  status: in_progress
+  status: done
   start: '2026-06-06'
-  end: '2026-06-18'
-  progress: 85
+  end: '2026-06-22'
+  progress: 100
   milestone: false
   deps:
   - ento-4
   tags:
   - analysis
-  notes: 'Parent remains open for source-dossier/source-evidence work. The
-    local sector-depth tranche is complete: MODEL-tagged `data/sector_depth.yaml`,
-    `analysis.sector_depth_audit()`, generated sector-depth variables/tables,
-    and local coverage/worklist wording are in place. The 2026-06-12 verifier
-    hardening tranche repaired raw-token scanning, audited `AGENTS.md`, cleaned
-    stale slide byproducts, moved methodology constants to `data/methodology.yaml`,
-    metric-wrapped scenario/scale assumptions, tightened nested YAML schemas,
-    rejected future checked dates, and expanded claim-ledger bindings. Remaining
-    work is the source dossier and residual generated sector-depth business-plan
-    archetypes: insect-meal spot pricing, standalone insect-chitin and BSF-lipid
-    markets, SIT/parasitoid/predatory-mite submarkets, private-company revenue/plant
-    economics, acoustic/EMF efficacy, and business-plan archetypes for sectors whose
-    Fermi lane is now closed. Vendor market estimates stay ESTIMATE unless a source
-    truly supports FACT.'
+  notes: >-
+    Completed with local sector-depth implementation and the external
+    source-dossier closure lane. The final source pass added or tightened
+    provenance for insect-meal pricing, insect chitin/chitosan and BSF lipid
+    markets, SIT/predatory-mite decomposition, private-company capacity and
+    distress, and acoustic/EMF efficacy boundaries. Weak vendor estimates remain
+    ESTIMATE; absence findings are documented as absence, not invented precision.
 - id: ento-5a
   title: Local sector-depth audit tranche
   status: done
@@ -95,17 +88,132 @@ tasks:
   notes: 'Completed local sector-depth audit and verifier/provenance hardening; parent ento-5 stays open for external source dossier work.'
 - id: ento-5b
   title: Source dossier backlog and absence documentation
-  status: in_progress
-  start: '2026-06-12'
-  end: '2026-06-18'
-  progress: 15
+  status: done
+  start: '2026-06-22'
+  end: '2026-06-22'
+  progress: 100
   milestone: false
   deps:
   - ento-5a
   tags:
   - source
   - evidence
-  notes: 'Document or source: insect-meal spot pricing; standalone insect-chitin and BSF-lipid markets; SIT and parasitoid/predatory-mite submarkets; private-company revenues/plant economics; acoustic/EMF efficacy. Preserve mixed-provenance posture.'
+  notes: >-
+    Completed 2026-06-22. Closed the external source-dossier lane through child
+    tasks ento-5b1 through ento-5b6, with new evidence-register records,
+    reference keys, data source strings, dossier prose, generated variables,
+    rendered manuscript outputs, and clean release audits.
+- id: ento-5b1
+  title: Insect-meal price index and feed-plant economics
+  status: done
+  start: '2026-06-22'
+  end: '2026-06-22'
+  progress: 100
+  milestone: false
+  deps:
+  - ento-5a
+  tags:
+  - source
+  - evidence
+  - feed
+  notes: >-
+    Completed. No defensible public defatted insect-meal spot index found; the
+    manuscript and data now use a narrower BSFLM diet/ROI band and Rethink cost
+    gap as ESTIMATE anchors. Plant economics now separate planned capacity,
+    paused output, live-larvae-equivalent capacity, and producer-cost parity.
+- id: ento-5b2
+  title: Insect chitin/chitosan and BSF lipid absence documentation
+  status: done
+  start: '2026-06-22'
+  end: '2026-06-22'
+  progress: 100
+  milestone: false
+  deps:
+  - ento-5a
+  tags:
+  - source
+  - evidence
+  - biomaterials
+  notes: >-
+    Completed. A single low-confidence vendor estimate for insect chitin extract
+    was recorded as ESTIMATE evidence, while BSF oil productization was recorded
+    without inventing a standalone lipid market or price index.
+- id: ento-5b3
+  title: SIT, parasitoid, and predatory-mite submarket decomposition
+  status: done
+  start: '2026-06-22'
+  end: '2026-06-22'
+  progress: 100
+  milestone: false
+  deps:
+  - ento-5a
+  tags:
+  - source
+  - evidence
+  - biocontrol
+  notes: >-
+    Completed. Predatory mites now have vendor decomposition anchors and
+    peer-reviewed commercial-scope support; parasitoids remain unbroken-out; SIT
+    is framed as program/public-donor funded rather than a clean standalone
+    commercial market.
+- id: ento-5b4
+  title: Private-company revenue, capacity, capex, and plant economics
+  status: done
+  start: '2026-06-22'
+  end: '2026-06-22'
+  progress: 100
+  milestone: false
+  deps:
+  - ento-5a
+  tags:
+  - source
+  - evidence
+  - capex
+  notes: >-
+    Completed. Added public anchors for InnovaFeed Decatur planned capacity and
+    2025 pause, Ÿnsect liquidation risk, Protix revenue/capacity disclosure
+    boundaries, and Tyson/Protix partnership capacity, all without treating
+    private-company omissions as known values.
+- id: ento-5b5
+  title: Acoustic/EMF efficacy and frontier-claim red-team
+  status: done
+  start: '2026-06-22'
+  end: '2026-06-22'
+  progress: 100
+  milestone: false
+  deps:
+  - ento-5a
+  tags:
+  - source
+  - evidence
+  - frontier
+  notes: >-
+    Completed. Added FTC ultrasonic substantiation risk, microwave thermal
+    termite-control limits, and EM-induction monitoring boundaries. Acoustic/EMF
+    abatement remains speculative; monitoring evidence is not treated as
+    treatment efficacy.
+- id: ento-5b6
+  title: Integrate source dossier into docs, data, variables, and audits
+  status: done
+  start: '2026-06-22'
+  end: '2026-06-22'
+  progress: 100
+  milestone: false
+  deps:
+  - ento-5b1
+  - ento-5b2
+  - ento-5b3
+  - ento-5b4
+  - ento-5b5
+  tags:
+  - source
+  - docs
+  - release
+  notes: >-
+    Completed. Integrated accepted findings into
+    docs/market_research_dossier.md, manuscript references, YAML data source
+    strings, evidence records, generated variables, rendered manuscript outputs,
+    figure validation outputs, and clean release audits.
 - id: ento-5c
   title: Add Fermi uncertainty models for six sector-depth gaps
   status: done
@@ -131,7 +239,7 @@ tasks:
   tags:
   - business-plan
   - analysis
-  notes: 'Completed with pollination_logistics_platform, generated business-plan count variables, and generated §8.3 terminal-value table.'
+  notes: 'Completed with pollination_logistics_network, generated business-plan count variables, and generated §8.3 terminal-value table.'
 - id: ento-5e
   title: Add strong-source depth for farming infrastructure
   status: done
@@ -147,10 +255,10 @@ tasks:
   notes: 'Completed by linking the existing EFSA production-method/substrate/process-control safety record to farming_infrastructure, raising strong-source depth without inventing a weak new source.'
 - id: ento-5f
   title: Add residual sector-depth business-plan archetypes
-  status: todo
+  status: done
   start: '2026-06-13'
-  end: '2026-06-18'
-  progress: 0
+  end: '2026-06-22'
+  progress: 100
   milestone: false
   deps:
   - ento-5c
@@ -159,7 +267,7 @@ tasks:
   tags:
   - business-plan
   - analysis
-  notes: 'Next generated sector-depth lane after the Fermi/source tranche: add provenance-bearing archetypes for bioluminescent_novelty, insect_pharma, insect_biomaterials, farming_infrastructure, sericulture_biomaterials, and vector_control_tech, or explicitly justify why a sector should remain a no-plan monitor.'
+  notes: 'Completed with provenance-bearing illustrative archetypes for managed_pollination, sericulture_biomaterials, insect_biomaterials, insect_pharma, vector_control_tech, farming_infrastructure, and bioluminescent_novelty. The sector-depth audit now shows local business-plan coverage for all twelve sectors; no plan is an investment recommendation.'
 - id: ento-5g
   title: Modular methodology, sector, and projection manuscript split
   status: done
@@ -173,18 +281,41 @@ tasks:
   - manuscript
   - analysis
   notes: 'Split dense authored methodology, sector deep-dive, and market-projection sections into lexical-order modules while preserving generated variable/table contracts and the non-exhaustive sector-scope caveats. Verified with build, documentation-contract, manuscript-consistency, sector, and projection tests.'
-- id: ento-6
-  title: Pre-publication release audit (Cross-Forge + Advisor sign-off)
-  status: blocked
-  start: '2026-06-18'
-  end: '2026-06-24'
-  progress: 0
+- id: ento-5h
+  title: Visualization strategy and source-string hardening
+  status: done
+  start: '2026-06-22'
+  end: '2026-06-22'
+  progress: 100
   milestone: false
   deps:
-  - ento-5
+  - ento-5b6
+  - ento-5g
+  tags:
+  - figures
+  - source
+  - oracle
+  notes: >-
+    Completed. Every rendered figure now carries a manifest editorial brief with
+    decision question, insight title, data relationship, interpretation risk, and
+    contact-sheet review focus. The figure validator and documentation-contract
+    audit fail on weak or stale editorial briefs. Core sector, projection, and
+    Fermi source strings no longer use bare placeholders like "domain estimate"
+    or "midpoint"; low-confidence sector, projection, Fermi, and learning-curve
+    values now state their source anchor, allocation logic, or public-data absence
+    without changing the underlying numbers.
+- id: ento-6
+  title: Pre-publication release audit (Cross-Forge + Advisor sign-off)
+  status: in_progress
+  start: '2026-06-23'
+  end: '2026-06-24'
+  progress: 80
+  milestone: false
+  deps:
+  - ento-5h
   tags:
   - release
-  notes: 'Blocked until ento-5 source-dossier work is complete and all release gates pass. Historical ISA ISC-42/43 audits are complete in the ISA ledger; this is the next release audit.'
+  notes: 'Unblocked by ento-5h. Local release gates passed on 2026-06-22 after the visualization-strategy/source-string hardening pass; remaining work is external Cross-Forge/Advisor sign-off, if that lane is still required. Historical ISA ISC-42/43 audits are complete in the ISA ledger.'
 - id: ento-m1
   title: EntoTech report v1
   status: todo

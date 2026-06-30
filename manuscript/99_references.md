@@ -40,6 +40,10 @@ shows the FACT share rising.
   https://www.ers.usda.gov/data-products/charts-of-note/chart-detail?chartId=112782 —
   US pollination spend **> USD 400 M** on 1.728 M acres; almond fee **USD 181/colony**;
   almond pollination receipts **USD 325.8 M** (~81% of US total).
+- **[USDA-POLLINATION-2025]** USDA NASS, *Cost of Pollination* report released
+  13 Feb 2026. https://www.nass.usda.gov/Publications/Todays_Reports/reports/cospol25.pdf —
+  Region 6 & 7 almond pollination fee **USD 209/colony** in 2025, up from
+  **USD 181/colony** in 2024; almond pollination value **USD 340.67 M**.
 - **[UCDAVIS-ALMOND-2024]** Goodrich B. (UC Davis), "Almond Pollination Season
   Outlook," West Coast Nut, Jan 2024 (fee data from the *California State
   Beekeepers' 2023 Pollination Fee Survey*, reported by Goodrich).
@@ -64,6 +68,10 @@ shows the FACT share rising.
 - **[ROLLINS-2024]** Rollins, Inc. Q4 & Full-Year 2024 Financial Results (PR/SEC).
   https://www.prnewswire.com/news-releases/rollins-inc-reports-fourth-quarter-and-full-year-2024-financial-results-302375212.html —
   FY2024 revenue **USD 3.389 billion** (+10.3% YoY) — incumbent pest-control scale.
+- **[ROLLINS-2025]** Rollins, Inc. FY2025 Form 10-K.
+  https://www.rollins.com/investors/financial-information/sec-filings/content/0000084839-26-000008/rol-20251231.htm —
+  FY2025 customer-service revenue **USD 3.76105 billion**; termite-and-ancillary
+  revenue **USD 781.542 million**.
 - **[EPA-TERMITE]** US EPA, "Termites: How to Identify and Control Them" (and widely
   cited USDA/extension figures): **~USD 5 billion/yr** in US structural termite damage
   and treatment. https://www.epa.gov/safepestcontrol/termites-how-identify-and-control-them
@@ -136,6 +144,93 @@ shows the FACT share rising.
 - **[BSF-CAPACITY]** InnovaFeed Nesle 15,000 t/yr; Decatur (US, w/ ADM) 60,000 t/yr
   planned; Ÿnsect ~200,000 t/yr full design, >USD 600 M raised.
   https://www.salmonbusiness.com/innovafeed-launches-worlds-largest-insect-factory-announces-new-us-site-and-closes-e140-million-in-new-fundraising/
+
+## Evidence-register source keys
+
+These rows mirror `data/evidence_register.yaml` so every diligence fact can be
+loaded fail-closed against a reference key.
+
+- **[EFSA-INSECT-RISK-2015]** EFSA insect food/feed risk profile. https://www.efsa.europa.eu/en/press/news/151008a
+- **[EFSA-INSECT-ALLERGENICITY-2019]** EFSA allergenicity assessment for insects in food and feed. https://efsa.onlinelibrary.wiley.com/doi/10.2903/j.efsa.2019.e170907
+- **[INSECT-FOOD-SAFETY-FRAUD-2023]** Peer-reviewed analysis of emerging food safety and fraud risks of novel insect-based foods. https://pmc.ncbi.nlm.nih.gov/articles/PMC10799884/
+- **[FSA-EDIBLE-INSECT-RISK-2022]** UK Food Standards Agency risk profile on edible insects, microbial controls, and allergen hazards. https://www.food.gov.uk/research/risk-profile-on-edible-insects
+- **[MEALWORM-OCCUPATIONAL-ASTHMA-2026]** Peer-reviewed occupational asthma case report for Tenebrio molitor exposure and worker allergen controls. https://www.jiaci.org/revistas/doi10.18176_jiaci.1175.pdf
+- **[ALLTECH-FEED-2025]** Alltech 2025 Agri-Food Outlook feed-production report. https://www.alltech.com/sites/default/files/2025-04/2025%20Alltech%20Agri-Food%20Outlook%20-%20English.pdf
+- **[EU-PAP-2021]** Commission Regulation (EU) 2021/1372 on insect processed animal protein in feed. https://eur-lex.europa.eu/eli/reg/2021/1372
+- **[EU-INSECT-SUBSTRATES-2017]** Commission Regulation (EU) 2017/893 on farmed-insect processed animal protein and substrate conditions. https://eur-lex.europa.eu/eli/reg/2017/893/oj
+- **[EU-FRASS-FERTILISER-2021]** Commission Regulation (EU) 2021/1925 on farmed-insect frass and related animal-by-product rules. https://eur-lex.europa.eu/eli/reg/2021/1925/oj
+- **[INSECT-FRASS-COMPOSITION-2024]** Peer-reviewed comparison of insect frass and poultry litter composition, nutrient supply, pathogens, and trace elements. https://pmc.ncbi.nlm.nih.gov/articles/PMC11318615/
+- **[MEALWORM-FRASS-FIELD-2025]** Scientific Reports field study of yellow-mealworm frass as a soil amendment and fertility source. https://www.nature.com/articles/s41598-025-87075-8
+- **[BSF-FRASS-COMPOSTING-MAIZE-2025]** Frontiers field evaluation of fresh and composted black-soldier-fly frass as maize fertilizer. https://www.frontiersin.org/journals/sustainable-food-systems/articles/10.3389/fsufs.2025.1673188/full
+- **[WWF-FUTURE-FEED-2021]** Tesco/WWF Future of Feed report. https://www.wwf.org.uk/sites/default/files/2021-06/The_future_of_feed_July_2021.pdf
+- **[WMP-IMPACT-2026]** World Mosquito Program Wolbachia deployment impact page. https://www.worldmosquitoprogram.org/en/work/wolbachia-method/impact
+- **[NEJM-WOLBACHIA-MALE-2026]** NEJM male Wolbachia release trial. https://www.nejm.org/doi/10.1056/NEJMoa2503304
+- **[INSECT-CHITOSAN-2024]** PubMed-indexed review of insect-derived chitin and chitosan. https://pubmed.ncbi.nlm.nih.gov/38786507/
+- **[EPA-IPM-2025]** EPA Integrated Pest Management principles. https://www.epa.gov/safepestcontrol/integrated-pest-management-ipm-principles
+- **[EPA-BED-BUG-IPM-2025]** EPA introduction to bed bugs, public-health pest status, resistance, and combined control methods. https://www.epa.gov/bedbugs/introduction-bed-bugs
+- **[CDC-IPM-2024]** CDC vector-control IPM components. https://www.cdc.gov/environmental-health-services/php/vector-control-resources/what-is-ipm.html
+- **[IPM-MONITORING-AI-IOT-2024]** Peer-reviewed IPM review covering monitoring tools, remote sensing, AI, and IoT pest detection. https://pmc.ncbi.nlm.nih.gov/articles/PMC11465254/
+- **[STORED-GRAIN-PHOSPHINE-RESISTANCE-2024]** Peer-reviewed study of phosphine-resistance assay differences in stored-product insects. https://pmc.ncbi.nlm.nih.gov/articles/PMC11508417/
+- **[MUSEUM-HERITAGE-IPM-2015]** Peer-reviewed review of insect pests and integrated pest management in museums, libraries, and historic buildings. https://pmc.ncbi.nlm.nih.gov/articles/PMC4553500/
+- **[USDA-NIFA-BIOCONTROL]** USDA NIFA biological-control program description. https://www.nifa.usda.gov/grants/programs/biological-control-program
+- **[INDIA-SILK-2025]** India Press Information Bureau sericulture production release. https://www.pib.gov.in/PressReleasePage.aspx?PRID=2120877&noshow=1
+- **[INSERCO-SILK-STATS]** International Sericultural Commission statistics page. https://www.inserco.org/en/statistics
+- **[FAOSTAT-COCOONS-2021]** FAOSTAT silk-worm cocoon production series via UNdata. https://data.un.org/Data.aspx?d=FAO&f=itemCode%3A1185
+- **[SILK-FIBROIN-TE-2022]** PubMed-indexed silk-fibroin tissue-engineering review. https://pubmed.ncbi.nlm.nih.gov/35566110/
+- **[SILK-DENTAL-SCAFFOLDS-2026]** Review of silk-based biomaterial scaffolds for dental tissue regeneration. https://www.nature.com/articles/s43246-026-01098-w
+- **[INSECT-PAIN-REVIEW-2022]** Review of neural and behavioural evidence for insect pain. https://doi.org/10.1016/bs.aiip.2022.10.001
+- **[INDUSTRIAL-INSECT-INVASION-2020]** Ecology Letters article on industrial edible-insect rearing as a potential biological-invasion source and biosecurity problem. https://www.biodiversitydynamics.fr/wp-content/uploads/2021/02/InsectRearing.pdf
+- **[FIREFLY-GENOMES-2018]** Firefly/click-beetle genome study with luciferase biotechnology context. https://pmc.ncbi.nlm.nih.gov/articles/PMC6191289/
+- **[BIOLUM-BIOSENSORS-2024]** PubMed-indexed biosensors review covering bioluminescence methods. https://pubmed.ncbi.nlm.nih.gov/39727835/
+- **[BIOLUM-SYSTEMS-2019]** PubMed-indexed review of undercharacterized natural bioluminescent systems. https://pubmed.ncbi.nlm.nih.gov/30850867/
+- **[APHIS-GE-ORGANISM-REG-2025]** USDA APHIS biotechnology regulation orientation. https://www.aphis.usda.gov/am-i-regulated
+- **[APHIS-BIOCONTROL-PERMIT]** USDA APHIS biological-control organism permit page. https://www.aphis.usda.gov/organism-soil-imports/biological-control-organism-permits
+- **[APHIS-BIOCONTROL-PROGRAM]** USDA APHIS biological-control program page. https://www.aphis.usda.gov/plant-pests-diseases/biocontrol
+- **[IPIFF-PAP-2030]** IPIFF 2023 market factsheet for insect processed animal protein capacity. https://ipiff.org/wp-content/uploads/2023/11/ipiff_market_factsheet_2023-1-1.pdf
+- **[USDA-HONEY-2025]** USDA NASS Honey report released 2025. https://www.nass.usda.gov/Publications/Todays_Reports/reports/hony0325.pdf
+- **[USDA-HONEY-BEE-COLONIES-2025]** USDA NASS Honey Bee Colonies report released 2025. https://www.nass.usda.gov/Publications/Todays_Reports/reports/hcny0825.pdf
+- **[FDA-MEDICAL-MAGGOTS-2004]** FDA 510(k) entry for Medical Maggots. https://www.fda.gov/vaccines-blood-biologics/substantially-equivalent-510k-device-information/bk251209-medical-maggots
+- **[CLINICALTRIALS-MAGGOT-NCT01211236]** ClinicalTrials.gov NCT01211236 maggot-therapy trial record. https://clinicaltrials.gov/study/NCT01211236
+- **[INSECT-AMP-REVIEW-2021]** PubMed-indexed review of insect antimicrobial peptides and proteins. https://pubmed.ncbi.nlm.nih.gov/34543628/
+- **[WHO-AMR-FACTSHEET-2024]** WHO antimicrobial resistance fact sheet. https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance
+- **[WHO-GVCR-2030]** WHO Global Vector Control Response 2017-2030. https://www.who.int/publications/b/33362
+- **[WHO-MALARIA-INSECTICIDE-RESISTANCE-2026]** WHO Global Malaria Programme insecticide-resistance guidance. https://www.who.int/teams/global-malaria-programme/prevention/vector-control/insecticide-resistance
+- **[LANCET-COUNTDOWN-DENGUE-2024]** The 2024 Lancet Countdown report on health and climate change, including dengue climatic suitability indicators. https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(24)01822-1/fulltext
+- **[WHO-WOLBACHIA-GDG-2026]** WHO update on assessment of Wolbachia population replacement for Aedes-borne diseases. https://www.who.int/news/item/11-06-2026-who-update-on-the-assessment-of-wolbachia-population-replacement-for-the-control-of-aedes-borne-diseases
+- **[WHO-GMM-FRAMEWORK-2021]** WHO guidance framework for testing genetically modified mosquitoes. https://www.who.int/publications/i/item/9789240025233
+- **[GENE-DRIVE-POLICY-2023]** Peer-reviewed review of regulatory and policy considerations for gene drive-modified mosquitoes. https://pmc.ncbi.nlm.nih.gov/articles/PMC10102045/
+- **[CDC-WOLBACHIA-2024]** CDC mosquitoes with Wolbachia guidance. https://www.cdc.gov/mosquitoes/mosquito-control/mosquitoes-with-wolbachia.html
+- **[USDA-SCREWWORM-SIT-2026]** USDA APHIS New World Screwworm response and SIT infrastructure page. https://www.aphis.usda.gov/animals/animal-health/livestock-and-poultry-disease/stop-screwworm
+- **[WHO-VECTOR-BORNE-2024]** WHO vector-borne diseases fact sheet. https://www.who.int/news-room/fact-sheets/detail/vector-borne-diseases
+- **[EPA-BIOPESTICIDES-2026]** EPA biopesticides registration page. https://www.epa.gov/pesticides/biopesticides
+- **[EPA-POLLINATOR-BMP-2026]** EPA tools and strategies for pollinator protection. https://www.epa.gov/pollinator-protection/tools-and-strategies-pollinator-protection
+- **[FDA-ANIMAL-FOOD-INGREDIENTS-2026]** FDA animal-food-ingredients page. https://www.fda.gov/animal-veterinary/animal-foods-feeds/animal-food-ingredients
+- **[USDA-HONEY-2026]** USDA NASS Honey report released 2026. https://www.nass.usda.gov/Publications/Todays_Reports/reports/hony0326.pdf
+- **[APHIS-LIVE-INSECTS-2025]** USDA APHIS insects and mites permit page. https://www.aphis.usda.gov/organism-soil-imports/insects-mites
+- **[CORDIS-CHITINBIOPLASTIC-2023]** European Commission CORDIS ChitinBioPlastic project factsheet. https://cordis.europa.eu/project/id/101108572
+- **[EDIBLE-INSECT-ACCEPTANCE-2023]** Foods systematic review on edible-insect acceptance and commercialization. https://www.mdpi.com/2304-8158/12/4/886
+- **[WESTERN-INSECT-ACCEPTANCE-2022]** Systematic review of insect-based food acceptance in Western societies. https://pmc.ncbi.nlm.nih.gov/articles/PMC8901202/
+- **[NATURE-NOVEL-FOOD-TIMELINES-2025]** Peer-reviewed analysis of EU novel-food authorisation timelines, 2018-2024. https://www.nature.com/articles/s41538-025-00492-x
+- **[BIOCONTROL-PROACTIVE-2024]** BioControl review on proactive biological control. https://link.springer.com/article/10.1007/s10526-023-10206-5
+- **[PLOS-HONEY-BEE-LOSS-2026]** PLOS Pathogens study on US commercial honey-bee colony losses. https://journals.plos.org/plospathogens/article?id=10.1371/journal.ppat.1013939
+- **[MDPI-BSFLM-SHRIMP-2023]** Fishes paper modeling black soldier fly larvae meal replacement economics in shrimp diets. https://www.mdpi.com/2410-3888/8/12/605
+- **[BSF-BIOWASTE-LCA-2023]** Peer-reviewed life-cycle study of black-soldier-fly biowaste bioconversion for dry-larvae production. https://pmc.ncbi.nlm.nih.gov/articles/PMC10477724/
+- **[RETHINK-BSFL-COSTS-2024]** Rethink Priorities BSFL cost-competitiveness analysis. https://rethinkpriorities.org/research-area/can-black-soldier-fly-larvae-bsfl-producers-displace-fishmeal/
+- **[GMR-INSECT-CHITIN-2024]** GrowthMarketReports insect chitin extract market estimate. https://growthmarketreports.com/report/insect-chitin-extract-market
+- **[INSECT-CHITOSAN-APPLICATIONS-2025]** Peer-reviewed review of insect-derived chitosan analysis, properties, and applications. https://pmc.ncbi.nlm.nih.gov/articles/PMC12026771/
+- **[ENVIROFLIGHT-BSF-OIL]** EnviroFlight BSF oil product page. https://www.darlingii.com/enviroflight/products
+- **[MORDOR-BENEFICIAL-INSECTS-2025]** Mordor Intelligence beneficial insects market scope and segment split. https://www.mordorintelligence.com/industry-reports/global-beneficial-insects-market
+- **[FBI-BENEFICIAL-INSECTS-2025]** Fortune Business Insights beneficial insects market estimate. https://www.fortunebusinessinsights.com/beneficial-insects-market-114985
+- **[IPPC-IAEA-SIT-BUSINESS]** IPPC-hosted IAEA model business plan for sterile insect production facilities. https://www.ippc.int/en/about/core-activities/capacity-development/guides-and-training-materials/contributed-resource-detail/model-business-plan-sterile-insect-production-facility/
+- **[ACAROLOGIA-PREDATORY-MITES-2018]** Review of predatory mites in biological control. https://www1.montpellier.inrae.fr/CBGP/acarologia/article.php?id=4275
+- **[INNOVAFEED-DECATUR-2023]** InnovaFeed official Decatur insect innovation center and planned-capacity release. https://innovafeed.com/en/innovafeed-expands-to-u-s-french-agtech-firm-opens-first-insect-innovation-center-in-decatur-illinois/
+- **[INNOVAFEED-DECATUR-PAUSE-2025]** PetfoodIndustry report on InnovaFeed's Decatur operations pause. https://www.petfoodindustry.com/insect-based-cat-and-dog-food/news/15754500/innovafeed-suspends-operations-at-decatur-illinois-insect-facility
+- **[AGFUNDER-YNSECT-LIQUIDATION-2025]** AgFunder report on Ÿnsect judicial liquidation. https://agfundernews.com/judicial-liquidation-for-ynsect-as-insect-farming-sector-struggles-to-become-competitive
+- **[AGFUNDER-PROTIX-2023]** AgFunder interview with Protix founder on insect-ag scale and revenue disclosure. https://agfundernews.com/meet-the-founder-protixs-kees-arts-on-insect-ag-you-cant-come-in-with-a-silicon-valley-playbook-and-outcompete-a-legacy-industry-in-3-years
+- **[TYSON-PROTIX-2023]** Tyson Foods official release on Protix investment, US joint venture, and Netherlands capacity. https://www.tysonfoods.com/news/news-releases/2023/10/tyson-foods-announces-partnership-protix-more-sustainable-protein
+- **[FTC-ULTRASONIC-2001]** FTC warning on unsubstantiated ultrasonic pest-control device claims. https://www.ftc.gov/news-events/news/press-releases/2001/05/ftc-warns-manufacturers-retailers-ultrasonic-pest-control-devices
+- **[SCI-REP-MICROWAVE-TERMITE-2020]** Scientific Reports paper on microwave termite control and energy-consumption limits. https://www.nature.com/articles/s41598-020-61902-6
+- **[APPL-SCI-TERMITE-EM-DETECTION-2023]** Applied Sciences paper on electromagnetic-induction termite detection and monitoring. https://www.mdpi.com/2076-3417/13/21/11956
 
 ## Statistical visualization scholarship sources
 

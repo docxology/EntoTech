@@ -15,6 +15,6 @@ curves:
     initial_cost_usd_per_t: {value: 2200, source: "modeled at-scale BSF-meal production cost (opex); spot price higher [FEED-MARKET]", confidence: low, tag: ESTIMATE}
     benchmark_price_usd_per_t: {value: 1500, source: "fishmeal benchmark price (IFFO) [IFFO-FISHMEAL]", confidence: medium, tag: ESTIMATE}
     learning_rate: {value: 0.15, source: "experience-curve learning rate ~15%/doubling (typical manufacturing/biomanufacturing)", confidence: low, tag: ESTIMATE}
-    cumulative_2024_kt: {value: 200, source: "cumulative insect-meal produced to 2024 (kt) — domain estimate", confidence: speculative, tag: ESTIMATE}
-    annual_2024_kt: {value: 50, source: "current annual insect-meal production (kt) — domain estimate", confidence: speculative, tag: ESTIMATE}
+    cumulative_2024_kt: {value: 200, source: "EntoTech cumulative insect-meal production prior from insect-farming investment and capacity context; no public cumulative-output series [INSECT-FARMING-INVEST][IPIFF-PAP-2030]", confidence: speculative, tag: ESTIMATE}
+    annual_2024_kt: {value: 50, source: "EntoTech annual insect-meal production prior; public capacity forecasts are conditional and not operating output [INSECT-FARMING-INVEST][IPIFF-PAP-2030]", confidence: speculative, tag: ESTIMATE}
     volume_cagr: {value: 0.28, source: "= insect-feed sector CAGR (sectors.yaml); production grows with the market", confidence: low, tag: ESTIMATE}

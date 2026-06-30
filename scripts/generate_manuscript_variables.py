@@ -8,6 +8,8 @@ hand-types a number — every headline figure is derived here from the YAML data
 from __future__ import annotations
 
 import json
+import math
+from collections import Counter
 
 import _bootstrap  # noqa: F401  (sys.path setup)
 from entotech import analysis as an
@@ -28,6 +30,14 @@ from entotech.project_paths import MANUSCRIPT_DIR
 # variables.json can never drift onto different seeds.
 FERMI_MC_SEED = 2024
 FERMI_MC_N = 40000
+
+
+def _rounded_finite(value: float, digits: int) -> float | None:
+    return round(value, digits) if math.isfinite(value) else None
+
+
+def _payback_label(value: float | None) -> str:
+    return f"{value:g} y" if value is not None else "not reached"
 
 
 def build_variables(corpus: EntoTechCorpus) -> dict:
@@ -51,6 +61,10 @@ def build_variables(corpus: EntoTechCorpus) -> dict:
     avt = an.aggregate_vs_tam(corpus)
     sev = an.scenario_expected_value(corpus)
     feed_curve = lc.load_learning_curves()["insect_feed_meal"]
+    plans = list(bp.load_business_plans().values())
+    plan_by_id = {plan.id: plan for plan in plans}
+    best_irr_plan = max(plans, key=lambda plan: plan.irr())
+    feed_plan = plan_by_id["bsf_feed_plant"]
     return {
         "sector_count": len(corpus.sectors),
         "total_market_2024_musd": round(corpus.total_market_2024(), 1),
@@ -101,6 +115,15 @@ def build_variables(corpus: EntoTechCorpus) -> dict:
         "provenance_fact_pct": round(bd["FACT"] * 100, 1),
         "provenance_estimate_pct": round(bd["ESTIMATE"] * 100, 1),
         "provenance_model_pct": round(bd["MODEL"] * 100, 1),
+        "best_near_term_plan_name": best_irr_plan.name,
+        "best_near_term_sector_name": corpus.sector_by_id(best_irr_plan.sector).name,
+        "best_near_term_irr_pct": round(best_irr_plan.irr() * 100, 1),
+        "best_near_term_profitability_index": round(best_irr_plan.profitability_index(), 2),
+        "best_near_term_payback_label": _payback_label(
+            _rounded_finite(best_irr_plan.payback_period(), 1)
+        ),
+        "feed_plan_gross_margin_pct": round(feed_plan.economics.gross_margin * 100, 0),
+        "feed_plan_irr_pct": round(feed_plan.irr() * 100, 1),
         "sectors": [
             {
                 "id": s.id,
@@ -123,13 +146,14 @@ def build_variables(corpus: EntoTechCorpus) -> dict:
                 "break_even_units": round(p.economics.break_even_units, 0),
                 "npv_musd": round(p.npv(), 1),
                 "irr_pct": round(p.irr() * 100, 1),
-                "payback_years": round(p.payback_period(), 1),
+                "payback_years": _rounded_finite(p.payback_period(), 1),
+                "payback_label": _payback_label(_rounded_finite(p.payback_period(), 1)),
                 "profitability_index": round(p.profitability_index(), 2),
                 "mirr_pct": round(p.mirr() * 100, 1),
                 "npv_with_terminal_musd": round(p.npv_with_terminal(), 1),
                 "pi_with_terminal": round(p.profitability_index_with_terminal(), 2),
             }
-            for p in bp.load_business_plans().values()
+            for p in plans
         ],
         "aggregate_scenario_2035_busd": {
             k: round(v / 1000, 1)
@@ -170,6 +194,7 @@ def build_variables(corpus: EntoTechCorpus) -> dict:
         },
         # ── E5 comprehensive pass: saturation timing + capability reach ──────
         **_build_saturation_reach_vars(corpus),
+        **_build_sector_depth_vars(corpus),
         **_build_method_visualization_vars(corpus),
     }
 
@@ -194,6 +219,51 @@ def _build_saturation_reach_vars(corpus: EntoTechCorpus) -> dict:
         "saturation_total_sectors": len(sat),
         "capability_reach_top_node": top_node.replace("_", " ").title(),
         "capability_reach_top_score": top_score,
+    }
+
+
+def _build_sector_depth_vars(corpus: EntoTechCorpus) -> dict:
+    rows = an.sector_depth_audit(corpus)
+    incomplete = [row for row in rows if not row.complete]
+    next_lane_counts = Counter(row.next_lane for row in incomplete)
+    weakest = rows[0]
+    top_gap, top_gap_count = (
+        next_lane_counts.most_common(1)[0] if next_lane_counts else ("monitor", 0)
+    )
+    status_sentence = (
+        f"The most common next lane is {top_gap} across {top_gap_count} sectors."
+        if incomplete
+        else (
+            "No sector currently has a missing local depth lane; `monitor` is the "
+            "generated status, not a remediation claim."
+        )
+    )
+    return {
+        "sector_depth_complete_count": sum(1 for row in rows if row.complete),
+        "sector_depth_total_count": len(rows),
+        "sector_depth_incomplete_count": len(incomplete),
+        "sector_depth_weakest_sector": weakest.name,
+        "sector_depth_weakest_score_pct": round(weakest.depth_score * 100, 0),
+        "sector_depth_top_gap_lane": top_gap,
+        "sector_depth_top_gap_count": top_gap_count,
+        "sector_depth_status_sentence": status_sentence,
+        "sector_depth_rows": [
+            {
+                "sector_id": row.sector_id,
+                "name": row.name,
+                "depth_score_pct": round(row.depth_score * 100, 0),
+                "passed_lanes": row.passed_lanes,
+                "total_lanes": row.total_lanes,
+                "evidence_record_count": row.evidence_record_count,
+                "evidence_topic_count": row.evidence_topic_count,
+                "source_type_count": row.source_type_count,
+                "strong_source_count": row.strong_source_count,
+                "fermi_model_count": row.fermi_model_count,
+                "business_plan_count": row.business_plan_count,
+                "next_lane": row.next_lane,
+            }
+            for row in rows
+        ],
     }
 
 
@@ -298,7 +368,13 @@ def to_markdown(v: dict) -> str:
         "| variable | value |",
         "| --- | --- |",
     ]
-    _scalar_skip = {"sectors", "business_plans", "top_attractiveness", "top_growth_share"}
+    _scalar_skip = {
+        "sectors",
+        "business_plans",
+        "sector_depth_rows",
+        "top_attractiveness",
+        "top_growth_share",
+    }
     for k, val in v.items():
         if k in _scalar_skip:
             continue
@@ -324,7 +400,22 @@ def to_markdown(v: dict) -> str:
     for p in v["business_plans"]:
         lines.append(
             f"| {p['name']} | {p['gross_margin_pct']:.0f}% | {p['break_even_units']:,.0f} | "
-            f"{p['npv_musd']} | {p['irr_pct']} | {p['payback_years']} | {p['profitability_index']} |"
+            f"{p['npv_musd']} | {p['irr_pct']} | {p['payback_label']} | {p['profitability_index']} |"
+        )
+    lines += [
+        "",
+        "## Sector-depth audit (engine-computed)",
+        "",
+        "| sector | score | lanes | evidence | topics | source types | Fermi models | plans | next lane |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |",
+    ]
+    for row in v["sector_depth_rows"]:
+        lines.append(
+            f"| {row['name']} | {row['depth_score_pct']:.0f}% | "
+            f"{row['passed_lanes']}/{row['total_lanes']} | "
+            f"{row['evidence_record_count']} | {row['evidence_topic_count']} | "
+            f"{row['source_type_count']} | {row['fermi_model_count']} | "
+            f"{row['business_plan_count']} | {row['next_lane']} |"
         )
     return "\n".join(lines) + "\n"
 
@@ -334,7 +425,9 @@ def main() -> int:
     variables = build_variables(corpus)
     out_dir = MANUSCRIPT_DIR / "_generated"
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "variables.json").write_text(json.dumps(variables, indent=2), encoding="utf-8")
+    (out_dir / "variables.json").write_text(
+        json.dumps(variables, indent=2, allow_nan=False), encoding="utf-8"
+    )
     (out_dir / "variables.md").write_text(to_markdown(variables), encoding="utf-8")
     from entotech import figures as figs
 

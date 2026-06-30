@@ -1,10 +1,11 @@
 # Statistical visualization scholarship ledger.
 # These are method/visualization sources, not sector evidence or market inputs.
 meta:
-  as_of: "2026-06-06"
+  as_of: "2026-06-22"
   note: >-
-    Sources here govern the statistical disclosure contract used by Figures 41-46.
-    They do not update market values, CAGRs, TRLs, or sector-priority data.
+    Sources here govern the statistical disclosure contract used by the current
+    32 body figures plus the cover graphical abstract. They do not update market
+    values, CAGRs, TRLs, or sector-priority data.
 
 sources:
   - key: CLEVELAND-MCGILL-1984

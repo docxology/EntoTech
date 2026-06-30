@@ -72,7 +72,7 @@ decisions:
     prior_value: 0.09
     revised_value: 0.06
     unit: ratio
-    source_keys: [POLLINATION-MKT, USDA-POLLINATION-2024, USDA-HONEY-2025]
+    source_keys: [POLLINATION-MKT, USDA-POLLINATION-2024, USDA-POLLINATION-2025, USDA-HONEY-2025]
     source_type: official
     confidence: medium
     tag: ESTIMATE

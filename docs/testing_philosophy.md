@@ -34,6 +34,11 @@ follows five rules.
    compares the manifest, generated variables, rendered prose, and public docs
    against the live analysis contract.
 
+6. **Vague provenance is a failure.** `Provenance` rejects low-information source
+   strings such as "domain estimate", "not sourced", and "[see dossier]". Tests
+   assert both the parser behavior and the real YAML corpus, so source strings
+   must name explicit source keys or a methodology-policy assumption surface.
+
 ## Why coverage % is not the headline
 
 A green suite proves the code computes **what was specified** — not that the

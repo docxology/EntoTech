@@ -25,7 +25,7 @@ evidence:
     source_type: official
     confidence: high
     tag: FACT
-    checked_date: "2026-06-04"
+    checked_date: "2026-06-22"
     paper_use: >-
       Treat EU food authorisation as a cleared regulatory gate for specific
       species/forms, not as blanket category approval or proof of consumer demand.
@@ -48,6 +48,92 @@ evidence:
     paper_use: >-
       Use as the safety/regulatory reason to underwrite feedstock, processing,
       allergen, and contaminant controls before accepting food/feed scale claims.
+
+  - id: efsa_edible_insect_allergenicity_cross_reactivity_2019
+    topic: food_allergenicity
+    sector_ids: [insect_food]
+    capability_ids: [food_ingredient_product]
+    statement: >-
+      EFSA's allergenicity assessment for insects in food and feed frames edible
+      insect proteins as plausible allergens and flags cross-reactivity risks for
+      people allergic to crustaceans, molluscs, or dust mites, including shared
+      pan-allergens such as tropomyosin and arginine kinase.
+    source_key: EFSA-INSECT-ALLERGENICITY-2019
+    source_url: https://efsa.onlinelibrary.wiley.com/doi/10.2903/j.efsa.2019.e170907
+    source_type: official
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-29"
+    paper_use: >-
+      Treat EU novel-food permission as permission with allergen controls, not a
+      clean bill of consumer-safety simplicity; edible-insect diligence must
+      verify label warnings, cross-contact controls, and post-market monitoring.
+
+  - id: insect_food_safety_contaminant_fraud_risks_2023
+    topic: food_feed_safety_controls
+    sector_ids: [insect_food, insect_feed, farming_infrastructure]
+    capability_ids: [feedstock_substrate, mass_rearing, protein_meal_product, food_ingredient_product]
+    statement: >-
+      A peer-reviewed analysis of emerging food-safety and fraud risks in
+      insect-based foods identifies feed substrate and novel processing as major
+      risk points, with microbiological hazards, heavy metals, mycotoxins,
+      prions, allergens, misdeclared substrates, and species substitution all
+      requiring supply-chain controls.
+    source_key: INSECT-FOOD-SAFETY-FRAUD-2023
+    source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10799884/
+    source_type: peer_reviewed
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-29"
+    paper_use: >-
+      Expand food/feed diligence beyond approval and allergen labels: require
+      HACCP-style substrate, microbiology, contaminant, processing, fraud, and
+      traceability controls before treating insect ingredients as commodity inputs.
+
+  - id: fsa_edible_insect_process_allergen_risk_profile_2022
+    topic: food_feed_process_control
+    sector_ids: [insect_food, insect_feed, farming_infrastructure]
+    capability_ids: [feedstock_substrate, mass_rearing, protein_meal_product, food_ingredient_product]
+    statement: >-
+      The UK Food Standards Agency's edible-insect risk profile reports that
+      microbial profiles vary by species, company, batch, substrate, generation,
+      harvest stage, and processing conditions; heat-based treatments lower
+      microbial counts but no single time-temperature rule applies across species,
+      life stages, and targets, and tropomyosin/arginine kinase cross-reactivity
+      remains a major allergen concern.
+    source_key: FSA-EDIBLE-INSECT-RISK-2022
+    source_url: https://www.food.gov.uk/research/risk-profile-on-edible-insects
+    source_type: official
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-29"
+    paper_use: >-
+      Make process validation species- and product-specific: killing, blanching,
+      drying, milling, storage, and labeling controls need measured microbial and
+      allergen outcomes rather than generic "heat treated" assurance.
+
+  - id: mealworm_occupational_asthma_allergen_exposure_2026
+    topic: occupational_allergen_exposure
+    sector_ids: [insect_food, insect_feed, farming_infrastructure]
+    capability_ids: [mass_rearing, protein_meal_product, food_ingredient_product]
+    statement: >-
+      A 2026 peer-reviewed occupational asthma case report for Tenebrio molitor
+      identifies mealworm-associated respiratory allergy in an insect-farm worker,
+      notes documented asthma and rhinitis in workers handling live insects, and
+      recommends exposure minimization through personal protective equipment,
+      environmental controls, and routine workplace-allergen monitoring because no
+      established occupational exposure limits exist for insect-derived allergens.
+    source_key: MEALWORM-OCCUPATIONAL-ASTHMA-2026
+    source_url: https://www.jiaci.org/revistas/doi10.18176_jiaci.1175.pdf
+    source_type: peer_reviewed
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-29"
+    paper_use: >-
+      Add an EHS gate to insect-farm scale-up: dust-generating rearing,
+      separation, drying, milling, and packaging steps need exposure monitoring,
+      local controls, PPE, and worker-health surveillance before plant economics
+      are treated as mature.
 
   - id: alltech_feed_scale_2025
     topic: feed_scale
@@ -92,6 +178,119 @@ evidence:
       and swine, while keeping ruminant feed and substrate expansion as separate
       regulatory risks.
 
+  - id: eu_insect_substrate_restrictions_2017
+    topic: feed_substrate_regulation
+    sector_ids: [insect_feed, farming_infrastructure]
+    capability_ids: [feedstock_substrate, mass_rearing, protein_meal_product]
+    statement: >-
+      Commission Regulation (EU) 2017/893 permits insect processed animal protein
+      for aquaculture only when farmed insects are reared on substrates of
+      non-animal origin or specified Category 3 animal by-products, leaving
+      manure, catering waste, and other prohibited feed materials outside the
+      feed-chain insect model.
+    source_key: EU-INSECT-SUBSTRATES-2017
+    source_url: https://eur-lex.europa.eu/eli/reg/2017/893/oj
+    source_type: official
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-29"
+    paper_use: >-
+      Move circularity diligence from generic waste access to legal substrate
+      classification: low-cost inputs only support feed revenue if they are
+      allowed feed materials for farmed insects in the target jurisdiction.
+
+  - id: eu_insect_frass_fertiliser_hygienisation_2021
+    topic: frass_regulation
+    sector_ids: [insect_feed, farming_infrastructure, insect_biomaterials]
+    capability_ids: [feedstock_substrate, bioprocessing, protein_meal_product]
+    statement: >-
+      Commission Regulation (EU) 2021/1925 amends animal-by-product rules for
+      farmed-insect frass, defining frass as a mixture of insect excrement,
+      feeding substrate, and limited insect material and requiring hygienisation
+      before it can be placed on the market as fertiliser.
+    value: 70
+    unit: celsius_minimum_frass_hygienisation_temperature
+    source_key: EU-FRASS-FERTILISER-2021
+    source_url: https://eur-lex.europa.eu/eli/reg/2021/1925/oj
+    source_type: official
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-29"
+    paper_use: >-
+      Treat frass as a regulated co-product, not free byproduct margin: models
+      should include treatment, traceability, contaminant, and customer-acceptance
+      gates before counting fertiliser revenue.
+
+  - id: insect_frass_composition_safety_variability_2024
+    topic: frass_agronomy_quality
+    sector_ids: [insect_feed, farming_infrastructure, insect_biomaterials]
+    capability_ids: [feedstock_substrate, bioprocessing, protein_meal_product]
+    statement: >-
+      A 2024 Journal of Economic Entomology study comparing insect frass with
+      poultry litter found that frass averaged 43% more carbon and 47% more
+      nitrogen than poultry litter and supplied about 159 kg N/ha at a 5 Mg/ha
+      application rate, while emphasizing that nutrient composition, pathogens,
+      and trace elements vary with insect species, rearing substrate, and
+      supplements.
+    value: "43/47/159"
+    unit: pct_more_c_pct_more_n_kg_n_per_ha_at_5_mg_per_ha
+    source_key: INSECT-FRASS-COMPOSITION-2024
+    source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11318615/
+    source_type: peer_reviewed
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-30"
+    paper_use: >-
+      Treat frass as a batch-tested fertilizer product, not a generic byproduct:
+      revenue assumptions need nutrient guarantees, pathogen and trace-element
+      testing, and feedstock controls before farmer value is bankable.
+
+  - id: mealworm_frass_field_soil_fertility_boundary_2025
+    topic: frass_field_performance
+    sector_ids: [insect_feed, farming_infrastructure, insect_biomaterials]
+    capability_ids: [feedstock_substrate, bioprocessing, protein_meal_product]
+    statement: >-
+      A 2025 Scientific Reports two-year bermudagrass field study found that high
+      yellow-mealworm frass application at 6,800 kg/ha increased soil C, N, P, K,
+      and Mg by 10%, 12%, 44%, 58%, and 61% versus ammonium nitrate, while forage
+      yield and quality were similar across amendments and high phosphorus scores
+      showed that application rates must be nutrient-balanced rather than mass-based.
+    value: "10/12/44/58/61"
+    unit: pct_soil_c_n_p_k_mg_increase_vs_ammonium_nitrate_high_frass_rate
+    source_key: MEALWORM-FRASS-FIELD-2025
+    source_url: https://www.nature.com/articles/s41598-025-87075-8
+    source_type: peer_reviewed
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-30"
+    paper_use: >-
+      Frame frass as credible soil-fertility optionality with rate discipline:
+      field benefits do not automatically imply yield premiums or unrestricted
+      application, and P/K loading can become the limiting agronomic constraint.
+
+  - id: bsf_frass_composting_maize_performance_2025
+    topic: frass_stabilization
+    sector_ids: [insect_feed, farming_infrastructure, insect_biomaterials]
+    capability_ids: [feedstock_substrate, bioprocessing, protein_meal_product]
+    statement: >-
+      A 2025 Frontiers field evaluation of black-soldier-fly frass on maize found
+      that composted BSF frass produced the highest total grain yield at 1.98 t/ha,
+      about 38% above cattle manure in the trial, while fresh frass was weaker and
+      the paper highlights composting, timing, and phytotoxicity management as
+      application constraints.
+    value: "1.98/38"
+    unit: tonnes_per_ha_composted_bsf_frass_maize_yield_and_pct_above_cattle_manure
+    source_key: BSF-FRASS-COMPOSTING-MAIZE-2025
+    source_url: https://www.frontiersin.org/journals/sustainable-food-systems/articles/10.3389/fsufs.2025.1673188/full
+    source_type: peer_reviewed
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-30"
+    paper_use: >-
+      Require stabilization and crop-specific field evidence before crediting
+      frass revenue: composting, storage, and application timing are operating
+      costs that can determine farmer performance and repeat demand.
+
   - id: wwf_bsf_meal_cost_model_2030
     topic: feed_price_parity
     sector_ids: [insect_feed, farming_infrastructure]
@@ -113,6 +312,28 @@ evidence:
       Use as a parity-path evidence record, not as today's spot price: insect meal
       becomes investable only if scale, substrate permission, and capex execution
       move modeled cost toward fishmeal/soy-protein alternatives.
+
+  - id: bsf_biowaste_lca_conditional_sustainability_2023
+    topic: sustainability_lca
+    sector_ids: [insect_feed, farming_infrastructure, insect_biomaterials]
+    capability_ids: [feedstock_substrate, mass_rearing, bioprocessing, protein_meal_product]
+    statement: >-
+      A peer-reviewed life-cycle study of black-soldier-fly biowaste conversion
+      for dry-larvae production reports that environmental performance depends
+      on the substrate, process-stage emissions, and energy-intensive drying and
+      processing, with nitrogen-related acidification/eutrophication burdens
+      needing active management.
+    source_key: BSF-BIOWASTE-LCA-2023
+    source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10477724/
+    source_type: peer_reviewed
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-29"
+    paper_use: >-
+      Replace blanket sustainability language with conditional LCA language:
+      insect meal is strongest when residual substrates, low-carbon process
+      energy, drying efficiency, emissions control, and co-product use are all
+      specified.
 
   - id: fao_entomophagy_baseline_2013
     topic: food_adoption
@@ -156,6 +377,27 @@ evidence:
       Anchor managed pollination as a real paid service market while preserving
       the distinction between fee revenue and the much larger crop value dependent
       on pollinators.
+
+  - id: us_pollination_cost_report_2025
+    topic: pollination_economics
+    sector_ids: [managed_pollination, apiculture_tech]
+    capability_ids: [colony_health_sensing]
+    statement: >-
+      USDA NASS's Cost of Pollination report released 13 Feb 2026 reports that
+      Region 6 & 7 almond pollination cost rose from USD 181 per colony in 2024
+      to USD 209 per colony in 2025, while almond pollination value rose from
+      USD 325.8 million to USD 340.67 million.
+    value: 209
+    unit: usd_per_colony_almond_pollination_fee_2025
+    source_key: USDA-POLLINATION-2025
+    source_url: https://www.nass.usda.gov/Publications/Todays_Reports/reports/cospol25.pdf
+    source_type: official
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-27"
+    paper_use: >-
+      Refresh the managed-pollination fee anchor while preserving the distinction
+      between regional almond pollination value and global managed-service TAM.
 
   - id: wmp_wolbachia_deployment_scale_2026
     topic: vector_control
@@ -340,6 +582,25 @@ evidence:
       Anchor pest-control incumbent scale and keep acoustic/EMF abatement framed
       as a speculative wedge inside an already large service market.
 
+  - id: rollins_incumbent_pest_control_revenue_2025
+    topic: incumbent_scale
+    sector_ids: [structural_pest_control]
+    capability_ids: [pest_abatement_device_product]
+    statement: >-
+      Rollins' 2025 Form 10-K reports customer-service revenues of USD 3.76105
+      billion and termite-and-ancillary revenues of USD 781.542 million.
+    value: 3.76105
+    unit: billion_usd_fy2025_customer_service_revenue
+    source_key: ROLLINS-2025
+    source_url: https://www.rollins.com/investors/financial-information/sec-filings/content/0000084839-26-000008/rol-20251231.htm
+    source_type: filing
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-27"
+    paper_use: >-
+      Refresh the incumbent pest-control scale anchor while keeping the
+      tech-enabled pest-control slice tagged ESTIMATE.
+
   - id: epa_ipm_structural_control_principles_2025
     topic: ipm_practice
     sector_ids: [structural_pest_control]
@@ -362,6 +623,27 @@ evidence:
       a device claim is insufficient unless monitoring, thresholds, controls, and
       evaluation are credible.
 
+  - id: epa_bed_bug_public_health_ipm_resistance_2025
+    topic: urban_pest_resistance
+    sector_ids: [structural_pest_control]
+    capability_ids: [cv_monitoring, pest_abatement_device_product]
+    statement: >-
+      EPA's bed-bug guidance states that EPA, CDC, and USDA consider bed bugs a
+      public-health pest, attributes the recent increase partly to pesticide
+      resistance and ineffective pest-control practices, and emphasizes that
+      effective control combines non-chemical and chemical methods rather than a
+      quick chemical fix.
+    source_key: EPA-BED-BUG-IPM-2025
+    source_url: https://www.epa.gov/bedbugs/introduction-bed-bugs
+    source_type: official
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-29"
+    paper_use: >-
+      Treat bed-bug technology as resistance-aware public-health IPM: monitoring,
+      heat, encasements, sanitation, client behavior, and judicious chemistry are
+      part of the product, not optional service extras.
+
   - id: cdc_public_health_ipm_components_2024
     topic: ipm_practice
     sector_ids: [structural_pest_control, vector_control_tech]
@@ -383,6 +665,70 @@ evidence:
       Use IPM components as an operating checklist for vector and structural
       pest ventures; efficacy claims need monitoring, thresholds, multi-modal
       control, and follow-up measurement.
+
+  - id: ipm_monitoring_ai_iot_boundary_2024
+    topic: surveillance_ipm
+    sector_ids: [structural_pest_control, biocontrol, vector_control_tech]
+    capability_ids: [cv_monitoring, biocontrol_agent_product, pest_abatement_device_product]
+    statement: >-
+      A 2024 peer-reviewed IPM review describes scouting, sampling, visual
+      inspection, sticky traps, pheromone traps, remote sensing, and thresholded
+      decisions as core IPM monitoring infrastructure, while treating AI and IoT
+      detection as emerging tools whose reported accuracy needs field validation.
+    source_key: IPM-MONITORING-AI-IOT-2024
+    source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11465254/
+    source_type: peer_reviewed
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-29"
+    paper_use: >-
+      Reframe smart-trap and AI pest claims as workflow-support claims: value
+      depends on validated identification, sampling design, thresholds,
+      recordkeeping, and integration with professional IPM response.
+
+  - id: stored_grain_phosphine_resistance_assay_boundary_2024
+    topic: stored_product_resistance
+    sector_ids: [structural_pest_control]
+    capability_ids: [cv_monitoring, pest_abatement_device_product]
+    statement: >-
+      A 2024 peer-reviewed study of 53 stored-grain insect field populations in
+      Greece found materially different phosphine-resistance classifications
+      across assay protocols, with 13.3% resistant under one protocol and 37.7%
+      under dose-response testing, while all populations were susceptible under
+      the CORESTA protocol.
+    value: "13.3/37.7"
+    unit: pct_resistant_under_two_phosphine_assay_protocols
+    source_key: STORED-GRAIN-PHOSPHINE-RESISTANCE-2024
+    source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11508417/
+    source_type: peer_reviewed
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-29"
+    paper_use: >-
+      Make stored-product pest technology specify species, commodity, assay,
+      exposure time, and decision standard; "resistance detected" is not
+      investable unless the diagnostic method is operationally defensible.
+
+  - id: museum_heritage_ipm_monitoring_nonchemical_2015
+    topic: heritage_pest_ipm
+    sector_ids: [structural_pest_control]
+    capability_ids: [cv_monitoring, pest_abatement_device_product]
+    statement: >-
+      A peer-reviewed review of insect pests in museums, libraries, and historic
+      buildings frames IPM as preventive conservation, emphasizing building
+      sealing, cooler microclimates, hygiene, quarantine, sticky and pheromone
+      trap monitoring, floor-map visualization, and non-chemical treatments such
+      as freezing, heat, and anoxia.
+    source_key: MUSEUM-HERITAGE-IPM-2015
+    source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4553500/
+    source_type: peer_reviewed
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-29"
+    paper_use: >-
+      Treat heritage/textile pest technology as conservation infrastructure:
+      monitoring, microclimate, floor plans, quarantine, material compatibility,
+      and non-chemical treatment logs are the value proposition.
 
   - id: bsf_lauric_acid_lipid_optionality_2023
     topic: biomaterials
@@ -508,6 +854,68 @@ evidence:
     paper_use: >-
       Ground biomedical silk optionality in material properties and fabrication
       formats, without promoting the vendor-sized fibroin niche to a FACT market.
+
+  - id: silk_scaffold_translation_boundary_2026
+    topic: silk_biomaterials
+    sector_ids: [sericulture_biomaterials, insect_biomaterials]
+    capability_ids: [silk_processing, biomedical_silk_product, recombinant_expression]
+    statement: >-
+      A 2026 review of silk-based biomaterial scaffolds for dental tissue
+      regeneration describes silk fibroin as a strong biomaterial platform, but
+      frames many scaffold indications as preclinical or translational rather
+      than routine clinical products.
+    source_key: SILK-DENTAL-SCAFFOLDS-2026
+    source_url: https://www.nature.com/articles/s43246-026-01098-w
+    source_type: peer_reviewed
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-29"
+    paper_use: >-
+      Separate silk material validation from market readiness: native silk
+      biomaterials have strong platform evidence, while recombinant or scaffold
+      indications still need clinical, GMP, and reimbursement proof.
+
+  - id: insect_pain_welfare_precaution_2022
+    topic: insect_welfare
+    sector_ids: [insect_feed, farming_infrastructure, bioluminescent_novelty]
+    capability_ids: [mass_rearing, bioluminescent_product]
+    statement: >-
+      A peer-reviewed review of neural and behavioural evidence for insect pain
+      argues that evidence is strongest for some adult insect groups and supports
+      precautionary welfare attention, while not proving pain capacity across all
+      taxa and life stages.
+    source_key: INSECT-PAIN-REVIEW-2022
+    source_url: https://doi.org/10.1016/bs.aiip.2022.10.001
+    source_type: peer_reviewed
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-29"
+    paper_use: >-
+      Add a welfare-optics and husbandry gate to mass-rearing and living-insect
+      products: uncertainty does not justify assuming welfare risk is zero.
+
+  - id: industrial_insect_rearing_invasion_biosecurity_2020
+    topic: rearing_biosecurity
+    sector_ids: [insect_feed, insect_food, farming_infrastructure, bioluminescent_novelty]
+    capability_ids: [mass_rearing, feedstock_substrate, food_ingredient_product, bioluminescent_product]
+    statement: >-
+      A peer-reviewed Ecology Letters article argues that industrial rearing of
+      edible insects can become a source of biological invasions when non-native
+      species are transported, traded, or reared without adequate pre-entry
+      regulation, containment, quarantine, post-entry monitoring, and early
+      response programmes, and recommends facility designs comparable to pathogen
+      housing with risk-level classifications for reared insects.
+    source_key: INDUSTRIAL-INSECT-INVASION-2020
+    source_url: https://www.biodiversitydynamics.fr/wp-content/uploads/2021/02/InsectRearing.pdf
+    source_type: peer_reviewed
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-29"
+    paper_use: >-
+      Treat insect-farm containment as infrastructure, not paperwork: species
+      selection, facility envelopes, waste handling, escape monitoring, quarantine,
+      and incident response affect bankability for high-density rearing plants and
+      living-insect products.
 
   - id: firefly_luciferase_biotech_platform_2018
     topic: bioluminescence_biotech
@@ -751,6 +1159,28 @@ evidence:
       Keep AMP therapeutics in the frontier/research bucket unless clinical,
       manufacturing, or revenue evidence is added.
 
+  - id: who_amr_burden_pipeline_gap_2024
+    topic: antimicrobial_resistance_burden
+    sector_ids: [insect_pharma]
+    capability_ids: [amp_discovery]
+    statement: >-
+      WHO's antimicrobial-resistance fact sheet reports that bacterial AMR was
+      directly responsible for 1.27 million deaths in 2019, contributed to 4.95
+      million deaths, and that the clinical pipeline of new antimicrobials is
+      thin, making novel therapeutics a policy priority.
+    value: 1.27
+    unit: million_deaths_directly_attributable_to_bacterial_amr_2019
+    source_key: WHO-AMR-FACTSHEET-2024
+    source_url: https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance
+    source_type: official
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-29"
+    paper_use: >-
+      Anchor insect AMP optionality in a real AMR burden and pipeline gap while
+      keeping insect bioactives in a translational-risk lane until toxicity,
+      delivery, stability, manufacturing, and resistance evidence exists.
+
   - id: who_global_vector_control_response_2030
     topic: vector_control
     sector_ids: [vector_control_tech]
@@ -770,6 +1200,108 @@ evidence:
     paper_use: >-
       Treat vector-control ventures as public-health systems businesses; efficacy
       must be paired with surveillance, integration, procurement, and governance.
+
+  - id: who_malaria_insecticide_resistance_threat_2026
+    topic: vector_control_resistance
+    sector_ids: [vector_control_tech]
+    capability_ids: [wolbachia_tech, sterile_insect_tech, gm_vector_product, gene_editing]
+    statement: >-
+      WHO's Global Malaria Programme frames widespread and increasing insecticide
+      resistance as a threat to malaria vector control, supports resistance
+      monitoring and management through global guidance and databases, and warns
+      that unmanaged resistance could reverse control gains.
+    source_key: WHO-MALARIA-INSECTICIDE-RESISTANCE-2026
+    source_url: https://www.who.int/teams/global-malaria-programme/prevention/vector-control/insecticide-resistance
+    source_type: official
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-29"
+    paper_use: >-
+      Use insecticide resistance as a technical-need driver for complementary
+      vector tools, but not as standalone private TAM; adoption still depends on
+      WHO endorsement, surveillance, cost-effectiveness, and procurement channels.
+
+  - id: lancet_countdown_dengue_climate_suitability_2024
+    topic: vector_climate_suitability
+    sector_ids: [vector_control_tech]
+    capability_ids: [cv_monitoring, wolbachia_tech, sterile_insect_tech, gm_vector_product]
+    statement: >-
+      The 2024 Lancet Countdown reports that global climatic suitability for
+      dengue transmission increased between 1951-60 and 2014-23 by 46.3% for
+      Aedes albopictus and 10.7% for Aedes aegypti, while noting that suitability
+      is not the same as realised dengue incidence.
+    value: "46.3/10.7"
+    unit: pct_increase_aedes_albopictus_aegypti_climatic_suitability_1951_60_to_2014_23
+    source_key: LANCET-COUNTDOWN-DENGUE-2024
+    source_url: https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(24)01822-1/fulltext
+    source_type: peer_reviewed
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-29"
+    paper_use: >-
+      Treat climate as a surveillance and geographic-expansion pressure on vector
+      control, not a direct revenue multiplier; realised demand still requires
+      local outbreaks, budgets, policy adoption, and operational fit.
+
+  - id: who_wolbachia_guideline_process_2026
+    topic: vector_control_guidelines
+    sector_ids: [vector_control_tech]
+    capability_ids: [wolbachia_tech, sterile_insect_tech, gm_vector_product]
+    statement: >-
+      WHO's 11 Jun 2026 update states that its Vector Control Advisory Group
+      previously concluded that Wolbachia population replacement has demonstrated
+      epidemiological impact, and that WHO is preparing a systematic review,
+      operational manual, and Guideline Development Group process, with
+      recommendations anticipated in late 2027.
+    value: 2027
+    unit: anticipated_who_recommendation_year_late
+    source_key: WHO-WOLBACHIA-GDG-2026
+    source_url: https://www.who.int/news/item/11-06-2026-who-update-on-the-assessment-of-wolbachia-population-replacement-for-the-control-of-aedes-borne-diseases
+    source_type: official
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-29"
+    paper_use: >-
+      Upgrade Wolbachia from deployed-program evidence to a pending global-guidance
+      lane, while keeping commercial capture tied to public procurement,
+      implementation services, and surveillance rather than private product TAM.
+
+  - id: who_gmm_testing_framework_2021
+    topic: vector_control_governance
+    sector_ids: [vector_control_tech]
+    capability_ids: [gene_editing, sterile_insect_tech, gm_vector_product]
+    statement: >-
+      WHO's 2021 guidance framework for testing genetically modified mosquitoes
+      provides a structured pathway for quality development, phased testing,
+      regulatory decision-making, and public-health evaluation of GMMs.
+    source_key: WHO-GMM-FRAMEWORK-2021
+    source_url: https://www.who.int/publications/i/item/9789240025233
+    source_type: official
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-29"
+    paper_use: >-
+      Treat GM-mosquito commercialization as a staged public-health development
+      pathway requiring lab, cage, field, regulatory, and monitoring evidence.
+
+  - id: gene_drive_policy_phased_governance_2023
+    topic: vector_control_governance
+    sector_ids: [vector_control_tech]
+    capability_ids: [gene_editing, gm_vector_product]
+    statement: >-
+      A peer-reviewed policy review of gene drive-modified mosquitoes emphasizes
+      phased testing, regulatory readiness, quality standards, environmental
+      risk assessment, and post-release oversight before implementation.
+    source_key: GENE-DRIVE-POLICY-2023
+    source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10102045/
+    source_type: peer_reviewed
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-29"
+    paper_use: >-
+      Keep gene-drive value as pre-commercial optionality until governance,
+      ecological-risk, community-engagement, and post-release monitoring gates
+      are cleared in the target jurisdiction.
 
   - id: cdc_wolbachia_targeted_release_regulation_2024
     topic: vector_control
@@ -853,6 +1385,26 @@ evidence:
       Add a US pesticide-registration gate for biocontrol, vector, and structural
       pest-control claims; proof of biological mechanism is not proof of product
       permission.
+
+  - id: epa_pollinator_protection_bmp_2026
+    topic: pollinator_ipm
+    sector_ids: [biocontrol, managed_pollination, apiculture_tech]
+    capability_ids: [biocontrol_agent_product, colony_health_sensing]
+    statement: >-
+      EPA's pollinator-protection tools emphasize best management practices such
+      as avoiding pesticide applications during bloom or when pollinators are
+      foraging, adjusting timing and methods, using buffers, reducing drift, and
+      supporting managed-pollinator protection plans.
+    source_key: EPA-POLLINATOR-BMP-2026
+    source_url: https://www.epa.gov/pollinator-protection/tools-and-strategies-pollinator-protection
+    source_type: official
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-29"
+    paper_use: >-
+      Frame biocontrol and managed pollination as IPM/compliance businesses:
+      the opportunity is not only replacing pesticides, but helping growers time,
+      document, and integrate inputs around pollinator and beneficial-insect risk.
 
   - id: fda_animal_food_ingredient_premarket_2026
     topic: feed_regulation
@@ -967,6 +1519,48 @@ evidence:
       than treating regulatory authorization or global entomophagy history as
       evidence of Western repeat demand.
 
+  - id: western_insect_food_acceptance_review_2022
+    topic: consumer_acceptance
+    sector_ids: [insect_food]
+    capability_ids: [food_ingredient_product]
+    statement: >-
+      A systematic review of insect-based food products in Western societies
+      finds that acceptance remains conditional and heterogeneous, with disgust,
+      food neophobia, familiarity, product form and visibility, information, and
+      prior tasting among the recurring adoption drivers or barriers.
+    source_key: WESTERN-INSECT-ACCEPTANCE-2022
+    source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8901202/
+    source_type: peer_reviewed
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-29"
+    paper_use: >-
+      Tighten the edible-insect thesis: processed or familiar formats can improve
+      willingness to try, but that should not be converted into durable repeat
+      demand or broad mainstream adoption without retail-velocity evidence.
+
+  - id: eu_novel_food_authorisation_timeline_2025
+    topic: food_regulation_timeline
+    sector_ids: [insect_food]
+    capability_ids: [food_ingredient_product]
+    statement: >-
+      A peer-reviewed 2025 analysis of 292 EU novel-food applications submitted
+      from 2018 to 2024 reports a mean 2.56-year interval from submission to
+      publication and finds that requests for additional data are a key source of
+      delay.
+    value: 2.56
+    unit: years_mean_submission_to_publication
+    source_key: NATURE-NOVEL-FOOD-TIMELINES-2025
+    source_url: https://www.nature.com/articles/s41538-025-00492-x
+    source_type: peer_reviewed
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-29"
+    paper_use: >-
+      Turn insect-food regulatory risk from a vague adoption caveat into a dated
+      launch-timing variable: authorization is possible, but dossier quality and
+      data requests can consume multiple financing years.
+
   - id: proactive_biological_control_review_2024
     topic: biocontrol_release_readiness
     sector_ids: [biocontrol]
@@ -1032,3 +1626,330 @@ evidence:
       Keep ecosystem-service value separate from paid pollination services and
       apiculture technology revenue; valuation supports system importance, not a
       capturable TAM by itself.
+
+  - id: bsflm_price_roi_band_2023
+    topic: feed_price_parity
+    sector_ids: [insect_feed, farming_infrastructure]
+    capability_ids: [bioprocessing, protein_meal_product]
+    statement: >-
+      A 2023 Fishes shrimp-diet ROI analysis reports favorable returns at USD
+      2.00/kg BSFLM and cost-competitive 25% and 50% fishmeal replacement up to
+      USD 3.50/kg, while full replacement becomes fragile at higher inclusion
+      and price. This is a diet-economics band, not a public spot-price index.
+    value: 3.5
+    unit: usd_per_kg_upper_cost_competitive_partial_replacement
+    source_key: MDPI-BSFLM-SHRIMP-2023
+    source_url: https://www.mdpi.com/2410-3888/8/12/605
+    source_type: peer_reviewed
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-22"
+    paper_use: >-
+      Replace vague "verified spot" language with a narrower price-parity anchor:
+      the source supports diet/ROI competitiveness around USD 2.00-3.50/kg, not
+      a live commodity index for defatted insect meal.
+
+  - id: bsfl_producer_cost_gap_2024
+    topic: feed_price_parity
+    sector_ids: [insect_feed, farming_infrastructure]
+    capability_ids: [feedstock_substrate, mass_rearing, bioprocessing, protein_meal_product]
+    statement: >-
+      Rethink Priorities estimates that BSFL producers would need to fall below
+      roughly USD 1,600/t dried insects to displace fishmeal at scale, while its
+      average-producer model centers near USD 3,700/t and evaluated facilities
+      span roughly USD 2,300-6,100/t at the median.
+    value: 1600
+    unit: usd_per_tonne_displacement_cost_threshold
+    source_key: RETHINK-BSFL-COSTS-2024
+    source_url: https://rethinkpriorities.org/research-area/can-black-soldier-fly-larvae-bsfl-producers-displace-fishmeal/
+    source_type: trade_report
+    confidence: medium
+    tag: ESTIMATE
+    checked_date: "2026-06-22"
+    paper_use: >-
+      Keep the feed-plant thesis centered on a cost-down gap: present prices and
+      modeled costs do not automatically clear fishmeal parity.
+
+  - id: insect_chitin_single_vendor_market_signal_2024
+    topic: biomaterials_market_absence
+    sector_ids: [insect_biomaterials]
+    capability_ids: [chitin_extraction]
+    statement: >-
+      GrowthMarketReports publishes a standalone insect chitin extract estimate
+      of USD 132.4 million in 2024 with a 14.2% CAGR to 2033. Because this is a
+      single syndicated vendor page, it is a weak market signal rather than a
+      FACT-grade basis for the broader insect chitosan thesis.
+    value: 132.4
+    unit: million_usd_vendor_claimed_2024_insect_chitin_extract_market
+    source_key: GMR-INSECT-CHITIN-2024
+    source_url: https://growthmarketreports.com/report/insect-chitin-extract-market
+    source_type: trade_report
+    confidence: low
+    tag: ESTIMATE
+    checked_date: "2026-06-22"
+    paper_use: >-
+      Update the absence claim precisely: a standalone vendor estimate exists,
+      but it remains too thin to promote insect-derived chitin/chitosan values
+      from ESTIMATE to FACT.
+
+  - id: insect_chitosan_translation_boundary_2025
+    topic: biomaterials_translation
+    sector_ids: [insect_biomaterials, insect_pharma]
+    capability_ids: [chitin_extraction, bioprocessing]
+    statement: >-
+      A peer-reviewed 2025 review of insect-derived chitosan summarizes promising
+      antimicrobial, biocompatibility, wound-healing, drug-delivery, and
+      biopolymer applications, but the reviewed evidence remains mostly
+      laboratory or early translational rather than clinical-market proof.
+    source_key: INSECT-CHITOSAN-APPLICATIONS-2025
+    source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12026771/
+    source_type: peer_reviewed
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-29"
+    paper_use: >-
+      Treat insect chitosan as a technically promising byproduct platform, not an
+      already validated biomedical market; clinical-grade manufacturing,
+      standardization, and regulatory submissions remain diligence gates.
+
+  - id: bsf_lipid_productized_no_market_index_2026
+    topic: bsf_lipid_optionality
+    sector_ids: [insect_feed, insect_biomaterials]
+    capability_ids: [bioprocessing, protein_meal_product]
+    statement: >-
+      EnviroFlight markets EnviroOil as pressed black-soldier-fly-larvae oil rich
+      in lauric acid and comparable to coconut and palm oil, showing productized
+      BSF lipid optionality. The public source does not provide a standalone BSF
+      lipid market size or price index.
+    source_key: ENVIROFLIGHT-BSF-OIL
+    source_url: https://www.darlingii.com/enviroflight/products
+    source_type: trade_report
+    confidence: medium
+    tag: FACT
+    checked_date: "2026-06-22"
+    paper_use: >-
+      Treat BSF oil as a real co-product line but keep lipid/lauric-acid market
+      sizing folded into the feed/byproduct model until independent market or
+      offtake data is available.
+
+  - id: beneficial_insects_predatory_mite_vendor_split_2025
+    topic: biocontrol_submarket
+    sector_ids: [biocontrol]
+    capability_ids: [biocontrol_agent_product, mass_rearing]
+    statement: >-
+      Mordor Intelligence states that predatory mites held 34.0% of beneficial
+      insect revenue in 2024, while Fortune Business Insights publishes a 2025
+      predatory-mite revenue estimate of USD 388.27 million. Both are vendor
+      estimates, useful for scope decomposition but not FACT-grade market truth.
+    value: 34.0
+    unit: pct_vendor_claimed_2024_beneficial_insect_revenue_share
+    source_key: MORDOR-BENEFICIAL-INSECTS-2025
+    source_url: https://www.mordorintelligence.com/industry-reports/global-beneficial-insects-market
+    source_type: trade_report
+    confidence: medium
+    tag: ESTIMATE
+    checked_date: "2026-06-22"
+    paper_use: >-
+      Split the broad biocontrol bucket more honestly: predatory mites have
+      vendor-sized submarket anchors, while parasitoids and SIT still need
+      program/revenue separation.
+
+  - id: sit_public_donor_business_model_boundary_2008
+    topic: biocontrol_submarket
+    sector_ids: [biocontrol, vector_control_tech]
+    capability_ids: [sterile_insect_tech, mass_rearing, biocontrol_agent_product]
+    statement: >-
+      The IPPC-hosted IAEA model business plan for sterile insect production
+      facilities states that SIT development and application has overwhelmingly
+      relied on public-sector or donor initiative and funding, with private firms
+      more often participants, cooperators, or partners.
+    source_key: IPPC-IAEA-SIT-BUSINESS
+    source_url: https://www.ippc.int/en/about/core-activities/capacity-development/guides-and-training-materials/contributed-resource-detail/model-business-plan-sterile-insect-production-facility/
+    source_type: official
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-22"
+    paper_use: >-
+      Keep SIT in the sector map but avoid implying a clean standalone commercial
+      revenue market where the stronger public record is program-funded capacity
+      and partnership structure.
+
+  - id: predatory_mites_commercial_scope_review_2018
+    topic: biocontrol_submarket
+    sector_ids: [biocontrol]
+    capability_ids: [biocontrol_agent_product, mass_rearing]
+    statement: >-
+      Acarologia's predatory-mite review describes predatory mites as leading
+      commercial augmentative biocontrol agents, mainly for protected vegetables
+      and ornamentals, while noting limited use in open field and animal husbandry
+      and about 20 Phytoseiidae species offered worldwide.
+    value: 20
+    unit: phytoseiidae_species_offered_worldwide_approx
+    source_key: ACAROLOGIA-PREDATORY-MITES-2018
+    source_url: https://www1.montpellier.inrae.fr/CBGP/acarologia/article.php?id=4275
+    source_type: peer_reviewed
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-22"
+    paper_use: >-
+      Ground the predatory-mite submarket in a real commercial practice lane, but
+      keep scope tied to protected crops and live-agent logistics.
+
+  - id: innovafeed_decatur_planned_capacity_2023
+    topic: plant_economics
+    sector_ids: [insect_feed, farming_infrastructure]
+    capability_ids: [feedstock_substrate, mass_rearing, bioprocessing, protein_meal_product]
+    statement: >-
+      InnovaFeed's official Decatur release states that the planned US site could
+      recover up to 300,000 tonnes of ADM byproducts per year and produce up to
+      60,000 tonnes of animal-feed protein, 20,000 tonnes of oils, and 400,000
+      tonnes of soil amendment.
+    value: 60000
+    unit: metric_tonnes_planned_animal_feed_protein_per_year
+    source_key: INNOVAFEED-DECATUR-2023
+    source_url: https://innovafeed.com/en/innovafeed-expands-to-u-s-french-agtech-firm-opens-first-insect-innovation-center-in-decatur-illinois/
+    source_type: trade_report
+    confidence: medium
+    tag: FACT
+    checked_date: "2026-06-22"
+    paper_use: >-
+      Use Decatur as a planned scale anchor, not proof of current operating
+      output; pair it with the 2025 pause record before citing capacity.
+
+  - id: innovafeed_decatur_pause_2025
+    topic: plant_economics
+    sector_ids: [insect_feed, farming_infrastructure]
+    capability_ids: [feedstock_substrate, mass_rearing, bioprocessing, protein_meal_product]
+    statement: >-
+      PetfoodIndustry reports that InnovaFeed suspended operations at its Decatur
+      pilot facility for a planned 18-month strategic pause in 2025, citing
+      funding challenges while saying the pause was not a permanent closure.
+    value: 18
+    unit: months_reported_pause_duration
+    source_key: INNOVAFEED-DECATUR-PAUSE-2025
+    source_url: https://www.petfoodindustry.com/insect-based-cat-and-dog-food/news/15754500/innovafeed-suspends-operations-at-decatur-illinois-insect-facility
+    source_type: trade_report
+    confidence: medium
+    tag: FACT
+    checked_date: "2026-06-27"
+    paper_use: >-
+      Prevent planned-capacity figures from certifying operating scale; plant
+      economics must handle funding pauses and ramp risk explicitly.
+
+  - id: ynsect_liquidation_private_company_risk_2025
+    topic: plant_economics
+    sector_ids: [insect_feed, farming_infrastructure]
+    capability_ids: [mass_rearing, automation_robotics, bioprocessing]
+    statement: >-
+      AgFunder reports that a French court ordered judicial liquidation for
+      Ynsect and called for acquisition of assets after the company struggled to
+      make insect farming competitive at scale.
+    source_key: AGFUNDER-YNSECT-LIQUIDATION-2025
+    source_url: https://agfundernews.com/judicial-liquidation-for-ynsect-as-insect-farming-sector-struggles-to-become-competitive
+    source_type: trade_report
+    confidence: medium
+    tag: FACT
+    checked_date: "2026-06-22"
+    paper_use: >-
+      Add a downside private-company reality check to capacity and capex claims:
+      large disclosed funding and designed capacity are not evidence of durable
+      economics.
+
+  - id: protix_private_revenue_disclosure_boundary_2023
+    topic: plant_economics
+    sector_ids: [insect_feed, farming_infrastructure]
+    capability_ids: [mass_rearing, bioprocessing, protein_meal_product]
+    statement: >-
+      An AgFunder interview states that Protix was producing more than 10,000
+      tonnes of live larvae annually and had passed USD 10 million in annual
+      revenue a couple of years earlier, while declining to share current figures.
+    value: 10
+    unit: million_usd_annual_revenue_floor_old_disclosed
+    source_key: AGFUNDER-PROTIX-2023
+    source_url: https://agfundernews.com/meet-the-founder-protixs-kees-arts-on-insect-ag-you-cant-come-in-with-a-silicon-valley-playbook-and-outcompete-a-legacy-industry-in-3-years
+    source_type: trade_report
+    confidence: medium
+    tag: FACT
+    checked_date: "2026-06-22"
+    paper_use: >-
+      Use as a sparse private-company anchor only: it shows commercial production
+      and a historical revenue floor, not current private-company financials.
+
+  - id: protix_tyson_capacity_partnership_2023
+    topic: plant_economics
+    sector_ids: [insect_feed, farming_infrastructure]
+    capability_ids: [feedstock_substrate, mass_rearing, bioprocessing, protein_meal_product]
+    statement: >-
+      Tyson Foods' 2023 Protix partnership release states that Tyson would take a
+      minority stake, the parties would form a US joint venture, and Protix's
+      Netherlands facility was producing and processing 14,000 metric tonnes LLE
+      annually.
+    value: 14000
+    unit: metric_tonnes_lle_annual_netherlands_facility
+    source_key: TYSON-PROTIX-2023
+    source_url: https://www.tysonfoods.com/news/news-releases/2023/10/tyson-foods-announces-partnership-protix-more-sustainable-protein
+    source_type: trade_report
+    confidence: medium
+    tag: FACT
+    checked_date: "2026-06-22"
+    paper_use: >-
+      Treat strategic partnerships and LLE capacity as scale evidence, but still
+      separate live-larvae equivalent capacity from defatted meal output and
+      profitability.
+
+  - id: ultrasonic_pest_claim_substantiation_2001
+    topic: frontier_efficacy
+    sector_ids: [structural_pest_control]
+    capability_ids: [acoustic_emf_control, pest_abatement_device_product]
+    statement: >-
+      FTC warned more than 60 manufacturers and retailers of ultrasonic
+      pest-control devices that efficacy claims must be supported by scientific
+      evidence and cited prior actions against false or unsubstantiated claims.
+    value: 60
+    unit: manufacturers_and_retailers_warned_floor
+    source_key: FTC-ULTRASONIC-2001
+    source_url: https://www.ftc.gov/news-events/news/press-releases/2001/05/ftc-warns-manufacturers-retailers-ultrasonic-pest-control-devices
+    source_type: official
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-22"
+    paper_use: >-
+      Keep acoustic/EMF abatement claims under a false-promise gate; consumer
+      device claims need field evidence before market sizing is credible.
+
+  - id: microwave_termite_thermal_control_limit_2020
+    topic: frontier_efficacy
+    sector_ids: [structural_pest_control]
+    capability_ids: [acoustic_emf_control, pest_abatement_device_product]
+    statement: >-
+      Scientific Reports describes radio-frequency and microwave pest control as
+      a thermal approach with reported termite applications, but identifies high
+      energy consumption as a major drawback.
+    source_key: SCI-REP-MICROWAVE-TERMITE-2020
+    source_url: https://www.nature.com/articles/s41598-020-61902-6
+    source_type: peer_reviewed
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-22"
+    paper_use: >-
+      Distinguish high-energy thermal microwave treatment from low-power consumer
+      ultrasonic or EMF repellers; a mechanism is not the same as a scalable
+      service model.
+
+  - id: em_induction_termite_monitoring_boundary_2023
+    topic: frontier_efficacy
+    sector_ids: [structural_pest_control]
+    capability_ids: [cv_monitoring, acoustic_emf_control]
+    statement: >-
+      Applied Sciences describes an electromagnetic-induction method for termite
+      detection and monitoring in wood, making it monitoring evidence rather than
+      proof of electromagnetic abatement efficacy.
+    source_key: APPL-SCI-TERMITE-EM-DETECTION-2023
+    source_url: https://www.mdpi.com/2076-3417/13/21/11956
+    source_type: peer_reviewed
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-22"
+    paper_use: >-
+      Keep detection and treatment separated: EM sensing can support smart
+      monitoring without validating acoustic/EMF abatement revenue.

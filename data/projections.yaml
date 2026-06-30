@@ -14,92 +14,92 @@ defaults:
   # probability-WEIGHTED expected value, not just the modal base case. Loader enforces
   # both the multiplier ordering and that the probabilities sum to 1.
   scenarios:
-    bear: {cagr_multiplier: 0.5, probability: 0.30, source: "downside scenario", confidence: low, tag: MODEL}
-    base: {cagr_multiplier: 1.0, probability: 0.50, source: "central scenario", confidence: low, tag: MODEL}
-    bull: {cagr_multiplier: 1.4, probability: 0.20, source: "upside scenario", confidence: low, tag: MODEL}
+    bear: {cagr_multiplier: 0.5, probability: 0.30, source: "EntoTech downside scenario convention: half-sector CAGR with heavier execution/regulatory tail", confidence: low, tag: MODEL}
+    base: {cagr_multiplier: 1.0, probability: 0.50, source: "EntoTech central scenario convention: sector CAGR from sectors.yaml is the modal path", confidence: low, tag: MODEL}
+    bull: {cagr_multiplier: 1.4, probability: 0.20, source: "EntoTech upside scenario convention: faster sector CAGR with lower subjective probability", confidence: low, tag: MODEL}
 
 sectors:
   insect_feed:
-    tam: {value: 12000, source: "domain estimate", confidence: low, tag: ESTIMATE}
-    sam: {value: 6000, source: "domain estimate", confidence: low, tag: ESTIMATE}
+    tam: {value: 12000, source: "EntoTech funnel prior from feed-sector vendor range and 2035 projection; no standalone feed TAM source [FEED-MARKET]", confidence: low, tag: ESTIMATE}
+    sam: {value: 6000, source: "EntoTech funnel prior below TAM and above SOM; no public defatted-meal adoption pool [FEED-MARKET][MDPI-BSFLM-SHRIMP-2023]", confidence: low, tag: ESTIMATE}
     som: {value: 1500, source: "= 2024 market", confidence: low, tag: ESTIMATE}
     adoption_ceiling: {value: 12000, source: "= TAM", confidence: low, tag: MODEL}
-    t50_year: {value: 2031, source: "midpoint of adoption S-curve", confidence: low, tag: ESTIMATE}
-    steepness: {value: 0.45, source: "logistic k", confidence: low, tag: ESTIMATE}
+    t50_year: {value: 2031, source: "EntoTech logistic midpoint prior for high-growth feed adoption; assumption surface, not measured uptake", confidence: low, tag: ESTIMATE}
+    steepness: {value: 0.45, source: "EntoTech logistic steepness prior calibrated for high-growth feed; assumption surface with no measured adoption series", confidence: low, tag: ESTIMATE}
   insect_food:
-    tam: {value: 9000, source: "domain estimate", confidence: low, tag: ESTIMATE}
-    sam: {value: 4000, source: "domain estimate", confidence: low, tag: ESTIMATE}
+    tam: {value: 9000, source: "EntoTech funnel prior from edible-insect vendor range and consumer-acceptance ceiling [EDIBLE-FOOD][EC-NOVELFOOD]", confidence: low, tag: ESTIMATE}
+    sam: {value: 4000, source: "EntoTech funnel prior below TAM for reachable edible-insect channels; no standalone SAM source [EDIBLE-FOOD]", confidence: low, tag: ESTIMATE}
     som: {value: 1200, source: "= 2024 market", confidence: low, tag: ESTIMATE}
     adoption_ceiling: {value: 9000, source: "= TAM", confidence: low, tag: MODEL}
-    t50_year: {value: 2032, source: "midpoint", confidence: low, tag: ESTIMATE}
-    steepness: {value: 0.40, source: "logistic k", confidence: low, tag: ESTIMATE}
+    t50_year: {value: 2032, source: "EntoTech logistic midpoint prior reflecting slower consumer acceptance [EDIBLE-FOOD]", confidence: low, tag: ESTIMATE}
+    steepness: {value: 0.40, source: "EntoTech logistic steepness prior for consumer-food adoption; assumption surface with no public uptake curve", confidence: low, tag: ESTIMATE}
   biocontrol:
-    tam: {value: 9000, source: "domain estimate", confidence: low, tag: ESTIMATE}
-    sam: {value: 5000, source: "domain estimate", confidence: low, tag: ESTIMATE}
+    tam: {value: 9000, source: "EntoTech funnel prior spanning macrobial and broader biological-control scopes [BIOCONTROL][FBI-BENEFICIAL-INSECTS-2025]", confidence: low, tag: ESTIMATE}
+    sam: {value: 5000, source: "EntoTech funnel prior for reachable beneficial-insect service/product scope [BIOCONTROL][MORDOR-BENEFICIAL-INSECTS-2025]", confidence: low, tag: ESTIMATE}
     som: {value: 3000, source: "= 2024 market", confidence: low, tag: ESTIMATE}
     adoption_ceiling: {value: 9000, source: "= TAM", confidence: low, tag: MODEL}
-    t50_year: {value: 2029, source: "mature market", confidence: low, tag: ESTIMATE}
-    steepness: {value: 0.35, source: "logistic k", confidence: low, tag: ESTIMATE}
+    t50_year: {value: 2029, source: "EntoTech logistic midpoint prior for mature commercial biocontrol deployment [BIOCONTROL]", confidence: low, tag: ESTIMATE}
+    steepness: {value: 0.35, source: "EntoTech logistic steepness prior for a mature but still expanding biocontrol market", confidence: low, tag: ESTIMATE}
   managed_pollination:
-    tam: {value: 7000, source: "domain estimate", confidence: low, tag: ESTIMATE}
-    sam: {value: 4000, source: "domain estimate", confidence: low, tag: ESTIMATE}
+    tam: {value: 7000, source: "EntoTech funnel prior from pollination-services market plus crop-dependence ceiling [POLLINATION-MKT][IPBES-2016]", confidence: low, tag: ESTIMATE}
+    sam: {value: 4000, source: "EntoTech funnel prior for reachable managed-service fee pool [POLLINATION-MKT][USDA-POLLINATION-2024][USDA-POLLINATION-2025]", confidence: low, tag: ESTIMATE}
     som: {value: 2500, source: "= 2024 market", confidence: low, tag: ESTIMATE}
     adoption_ceiling: {value: 7000, source: "= TAM", confidence: low, tag: MODEL}
-    t50_year: {value: 2028, source: "mature market", confidence: low, tag: ESTIMATE}
-    steepness: {value: 0.30, source: "logistic k", confidence: low, tag: ESTIMATE}
+    t50_year: {value: 2028, source: "EntoTech logistic midpoint prior for mature pollination-contract adoption [USDA-POLLINATION-2024][USDA-POLLINATION-2025]", confidence: low, tag: ESTIMATE}
+    steepness: {value: 0.30, source: "EntoTech logistic steepness prior for a mature service market; not a measured adoption curve", confidence: low, tag: ESTIMATE}
   sericulture_biomaterials:
-    tam: {value: 18000, source: "domain estimate", confidence: low, tag: ESTIMATE}
-    sam: {value: 9000, source: "domain estimate", confidence: low, tag: ESTIMATE}
+    tam: {value: 18000, source: "EntoTech funnel prior below total silk market, scoped to technical and biomaterial uses [SILK][FIBROIN]", confidence: low, tag: ESTIMATE}
+    sam: {value: 9000, source: "EntoTech funnel prior for reachable technical-silk and fibroin routes [SILK][SILK-FIBROIN-TE-2022]", confidence: low, tag: ESTIMATE}
     som: {value: 6000, source: "= 2024 market", confidence: low, tag: ESTIMATE}
     adoption_ceiling: {value: 18000, source: "= TAM", confidence: low, tag: MODEL}
-    t50_year: {value: 2030, source: "midpoint", confidence: low, tag: ESTIMATE}
-    steepness: {value: 0.30, source: "logistic k", confidence: low, tag: ESTIMATE}
+    t50_year: {value: 2030, source: "EntoTech logistic midpoint prior for technical silk adoption [SILK][FIBROIN]", confidence: low, tag: ESTIMATE}
+    steepness: {value: 0.30, source: "EntoTech logistic steepness prior for a mature material platform with specialty growth", confidence: low, tag: ESTIMATE}
   insect_biomaterials:
-    tam: {value: 8000, source: "domain estimate", confidence: low, tag: ESTIMATE}
-    sam: {value: 4000, source: "domain estimate", confidence: low, tag: ESTIMATE}
+    tam: {value: 8000, source: "EntoTech funnel prior from broad chitosan market and weak insect-chitin standalone estimate [CHITOSAN][GMR-INSECT-CHITIN-2024]", confidence: low, tag: ESTIMATE}
+    sam: {value: 4000, source: "EntoTech funnel prior for insect-derived biomaterial share; BSF lipid market remains unbroken-out [ENVIROFLIGHT-BSF-OIL]", confidence: low, tag: ESTIMATE}
     som: {value: 2000, source: "= 2024 market", confidence: low, tag: ESTIMATE}
     adoption_ceiling: {value: 8000, source: "= TAM", confidence: low, tag: MODEL}
-    t50_year: {value: 2032, source: "midpoint", confidence: low, tag: ESTIMATE}
-    steepness: {value: 0.42, source: "logistic k", confidence: low, tag: ESTIMATE}
+    t50_year: {value: 2032, source: "EntoTech logistic midpoint prior for early insect-biomaterial commercialization [MDPI-INSECT-CHITIN]", confidence: low, tag: ESTIMATE}
+    steepness: {value: 0.42, source: "EntoTech logistic steepness prior for early byproduct valorization; assumption surface with no public market-adoption series", confidence: low, tag: ESTIMATE}
   insect_pharma:
-    tam: {value: 6000, source: "domain estimate", confidence: low, tag: ESTIMATE}
-    sam: {value: 2500, source: "domain estimate", confidence: low, tag: ESTIMATE}
+    tam: {value: 6000, source: "EntoTech option-ceiling prior for MDT plus insect bioactive discovery; AMPs remain pre-commercial [MDT][INSECT-AMP-REVIEW-2021]", confidence: low, tag: ESTIMATE}
+    sam: {value: 2500, source: "EntoTech reachable pharma/bioactive prior; no standalone insect-AMP market source exists [MDT][INSECT-AMP-REVIEW-2021]", confidence: low, tag: ESTIMATE}
     som: {value: 800, source: "= 2024 market", confidence: low, tag: ESTIMATE}
     adoption_ceiling: {value: 6000, source: "= TAM", confidence: low, tag: MODEL}
     t50_year: {value: 2034, source: "long clinical timeline", confidence: low, tag: ESTIMATE}
-    steepness: {value: 0.50, source: "logistic k", confidence: low, tag: ESTIMATE}
+    steepness: {value: 0.50, source: "EntoTech logistic steepness prior for option-stage pharma; clinical timing dominates adoption", confidence: low, tag: ESTIMATE}
   vector_control_tech:
-    tam: {value: 7000, source: "domain estimate", confidence: low, tag: ESTIMATE}
-    sam: {value: 3000, source: "domain estimate", confidence: low, tag: ESTIMATE}
+    tam: {value: 7000, source: "EntoTech engineered/biological vector-control ceiling below total vector-control market [VECTOR][WMP-IMPACT-2026]", confidence: low, tag: ESTIMATE}
+    sam: {value: 3000, source: "EntoTech reachable program-services prior for engineered/Wolbachia deployment [WHO-GVCR-2030][CDC-WOLBACHIA-2024]", confidence: low, tag: ESTIMATE}
     som: {value: 1200, source: "= 2024 market", confidence: low, tag: ESTIMATE}
     adoption_ceiling: {value: 7000, source: "= TAM", confidence: low, tag: MODEL}
-    t50_year: {value: 2031, source: "midpoint", confidence: low, tag: ESTIMATE}
-    steepness: {value: 0.45, source: "logistic k", confidence: low, tag: ESTIMATE}
+    t50_year: {value: 2031, source: "EntoTech logistic midpoint prior for programmatic vector-control deployment [WMP-IMPACT-2026]", confidence: low, tag: ESTIMATE}
+    steepness: {value: 0.45, source: "EntoTech logistic steepness prior for public-health program scale-up, not product-market adoption", confidence: low, tag: ESTIMATE}
   apiculture_tech:
-    tam: {value: 5000, source: "domain estimate", confidence: low, tag: ESTIMATE}
-    sam: {value: 2000, source: "domain estimate", confidence: low, tag: ESTIMATE}
+    tam: {value: 5000, source: "EntoTech upper-bound prior for apiculture technology layered on pollination and smart-hive markets [APICULTURE-TECH][POLLINATION-MKT]", confidence: low, tag: ESTIMATE}
+    sam: {value: 2000, source: "EntoTech reachable smart-hive and colony-analytics prior; no broad apiculture-tech SAM source [APICULTURE-TECH]", confidence: low, tag: ESTIMATE}
     som: {value: 700, source: "= 2024 market", confidence: low, tag: ESTIMATE}
     adoption_ceiling: {value: 5000, source: "= TAM", confidence: low, tag: MODEL}
-    t50_year: {value: 2032, source: "midpoint", confidence: low, tag: ESTIMATE}
-    steepness: {value: 0.44, source: "logistic k", confidence: low, tag: ESTIMATE}
+    t50_year: {value: 2032, source: "EntoTech logistic midpoint prior for early-commercial apiculture hardware adoption [APICULTURE-TECH]", confidence: low, tag: ESTIMATE}
+    steepness: {value: 0.44, source: "EntoTech logistic steepness prior for hardware/SaaS adoption; assumption surface with no measured uptake curve", confidence: low, tag: ESTIMATE}
   farming_infrastructure:
-    tam: {value: 8000, source: "domain estimate", confidence: low, tag: ESTIMATE}
-    sam: {value: 3500, source: "domain estimate", confidence: low, tag: ESTIMATE}
+    tam: {value: 8000, source: "EntoTech equipment-and-integration ceiling from insect-farming investment and conditional capacity forecasts [INSECT-FARMING-INVEST][IPIFF-PAP-2030]", confidence: low, tag: ESTIMATE}
+    sam: {value: 3500, source: "EntoTech reachable infrastructure prior constrained by producer distress and paused capacity [INSECT-FARMING-INVEST][INNOVAFEED-DECATUR-PAUSE-2025]", confidence: low, tag: ESTIMATE}
     som: {value: 900, source: "= 2024 market", confidence: low, tag: ESTIMATE}
     adoption_ceiling: {value: 8000, source: "= TAM", confidence: low, tag: MODEL}
     t50_year: {value: 2031, source: "tracks farm buildout", confidence: low, tag: ESTIMATE}
-    steepness: {value: 0.46, source: "logistic k", confidence: low, tag: ESTIMATE}
+    steepness: {value: 0.46, source: "EntoTech logistic steepness prior tracking farm buildout; assumption surface with no public equipment-adoption curve", confidence: low, tag: ESTIMATE}
   structural_pest_control:
-    tam: {value: 9000, source: "domain estimate", confidence: low, tag: ESTIMATE}
-    sam: {value: 4500, source: "domain estimate", confidence: low, tag: ESTIMATE}
+    tam: {value: 9000, source: "EntoTech tech-enabled pest-control ceiling below total pest-control and termite markets [ROLLINS-2025][TERMITE][SMART-PEST]", confidence: low, tag: ESTIMATE}
+    sam: {value: 4500, source: "EntoTech reachable smart-monitoring and nonchemical tech prior; acoustic/EMF abatement remains unproven [SMART-PEST][FTC-ULTRASONIC-2001]", confidence: low, tag: ESTIMATE}
     som: {value: 2500, source: "= 2024 market", confidence: low, tag: ESTIMATE}
     adoption_ceiling: {value: 9000, source: "= TAM", confidence: low, tag: MODEL}
-    t50_year: {value: 2031, source: "midpoint", confidence: low, tag: ESTIMATE}
-    steepness: {value: 0.40, source: "logistic k", confidence: low, tag: ESTIMATE}
+    t50_year: {value: 2031, source: "EntoTech logistic midpoint prior for smart pest-control adoption and frontier abatement experiments", confidence: low, tag: ESTIMATE}
+    steepness: {value: 0.40, source: "EntoTech logistic steepness prior; smart monitoring evidence does not validate acoustic/EMF treatment", confidence: low, tag: ESTIMATE}
   bioluminescent_novelty:
-    tam: {value: 1500, source: "speculative novelty ceiling", confidence: speculative, tag: ESTIMATE}
-    sam: {value: 500, source: "speculative", confidence: speculative, tag: ESTIMATE}
+    tam: {value: 1500, source: "EntoTech speculative novelty ceiling for education and living-light concepts; no standalone market source [APHIS-LIVE-INSECTS-2025]", confidence: speculative, tag: ESTIMATE}
+    sam: {value: 500, source: "EntoTech reachable novelty/education prior; treated as absence-bounded speculation [APHIS-LIVE-INSECTS-2025]", confidence: speculative, tag: ESTIMATE}
     som: {value: 120, source: "= 2024 market", confidence: speculative, tag: ESTIMATE}
     adoption_ceiling: {value: 1500, source: "= TAM", confidence: speculative, tag: MODEL}
-    t50_year: {value: 2033, source: "speculative midpoint", confidence: speculative, tag: ESTIMATE}
-    steepness: {value: 0.45, source: "logistic k", confidence: speculative, tag: ESTIMATE}
+    t50_year: {value: 2033, source: "EntoTech speculative logistic midpoint for novelty-market experimentation, not measured adoption", confidence: speculative, tag: ESTIMATE}
+    steepness: {value: 0.45, source: "EntoTech speculative logistic steepness prior for a frontier consumer option", confidence: speculative, tag: ESTIMATE}

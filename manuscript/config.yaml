@@ -2,6 +2,7 @@ paper:
   title: "Entomology Technology (EntoTech): A Quantitative Cross-Sector Analysis and Business-Diligence Framework"
   subtitle: "Sectors, Tech Tree, Fermi estimation, market projections, and business plans — all configurable, all tested"
   version: "0.1"
+  doi: "forthcoming"
 
 authors:
   - name: "Daniel Ari Friedman"

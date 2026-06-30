@@ -66,6 +66,7 @@ REQUIRED_TERMS: dict[Path, tuple[str, ...]] = {
     ),
     DOCS_DIR / "visualization_guide.md": (
         "audit_documentation_contracts.py",
+        "editorial brief",
         "method-validation matrix",
         "analysis.method_lane_coverage_summary()",
         "analysis.statistical_visualization_audit()",
@@ -268,6 +269,42 @@ def _manifest_findings(
                         path=_display_path(MANIFEST_PATH),
                         line=0,
                         message=f"figure {number} has empty {key}",
+                    )
+                )
+        brief = row.get("editorial_brief")
+        if not isinstance(brief, dict):
+            findings.append(
+                DocumentationFinding(
+                    contract=contract,
+                    path=_display_path(MANIFEST_PATH),
+                    line=0,
+                    message=f"figure {number} has no editorial_brief object",
+                )
+            )
+            continue
+        for key in (
+            "decision_question",
+            "insight_title",
+            "data_relationship",
+            "interpretation_risk",
+            "review_focus",
+        ):
+            if not isinstance(row.get(key), str) or len(row[key].strip()) < 40:
+                findings.append(
+                    DocumentationFinding(
+                        contract=contract,
+                        path=_display_path(MANIFEST_PATH),
+                        line=0,
+                        message=f"figure {number} has weak or missing {key}",
+                    )
+                )
+            if brief.get(key) != row.get(key):
+                findings.append(
+                    DocumentationFinding(
+                        contract=contract,
+                        path=_display_path(MANIFEST_PATH),
+                        line=0,
+                        message=f"figure {number} editorial_brief.{key} does not match row field",
                     )
                 )
     if present_numbers != expected_numbers:

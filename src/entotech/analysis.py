@@ -17,10 +17,12 @@ import numpy as np
 
 from . import projections as pj
 from . import visualization_scholarship as vs
+from .config import load_yaml
 from .corpus import HORIZON_YEARS, EntoTechCorpus
+from .methodology import CONFIDENCE_RISK
+from .project_paths import SECTOR_DEPTH_YAML
+from .provenance import parse_metric
 
-# Confidence → risk contribution (more uncertain provenance ⇒ higher risk).
-_CONFIDENCE_RISK = {"high": 0.0, "medium": 0.33, "low": 0.66, "speculative": 1.0}
 BASE_YEAR = 2024
 _RISK_EPS = 1e-6  # epsilon floor so risk-free sectors don't divide by zero
 # Default CAGR shock for aggregate sensitivity: one percentage point. Expressed as
@@ -89,7 +91,7 @@ def sector_risk_return(
     for s in corpus.sectors:
         maturity_risk = (9 - s.trl) / 8.0
         conf = s.market_size_2024_metric.provenance.confidence
-        confidence_risk = _CONFIDENCE_RISK[conf]
+        confidence_risk = CONFIDENCE_RISK[conf]
         risk = maturity_weight * maturity_risk + (1 - maturity_weight) * confidence_risk
         out.append(
             SectorRiskReturn(
@@ -787,6 +789,175 @@ class VisualizationScholarshipGapRow:
     priority_score: int
 
 
+@dataclass(frozen=True)
+class SectorDepthAuditRow:
+    sector_id: str
+    name: str
+    subsector_count: int
+    capability_count: int
+    evidence_record_count: int
+    evidence_topic_count: int
+    source_type_count: int
+    strong_source_count: int
+    projection_param_count: int
+    fermi_model_count: int
+    business_plan_count: int
+    passed_lanes: int
+    total_lanes: int
+    depth_score: float
+    missing_lanes: tuple[str, ...]
+    next_lane: str
+
+    @property
+    def lane_count(self) -> int:
+        return self.total_lanes
+
+    @property
+    def passed_lane_count(self) -> int:
+        return self.passed_lanes
+
+    @property
+    def score(self) -> float:
+        return self.depth_score
+
+    @property
+    def complete(self) -> bool:
+        return not self.missing_lanes
+
+
+_SECTOR_DEPTH_TOP_KEYS = {"meta", "thresholds", "fermi_model_sector_links"}
+_SECTOR_DEPTH_THRESHOLDS = (
+    "min_subsectors",
+    "min_capabilities",
+    "min_evidence_records",
+    "min_evidence_topics",
+    "min_source_types",
+    "min_strong_sources",
+    "min_fermi_models",
+    "min_business_plans",
+)
+_SECTOR_DEPTH_LANE_LABELS = {
+    "min_subsectors": "subsector coverage",
+    "min_capabilities": "Tech-Tree capability links",
+    "min_evidence_records": "evidence record depth",
+    "min_evidence_topics": "evidence-topic breadth",
+    "min_source_types": "source-type breadth",
+    "min_strong_sources": "strong-source depth",
+    "projection_params": "projection coverage",
+    "min_fermi_models": "Fermi uncertainty model",
+    "min_business_plans": "business-plan archetype",
+}
+_STRONG_SOURCE_TYPES = {"official", "filing", "peer_reviewed"}
+
+
+def _sector_depth_config(
+    corpus: EntoTechCorpus,
+) -> tuple[dict[str, int], dict[str, tuple[str, ...]]]:
+    data = load_yaml(SECTOR_DEPTH_YAML, allowed_top_keys=_SECTOR_DEPTH_TOP_KEYS)
+    threshold_rows = data.get("thresholds", {})
+    missing = sorted(set(_SECTOR_DEPTH_THRESHOLDS) - set(threshold_rows))
+    unknown = sorted(set(threshold_rows) - set(_SECTOR_DEPTH_THRESHOLDS))
+    if missing or unknown:
+        raise ValueError(
+            "sector_depth thresholds mismatch; "
+            f"missing={missing}, unknown={unknown}"
+        )
+    thresholds: dict[str, int] = {}
+    for key in _SECTOR_DEPTH_THRESHOLDS:
+        metric = parse_metric(threshold_rows[key], where=f"sector_depth.{key}")
+        if metric.tag != "MODEL":
+            raise ValueError(f"sector_depth.{key} must be MODEL-tagged")
+        raw_value = float(metric)
+        if not raw_value.is_integer():
+            raise ValueError(f"sector_depth.{key} must be an integer count")
+        value = int(raw_value)
+        if value < 0:
+            raise ValueError(f"sector_depth.{key} must be non-negative")
+        thresholds[key] = value
+
+    sector_ids = {sector.id for sector in corpus.sectors}
+    linked_models: dict[str, list[str]] = {sector_id: [] for sector_id in sector_ids}
+    seen_model_ids: set[str] = set()
+    for raw in data.get("fermi_model_sector_links", []):
+        model_id = raw["model_id"]
+        if model_id not in corpus.fermi_models:
+            raise ValueError(f"sector_depth references unknown Fermi model: {model_id}")
+        if model_id in seen_model_ids:
+            raise ValueError(f"sector_depth duplicates Fermi model link: {model_id}")
+        seen_model_ids.add(model_id)
+        unknown_sectors = set(raw["sector_ids"]) - sector_ids
+        if unknown_sectors:
+            raise ValueError(
+                f"sector_depth model {model_id} references unknown sectors: "
+                f"{sorted(unknown_sectors)}"
+            )
+        for sector_id in raw["sector_ids"]:
+            linked_models[sector_id].append(model_id)
+    return thresholds, {
+        sector_id: tuple(sorted(model_ids)) for sector_id, model_ids in linked_models.items()
+    }
+
+
+def sector_depth_audit(corpus: EntoTechCorpus) -> list[SectorDepthAuditRow]:
+    thresholds, fermi_by_sector = _sector_depth_config(corpus)
+    rows: list[SectorDepthAuditRow] = []
+    plan_counts = Counter(plan.sector for plan in corpus.business_plans.values())
+    for sector in corpus.sectors:
+        sector_evidence = corpus.evidence_for_sector(sector.id)
+        capability_count = sum(
+            1
+            for node in corpus.tech_tree.nodes
+            if sector.id in corpus.tech_tree.nodes[node]["enables"]
+        )
+        strong_source_count = sum(
+            1
+            for record in sector_evidence
+            if record.confidence == "high" and record.source_type in _STRONG_SOURCE_TYPES
+        )
+        values = {
+            "min_subsectors": len(sector.subsectors),
+            "min_capabilities": capability_count,
+            "min_evidence_records": len(sector_evidence),
+            "min_evidence_topics": len({record.topic for record in sector_evidence}),
+            "min_source_types": len({record.source_type for record in sector_evidence}),
+            "min_strong_sources": strong_source_count,
+            "min_fermi_models": len(fermi_by_sector[sector.id]),
+            "min_business_plans": plan_counts[sector.id],
+        }
+        lane_pass = {
+            key: values[key] >= thresholds[key] for key in _SECTOR_DEPTH_THRESHOLDS
+        }
+        lane_pass["projection_params"] = sector.id in corpus.projection_params
+        missing_lanes = tuple(
+            _SECTOR_DEPTH_LANE_LABELS[key]
+            for key, ok in lane_pass.items()
+            if not ok
+        )
+        passed_lanes = sum(1 for ok in lane_pass.values() if ok)
+        total_lanes = len(lane_pass)
+        rows.append(
+            SectorDepthAuditRow(
+                sector_id=sector.id,
+                name=sector.name,
+                subsector_count=len(sector.subsectors),
+                capability_count=capability_count,
+                evidence_record_count=len(sector_evidence),
+                evidence_topic_count=values["min_evidence_topics"],
+                source_type_count=values["min_source_types"],
+                strong_source_count=strong_source_count,
+                projection_param_count=1 if lane_pass["projection_params"] else 0,
+                fermi_model_count=values["min_fermi_models"],
+                business_plan_count=values["min_business_plans"],
+                passed_lanes=passed_lanes,
+                total_lanes=total_lanes,
+                depth_score=passed_lanes / total_lanes,
+                missing_lanes=missing_lanes,
+                next_lane=missing_lanes[0] if missing_lanes else "monitor",
+            )
+        )
+    return sorted(rows, key=lambda row: (row.depth_score, row.name))
+
+
 _SPEC_BUILDERS = {
     "fig_sector_market_bar": "_build_sector_market_bar_spec",
     "fig_fermi_distribution": "_build_fermi_distribution_spec",
@@ -928,7 +1099,9 @@ def _channels_for_lane(lane: str) -> tuple[str, ...]:
     return _ROLE_CHANNELS[_role_from_lane(lane)]
 
 
-def statistical_visualization_audit(corpus: EntoTechCorpus) -> list[StatisticalVisualizationAuditRow]:
+def statistical_visualization_audit(
+    corpus: EntoTechCorpus,
+) -> list[StatisticalVisualizationAuditRow]:
     """Bind method lanes to source-backed disclosure channels."""
     records = visualization_scholarship_rows()
     source_count_by_channel = Counter(

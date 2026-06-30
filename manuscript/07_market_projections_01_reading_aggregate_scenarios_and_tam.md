@@ -1,6 +1,6 @@
-# 7. Market Projections: Reading, Aggregate, Scenarios, and TAM {#sec-07-market-reading-aggregate-scenarios-tam}
+## Reading, Aggregate, Scenarios, and TAM {#sec-07-market-reading-aggregate-scenarios-tam}
 
-## 7.0 How to read a projection (CAGR, logistic, fans, and bands)
+### 7.0 How to read a projection (CAGR, logistic, fans, and bands)
 
 Before the charts, four ideas that recur throughout this section. They are the
 difference between reading a projection and being misled by one.
@@ -38,7 +38,7 @@ framework handles this honestly by computing both the independent band and its
 correlated upper bound ([§7.4](07_market_projections.md)); read the independent band
 as a *lower bound on the true spread*, never as the last word.
 
-## 7.1 Aggregate
+### 7.1 Aggregate
 
 Summed across sectors, the base scenario takes EntoTech from **$22.4B (2024)** to
 **$114.1B (2035)** — a ~5× expansion driven disproportionately by the high-CAGR
@@ -64,7 +64,7 @@ Insect Feed alone supplies ~23% of the expansion (decomposed in
 
 *Figure 23. Corpus-level bear/base/bull aggregate scenario fan to 2035.*
 
-## 7.2 Scenario fan — Insect-Based Animal Feed
+### 7.2 Scenario fan — Insect-Based Animal Feed
 
 The fastest grower illustrates scenario spread: by 2035 the bear/base/bull
 trajectories diverge widely, because compounding amplifies the CAGR-multiplier
@@ -74,7 +74,7 @@ difference over 11 years. The fan chart shows the base path and the bear–bull 
 
 *Figure 6. Bear/base/bull projection fan for Insect-Based Animal Feed to 2035.*
 
-## 7.3 TAM / SAM / SOM
+### 7.3 TAM / SAM / SOM
 
 For each sector, `projections.yaml` carries a funnel: **TAM** (total addressable),
 **SAM** (serviceable addressable), **SOM** (serviceable obtainable, anchored to the

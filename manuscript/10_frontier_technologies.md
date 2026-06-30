@@ -42,9 +42,13 @@ works at all" is the line this tier is built to hold.
 termites, carpenter ants) using acoustic energy or electromagnetic fields instead
 of chemical fumigation. **Status (TRL 2).** Insects sense substrate vibration and
 some EMF; lab and niche-device evidence exists, but **field efficacy at structural
-scale is unproven** and the category carries real false-promise/snake-oil risk
-(consumer "ultrasonic pest repellers" have a poor evidence record — a cautionary
-precedent this analysis flags explicitly). **Why it matters.** If it works, it is a
+scale is unproven** and the category carries real false-promise/snake-oil risk.
+FTC's ultrasonic-device warnings are the practical diligence gate: efficacy
+claims need scientific evidence, not a device category label [FTC-ULTRASONIC-2001].
+Microwave termite research supports a high-energy thermal mechanism, but flags
+energy consumption as a drawback; electromagnetic-induction termite work is
+monitoring/detection evidence, not treatment evidence
+[SCI-REP-MICROWAVE-TERMITE-2020][APPL-SCI-TERMITE-EM-DETECTION-2023]. **Why it matters.** If it works, it is a
 non-toxic, in-place alternative to tenting/fumigation — a large, chronic,
 high-willingness-to-pay problem (termite damage alone runs into billions of dollars
 of structural loss annually). The Fermi model (§6) sizes a *speculative* addressable
@@ -71,6 +75,21 @@ The question "what are other non-ag pest problems?" maps the rest of sector 11:
 
 The mature, fundable entry point is **IoT smart-trap monitoring** (TRL 6) — the
 near-term revenue while acoustic/EMF abatement matures (or doesn't).
+This is also the regulatory-safe claim boundary: monitoring and documentation can
+be sold on detection, response time, and compliance, while any assertion that a
+device *prevents, destroys, repels, or mitigates* pests moves into pesticide/device
+substantiation territory. The diligence question is therefore not "is there a
+sensor?" but "does the seller claim control, and is that claim backed by competent
+field evidence?"
+
+Within that mature monitoring slice, the validation endpoint changes by domain.
+Bed-bug work has to be resistance-aware public-health IPM, not spray-only service
+[EPA-BED-BUG-IPM-2025]. Stored-product work has to specify the phosphine-resistance
+assay and commodity context before resistance claims are trusted
+[STORED-GRAIN-PHOSPHINE-RESISTANCE-2024]. Heritage/textile work has to support
+preventive conservation: trap maps, quarantine, microclimate, housekeeping, and
+object-safe non-chemical treatments [MUSEUM-HERITAGE-IPM-2015]. The common
+software opportunity is workflow evidence; the control method is domain-specific.
 
 ## 10.2 EMF / fluctuating-field tree pollination
 
@@ -111,6 +130,10 @@ willingness-to-pay). It anchors the **consumer-facing** edge of EntoTech, which 
 otherwise almost entirely B2B. **Binding uncertainty → cheap test:** willingness-to-pay
 and welfare-acceptability — a small pre-sale / landing-page test of price and demand
 for a living-light product, before any engineered-organism investment.
+The welfare term is not decorative: peer-reviewed insect-pain reviews support a
+precautionary diligence posture without proving pain across every insect and life
+stage [INSECT-PAIN-REVIEW-2022]. A credible product therefore needs husbandry,
+containment, end-of-life, and organism-permission evidence in parallel with demand.
 
 ## 10.5 How to treat this section
 

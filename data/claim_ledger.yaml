@@ -109,10 +109,10 @@ claims:
     tag: FACT
 
   - id: us_almond_pollination_fee
-    statement: "US almond pollination fee per colony, 2024"
-    value: 181
+    statement: "US Region 6 and 7 almond pollination fee per colony, 2025"
+    value: 209
     unit: USD_per_colony
-    source: "USDA NASS Cost of Pollination 2024 [USDA-POLLINATION-2024]"
+    source: "USDA NASS Cost of Pollination report released 2026 [USDA-POLLINATION-2025]"
     confidence: high
     tag: FACT
 

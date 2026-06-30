@@ -10,10 +10,14 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 
 import _bootstrap  # noqa: F401  (sys.path setup)
+from entotech.config import load_yaml
 from entotech.project_paths import MANUSCRIPT_DIR, PROJECT_ROOT
 
 OUT_DIR = PROJECT_ROOT / "output"
 DOCS_DIR = PROJECT_ROOT / "docs"
+MANUSCRIPT_MD = OUT_DIR / "manuscript.md"
+MANUSCRIPT_HTML = OUT_DIR / "manuscript.html"
+CONFIG_YAML = MANUSCRIPT_DIR / "config.yaml"
 _TEXT_SUFFIXES = {".html", ".htm", ".json", ".jsonl", ".md", ".tex", ".txt"}
 _RAW_TOKEN_RE = re.compile(r"\{\{\s*[A-Za-z_][A-Za-z0-9_.:-]*\s*\}\}")
 _BARE_PIPE_RE = re.compile(r"(?<!\|)\|[A-Za-z][A-Za-z0-9_ ./+-]{0,48}\|(?!\|)")
@@ -110,11 +114,165 @@ def _display_path(path: Path) -> str:
         return str(path)
 
 
+def _paper_title() -> str:
+    data = load_yaml(
+        CONFIG_YAML,
+        allowed_top_keys={"paper", "authors", "keywords", "abstract_source", "provenance"},
+    )
+    return str(data["paper"]["title"])
+
+
+def _required_cover_terms() -> tuple[str, ...]:
+    data = load_yaml(
+        CONFIG_YAML,
+        allowed_top_keys={"paper", "authors", "keywords", "abstract_source", "provenance"},
+    )
+    paper = data["paper"]
+    authors = data.get("authors", [])
+    author_names = tuple(str(author["name"]) for author in authors)
+    return (
+        "**Authors:**",
+        "**Affiliations:**",
+        "**ORCID:**",
+        "**Corresponding author:",
+        f"**DOI:** {paper.get('doi', 'forthcoming')}",
+        *author_names,
+    )
+
+
+def _line_for(text: str, needle: str) -> tuple[int, int, str]:
+    for lineno, line in enumerate(text.splitlines(), start=1):
+        column = line.find(needle)
+        if column >= 0:
+            return lineno, column + 1, line.strip()
+    return 1, 1, text.splitlines()[0].strip() if text.splitlines() else ""
+
+
+def _structure_finding(kind: str, path: Path, text: str, needle: str, excerpt: str) -> AuditFinding:
+    line, column, actual = _line_for(text, needle)
+    return AuditFinding(
+        kind=kind,
+        path=_display_path(path),
+        line=line,
+        column=column,
+        excerpt=actual or excerpt,
+    )
+
+
+def scan_manuscript_structure(
+    markdown_path: Path = MANUSCRIPT_MD,
+    html_path: Path = MANUSCRIPT_HTML,
+) -> list[AuditFinding]:
+    findings: list[AuditFinding] = []
+    title = _paper_title()
+    if not markdown_path.exists():
+        return [
+            AuditFinding(
+                kind="missing_rendered_manuscript",
+                path=_display_path(markdown_path),
+                line=1,
+                column=1,
+                excerpt="output/manuscript.md is missing",
+            )
+        ]
+    md = markdown_path.read_text(encoding="utf-8")
+    first_nonempty = next((line.strip() for line in md.splitlines() if line.strip()), "")
+    if first_nonempty != f"# {title}":
+        findings.append(
+            AuditFinding(
+                kind="missing_project_title",
+                path=_display_path(markdown_path),
+                line=1,
+                column=1,
+                excerpt=first_nonempty or "empty manuscript",
+            )
+        )
+    for term in _required_cover_terms():
+        if term not in md:
+            findings.append(
+                _structure_finding(
+                    "missing_cover_metadata",
+                    markdown_path,
+                    md,
+                    term,
+                    f"cover metadata missing: {term}",
+                )
+            )
+    graph_idx = md.find("figures/00_graphical_abstract.png")
+    exec_idx = md.find("# Executive Summary")
+    if graph_idx < 0:
+        findings.append(
+            _structure_finding(
+                "missing_cover_graphical_abstract",
+                markdown_path,
+                md,
+                "figures/00_graphical_abstract.png",
+                "cover graphical abstract missing",
+            )
+        )
+    if exec_idx < 0:
+        findings.append(
+            _structure_finding(
+                "missing_executive_summary",
+                markdown_path,
+                md,
+                "# Executive Summary",
+                "Executive Summary heading missing",
+            )
+        )
+    if graph_idx >= 0 and exec_idx >= 0 and graph_idx > exec_idx:
+        findings.append(
+            _structure_finding(
+                "cover_after_executive_summary",
+                markdown_path,
+                md,
+                "figures/00_graphical_abstract.png",
+                "cover graphical abstract appears after Executive Summary",
+            )
+        )
+    if "_generated/list_of_figures.md" in md:
+        findings.append(
+            _structure_finding(
+                "raw_list_of_figures_include",
+                markdown_path,
+                md,
+                "_generated/list_of_figures.md",
+                "raw List of Figures include path survived render",
+            )
+        )
+    if "# List of Figures" not in md:
+        findings.append(
+            _structure_finding(
+                "missing_list_of_figures",
+                markdown_path,
+                md,
+                "# List of Figures",
+                "List of Figures heading missing",
+            )
+        )
+    if html_path.exists():
+        html = html_path.read_text(encoding="utf-8")
+        normalized = " ".join(html.split())
+        expected = f"<title>{title}"
+        if expected not in normalized or "<title>manuscript</title>" in normalized:
+            findings.append(
+                _structure_finding(
+                    "bad_html_title",
+                    html_path,
+                    html,
+                    "<title>",
+                    "HTML title does not match project title",
+                )
+            )
+    return findings
+
+
 def audit() -> list[AuditFinding]:
     """Run all render-hygiene checks."""
     return [
         *scan_unresolved_tokens(rendered_text_files()),
         *scan_bare_pipe_patterns(prose_source_files()),
+        *scan_manuscript_structure(),
     ]
 
 

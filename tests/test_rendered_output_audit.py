@@ -23,6 +23,22 @@ def _load_audit():
     return mod
 
 
+def _load_build():
+    scripts_dir = Path(__file__).resolve().parents[1] / "scripts"
+    if str(scripts_dir) not in sys.path:
+        sys.path.insert(0, str(scripts_dir))
+    spec = importlib.util.spec_from_file_location(
+        "_build_manuscript_for_audit_tests",
+        scripts_dir / "build_manuscript.py",
+    )
+    if spec is None or spec.loader is None:
+        raise ImportError("could not load build_manuscript.py")
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules["_build_manuscript_for_audit_tests"] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
 def test_unresolved_token_scanner_detects_raw_placeholder(tmp_path):
     audit = _load_audit()
     p = tmp_path / "rendered.md"
@@ -60,10 +76,12 @@ def test_current_rendered_outputs_have_no_raw_tokens():
     assert audit.scan_unresolved_tokens(files) == []
 
 
-def test_current_rendered_markdown_starts_with_cover_graphical_abstract():
-    project_root = Path(__file__).resolve().parents[1]
-    rendered = (project_root / "output" / "manuscript.md").read_text(encoding="utf-8")
+def test_source_built_markdown_starts_with_cover_graphical_abstract():
+    rendered = _load_build().assemble()
     assert "# Entomology Technology (EntoTech):" in rendered
+    assert "**Authors:** Daniel Ari Friedman*" in rendered
+    assert "**DOI:** forthcoming" in rendered
+    assert "# Contents" in rendered
     assert "figures/00_graphical_abstract.png" in rendered
     assert "_generated/list_of_figures.md" not in rendered
     assert "# List of Figures" in rendered
@@ -72,12 +90,33 @@ def test_current_rendered_markdown_starts_with_cover_graphical_abstract():
     )
 
 
-def test_current_html_title_is_project_title_when_rendered():
-    project_root = Path(__file__).resolve().parents[1]
-    html_path = project_root / "output" / "manuscript.html"
-    if not html_path.exists():
-        return
-    html = html_path.read_text(encoding="utf-8")
-    normalized = " ".join(html.split())
-    assert "<title>Entomology Technology (EntoTech):" in normalized
-    assert "<title>manuscript</title>" not in html
+def test_manuscript_structure_scanner_catches_missing_cover(tmp_path):
+    audit = _load_audit()
+    md = tmp_path / "manuscript.md"
+    md.write_text("# Executive Summary\n\nNo cover here.\n", encoding="utf-8")
+    findings = audit.scan_manuscript_structure(md, tmp_path / "missing.html")
+    assert {finding.kind for finding in findings} >= {
+        "missing_project_title",
+        "missing_cover_graphical_abstract",
+        "missing_list_of_figures",
+    }
+
+
+def test_manuscript_structure_scanner_catches_missing_cover_metadata(tmp_path):
+    audit = _load_audit()
+    build = _load_build()
+    md = tmp_path / "manuscript.md"
+    md.write_text(build.assemble().replace("**DOI:** forthcoming", ""), encoding="utf-8")
+    findings = audit.scan_manuscript_structure(md, tmp_path / "missing.html")
+    assert any(finding.kind == "missing_cover_metadata" for finding in findings)
+
+
+def test_manuscript_structure_scanner_checks_html_title(tmp_path):
+    audit = _load_audit()
+    build = _load_build()
+    md = tmp_path / "manuscript.md"
+    html = tmp_path / "manuscript.html"
+    md.write_text(build.assemble(), encoding="utf-8")
+    html.write_text("<html><head><title>manuscript</title></head></html>", encoding="utf-8")
+    findings = audit.scan_manuscript_structure(md, html)
+    assert any(finding.kind == "bad_html_title" for finding in findings)

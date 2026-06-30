@@ -1,14 +1,34 @@
 """Tests for figure generation (no mocks; renders real PNGs to tmp_path)."""
 
+import importlib.util
 import re
+import sys
+from pathlib import Path
 
+import matplotlib.image as mpimg
 import numpy as np
 import pytest
 
 from entotech import analysis as an
-from entotech import figures
+from entotech import figure_quality, figures
 from entotech import tech_tree as tt
 from entotech.corpus import EntoTechCorpus
+
+
+def _load_validate_figures():
+    scripts_dir = Path(__file__).resolve().parents[1] / "scripts"
+    if str(scripts_dir) not in sys.path:
+        sys.path.insert(0, str(scripts_dir))
+    spec = importlib.util.spec_from_file_location(
+        "_validate_figures_for_tests",
+        scripts_dir / "validate_figures.py",
+    )
+    if spec is None or spec.loader is None:
+        raise ImportError("could not load validate_figures.py")
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules["_validate_figures_for_tests"] = mod
+    spec.loader.exec_module(mod)
+    return mod
 
 
 def _nonzero_png(path) -> bool:
@@ -26,6 +46,37 @@ def test_render_all_writes_all_pngs(tmp_path):
 def test_provenance_figure(tmp_path):
     corpus = EntoTechCorpus.load()
     assert _nonzero_png(figures.fig_provenance(corpus, tmp_path / "prov.png"))
+
+
+def test_cover_graphical_abstract_has_insect_motif_layer():
+    corpus = EntoTechCorpus.load()
+    motifs = figures._cover_insect_motifs(corpus)
+    assert len(motifs) >= 16
+    assert sum(motif.winged for motif in motifs) >= 8
+    assert {round(motif.y, 3) for motif in motifs} >= {0.858, 0.828}
+    assert all(0.0 < motif.x < 1.0 for motif in motifs)
+    assert all(motif.scale >= 0.7 for motif in motifs)
+
+
+def test_cover_graphical_abstract_quality_contract(tmp_path):
+    corpus = EntoTechCorpus.load()
+    png = figures.fig_graphical_abstract(corpus, tmp_path / "cover.png")
+    assert _nonzero_png(png)
+    image = mpimg.imread(png)
+    assert image.shape[1] >= 2400
+    assert image.shape[0] >= 1200
+    layout = figure_quality.layout_readability(png)
+    assert layout["exists"] is True
+    assert layout["min_body_font_size"] >= 7
+    assert layout["clipped_text_count"] <= 7
+    assert layout["text_overlap_count"] <= 4
+
+
+def test_figure_provenance_payload_lists_learning_curve_data():
+    corpus = EntoTechCorpus.load()
+    entry = next(e for e in figures.RENDERED_FIGURE_ENTRIES if e.slug == "28_experience_curve")
+    payload = figures.figure_provenance_payload(entry, corpus)
+    assert "data/learning_curves.yaml" in payload["data_files"]
 
 
 def test_methods_depth_figures(tmp_path):
@@ -101,6 +152,144 @@ def test_figure_registry_matches_render_all(tmp_path):
     registry_slugs = {slug for slug, _cap in F.FIGURE_CAPTIONS.values()}
     assert rendered_slugs == registry_slugs
     assert sorted(F.FIGURE_CAPTIONS) == list(range(1, len(paths) + 1))
+
+
+def test_figure_registry_has_editorial_framing():
+    from entotech import figures as F
+
+    for entry in F.RENDERED_FIGURE_ENTRIES:
+        assert entry.decision_question.endswith("?")
+        assert len(entry.insight_title) >= 40
+        assert len(entry.data_relationship) >= 40
+        assert len(entry.interpretation_risk) >= 40
+        assert len(entry.review_focus) >= 40
+        assert entry.editorial_brief == {
+            "decision_question": entry.decision_question,
+            "insight_title": entry.insight_title,
+            "data_relationship": entry.data_relationship,
+            "interpretation_risk": entry.interpretation_risk,
+            "review_focus": entry.review_focus,
+        }
+
+
+def test_save_writes_layout_readability_sidecar(tmp_path):
+    from entotech import figures as F
+
+    corpus = EntoTechCorpus.load()
+    png = figures.fig_sector_market_bar(corpus, tmp_path / "bar.png")
+    report = png.with_suffix(".layout.json")
+    assert report.exists()
+    data = F.json.loads(report.read_text(encoding="utf-8"))
+    assert data["text_count"] > 0
+    assert data["min_body_font_size"] >= 8
+
+
+def test_layout_readability_helper_handles_missing_and_existing_sidecar(tmp_path):
+    png = tmp_path / "figure.png"
+    missing = figure_quality.layout_readability(png)
+    assert missing == figure_quality.MISSING_LAYOUT_READABILITY
+    png.with_suffix(".layout.json").write_text(
+        '{"text_count": 2, "min_font_size": 8.0, "min_body_font_size": 8.0, '
+        '"clipped_text_count": 0, "text_overlap_count": 0}',
+        encoding="utf-8",
+    )
+    assert figure_quality.layout_readability(png)["exists"] is True
+
+
+def test_layout_rubric_fails_severe_text_overlap():
+    validate = _load_validate_figures()
+    row = {
+        "caption": "Bar chart " + "with a clear claim and enough detail. " * 5,
+        "alt_text": "Readable alternate text for the figure under review.",
+        "checks": {"exists": True, "nonblank": True},
+        "section": "figure qa",
+        "role": "landscape",
+        "source_key_count": 1,
+        "width": validate.MIN_WIDTH,
+        "height": validate.MIN_HEIGHT,
+        "file_size_bytes": 2000,
+        "decision_question": "Can the figure be read without label collisions?",
+        "insight_title": "A severe text-overlap sidecar must fail the layout rubric",
+        "data_relationship": "Synthetic layout sidecar row for readability gate regression testing",
+        "interpretation_risk": (
+            "A render can be nonblank while still unreadable because labels overlap"
+        ),
+        "review_focus": (
+            "Force the validator to reject severe text overlap despite valid dimensions"
+        ),
+        "layout_readability": {
+            "exists": True,
+            "text_count": 12,
+            "min_body_font_size": 9.0,
+            "clipped_text_count": 0,
+            "text_overlap_count": validate.MAX_TEXT_OVERLAPS + 1,
+        },
+        "editorial_brief": {
+            "decision_question": "Can the figure be read without label collisions?",
+            "insight_title": "A severe text-overlap sidecar must fail the layout rubric",
+            "data_relationship": (
+                "Synthetic layout sidecar row for readability gate regression testing"
+            ),
+            "interpretation_risk": (
+                "A render can be nonblank while still unreadable because labels overlap"
+            ),
+            "review_focus": (
+                "Force the validator to reject severe text overlap despite valid dimensions"
+            ),
+        },
+        "renderer_key": "fig_sector_market_bar",
+        "slug": "01_sector_market_bar",
+        "filename": "01_sector_market_bar.png",
+    }
+    rubric = validate._rubric_for_row(
+        row,
+        min_width=validate.MIN_WIDTH,
+        min_height=validate.MIN_HEIGHT,
+    )
+    assert rubric["layout_readability"] == "fail"
+
+
+def test_editorial_rubric_fails_weak_decision_brief():
+    validate = _load_validate_figures()
+    row = {
+        "caption": "Bar chart " + "with a clear claim and enough detail. " * 5,
+        "alt_text": "Readable alternate text for the figure under review.",
+        "checks": {"exists": True, "nonblank": True},
+        "section": "figure qa",
+        "role": "landscape",
+        "source_key_count": 1,
+        "width": validate.MIN_WIDTH,
+        "height": validate.MIN_HEIGHT,
+        "file_size_bytes": 2000,
+        "decision_question": "Can the figure explain the decision task clearly?",
+        "insight_title": "A weak decision brief must fail the editorial rubric",
+        "data_relationship": "topic",
+        "interpretation_risk": "too short",
+        "review_focus": "also too short",
+        "layout_readability": {
+            "exists": True,
+            "text_count": 12,
+            "min_body_font_size": 9.0,
+            "clipped_text_count": 0,
+            "text_overlap_count": 0,
+        },
+        "editorial_brief": {
+            "decision_question": "Can the figure explain the decision task clearly?",
+            "insight_title": "A weak decision brief must fail the editorial rubric",
+            "data_relationship": "topic",
+            "interpretation_risk": "too short",
+            "review_focus": "also too short",
+        },
+        "renderer_key": "fig_sector_market_bar",
+        "slug": "01_sector_market_bar",
+        "filename": "01_sector_market_bar.png",
+    }
+    rubric = validate._rubric_for_row(
+        row,
+        min_width=validate.MIN_WIDTH,
+        min_height=validate.MIN_HEIGHT,
+    )
+    assert rubric["editorial_framing"] == "fail"
 
 
 def test_list_of_figures_markdown():

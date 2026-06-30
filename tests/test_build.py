@@ -20,15 +20,53 @@ def test_assemble_includes_all_sections_and_lof():
     mod = _load_build()
     combined = mod.assemble()
     assert "# Executive Summary" in combined
+    assert "# Contents" in combined
     assert "# 13. Glossary" in combined
     assert "# References & Sources" in combined
-    # List of Figures spliced in.
     assert "# List of Figures" in combined
-    # Figure paths rewritten for output/ (no manuscript-relative ../ prefix remains).
     assert "../output/figures/" not in combined
     assert "figures/01_sector_market_bar.png" in combined
-    # Page breaks between sections.
     assert "\\newpage" in combined
+
+
+def test_cover_block_includes_author_block_and_forthcoming_doi():
+    mod = _load_build()
+    cover = mod._cover_block()
+    assert "**Authors:** Daniel Ari Friedman*" in cover
+    assert "**Affiliations:** Active Inference Institute; FractAI" in cover
+    assert "**ORCID:** Daniel Ari Friedman: 0000-0001-6232-9096" in cover
+    assert (
+        "**Corresponding author: Daniel Ari Friedman "
+        "<daniel@activeinference.institute>**"
+    ) in cover
+    assert "**DOI:** forthcoming" in cover
+
+
+def test_manual_contents_excludes_cover_and_keeps_single_top_level_entries():
+    mod = _load_build()
+    combined = mod.assemble()
+    contents = combined.split("# Contents", 1)[1].split("\\newpage", 1)[0]
+    assert "Entomology Technology (EntoTech)" not in contents
+    assert contents.count("2. Methodology") == 1
+    assert contents.count("4. Sector Deep-Dives") == 1
+    assert contents.count("7. Market Projections") == 1
+    assert "- [Executive Summary](#sec-00)" in contents
+
+
+def test_body_document_has_no_duplicate_split_file_h1s_and_preserves_section_anchors():
+    mod = _load_build()
+    body = mod._body_document()
+    h1s = [line for line in body.splitlines() if line.startswith("# ")]
+    assert sum("2. Methodology" in line for line in h1s) == 1
+    assert sum("4. Sector Deep-Dives" in line for line in h1s) == 1
+    assert sum("7. Market Projections" in line for line in h1s) == 1
+    assert (
+        "## Modeling, Provenance, and Data Files "
+        "{#sec-02-methodology-modeling-provenance-data}"
+    ) in body
+    assert "### 2.1 Provenance — the honesty spine {#sec-02-1}" in body
+    assert "### 4.1 Insect-Based Animal Feed" in body
+    assert "### 7.4 Aggregate uncertainty" in body
 
 
 def test_ordered_sections_are_numeric_sorted():

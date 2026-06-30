@@ -12,6 +12,40 @@ foundation explicit, and the leverage analysis now *quantifies* it: `mass_rearin
 unlocks all 12 sectors and carries the highest betweenness centrality — the single
 capability whose improvement propagates furthest.
 
+That platform claim now has a harder boundary: circularity is engineered, not
+assumed. The same `mass_rearing` node can be a low-impact upcycling engine or an
+energy- and nitrogen-burdened protein factory depending on substrate permissions,
+drying energy, emissions control, and co-product displacement. The thesis is
+therefore strongest where the capability graph and the LCA graph point to the same
+operator: low-cost residual substrate in, useful protein/oil/frass out, with the
+process evidence to prove it. The legal graph matters too: a substrate stream that
+larvae can digest is not automatically a feed-chain input, and frass becomes
+revenue only after regulated treatment, nutrient QA, stabilized product form, and
+crop-specific market acceptance.
+
+The same logic applies to biological governance. Technologies that move living
+organisms through farms, homes, or ecosystems do not scale on engineering
+readiness alone: welfare practice, organism containment, community engagement,
+national biosafety law, and post-release monitoring become part of the commercial
+artifact.
+
+Food and sensing claims now carry the same burden of specificity. Edible-insect
+approval must be paired with allergen warning, cross-contact, and residual-feed-
+allergen controls; Western adoption is not the only food-sector bottleneck.
+Approved insect ingredients also need contaminant, microbiology, kill-step,
+traceability, and fraud controls. Smart pest technology is strongest when it
+improves validated IPM workflows — detection, sampling, thresholds, records,
+routing, and response — not when it is sold as AI substitution for inspection or
+licensed judgment.
+
+The highest-need frontier markets now have a clearer revenue boundary.
+Insecticide resistance, climate-linked dengue suitability, and AMR burden make
+the vector-control and insect-pharma problems more urgent, but they do not turn
+burden into revenue automatically. For vector control, the conversion mechanism is
+WHO/national-policy adoption and procurement; for insect AMPs, it is a
+pathogen-specific drug program with feasible toxicity, delivery, stability,
+manufacturing, and reimbursement.
+
 The quantitative picture (mixed-provenance — ~3% of sector metrics FACT plus primary anchors in the Fermi/ledger, rest ESTIMATE/MODEL, tunable):
 
 - A **~${{total_market_2024_busd:.1f}}B** aggregate market in 2024 growing to
@@ -59,9 +93,12 @@ around it.
 
 One caveat sharpens this thesis rather than softening it: the sector where growth,
 sensitivity, and leverage converge (feed) is **not** the sector with the best
-modeled unit economics. The biocontrol insectary posts the best near-term IRR (24%)
-and profitability index (1.47, §8), while BSF feed is a 37%-margin commodity play
-(IRR 13%) — and mass-rearing, the highest-*leverage* node, is also one of the
+modeled unit economics. The biocontrol insectary posts the best near-term IRR
+({{best_near_term_irr_pct:.0f}}%) and profitability index
+({{best_near_term_profitability_index:.2f}}, §8), while BSF feed is a
+{{feed_plan_gross_margin_pct:.0f}}%-margin commodity play
+(IRR {{feed_plan_irr_pct:.0f}}%) — and mass-rearing, the highest-*leverage* node,
+is also one of the
 lowest-*moat* activities in the graph (§9.6). Growth-leverage and defensible
 return-on-capital point to *different* places. The reconciliation is **temporal and
 structural**: biocontrol's mature cash funds the wait for feed's volume-driven margin
@@ -75,11 +112,24 @@ than the growth curve alone implies.
 - **Highest conviction:** Insect-Based Animal Feed — top attractiveness score (0.79),
   fastest CAGR (28%), largest aggregate lever, on already-commercial (TRL 8)
   technology. The mature **biocontrol** insectary is the cash-generative anchor that
-  funds the wait (best near-term IRR 24% / payback 3.2y, §8) — note the conviction
+  funds the wait (best near-term IRR {{best_near_term_irr_pct:.0f}}% /
+  payback {{best_near_term_payback_label}}, §8) — note the conviction
   rests on *future* scale economics and moats (§9.6), not on today's commodity margins.
   The binding test of that wait is price parity: an experience-curve model (§6.6) puts
   insect-meal/fishmeal parity at **~{{feed_parity_year}}** under a 15% learning rate —
   the dated milestone the feed thesis should be underwritten against.
+- **Highest claim-boundary risk:** sustainability and adoption. The feed thesis
+  needs legal substrate classification, LCA proof under the plant's real substrate
+  and energy mix, and frass compliance plus agronomic proof, while the food thesis
+  needs repeat purchase in processed/familiar formats plus allergen labeling and
+  cross-contact controls. Neither is solved by a favorable category narrative.
+- **Highest governance risk:** self-dispersing and living products. GM/gene-drive
+  vector control, large-scale mass rearing, and consumer living-insect products
+  need governance and welfare evidence before technical efficacy can become
+  investable scale.
+- **Highest burden-to-revenue gap:** vector control and insect pharma. Resistance,
+  climate suitability, and AMR are real burden signals, but value capture waits on
+  policy endorsement, procurement, clinical translation, and reimbursement.
 - **Highest risk / lowest conviction:** the **frontier tier** — acoustic/EMF
   abatement and engineered bioluminescence — carried honestly at
   `confidence: speculative` with no market data; treat as cheap-experiment options,
@@ -89,7 +139,25 @@ than the growth curve alone implies.
 
 1. **Ingest sourced figures** from the literature review into `data/*.yaml`
    (FACT-tag them); the framework absorbs them with zero code change.
-2. **Test the frontier binding uncertainties** — design cheap experiments against
+2. **Convert regulation into dated milestones** — underwrite edible-insect food
+   plans against dossier submission-to-publication timing, and vector-control plans
+   against WHO guidance/procurement gates rather than smooth CAGR alone.
+3. **Add plant-level LCA and retail-velocity gates** — require real substrate,
+   energy, drying, emissions, and co-product assumptions for feed, and repeat
+   purchase plus allergen, microbiology, contaminant, and traceability evidence
+   by processed product format for food.
+4. **Add governance and welfare gates** — specify community engagement,
+   environmental-risk assessment, post-release monitoring, husbandry, killing
+   method, and containment controls before treating living-organism scale as
+   engineering-complete.
+5. **Validate smart-pest workflows** — measure AI/IoT traps against field
+   identification quality, false positives/negatives, action thresholds,
+   recordkeeping, routing, and operator response time.
+6. **Map burden to payer pathways** — tie vector-control resistance/climate
+   indicators to procurement channels, and tie insect AMP candidates to
+   WHO-priority pathogens with route, toxicity, stability, manufacturing, and
+   reimbursement gates.
+7. **Test the frontier binding uncertainties** — design cheap experiments against
    acoustic-abatement adoption and EMF-pollination physical viability (§10.5).
-3. **Estimate factor correlations** to narrow the independent↔comonotonic band.
-4. **Render to PDF** for distribution as a diligence pack.
+8. **Estimate factor correlations** to narrow the independent↔comonotonic band.
+9. **Render to PDF** for distribution as a diligence pack.

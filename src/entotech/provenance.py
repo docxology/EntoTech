@@ -7,6 +7,7 @@ without provenance is a defect; :func:`parse_metric` is fail-closed.
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from enum import Enum
 from typing import Any
@@ -16,6 +17,11 @@ VALID_TAGS = {"FACT", "ESTIMATE", "MODEL"}
 # claim is that the mechanism *might* work and *might* form a market, not that a
 # market exists at an uncertain size.
 VALID_CONFIDENCE = {"high", "medium", "low", "speculative"}
+LOW_INFORMATION_SOURCE_PATTERNS = (
+    re.compile(r"\bdomain estimate\b", re.IGNORECASE),
+    re.compile(r"\bnot\s+(?:a\s+)?sourced\b", re.IGNORECASE),
+    re.compile(r"\[see dossier\]", re.IGNORECASE),
+)
 
 
 class Tag(str, Enum):
@@ -37,6 +43,19 @@ class Provenance:
     def __post_init__(self) -> None:
         if not self.source or not isinstance(self.source, str):
             raise ValueError("Provenance.source must be a non-empty string")
+        bad_pattern = next(
+            (
+                pattern.pattern
+                for pattern in LOW_INFORMATION_SOURCE_PATTERNS
+                if pattern.search(self.source)
+            ),
+            None,
+        )
+        if bad_pattern:
+            raise ValueError(
+                "Provenance.source is too vague; use explicit source keys or "
+                f"methodology-policy language instead of {bad_pattern!r}"
+            )
         if self.confidence not in VALID_CONFIDENCE:
             raise ValueError(
                 f"Provenance.confidence {self.confidence!r} not in {sorted(VALID_CONFIDENCE)}"

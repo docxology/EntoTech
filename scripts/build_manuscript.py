@@ -27,9 +27,12 @@ import re
 import shutil
 import subprocess
 import sys
+from html import escape as html_escape
 from pathlib import Path
+from typing import Any
 
 import _bootstrap  # noqa: F401  (sys.path setup so `entotech` imports)
+from entotech.config import load_yaml
 from entotech.figures import FIGURE_CAPTIONS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -37,6 +40,7 @@ MANUSCRIPT_DIR = ROOT / "manuscript"
 GENERATED = MANUSCRIPT_DIR / "_generated"
 OUT_DIR = ROOT / "output"
 VARIABLES_JSON = GENERATED / "variables.json"
+CONFIG_YAML = MANUSCRIPT_DIR / "config.yaml"
 
 _PLACEHOLDER = re.compile(r"\{\{\s*([a-zA-Z0-9_.]+)\s*(?::([^}]+))?\}\}")
 # Strip image alt text so pandoc's implicit_figures does NOT emit a second,
@@ -56,6 +60,7 @@ _SUBSECTION_HEADING = re.compile(r"^(#{2,3})\s+(\d+)\.(\d+[a-z]?)(\s.*)?$", re.M
 # following ``## N.M`` heading needs (blank_before_header), so pandoc renders the heading
 # as literal text and its #sec-NN-M cross-reference anchors vanish from the PDF.
 _FIGURE_CAPTION_LINE = re.compile(r"^\*Figure\s+(\d+)\.[^\n]*\*[ \t]*$", re.MULTILINE)
+_HEADING_LINE = re.compile(r"^(#{1,6})\s+(.+?)(?:\s+\{#([A-Za-z0-9_.-]+)\})?\s*$")
 
 
 # --------------------------------------------------------------------------- vars
@@ -125,14 +130,32 @@ def _business_plan_table(raw: dict) -> str:
         rows.append(
             f"| {p['name']} | {p['sector_label']} | {p['gross_margin_pct']:g}% "
             f"| {p['break_even_units']:,.0f} | {npv_s} "
-            f"| {p['irr_pct']:g}% | {p['payback_years']:g} y | {p['profitability_index']:g} |"
+            f"| {p['irr_pct']:g}% | {p['payback_label']} | {p['profitability_index']:g} |"
         )
+    return "\n".join([head, *rows])
+
+
+def _sector_depth_table(raw: dict) -> str:
+    head = (
+        "| Sector | Depth score | Lanes | Evidence records | Topics | Source types "
+        "| Fermi models | Business plans | Next lane |\n"
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |"
+    )
+    rows = [
+        f"| {row['name']} | {row['depth_score_pct']:.0f}% "
+        f"| {row['passed_lanes']}/{row['total_lanes']} "
+        f"| {row['evidence_record_count']} | {row['evidence_topic_count']} "
+        f"| {row['source_type_count']} | {row['fermi_model_count']} "
+        f"| {row['business_plan_count']} | {row['next_lane']} |"
+        for row in raw["sector_depth_rows"]
+    ]
     return "\n".join([head, *rows])
 
 
 def _expand_tables(text: str, raw_nested: dict) -> str:
     text = text.replace("{{table:sectors}}", _sector_table(raw_nested))
     text = text.replace("{{table:business_plans}}", _business_plan_table(raw_nested))
+    text = text.replace("{{table:sector_depth}}", _sector_depth_table(raw_nested))
     return text
 
 
@@ -219,8 +242,119 @@ def _ordered_sections() -> list[Path]:
     return sorted(files, key=lambda p: (int(p.name.split("_", 1)[0]), p.name))
 
 
-def assemble() -> str:
-    """Return the combined, fully-resolved manuscript markdown."""
+def _manuscript_config() -> dict[str, Any]:
+    return load_yaml(
+        CONFIG_YAML,
+        allowed_top_keys={"paper", "authors", "keywords", "abstract_source", "provenance"},
+    )
+
+
+def paper_metadata() -> dict[str, str]:
+    paper = _manuscript_config()["paper"]
+    return {
+        "title": paper["title"],
+        "subtitle": paper.get("subtitle", ""),
+        "version": str(paper.get("version", "")),
+        "doi": str(paper.get("doi", "forthcoming")),
+    }
+
+
+def _author_metadata() -> list[dict[str, Any]]:
+    return list(_manuscript_config().get("authors", []))
+
+
+def _author_names() -> str:
+    names = []
+    for author in _author_metadata():
+        marker = "*" if author.get("corresponding") else ""
+        names.append(f"{author['name']}{marker}")
+    return ", ".join(names)
+
+
+def _author_affiliations() -> str:
+    affiliations: list[str] = []
+    for author in _author_metadata():
+        for affiliation in author.get("affiliations", []):
+            if affiliation not in affiliations:
+                affiliations.append(str(affiliation))
+    return "; ".join(affiliations)
+
+
+def _corresponding_author_line() -> str:
+    for author in _author_metadata():
+        if author.get("corresponding"):
+            return f"Corresponding author: {author['name']} <{author.get('email', '')}>"
+    return ""
+
+
+def _orcid_line() -> str:
+    pairs = [
+        f"{author['name']}: {author['orcid']}"
+        for author in _author_metadata()
+        if author.get("orcid")
+    ]
+    return "; ".join(pairs)
+
+
+def _cover_block() -> str:
+    metadata = paper_metadata()
+    lines = [
+        f"# {metadata['title']}",
+        "",
+    ]
+    if metadata["subtitle"]:
+        lines.extend([f"**{metadata['subtitle']}**", ""])
+    lines.extend(
+        [
+            f"**Authors:** {_author_names()}",
+            "",
+            f"**Affiliations:** {_author_affiliations()}",
+            "",
+            f"**ORCID:** {_orcid_line()}",
+            "",
+            f"**{_corresponding_author_line()}**",
+            "",
+            f"**DOI:** {metadata['doi']}",
+            "",
+        ]
+    )
+    lines.extend(
+        [
+            "![Graphical abstract](figures/00_graphical_abstract.png)",
+            "",
+            "*Cover graphical abstract. Three-panel synthesis of corpus scale, market "
+            "range, provenance mix, and method coverage.*",
+        ]
+    )
+    return "\n".join(lines)
+
+
+def _heading_label(raw: str) -> str:
+    label = re.sub(r"`([^`]+)`", r"\1", raw)
+    label = label.replace("*", "")
+    return " ".join(label.split())
+
+
+def _anchor_for_heading(label: str, explicit_id: str | None) -> str:
+    if explicit_id:
+        return explicit_id
+    slug = re.sub(r"[^a-z0-9 -]", "", label.lower())
+    return re.sub(r"\s+", "-", slug).strip("-")
+
+
+def _contents_block(body: str) -> str:
+    lines = ["# Contents", ""]
+    for line in body.splitlines():
+        match = _HEADING_LINE.match(line)
+        if match is None or match.group(1) != "#":
+            continue
+        label = _heading_label(match.group(2))
+        anchor = _anchor_for_heading(label, match.group(3))
+        lines.append(f"- [{label}](#{anchor})")
+    return "\n".join(lines)
+
+
+def _body_document() -> str:
     raw_nested = json.loads(VARIABLES_JSON.read_text(encoding="utf-8"))
     flat = _load_variables()
     lof = GENERATED / "list_of_figures.md"
@@ -246,6 +380,89 @@ def assemble() -> str:
     return combined
 
 
+def assemble() -> str:
+    body = _body_document()
+    return "\n\n\\newpage\n\n".join([_cover_block(), _contents_block(body), body]) + "\n"
+
+
+def _cover_html() -> str:
+    metadata = paper_metadata()
+    title = html_escape(metadata["title"])
+    subtitle = html_escape(metadata["subtitle"])
+    return "\n".join(
+        [
+            '<section class="cover-page">',
+            f"<h1>{title}</h1>",
+            f'<p class="cover-subtitle">{subtitle}</p>',
+            f'<p class="cover-authors">{html_escape(_author_names())}</p>',
+            f'<p class="cover-affiliations">{html_escape(_author_affiliations())}</p>',
+            f'<p class="cover-orcid">ORCID: {html_escape(_orcid_line())}</p>',
+            f'<p class="cover-corresponding">{html_escape(_corresponding_author_line())}</p>',
+            f'<p class="cover-doi">DOI: {html_escape(metadata["doi"])}</p>',
+            '<img class="cover-abstract" src="figures/00_graphical_abstract.png" ',
+            'alt="EntoTech graphical abstract">',
+            '<p class="cover-caption">Cover graphical abstract. Data-driven synthesis of corpus scale, '
+            "evidence flow, market range, provenance mix, and decision surfaces.</p>",
+            "</section>",
+        ]
+    )
+
+
+def _pdf_safe_text(text: str) -> str:
+    for bad, good in _PDF_GLYPHS.items():
+        text = text.replace(bad, good)
+    return text
+
+
+def _latex_escape(text: str) -> str:
+    replacements = {
+        "\\": r"\textbackslash{}",
+        "&": r"\&",
+        "%": r"\%",
+        "$": r"\$",
+        "#": r"\#",
+        "_": r"\_",
+        "{": r"\{",
+        "}": r"\}",
+        "~": r"\textasciitilde{}",
+        "^": r"\textasciicircum{}",
+    }
+    return "".join(replacements.get(ch, ch) for ch in _pdf_safe_text(text))
+
+
+def _cover_tex() -> str:
+    metadata = paper_metadata()
+    fields = [
+        rf"{{\Large\bfseries {_latex_escape(metadata['title'])}\par}}",
+        r"\vspace{0.5em}",
+        rf"{{\large {_latex_escape(metadata['subtitle'])}\par}}",
+        r"\vspace{1em}",
+        rf"{{\normalsize {_latex_escape(_author_names())}\par}}",
+        r"\vspace{0.25em}",
+        rf"{{\small {_latex_escape(_author_affiliations())}\par}}",
+        r"\vspace{0.25em}",
+        rf"{{\small ORCID: {_latex_escape(_orcid_line())}\par}}",
+        r"\vspace{0.25em}",
+        rf"{{\small {_latex_escape(_corresponding_author_line())}\par}}",
+        r"\vspace{0.25em}",
+        rf"{{\small DOI: {_latex_escape(metadata['doi'])}\par}}",
+    ]
+    return "\n".join(
+        [
+            r"\begin{titlepage}",
+            r"\thispagestyle{empty}",
+            r"\begin{center}",
+            *fields,
+            r"\vspace{0.8em}",
+            r"\makebox[\textwidth][c]{\includegraphics[width=1.12\textwidth,height=0.62\textheight,keepaspectratio]{figures/00_graphical_abstract.png}}",
+            r"\vspace{0.6em}",
+            r"{\small Cover graphical abstract. Data-driven synthesis of corpus scale, evidence flow, market range, provenance mix, and decision surfaces.\par}",
+            r"\end{center}",
+            r"\end{titlepage}",
+        ]
+    )
+
+
 # -------------------------------------------------------------------------- render
 
 _HTML_CSS = """
@@ -259,6 +476,13 @@ _HTML_CSS = """
   th, td { padding: 2px 8px; }
   img { max-width: 100%; height: auto; }
   h1, h2, h3 { line-height: 1.2; }
+  .cover-page { min-height: 95vh; display: flex; flex-direction: column; justify-content: center; }
+  .cover-page h1 { font-size: 2.1em; margin-bottom: 0.35em; }
+  .cover-subtitle { font-size: 1.15em; font-weight: 600; }
+  .cover-authors, .cover-doi { font-weight: 700; }
+  .cover-affiliations, .cover-orcid, .cover-corresponding { color: #333; }
+  .cover-abstract { margin: 1.2em 0 0.6em; }
+  .cover-caption { font-style: italic; color: #444; }
 </style>
 """
 
@@ -272,8 +496,12 @@ _PDF_GLYPHS = {
 
 def main() -> int:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
+    body_text = _body_document()
     combined = OUT_DIR / "manuscript.md"
-    combined.write_text(assemble(), encoding="utf-8")
+    combined_text = "\n\n\\newpage\n\n".join(
+        [_cover_block(), _contents_block(body_text), body_text]
+    )
+    combined.write_text(combined_text.rstrip() + "\n", encoding="utf-8")
     print(combined)
 
     if not shutil.which("pandoc"):
@@ -283,16 +511,25 @@ def main() -> int:
     # --- HTML: compact, small-margin, red links -----------------------------------
     css_header = OUT_DIR / ".manuscript_style.html"
     css_header.write_text(_HTML_CSS, encoding="utf-8")
+    html_cover = OUT_DIR / ".manuscript_cover.html"
+    html_cover.write_text(_cover_html(), encoding="utf-8")
+    html_body = OUT_DIR / ".manuscript_body.md"
+    html_body.write_text(body_text, encoding="utf-8")
     html = OUT_DIR / "manuscript.html"
     rc = subprocess.run(
         [
-            "pandoc", str(combined), "-o", str(html),
-            "--standalone", "--embed-resources", "--toc",
+            "pandoc", str(html_body), "-o", str(html),
+            "--standalone", "--embed-resources", "--toc", "--toc-depth=2",
+            "--metadata", f"pagetitle={paper_metadata()['title']}",
+            "--metadata", f"title-meta={paper_metadata()['title']}",
+            "--include-before-body", str(html_cover),
             "-H", str(css_header),
         ],
         cwd=OUT_DIR,
     ).returncode  # fmt: skip
     css_header.unlink(missing_ok=True)
+    html_cover.unlink(missing_ok=True)
+    html_body.unlink(missing_ok=True)
     if rc == 0:
         print(html)
 
@@ -300,15 +537,17 @@ def main() -> int:
     engine = next((e for e in ("xelatex", "pdflatex", "tectonic") if shutil.which(e)), None)
     if engine:
         pdf = OUT_DIR / "manuscript.pdf"
-        pdf_text = combined.read_text(encoding="utf-8")
-        for bad, good in _PDF_GLYPHS.items():
-            pdf_text = pdf_text.replace(bad, good)
+        pdf_text = _pdf_safe_text(body_text)
         pdf_src = OUT_DIR / ".manuscript_pdf.md"
         pdf_src.write_text(pdf_text, encoding="utf-8")
+        pdf_cover = OUT_DIR / ".manuscript_cover.tex"
+        pdf_cover.write_text(_cover_tex(), encoding="utf-8")
         rc = subprocess.run(
             [
                 "pandoc", str(pdf_src), "-o", str(pdf),
-                f"--pdf-engine={engine}", "--toc",
+                f"--pdf-engine={engine}", "--toc", "--toc-depth=2",
+                "--metadata", f"title-meta={paper_metadata()['title']}",
+                "--include-before-body", str(pdf_cover),
                 "-V", "documentclass=extarticle",
                 "-V", "fontsize=9pt",
                 "-V", "geometry:margin=0.55in",
@@ -321,6 +560,7 @@ def main() -> int:
             cwd=OUT_DIR,
         ).returncode  # fmt: skip
         pdf_src.unlink(missing_ok=True)
+        pdf_cover.unlink(missing_ok=True)
         if rc == 0:
             print(pdf)
         else:

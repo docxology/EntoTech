@@ -2,7 +2,7 @@
 # The headline aggregate market is a GROSS sum of per-sector figures; some sectors
 # monetize the same underlying activity, so a naive sum double-counts. Each entry is
 # the fraction of the SMALLER sector's market that is already counted inside the
-# larger — a judgment ESTIMATE (these are not sourced market figures, they are
+# larger — a judgment ESTIMATE (these are overlap-control assumptions, not
 # de-duplication priors). net = Σ mᵢ − Σ_{pairs} fraction · min(mᵢ, mⱼ).
 # Edit a fraction to 0 to remove an overlap; the net total recomputes. Sectors not
 # listed here are treated as disjoint (overlap 0).

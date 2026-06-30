@@ -18,10 +18,9 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .config import load_yaml
-from .project_paths import DATA_DIR
+from .project_paths import LEARNING_CURVES_YAML
 from .provenance import parse_metric
 
-LEARNING_CURVES_YAML = DATA_DIR / "learning_curves.yaml"
 LEARNING_TOP_KEYS = {"meta", "curves"}
 
 

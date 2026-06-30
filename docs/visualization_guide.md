@@ -7,14 +7,17 @@ carry provenance, and survive both HTML and PDF rendering.
 ## Current Figure Contract
 
 - `src/entotech/figures.py` owns `FIGURE_CAPTIONS`, the richer `FIGURE_ENTRIES`
-  registry, and the cover-only `COVER_FIGURE_ENTRY`.
+  registry, and the cover-only `COVER_FIGURE_ENTRY`. Each registry row carries a
+  decision question, insight title, data relationship, interpretation risk, and
+  review focus in addition to caption, section, role, and renderer key.
 - The numbered body contract is 32 figures. `scripts/render_figures.py` writes
   `00_graphical_abstract.png` plus those 32 body PNGs and removes stale top-level
   PNGs not listed by `expected_figure_filenames()`.
 - `scripts/validate_figures.py` writes `output/figures/figure_manifest.json`,
   `output/figures/figure_audit.md`, and contact sheets. A passing manifest
   requires no missing or stale files, minimum dimensions, nonblank images,
-  provenance metadata, method-validation metadata, and rubric passes.
+  provenance metadata, method-validation metadata, a complete editorial brief,
+  renderer layout-readability sidecars, and rubric passes.
 - `scripts/generate_manuscript_variables.py` writes
   `manuscript/_generated/list_of_figures.md` from the same registry used by
   `scripts/build_manuscript.py` for complete in-body captions.
@@ -61,24 +64,70 @@ context, provenance, and method traceability.
 ## Adding Or Redesigning A Figure
 
 1. Define the decision question in one sentence.
-2. Choose the simplest truthful encoding for the data relationship.
-3. Add or update a `FigureEntry` with section, role, caption, alt text, and renderer key.
-4. Prefer an existing structured renderer (`RankedBarSpec`, `MCDistributionSpec`,
+2. Write the insight title as a claim, not a topic label.
+3. State the data relationship the figure encodes.
+4. State the interpretation risk that would make the figure misleading.
+5. State the contact-sheet review focus for small-format QA.
+6. Choose the simplest truthful encoding for the data relationship.
+7. Add or update a `FigureEntry` with section, role, caption, alt text, renderer
+   key, decision question, insight title, data relationship, interpretation risk,
+   and review focus.
+8. Prefer an existing structured renderer (`RankedBarSpec`, `MCDistributionSpec`,
    `ScenarioFanSpec`, `WaterfallSpec`) when the shape fits.
-5. If the chart plots calculated values, expose a `_build_*_spec()` helper and bind
+9. If the chart plots calculated values, expose a `_build_*_spec()` helper and bind
    it to engine output in `tests/test_figures.py`.
-6. Embed the image in the manuscript only where the reader needs that evidence.
-7. Update `analysis.method_validation_matrix()` if the figure adds or changes a
+10. Embed the image in the manuscript only where the reader needs that evidence.
+11. Update `analysis.method_validation_matrix()` if the figure adds or changes a
    decision lane.
-8. Re-run render, validate, generated variables, build, rendered-output audit, and
+12. Re-run render, validate, generated variables, build, rendered-output audit, and
    documentation-contract audit.
+
+## Editorial Brief Gate
+
+The editorial brief is the manifest-level decision contract for every rendered
+figure. It is built from `FigureEntry.editorial_brief` and contains:
+
+- `decision_question`: the reader decision or diagnostic question.
+- `insight_title`: the claim the figure supports.
+- `data_relationship`: the relationship encoded by position, length, color,
+  shape, network structure, or time.
+- `interpretation_risk`: the most likely way a reader could overclaim the figure.
+- `review_focus`: the specific small-format issue to inspect on contact sheets.
+
+`scripts/validate_figures.py` fails the editorial-framing rubric when any field is
+missing, too short to be actionable, or inconsistent with the top-level manifest
+row. `scripts/audit_documentation_contracts.py --check` repeats that contract
+against the generated manifest so a stale manifest cannot certify a topic-only
+figure.
+
+## Readability Gate
+
+Every `_save()` call writes a sibling `*.layout.json` report with text count,
+minimum body font size, clipped text count, and overlap count. The figure manifest
+requires that sidecar and fails figures with unreadably small body text or severe
+clipping. This is not a replacement for contact-sheet review: it is a negative
+control that catches the obvious false pass where a PNG exists but labels are too
+small or clipped.
+
+`src/entotech/figure_quality.py` owns the reusable layout-sidecar reader used by
+the validator and tests. Keep threshold policy in the validator, but keep parsing
+logic in `src/entotech/` so future scripts do not reimplement sidecar handling.
+
+For dense figures, prefer redesigning the encoding over shrinking labels. The
+market-composition figure uses a Pareto bar/line view instead of a treemap for
+that reason; the two waterfall figures use wrapped horizontal tick labels rather
+than angled strings.
 
 ## Manual Review Checklist
 
 Reject a figure if any of these are true:
 
-- The title says what is plotted but not the decision question.
+- The title says what is plotted but not the decision question or claim.
+- The manifest editorial brief does not say the data relationship and
+  interpretation risk.
 - A legend, label, or annotation is clipped in either contact sheets or PDF.
+- The layout sidecar is missing, or the manifest reports unreadably small body
+  text.
 - A reader must infer units from context instead of the axis or label.
 - It uses a high-precision number that is not stable under the generated engine.
 - The caption describes a chart type that the visual no longer uses.

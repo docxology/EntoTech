@@ -1,6 +1,6 @@
-# 2. Methodology: Modeling, Provenance, and Data Files {#sec-02-methodology-modeling-provenance-data}
+## Modeling, Provenance, and Data Files {#sec-02-methodology-modeling-provenance-data}
 
-## 2.0 The modeling philosophy, in plain terms
+### 2.0 The modeling philosophy, in plain terms
 
 Four ideas govern everything below, and they are worth stating before the mechanics.
 
@@ -33,7 +33,7 @@ arithmetic is sound, the second means a reference supports an input. Neither mea
 forecast will come true. Read the framework as correct *machinery* fed
 still-improving *inputs*.
 
-## 2.1 Provenance — the honesty spine
+### 2.1 Provenance — the honesty spine
 
 Every numeric input is a **Metric**: a `value` plus mandatory provenance
 (`source`, `confidence`, `tag`). The loader (`provenance.parse_metric`) is
@@ -62,7 +62,7 @@ the live mix.
 
 *Figure 18. Provenance dashboard.*
 
-## 2.2 The data files
+### 2.2 The data files
 
 | File | Holds |
 | --- | --- |

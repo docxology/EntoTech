@@ -36,10 +36,14 @@ The PUBLIC API is stable: ``FIGURE_CAPTIONS`` (registry), ``list_of_figures_mark
 
 from __future__ import annotations
 
+import json
 import os
+import textwrap
+from collections import Counter
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any, cast
 
 import matplotlib
 
@@ -47,6 +51,8 @@ matplotlib.use("Agg")  # headless
 import matplotlib.pyplot as plt  # noqa: E402
 import networkx as nx  # noqa: E402
 import numpy as np  # noqa: E402
+from matplotlib.patches import Ellipse, FancyArrowPatch, FancyBboxPatch, Rectangle  # noqa: E402
+from matplotlib.text import Text  # noqa: E402
 
 from . import analysis as an  # noqa: E402
 from . import business_plan as bp  # noqa: E402
@@ -101,6 +107,16 @@ C_NEGATIVE = "#b2182b"  # negative value
 C_ACCENT = "#d95f02"  # secondary accent (tornado, IRR, straddle)
 C_NEUTRAL_DARK = "#444444"  # waterfall opening bar
 C_NEUTRAL_GREEN = "#1a9850"  # waterfall closing bar / FACT tier
+
+
+@dataclass(frozen=True)
+class CoverInsectMotif:
+    x: float
+    y: float
+    scale: float
+    color: str
+    angle: float
+    winged: bool
 
 
 # --------------------------------------------------------------------------- #
@@ -263,9 +279,62 @@ def _save(fig: plt.Figure, path: Path) -> Path:
     """Stamp the provenance footer, write the PNG, and close the figure."""
     fig.text(0.005, 0.004, PROVENANCE_FOOTER, fontsize=8, style="italic", color="#555555")
     path.parent.mkdir(parents=True, exist_ok=True)
+    layout_report = _figure_layout_report(fig)
     fig.savefig(path, bbox_inches="tight")
+    path.with_suffix(".layout.json").write_text(
+        json.dumps(layout_report, indent=2) + "\n",
+        encoding="utf-8",
+    )
     plt.close(fig)
     return path
+
+
+def _figure_layout_report(fig: plt.Figure) -> dict[str, object]:
+    fig.canvas.draw()
+    renderer = cast(Any, fig.canvas).get_renderer()
+    fig_bbox = fig.bbox
+    boxes = []
+    font_sizes = []
+    body_font_sizes = []
+    clipped = 0
+    for text in fig.findobj(match=Text):
+        value = text.get_text().strip()
+        if not value or not text.get_visible():
+            continue
+        fontsize = float(text.get_fontsize())
+        font_sizes.append(fontsize)
+        if value != PROVENANCE_FOOTER:
+            body_font_sizes.append(fontsize)
+        bbox = text.get_window_extent(renderer=renderer)
+        if not np.all(np.isfinite((bbox.x0, bbox.y0, bbox.x1, bbox.y1))):
+            continue
+        if bbox.width <= 0 or bbox.height <= 0:
+            continue
+        if (
+            bbox.x0 < fig_bbox.x0 - 4
+            or bbox.y0 < fig_bbox.y0 - 4
+            or bbox.x1 > fig_bbox.x1 + 4
+            or bbox.y1 > fig_bbox.y1 + 4
+        ):
+            clipped += 1
+        if value != PROVENANCE_FOOTER and fontsize >= 8.5:
+            boxes.append(bbox)
+    overlaps = 0
+    for i, a in enumerate(boxes):
+        for b in boxes[i + 1 :]:
+            x_overlap = max(0.0, min(a.x1, b.x1) - max(a.x0, b.x0))
+            y_overlap = max(0.0, min(a.y1, b.y1) - max(a.y0, b.y0))
+            if x_overlap * y_overlap > 80:
+                overlaps += 1
+    min_font = min(font_sizes) if font_sizes else 0.0
+    min_body_font = min(body_font_sizes) if body_font_sizes else 0.0
+    return {
+        "text_count": len(font_sizes),
+        "min_font_size": round(min_font, 2),
+        "min_body_font_size": round(min_body_font, 2),
+        "clipped_text_count": clipped,
+        "text_overlap_count": overlaps,
+    }
 
 
 def _add_bubble_size_legend(
@@ -562,6 +631,8 @@ class WaterfallSpec:
     total_decimals: int = 1
     step_decimals: int = 1
     xtick_rotation: float = 45
+    xtick_label_width: int = 16
+    xtick_fontsize: float = 9
     y_margin: float = 0.08
     ylim_top_frac: float | None = None  # set explicit ylim (0, open_b * frac) when given
     step_label_fontsize: int = 9
@@ -618,7 +689,19 @@ def _render_waterfall(spec: WaterfallSpec, path: Path) -> Path:
         fontsize=11,
     )
     ax.set_xticks(list(range(len(labels))))
-    ax.set_xticklabels(labels, rotation=spec.xtick_rotation, ha="right", fontsize=10)
+    wrapped_labels = [
+        "\n".join(
+            textwrap.wrap(label, width=spec.xtick_label_width, break_long_words=False)
+        )
+        or label
+        for label in labels
+    ]
+    ax.set_xticklabels(
+        wrapped_labels,
+        rotation=spec.xtick_rotation,
+        ha="right" if spec.xtick_rotation else "center",
+        fontsize=spec.xtick_fontsize,
+    )
     if spec.ylim_top_frac is not None:
         ax.set_ylim(0, spec.open_b * spec.ylim_top_frac)
     return _save(fig, path)
@@ -637,11 +720,26 @@ class FigureEntry:
     section: str
     role: str
     renderer_key: str
+    decision_question: str = ""
+    insight_title: str = ""
+    data_relationship: str = ""
+    interpretation_risk: str = ""
+    review_focus: str = ""
 
     @property
     def filename(self) -> str:
         """PNG filename derived from the stable slug."""
         return f"{self.slug}.png"
+
+    @property
+    def editorial_brief(self) -> dict[str, str]:
+        return {
+            "decision_question": self.decision_question,
+            "insight_title": self.insight_title,
+            "data_relationship": self.data_relationship,
+            "interpretation_risk": self.interpretation_risk,
+            "review_focus": self.review_focus,
+        }
 
 
 # Canonical figure registry: number (= filename ordinal) -> (slug, caption). The
@@ -667,10 +765,10 @@ FIGURE_CAPTIONS: dict[int, tuple[str, str]] = {
     ),
     3: (
         "03_tech_tree",
-        "Layered capability dependency diagram (DAG; foundational left → product right), node color = "
-        "TRL, frontier nodes red-ringed. Every sector traces back through bioprocessing to "
-        "shared mass-rearing roots: an upstream improvement propagates across the portfolio, "
-        "and an upstream bottleneck caps multiple sectors at once.",
+        "Layered capability dependency diagram (DAG; foundational left → product right), "
+        "node color = TRL, frontier nodes red-ringed. Every sector traces back through "
+        "bioprocessing to shared mass-rearing roots: an upstream improvement propagates "
+        "across the portfolio, and an upstream bottleneck caps multiple sectors at once.",
     ),
     4: (
         "04_fermi_tornado",
@@ -712,10 +810,10 @@ FIGURE_CAPTIONS: dict[int, tuple[str, str]] = {
     ),
     10: (
         "10_market_composition",
-        "Treemap of the sector portfolio, each rectangle's area proportional to its 2024 market "
-        "and frontier sectors colored red. The picture is concentrated, not even: a few mature "
-        "sectors (led by sericulture) dominate the footprint while the speculative frontier is a "
-        "thin sliver — today's dollars sit almost entirely in the established base.",
+        "Pareto bars rank sector share of the 2024 market, with a cumulative-share line and "
+        "frontier sectors colored red. The portfolio is concentrated, not even: a few mature "
+        "sectors dominate the footprint while the speculative frontier remains outside today's "
+        "dominant revenue base.",
     ),
     11: (
         "11_frontier_fermi",
@@ -811,9 +909,10 @@ FIGURE_CAPTIONS: dict[int, tuple[str, str]] = {
     ),
     24: (
         "24_npv_discount_sensitivity",
-        "NPV-vs-discount-rate curves for the five ventures, one line each, with the NPV=0 hurdle "
-        "line and each plan's own discount rate marked. The rate where a curve crosses zero is its "
-        "IRR: the steep, late-crossing ventures (robotic hive, edible CPG) are the most "
+        "NPV-vs-discount-rate curves for the venture archetypes, one line each, "
+        "with the NPV=0 hurdle line and each plan's own discount rate marked. "
+        "The rate where a curve crosses zero is its IRR: the steep, late-crossing ventures "
+        "(robotic hive, edible CPG) are the most "
         "discount-rate-sensitive and break even only below their own cost of capital, while the "
         "insectary clears the hurdle with the most room to spare.",
     ),
@@ -821,9 +920,8 @@ FIGURE_CAPTIONS: dict[int, tuple[str, str]] = {
         "25_terminal_value_bracket",
         "Horizontal bars span each venture's NPV from the truncated floor to the Gordon-perpetuity "
         "ceiling, against an NPV=0 line. The truth lies between truncation and perpetuity, not at "
-        "either extreme: two ventures (edible CPG and robotic hive) straddle the cost-of-capital "
-        "line — accept under continuing value, reject without it — which the truncated headline "
-        "alone would hide.",
+        "either extreme: any venture that straddles the cost-of-capital line is bracket-dependent "
+        "rather than cleanly accepted or rejected by the truncated headline alone.",
     ),
     26: (
         "26_tam_overlap_waterfall",
@@ -986,6 +1084,155 @@ _FIGURE_RENDERERS: dict[int, str] = {
     32: "fig_aggregate_cagr_sensitivity",
 }
 
+_FIGURE_QUESTIONS: dict[int, str] = {
+    1: "Which sectors are large today, and how does today's size mislead the growth thesis?",
+    2: "Which sectors combine growth with maturity, and which are frontier options?",
+    3: "Which upstream capabilities gate the rest of the portfolio?",
+    4: "Which Fermi factor moves the insect-feed revenue estimate most?",
+    5: "How wide is the insect-feed revenue range under seeded Monte-Carlo sampling?",
+    6: "How much does the feed projection depend on scenario CAGR assumptions?",
+    7: "How much of the feed TAM is realistically reachable through SAM and SOM?",
+    8: "How much of today's market is established versus frontier?",
+    9: "Where do low-readiness capability bottlenecks sit in the Tech Tree?",
+    10: "How concentrated is the 2024 sector mix, and where does frontier exposure sit?",
+    11: "How uncertain is the speculative acoustic-abatement option?",
+    12: "Which capabilities unlock the most downstream sectors?",
+    13: "Which sectors offer the best return for their composite risk?",
+    14: "How wide is the aggregate 2035 market range under diversified sector sampling?",
+    15: "How much model-choice risk hides between CAGR and logistic adoption?",
+    16: "Which sectors combine higher returns with lower composite risk?",
+    17: "How much does factor correlation widen a Fermi uncertainty band?",
+    18: "How much of the corpus is sourced, estimated, or model-derived?",
+    19: "Which venture archetypes survive the NPV, IRR, and payback checks?",
+    20: "How long does each venture remain cash-flow negative before payback?",
+    21: "Which sectors rank highest when return is balanced against risk?",
+    22: "Which sectors contribute most of the projected 2024 to 2035 growth?",
+    23: "How wide is the correlated aggregate scenario bracket?",
+    24: "Which ventures are most sensitive to discount-rate assumptions?",
+    25: "Which ventures flip decision status when terminal value is included?",
+    26: "How much does overlap de-duplicate the gross 2024 market headline?",
+    27: "How much does MIRR temper or lift the headline IRR story?",
+    28: "When does the insect-meal cost curve reach fishmeal parity?",
+    29: "How does scenario probability weighting shift the aggregate expected value?",
+    30: "Which sectors hit TAM saturation soonest under the logistic lens?",
+    31: "Which capability nodes have the broadest downstream reach?",
+    32: "Which sector CAGR assumptions move the aggregate forecast most?",
+}
+
+_FIGURE_DATA_RELATIONSHIPS: dict[int, str] = {
+    1: "Ordered sector-size comparison linking current scale to later growth contribution.",
+    2: "Three-variable sector comparison: CAGR, TRL, and market-size bubble area.",
+    3: "Directed capability dependency graph from foundations to products.",
+    4: "One-factor-at-a-time sensitivity ranking for the insect-feed Fermi model.",
+    5: "Seeded Monte-Carlo distribution with percentile markers and point estimate.",
+    6: "Scenario time series comparing bear, base, and bull feed trajectories.",
+    7: "Nested funnel comparison of TAM, SAM, and SOM for feed penetration.",
+    8: "Market-size ranking crossed with maturity class and TRL annotation.",
+    9: "Capability-count distribution by TRL with the frontier band highlighted.",
+    10: "Pareto concentration view combining sector share bars and cumulative share.",
+    11: "Speculative frontier distribution for acoustic/EMF abatement addressability.",
+    12: "Capability-leverage ranking combining downstream reach and betweenness.",
+    13: "Risk-return scatter using CAGR, composite risk, market size, and frontier status.",
+    14: "Aggregate Monte-Carlo distribution from independently sampled sector projections.",
+    15: "Projection model comparison between CAGR compounding and logistic adoption.",
+    16: "Sector-by-metric heatmap separating return and risk dimensions.",
+    17: "Interval-band comparison between independent and comonotonic Fermi factors.",
+    18: "Corpus provenance composition by tag and metric confidence.",
+    19: "Venture-archetype comparison across NPV, IRR, and payback metrics.",
+    20: "Cumulative cash-flow trajectories showing time below and above payback.",
+    21: "Attractiveness ranking from a tunable return-versus-risk score.",
+    22: "Contribution waterfall from 2024 aggregate market to 2035 aggregate total.",
+    23: "Correlated aggregate scenario fan summing per-sector bear/base/bull paths.",
+    24: "Discount-rate sensitivity curves with NPV=0 and plan-rate reference lines.",
+    25: "Terminal-value bracket spanning truncated NPV and perpetuity-sensitive upside.",
+    26: "Overlap-deduction waterfall from gross market headline to net de-duplicated total.",
+    27: "Paired return-metric comparison between IRR and MIRR by venture archetype.",
+    28: "Experience-curve crossing between insect-meal unit cost and fishmeal benchmark.",
+    29: "Weighted-scenario comparison of bear/base/bull outcomes and expected value.",
+    30: "Logistic saturation timing rank by sector against each sector's TAM ceiling.",
+    31: "Tech-tree downstream-reach ranking for the broadest capability bottlenecks.",
+    32: "One-percentage-point CAGR sensitivity ranking by aggregate 2035 market impact.",
+}
+
+_ROLE_INTERPRETATION_RISKS: dict[str, str] = {
+    "executive_synthesis": (
+        "Treat this as a coverage map, not proof that every estimate is equally certain."
+    ),
+    "landscape": (
+        "Do not infer attractiveness from size alone; market values mix FACT anchors "
+        "with ESTIMATE priors."
+    ),
+    "capability": (
+        "Do not read reach as defensibility or ease of execution; Tech-Tree links are "
+        "model structure."
+    ),
+    "uncertainty": (
+        "Do not collapse the range to the median; distribution width is part of the claim."
+    ),
+    "projection": (
+        "Do not treat scenario or logistic bands as measured forecasts; they are "
+        "assumption surfaces."
+    ),
+    "frontier": (
+        "Do not treat frontier sizes as verified markets; low-TRL evidence and source "
+        "absence are part of the view."
+    ),
+    "portfolio": (
+        "Do not treat composite scores as truth; they are triage views sensitive to method "
+        "weights."
+    ),
+    "provenance": (
+        "Do not treat citation as a truth upgrade; FACT, ESTIMATE, and MODEL tags define "
+        "confidence."
+    ),
+    "venture": (
+        "Do not read archetype economics as investment advice; inputs are illustrative "
+        "and source-tagged."
+    ),
+}
+
+_ROLE_REVIEW_FOCUS: dict[str, str] = {
+    "executive_synthesis": (
+        "Check that corpus scope, provenance mix, and figure coverage remain legible "
+        "at cover scale."
+    ),
+    "landscape": (
+        "Check rank order, units, frontier coloring, and whether the caption prevents "
+        "size-only reading."
+    ),
+    "capability": (
+        "Check node labels, dependency direction, and whether bottlenecks are visually separable."
+    ),
+    "uncertainty": (
+        "Check percentile labels, tail visibility, and whether uncertainty is visible "
+        "without zooming."
+    ),
+    "projection": (
+        "Check scenario labels, time axis, ceiling language, and whether model assumptions "
+        "stay visible."
+    ),
+    "frontier": (
+        "Check that speculative status, TRL, and source limits are obvious before any "
+        "market reading."
+    ),
+    "portfolio": (
+        "Check risk/return sign conventions, score labels, and sensitivity caveats at small format."
+    ),
+    "provenance": (
+        "Check that tag shares and confidence bands remain readable and cannot be "
+        "mistaken for certainty."
+    ),
+    "venture": (
+        "Check hurdle lines, payback markers, and terminal-value caveats before reading "
+        "venture rankings."
+    ),
+}
+
+
+def _insight_from_caption(caption: str) -> str:
+    parts = [part.strip() for part in caption.split(". ") if part.strip()]
+    return parts[1] if len(parts) > 1 else caption
+
 
 def _make_figure_entries() -> tuple[FigureEntry, ...]:
     """Build the validator registry from the legacy caption registry."""
@@ -1001,6 +1248,11 @@ def _make_figure_entries() -> tuple[FigureEntry, ...]:
                 section=_FIGURE_SECTIONS[number],
                 role=_FIGURE_ROLES[number],
                 renderer_key=_FIGURE_RENDERERS[number],
+                decision_question=_FIGURE_QUESTIONS[number],
+                insight_title=_insight_from_caption(caption),
+                data_relationship=_FIGURE_DATA_RELATIONSHIPS[number],
+                interpretation_risk=_ROLE_INTERPRETATION_RISKS[_FIGURE_ROLES[number]],
+                review_focus=_ROLE_REVIEW_FOCUS[_FIGURE_ROLES[number]],
             )
         )
     return tuple(rows)
@@ -1021,6 +1273,11 @@ COVER_FIGURE_ENTRY = FigureEntry(
     section="Cover",
     role="executive_synthesis",
     renderer_key="fig_graphical_abstract",
+    decision_question="What does the whole EntoTech corpus and method surface contain?",
+    insight_title="The framework ties market scale, provenance mix, and figure coverage together.",
+    data_relationship="Cover-level synthesis of corpus scale, provenance mix, and method coverage.",
+    interpretation_risk=_ROLE_INTERPRETATION_RISKS["executive_synthesis"],
+    review_focus=_ROLE_REVIEW_FOCUS["executive_synthesis"],
 )
 RENDERED_FIGURE_ENTRIES: tuple[FigureEntry, ...] = (COVER_FIGURE_ENTRY, *FIGURE_ENTRIES)
 
@@ -1057,9 +1314,12 @@ def figure_provenance_payload(entry: FigureEntry, corpus: EntoTechCorpus) -> dic
             "data/tech_tree.yaml",
             "data/fermi_models.yaml",
             "data/projections.yaml",
+            "data/learning_curves.yaml",
             "data/business_plans.yaml",
             "data/claim_ledger.yaml",
             "data/evidence_register.yaml",
+            "data/recalibration_decisions.yaml",
+            "data/sector_depth.yaml",
             "data/visualization_scholarship.yaml",
         ],
         "provenance_scope": "cover" if entry.number == 0 else "body",
@@ -1075,63 +1335,538 @@ def list_of_figures_markdown() -> str:
     return "\n".join(lines) + "\n"
 
 
+def _cover_insect_motifs(corpus: EntoTechCorpus) -> tuple[CoverInsectMotif, ...]:
+    df = corpus.summary_table().sort_values("market_2024_musd", ascending=False).head(9)
+    total = float(df["market_2024_musd"].sum())
+    winged_ids = {
+        "managed_pollination",
+        "vector_control_tech",
+        "biocontrol",
+        "apiculture_tech",
+        "insect_feed",
+        "insect_food",
+    }
+    motifs: list[CoverInsectMotif] = []
+    for idx, row in enumerate(df.itertuples(index=False)):
+        share = float(row.market_2024_musd) / total
+        motifs.append(
+            CoverInsectMotif(
+                x=0.1 + idx * 0.1,
+                y=0.84 + (0.018 if idx % 2 == 0 else -0.012),
+                scale=0.72 + min(share * 3.2, 0.48),
+                color=PALETTE[idx % len(PALETTE)],
+                angle=(-18, 10, -7, 18, -13, 8, -4, 15, -11)[idx],
+                winged=str(row.id) in winged_ids,
+            )
+        )
+    motifs.extend(
+        (
+            CoverInsectMotif(0.29, 0.745, 1.05, C_NEUTRAL_GREEN, -16, True),
+            CoverInsectMotif(0.38, 0.745, 0.95, C_ACCENT, 14, False),
+            CoverInsectMotif(0.62, 0.725, 1.02, C_ACCENT, 18, True),
+            CoverInsectMotif(0.70, 0.735, 0.9, C_ESTABLISHED, -15, False),
+            CoverInsectMotif(0.91, 0.745, 1.08, C_ESTABLISHED, 12, True),
+            CoverInsectMotif(0.14, 0.255, 0.88, C_NEUTRAL_GREEN, -8, False),
+            CoverInsectMotif(0.86, 0.255, 0.88, C_ESTABLISHED, 8, True),
+        )
+    )
+    return tuple(motifs)
+
+
+def _rotated_point(
+    x: float,
+    y: float,
+    dx: float,
+    dy: float,
+    angle: float,
+) -> tuple[float, float]:
+    theta = np.deg2rad(angle)
+    return (
+        float(x + dx * np.cos(theta) - dy * np.sin(theta)),
+        float(y + dx * np.sin(theta) + dy * np.cos(theta)),
+    )
+
+
+def _draw_cover_insect(ax: Any, motif: CoverInsectMotif, *, alpha: float = 0.9) -> None:
+    body_w = 0.028 * motif.scale
+    body_h = 0.014 * motif.scale
+    head = _rotated_point(motif.x, motif.y, body_w * 0.62, 0.0, motif.angle)
+    tail = _rotated_point(motif.x, motif.y, -body_w * 0.54, 0.0, motif.angle)
+    wing_offset = body_h * 0.92
+    if motif.winged:
+        for side in (-1, 1):
+            center = _rotated_point(
+                motif.x,
+                motif.y,
+                -body_w * 0.12,
+                wing_offset * side,
+                motif.angle,
+            )
+            ax.add_patch(
+                Ellipse(
+                    center,
+                    width=body_w * 1.02,
+                    height=body_h * 1.22,
+                    angle=motif.angle + side * 24,
+                    facecolor="white",
+                    edgecolor=motif.color,
+                    linewidth=1.1,
+                    alpha=0.58,
+                    zorder=2.8,
+                )
+            )
+    ax.add_patch(
+        Ellipse(
+            (motif.x, motif.y),
+            width=body_w,
+            height=body_h,
+            angle=motif.angle,
+            facecolor=motif.color,
+            edgecolor=motif.color,
+            linewidth=1.0,
+            alpha=alpha,
+            zorder=3.0,
+        )
+    )
+    ax.add_patch(
+        Ellipse(
+            head,
+            width=body_h * 0.92,
+            height=body_h * 0.82,
+            angle=motif.angle,
+            facecolor=motif.color,
+            edgecolor=motif.color,
+            linewidth=1.0,
+            alpha=alpha,
+            zorder=3.0,
+        )
+    )
+    for offset in (-0.45, 0.0, 0.45):
+        base_left = _rotated_point(motif.x, motif.y, body_w * offset, body_h * 0.42, motif.angle)
+        end_left = _rotated_point(
+            motif.x,
+            motif.y,
+            body_w * (offset - 0.15),
+            body_h * 1.18,
+            motif.angle,
+        )
+        base_right = _rotated_point(
+            motif.x,
+            motif.y,
+            body_w * offset,
+            -body_h * 0.42,
+            motif.angle,
+        )
+        end_right = _rotated_point(
+            motif.x,
+            motif.y,
+            body_w * (offset - 0.15),
+            -body_h * 1.18,
+            motif.angle,
+        )
+        for start, end in ((base_left, end_left), (base_right, end_right)):
+            ax.plot(
+                [start[0], end[0]],
+                [start[1], end[1]],
+                color=motif.color,
+                linewidth=1.0 * motif.scale,
+                alpha=alpha,
+                solid_capstyle="round",
+                zorder=2.9,
+            )
+    for side in (-1, 1):
+        antenna = _rotated_point(
+            head[0],
+            head[1],
+            body_w * 0.35,
+            side * body_h * 0.45,
+            motif.angle,
+        )
+        ax.plot(
+            [head[0], antenna[0]],
+            [head[1], antenna[1]],
+            color=motif.color,
+            linewidth=0.9 * motif.scale,
+            alpha=alpha,
+            solid_capstyle="round",
+            zorder=2.9,
+        )
+    ax.plot(
+        [tail[0], motif.x],
+        [tail[1], motif.y],
+        color="white",
+        linewidth=0.9 * motif.scale,
+        alpha=0.5,
+        solid_capstyle="round",
+        zorder=3.1,
+    )
+
+
 # --------------------------------------------------------------------------- #
 # Public figure functions.
 # --------------------------------------------------------------------------- #
 def fig_graphical_abstract(corpus: EntoTechCorpus, path: Path) -> Path:
     """Cover-only graphical abstract summarizing corpus scale and audit posture."""
     bd = corpus.provenance_breakdown()
-    fig, axes = plt.subplots(1, 3, figsize=(18, 8), gridspec_kw={"width_ratios": [1.1, 1, 1]})
-    fig.subplots_adjust(left=0.05, right=0.97, top=0.82, bottom=0.16, wspace=0.34)
-    fig.suptitle(
-        "EntoTech Cross-Sector Analysis Framework",
+    fig, ax = plt.subplots(figsize=(18, 10))
+    fig.subplots_adjust(left=0.03, right=0.97, top=0.93, bottom=0.06)
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1)
+    ax.axis("off")
+    ax.text(
+        0.5,
+        0.965,
+        "EntoTech Evidence-to-Decisions Graphical Abstract",
+        ha="center",
+        va="center",
         fontsize=24,
         fontweight="bold",
     )
+    ax.text(
+        0.5,
+        0.928,
+        "Source-governed assumptions flow through a configurable corpus into diligence surfaces",
+        ha="center",
+        va="center",
+        fontsize=12,
+        color=C_NEUTRAL_DARK,
+    )
+    for motif in _cover_insect_motifs(corpus):
+        _draw_cover_insect(ax, motif)
 
-    ax0, ax1, ax2 = axes
-    ax0.axis("off")
-    scale_lines = [
-        ("Sectors", f"{len(corpus.sectors)}"),
-        ("Tech-tree nodes", f"{corpus.tech_tree.number_of_nodes()}"),
-        ("2024 gross market", _fmt_b(corpus.total_market_2024())),
-        ("2035 base market", _fmt_b(corpus.total_market_2035_base())),
-        ("Body figures", f"{len(FIGURE_ENTRIES)}"),
-    ]
-    y = 0.9
-    for label, value in scale_lines:
-        ax0.text(0.02, y, label.upper(), fontsize=11, color="#555555", fontweight="bold")
-        ax0.text(0.02, y - 0.09, value, fontsize=24, color="#111111", fontweight="bold")
-        y -= 0.18
-    ax0.set_title("Corpus Scale", fontsize=18, fontweight="bold")
-
-    tags = ["FACT", "ESTIMATE", "MODEL"]
-    shares = [bd.get(tag, 0.0) * 100 for tag in tags]
-    colors = ["#1a9850", "#fee08b", "#4393c3"]
-    bars = ax1.bar(tags, shares, color=colors, edgecolor="black")
-    for bar, value in zip(bars, shares, strict=True):
-        ax1.text(
-            bar.get_x() + bar.get_width() / 2,
-            bar.get_height() + 1,
-            _fmt_pct(value, 1),
-            ha="center",
-            fontweight="bold",
-            fontsize=13,
+    def panel(
+        x: float,
+        y: float,
+        w: float,
+        h: float,
+        title: str,
+        edge: str,
+        fill: str,
+    ) -> None:
+        ax.add_patch(
+            FancyBboxPatch(
+                (x, y),
+                w,
+                h,
+                boxstyle="round,pad=0.014,rounding_size=0.025",
+                linewidth=2.2,
+                edgecolor=edge,
+                facecolor=fill,
+                zorder=1,
+            )
         )
-    ax1.set_ylabel("Share of sector metrics (%)")
-    ax1.set_ylim(0, max(shares) * 1.25 + 5)
-    ax1.set_title("Provenance Mix", fontsize=18, fontweight="bold")
+        ax.text(
+            x + w / 2,
+            y + h - 0.045,
+            title,
+            ha="center",
+            va="top",
+            fontsize=14,
+            fontweight="bold",
+            color=edge,
+        )
 
-    roles: dict[str, int] = {}
-    for entry in FIGURE_ENTRIES:
-        roles[entry.role] = roles.get(entry.role, 0) + 1
-    labels = sorted(roles, key=roles.get)
-    vals = [roles[label] for label in labels]
-    ax2.barh([label.replace("_", " ") for label in labels], vals, color=C_ESTABLISHED)
-    for i, value in enumerate(vals):
-        ax2.text(value + 0.05, i, str(value), va="center", fontweight="bold")
-    ax2.set_xlabel("Number of figures")
-    ax2.set_title("Visual Argument Coverage", fontsize=18, fontweight="bold")
+    panel(0.055, 0.31, 0.25, 0.46, "REAL-WORLD ANCHORS", C_NEUTRAL_GREEN, "#f5fbf7")
+    panel(0.375, 0.28, 0.25, 0.43, "CONFIGURABLE CORPUS", C_ACCENT, "#fff8ec")
+    panel(0.695, 0.31, 0.25, 0.46, "DECISION SURFACES", C_ESTABLISHED, "#f3f7fc")
+
+    source_counts = Counter(
+        record.source_type.replace("_", " ") for record in corpus.evidence_records
+    )
+    official = source_counts.get("official", 0)
+    peer_reviewed = source_counts.get("peer reviewed", 0)
+    trade = source_counts.get("trade report", 0)
+    fact_records = sum(1 for record in corpus.evidence_records if record.tag == "FACT")
+    estimate_records = sum(1 for record in corpus.evidence_records if record.tag == "ESTIMATE")
+    latest_check = max(record.checked_date for record in corpus.evidence_records)
+    anchor_boxes = [
+        ("records", len(corpus.evidence_records), C_NEUTRAL_GREEN),
+        ("FACT", fact_records, C_NEUTRAL_GREEN),
+        ("ESTIMATE", estimate_records, C_ACCENT),
+        ("official", official, C_ESTABLISHED),
+        ("peer-reviewed", peer_reviewed, "#7b3294"),
+        ("trade", trade, C_NEUTRAL_DARK),
+    ]
+    for idx, (label, anchor_value, color) in enumerate(anchor_boxes):
+        col, row = idx % 2, idx // 2
+        x = 0.08 + col * 0.105
+        y = 0.625 - row * 0.105
+        ax.add_patch(
+            FancyBboxPatch(
+                (x, y),
+                0.095,
+                0.078,
+                boxstyle="round,pad=0.01,rounding_size=0.012",
+                linewidth=1.5,
+                edgecolor=color,
+                facecolor="white",
+            )
+        )
+        ax.text(
+            x + 0.0475,
+            y + 0.047,
+            f"{anchor_value}",
+            ha="center",
+            va="center",
+            fontsize=16,
+            fontweight="bold",
+            color=color,
+        )
+        ax.text(
+            x + 0.0475,
+            y + 0.018,
+            label.upper(),
+            ha="center",
+            va="center",
+            fontsize=8.2,
+            fontweight="bold",
+        )
+    ax.text(
+        0.18,
+        0.375,
+        (
+            f"latest checked {latest_check.isoformat()}\n"
+            "source keys, dates, and tags retained in manifest"
+        ),
+        ha="center",
+        va="center",
+        fontsize=9,
+        color=C_NEUTRAL_DARK,
+    )
+
+    engine_tiles = [
+        ("Fermi\nMonte Carlo", 0.397, 0.59, C_BASE),
+        ("projection\nbands", 0.505, 0.59, C_ESTABLISHED),
+        ("venture\neconomics", 0.397, 0.38, C_ACCENT),
+        ("risk + source\ngovernance", 0.505, 0.38, C_NEUTRAL_GREEN),
+    ]
+    for label, x, y, color in engine_tiles:
+        ax.add_patch(
+            FancyBboxPatch(
+                (x, y),
+                0.093,
+                0.065,
+                boxstyle="round,pad=0.012,rounding_size=0.012",
+                linewidth=1.6,
+                edgecolor=color,
+                facecolor="white",
+            )
+        )
+        ax.text(
+            x + 0.0465,
+            y + 0.033,
+            label,
+            ha="center",
+            va="center",
+            fontsize=8.5,
+            fontweight="bold",
+            color=color,
+        )
+    ax.add_patch(
+        FancyBboxPatch(
+            (0.445, 0.455),
+            0.11,
+            0.105,
+            boxstyle="round,pad=0.02,rounding_size=0.08",
+            linewidth=2,
+            edgecolor=C_ACCENT,
+            facecolor="white",
+        )
+    )
+    ax.text(
+        0.5,
+        0.51,
+        "CORPUS",
+        ha="center",
+        va="center",
+        fontsize=15,
+        fontweight="bold",
+        color=C_NEUTRAL_DARK,
+    )
+    ax.text(
+        0.5,
+        0.478,
+        (
+            f"{len(corpus.sectors)} sectors\n"
+            f"{corpus.tech_tree.number_of_nodes()} nodes / "
+            f"{corpus.tech_tree.number_of_edges()} links"
+        ),
+        ha="center",
+        va="center",
+        fontsize=10,
+        fontweight="bold",
+    )
+
+    decision_tiles = [
+        ("2024 net", _fmt_b(corpus.net_total_market_2024()), C_NEUTRAL_DARK),
+        ("2035 base", _fmt_b(corpus.total_market_2035_base()), C_ESTABLISHED),
+        (
+            "2035 TAM cap",
+            _fmt_b(an.aggregate_vs_tam(corpus).tam_capped_total_musd),
+            C_NEUTRAL_GREEN,
+        ),
+        ("body figures", f"{len(FIGURE_ENTRIES)}", "#7b3294"),
+    ]
+    for idx, (label, decision_value, color) in enumerate(decision_tiles):
+        col, row = idx % 2, idx // 2
+        x = 0.73 + col * 0.11
+        y = 0.6 - row * 0.095
+        ax.add_patch(
+            FancyBboxPatch(
+                (x, y),
+                0.1,
+                0.075,
+                boxstyle="round,pad=0.012,rounding_size=0.012",
+                linewidth=1.5,
+                edgecolor=color,
+                facecolor="white",
+            )
+        )
+        ax.text(
+            x + 0.05,
+            y + 0.047,
+            decision_value,
+            ha="center",
+            va="center",
+            fontsize=14,
+            fontweight="bold",
+            color=color,
+        )
+        ax.text(
+            x + 0.05,
+            y + 0.02,
+            label.upper(),
+            ha="center",
+            va="center",
+            fontsize=8.2,
+            fontweight="bold",
+        )
+    ax.text(
+        0.82,
+        0.385,
+        (
+            f"{len(corpus.frontier_sectors())} frontier sector;\n"
+            f"{_fmt_pct(bd.get('FACT', 0.0) * 100, 1)} FACT sector metrics;\n"
+            "review in figures + tests"
+        ),
+        ha="center",
+        va="center",
+        fontsize=9,
+        color=C_NEUTRAL_DARK,
+    )
+
+    for x0, x1, y, label in [
+        (0.305, 0.375, 0.54, "source\nchecks"),
+        (0.625, 0.695, 0.54, "ranked\ndecisions"),
+    ]:
+        ax.add_patch(
+            FancyArrowPatch(
+                (x0, y),
+                (x1, y),
+                arrowstyle="-|>",
+                mutation_scale=22,
+                linewidth=2.2,
+                color=C_NEUTRAL_GREEN if x0 < 0.4 else C_ESTABLISHED,
+            )
+        )
+        ax.text(
+            (x0 + x1) / 2,
+            y + 0.035,
+            label,
+            ha="center",
+            va="center",
+            fontsize=8.5,
+            fontweight="bold",
+        )
+
+    ribbon_x, ribbon_y, ribbon_w, ribbon_h = 0.07, 0.11, 0.86, 0.12
+    ax.add_patch(
+        FancyBboxPatch(
+            (ribbon_x, ribbon_y),
+            ribbon_w,
+            ribbon_h,
+            boxstyle="round,pad=0.012,rounding_size=0.02",
+            linewidth=1.4,
+            edgecolor="#bbbbbb",
+            facecolor="#fbfbfb",
+        )
+    )
+    ax.text(
+        0.5,
+        ribbon_y + ribbon_h - 0.025,
+        "CROSS-SECTOR LANDSCAPE",
+        ha="center",
+        va="top",
+        fontsize=11,
+        fontweight="bold",
+        color=C_NEUTRAL_DARK,
+    )
+    df = corpus.summary_table().sort_values("market_2024_musd", ascending=False)
+    total = float(df["market_2024_musd"].sum())
+    frontier_ids = {sector.id for sector in corpus.frontier_sectors()}
+    x = ribbon_x + 0.02
+    y = ribbon_y + 0.028
+    h = 0.055
+    usable_w = ribbon_w - 0.04
+    small_share = 0.0
+    small_labels: list[str] = []
+    for i, row in enumerate(df.itertuples(index=False)):
+        share = float(row.market_2024_musd) / total
+        if share < 0.045:
+            small_share += share
+            small_labels.append(str(row.id).replace("_", " "))
+            continue
+        width = usable_w * share
+        color = C_FRONTIER if row.id in frontier_ids else PALETTE[i % len(PALETTE)]
+        ax.add_patch(
+            Rectangle((x, y), width, h, facecolor=color, edgecolor="white", linewidth=1.2)
+        )
+        ax.text(
+            x + width / 2,
+            y + h / 2,
+            "\n".join(textwrap.wrap(str(row.sector).split(" (")[0], width=12)[:2]),
+            ha="center",
+            va="center",
+            fontsize=8.1,
+            color="white",
+            fontweight="bold",
+        )
+        x += width
+    if small_share:
+        width = usable_w * small_share
+        ax.add_patch(
+            Rectangle(
+                (x, y),
+                width,
+                h,
+                facecolor="#666666",
+                edgecolor="white",
+                linewidth=1.2,
+            )
+        )
+        ax.text(
+            x + width / 2,
+            y + h / 2,
+            f"Other sectors\n{len(small_labels)}",
+            ha="center",
+            va="center",
+            fontsize=8.1,
+            color="white",
+            fontweight="bold",
+        )
+    ax.text(
+        0.5,
+        0.065,
+        (
+            "All numbers are generated from data/*.yaml; FACT/ESTIMATE/MODEL "
+            "tags remain visible in manifests and prose. Not investment advice."
+        ),
+        ha="center",
+        va="center",
+        fontsize=8.5,
+        color="#555555",
+        style="italic",
+    )
 
     return _save(fig, path)
 
@@ -1429,114 +2164,77 @@ def fig_trl_readiness(corpus: EntoTechCorpus, path: Path) -> Path:
 
 
 def fig_market_composition(corpus: EntoTechCorpus, path: Path) -> Path:
-    """Treemap-style nested rectangles: sectors sized by 2024 market."""
-    import matplotlib.patches as mpatches
-
     df = corpus.summary_table().sort_values("market_2024_musd", ascending=False)
     frontier_ids = {s.id for s in corpus.frontier_sectors()}
     total = df["market_2024_musd"].sum()
-    fig, ax = plt.subplots(figsize=(15, 9))
-    # Simple shelf-packing treemap: rows filled left-to-right, stacked bottom-up.
-    y = 0.0
-    sizes = (df["market_2024_musd"] / total).tolist()
-    names = df["sector"].tolist()
-    ids = df["id"].tolist()
-    # Lay out in rows of up to ~0.5 width worth of area each, scaled to a 1x1 canvas.
-    target_row_area = 0.34
-    acc = 0.0
-    row: list[tuple[str, str, float]] = []
-    rows: list[list[tuple[str, str, float]]] = []
-    for n, i, s in zip(names, ids, sizes, strict=True):
-        row.append((n, i, s))
-        acc += s
-        if acc >= target_row_area:
-            rows.append(row)
-            row, acc = [], 0.0
-    if row:
-        rows.append(row)
-    import textwrap
-
-    total_h = sum(sum(s for _, _, s in r) for r in rows)
-    # Cells narrower than this fraction of the canvas can't hold a centered name
-    # without overprinting their neighbors — those get an external callout above
-    # the treemap with a leader line instead of an inside label.
-    min_inside_w = 0.085
-    external: list[tuple[float, float, float, str, str]] = []  # (cx, top_y, w, text, color)
-    for r in rows:
-        r_area = sum(s for _, _, s in r)
-        h = r_area / total_h
-        x = 0.0
-        for n, i, s in r:
-            w = (s / r_area) if r_area else 0
-            color = C_FRONTIER if i in frontier_ids else "#4393c3"
-            ax.add_patch(
-                mpatches.Rectangle((x, y), w, h, facecolor=color, edgecolor="white", linewidth=2)
-            )
-            cx = x + w / 2
-            if w >= min_inside_w:
-                # Wrap the name to the cell width so long titles don't bleed past
-                # the cell edges into neighboring cells.
-                wrap_chars = max(12, int(w * 64))
-                wrapped = (
-                    "\n".join(
-                        textwrap.wrap(
-                            n, width=wrap_chars, break_long_words=False, break_on_hyphens=False
-                        )
-                    )
-                    or n
-                )
-                ax.text(
-                    cx,
-                    y + h / 2,
-                    f"{wrapped}\n{_fmt_b(s * total)}",
-                    ha="center",
-                    va="center",
-                    fontsize=9,
-                    fontweight="bold",
-                    color="white",
-                )
-            else:
-                # Narrow cell: value only inside (clamped within the canvas so it
-                # never clips at the right edge), full name in an external callout.
-                ax.text(
-                    min(cx, 0.985),
-                    y + h / 2,
-                    _fmt_b(s * total),
-                    ha="center",
-                    va="center",
-                    fontsize=8,
-                    fontweight="bold",
-                    color="white",
-                    rotation=90,
-                )
-                external.append((cx, y + h, w, n, color))
-            x += w
-        y += h
-    ax.set_xlim(0, 1)
-    # Headroom above the treemap for the narrow-cell callouts.
-    ax.set_ylim(0, 1.22 if external else 1.0)
-    ax.axis("off")
-    # Fan the external callouts horizontally across the top so they don't overlap.
-    if external:
-        external.sort(key=lambda e: e[0])
-        n_ext = len(external)
-        for j, (cx, top_y, _w, name, color) in enumerate(external):
-            label_x = (j + 0.5) / n_ext  # evenly spaced anchor across the width
-            short = "\n".join(
-                textwrap.wrap(name, width=18, break_long_words=False, break_on_hyphens=False)
-            )
-            ax.annotate(
-                short,
-                xy=(cx, top_y),
-                xytext=(label_x, 1.16),
-                ha="center",
-                va="bottom",
-                fontsize=8.5,
-                fontweight="bold",
-                color=color,
-                arrowprops={"arrowstyle": "-", "color": color, "lw": 1.0},
-            )
-    ax.set_title("EntoTech Market Composition (area ∝ 2024 market; red = frontier)")
+    shares = (df["market_2024_musd"] / total * 100).tolist()
+    cumulative = np.cumsum(shares)
+    labels = [
+        "\n".join(textwrap.wrap(label, width=15, break_long_words=False, break_on_hyphens=False))
+        for label in df["sector"].tolist()
+    ]
+    colors = _frontier_colors(df["id"].tolist(), frontier_ids, established="#4393c3")
+    fig, ax = _styled_ax(
+        figsize=(17, 9),
+        title="Market Composition Pareto — 2024 Share and Cumulative Concentration",
+        ylabel="Share of gross 2024 market (%)",
+        margins=(0.02, 0.08),
+    )
+    x = np.arange(len(labels))
+    bars = ax.bar(x, shares, color=colors, edgecolor="black", linewidth=1.2, label="sector share")
+    for bar, share, market in zip(bars, shares, df["market_2024_musd"], strict=True):
+        ax.text(
+            bar.get_x() + bar.get_width() / 2,
+            bar.get_height() + 0.8,
+            f"{share:.0f}%\n{_fmt_b(market)}",
+            ha="center",
+            va="bottom",
+            fontsize=9,
+            fontweight="bold",
+        )
+    ax.plot(
+        x,
+        cumulative,
+        color="#111111",
+        lw=2.8,
+        marker="o",
+        label="cumulative share",
+    )
+    ax.axhline(80, color="#666666", ls="--", lw=1.4)
+    ax.text(
+        len(labels) - 1,
+        80,
+        " 80% concentration line",
+        ha="right",
+        va="bottom",
+        fontsize=10,
+        fontweight="bold",
+        color="#444444",
+    )
+    for idx in (0, 2, 4, len(labels) - 1):
+        ax.text(
+            idx,
+            cumulative[idx] + 2.4,
+            f"{cumulative[idx]:.0f}%",
+            ha="center",
+            va="bottom",
+            fontsize=9,
+            fontweight="bold",
+            color="#111111",
+        )
+    ax.set_ylim(0, 105)
+    ax.set_xticks(x, labels, fontsize=9)
+    ax.set_xlabel("Sectors sorted by 2024 market share")
+    _category_legend(
+        ax,
+        [
+            ("#4393c3", "established sector share"),
+            (C_FRONTIER, "frontier sector share"),
+            ("#111111", "cumulative share"),
+        ],
+        loc="upper left",
+        fontsize=10,
+    )
     return _save(fig, path)
 
 
@@ -2013,21 +2711,45 @@ def fig_business_plan_comparison(corpus: EntoTechCorpus, path: Path) -> Path:
     names = [p.name for p in plans]
     npvs = [p.npv() for p in plans]
     irrs = [p.irr() * 100 for p in plans]
-    paybacks = [p.payback_period() for p in plans]
+    paybacks_raw = [p.payback_period() for p in plans]
+    payback_cap = max(len(p.cashflows_musd) - 1 for p in plans)
+    paybacks = [v if np.isfinite(v) else payback_cap for v in paybacks_raw]
+    payback_labels = [f"{v:.1f}y" if np.isfinite(v) else "not reached" for v in paybacks_raw]
     # Illustrative cost-of-capital reference for the IRR panel — a 10% IRR should
     # be read against a hurdle rate, not against zero.
     hurdle_pct = 10.0
-    fig, axes = plt.subplots(1, 3, figsize=(21, 8))
-    fig.subplots_adjust(wspace=0.42, right=0.97, top=0.86)
+    fig, axes = plt.subplots(1, 3, figsize=(23, 11))
+    fig.subplots_adjust(wspace=0.48, right=0.98, top=0.88, left=0.16)
     panels = [
-        ("NPV (USD millions)", npvs, [_fmt_m(v) for v in npvs], C_POSITIVE),
-        ("IRR (%)", irrs, [_fmt_pct(v) for v in irrs], C_ACCENT),
-        ("Payback (years)", paybacks, [f"{v:.1f}y" for v in paybacks], C_BASE),
+        (
+            "NPV (USD millions)",
+            npvs,
+            [_fmt_m(v) for v in npvs],
+            [C_POSITIVE if v >= 0 else C_NEGATIVE for v in npvs],
+        ),
+        (
+            "IRR (%)",
+            irrs,
+            [_fmt_pct(v) for v in irrs],
+            [C_ACCENT if v >= 0 else C_NEGATIVE for v in irrs],
+        ),
+        (
+            "Payback (years)",
+            paybacks,
+            payback_labels,
+            [C_BASE if np.isfinite(v) else "#777777" for v in paybacks_raw],
+        ),
     ]
-    for ax, (title, vals, annot, color) in zip(axes, panels, strict=True):
-        colors = [color if v >= 0 else C_NEGATIVE for v in vals]
+    for ax, (title, vals, annot, colors) in zip(axes, panels, strict=True):
         _labelled_barh(
-            ax, names, vals, colors=colors, annot=annot, edgecolor="black", pad_from_value=False
+            ax,
+            names,
+            vals,
+            colors=colors,
+            annot=annot,
+            annot_fontsize=9,
+            edgecolor="black",
+            pad_from_value=False,
         )
         ax.axvline(0, color="black", lw=1)
         if title.startswith("IRR"):
@@ -2035,6 +2757,8 @@ def fig_business_plan_comparison(corpus: EntoTechCorpus, path: Path) -> Path:
                 hurdle_pct, color=C_FRONTIER, ls="--", lw=2, label=f"hurdle {hurdle_pct:.0f}%"
             )
             ax.legend(fontsize=11, loc="lower right")
+        if title.startswith("Payback"):
+            ax.set_xlim(left=0, right=payback_cap * 1.25)
         ax.set_title(title, pad=10)
         ax.margins(x=0.22)
     fig.suptitle(
@@ -2049,7 +2773,7 @@ def fig_payback_curves(corpus: EntoTechCorpus, path: Path) -> Path:
     """Cumulative cash-flow trajectories per venture, with the break-even crossing."""
     plans = list(bp.load_business_plans().values())
     fig, ax = _styled_ax(
-        figsize=(13, 8),
+        figsize=(15, 9),
         title="Venture Cumulative Cash Flow & Payback\n(dotted = payback crossing)",
         xlabel="Year from launch",
         ylabel="Cumulative cash flow (USD millions)",
@@ -2058,10 +2782,10 @@ def fig_payback_curves(corpus: EntoTechCorpus, path: Path) -> Path:
         cum = bp.cumulative_cashflow(p.cashflows_musd)
         ax.plot(range(len(cum)), cum, marker="o", lw=2.5, color=c, label=p.name)
         pb = p.payback_period()
-        if pb != float("inf"):
+        if np.isfinite(pb):
             ax.axvline(pb, color=c, ls=":", lw=1.5, alpha=0.7)
     ax.axhline(0, color="black", lw=1.5)
-    ax.legend(fontsize=10, loc="upper left")
+    ax.legend(fontsize=9, loc="upper left", ncol=2, framealpha=0.92)
     return _save(fig, path)
 
 
@@ -2123,6 +2847,9 @@ def _build_growth_waterfall_spec(corpus: EntoTechCorpus) -> WaterfallSpec:
         close_b=close_b,
         figsize=(17, 9),
         close_color=C_NEUTRAL_GREEN,
+        xtick_rotation=0,
+        xtick_label_width=14,
+        xtick_fontsize=8,
     )
 
 
@@ -2150,7 +2877,7 @@ def _build_aggregate_cagr_sensitivity_spec(corpus: EntoTechCorpus) -> RankedBarS
         annot=[f"+{_fmt_b(delta)}" for _sector_id, delta in rows],
         colors=C_ACCENT,
         xlabel="Increase in 2035 aggregate market from +1pp sector CAGR (USD billions)",
-        figsize=(13, 8),
+        figsize=(15, 9),
         edgecolor="black",
         annot_fontsize=10,
         x_margin=0.24,
@@ -2239,7 +2966,7 @@ def fig_npv_discount_sensitivity(corpus: EntoTechCorpus, path: Path) -> Path:
             linewidths=1.2,
         )
     ax.set_xlim(0, 40)
-    ax.legend(fontsize=10, loc="upper right")
+    ax.legend(fontsize=8.5, loc="upper right", ncol=2, framealpha=0.92)
     return _save(fig, path)
 
 
@@ -2255,10 +2982,10 @@ def fig_terminal_value_bracket(corpus: EntoTechCorpus, path: Path) -> Path:
     names = [p.name for p in plans]
     ypos = list(range(len(plans)))
     fig, ax = _styled_ax(
-        figsize=(13, 8),
+        figsize=(15, 11),
         title=(
             "Venture NPV Bracket — Truncation Floor vs Perpetuity Ceiling\n"
-            "(the truth lies between; two ventures straddle the cost-of-capital line)"
+            "(the truth lies between; straddling brackets are decision-dependent)"
         ),
         xlabel="NPV (USD millions): truncated floor → Gordon-terminal ceiling",
         margins=(0.22, 0.12),
@@ -2294,7 +3021,7 @@ def fig_terminal_value_bracket(corpus: EntoTechCorpus, path: Path) -> Path:
             f"  floor {_fmt_m(floor)}\n  ceiling {_fmt_m(ceiling)}{tag}",
             va="bottom",
             ha="left",
-            fontsize=9,
+            fontsize=8.5,
             fontweight="bold",
             color=color,
         )
@@ -2315,10 +3042,10 @@ def fig_terminal_value_bracket(corpus: EntoTechCorpus, path: Path) -> Path:
             ),
         ],
         loc="upper right",
-        fontsize=11,
+        fontsize=10,
         framealpha=0.95,
     )
-    ax.set_yticks(ypos, names, fontsize=11)
+    ax.set_yticks(ypos, names, fontsize=9)
     return _save(fig, path)
 
 
@@ -2370,7 +3097,9 @@ def _build_tam_overlap_waterfall_spec(corpus: EntoTechCorpus) -> WaterfallSpec:
         close_b=net_b,
         total_decimals=2,
         step_decimals=3,
-        xtick_rotation=30,
+        xtick_rotation=0,
+        xtick_label_width=13,
+        xtick_fontsize=8.5,
         y_margin=0.06,
         ylim_top_frac=1.08,
         step_label_fontsize=10,
@@ -2393,7 +3122,7 @@ def fig_mirr_vs_irr(corpus: EntoTechCorpus, path: Path) -> Path:
     ypos = np.arange(len(plans))
     h = 0.38
     fig, ax = _styled_ax(
-        figsize=(13, 8),
+        figsize=(15, 10),
         title=(
             "Reinvestment-Honest Return — IRR vs MIRR\n"
             "(MIRR reinvests at the cost of capital — trims strong IRRs, lifts weak ones)"
@@ -2420,7 +3149,7 @@ def fig_mirr_vs_irr(corpus: EntoTechCorpus, path: Path) -> Path:
             fontsize=10,
         )
     ax.set_yticks(ypos, names, fontsize=11)
-    ax.legend(fontsize=11, loc="lower right")
+    ax.legend(fontsize=10, loc="lower right", ncol=2, framealpha=0.92)
     return _save(fig, path)
 
 

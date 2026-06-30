@@ -27,18 +27,16 @@ models:
         high: {value: 400, source: "Alltech 1.39Bt feed x ~29% protein share [ALLTECH-FEED-2024]", confidence: medium, tag: ESTIMATE}
       - id: insect_substitution_share
         name: "Plausible insect-meal substitution share"
-        low: {value: 0.005, source: "conservative adoption", confidence: low, tag: ESTIMATE}
-        mid: {value: 0.02, source: "domain estimate", confidence: low, tag: ESTIMATE}
-        high: {value: 0.05, source: "optimistic adoption", confidence: low, tag: ESTIMATE}
+        low: {value: 0.005, source: "low adoption constrained by price-parity and regulatory uptake [RETHINK-BSFL-COSTS-2024]", confidence: low, tag: ESTIMATE}
+        mid: {value: 0.02, source: "EntoTech substitution prior within feed-sector growth case; no public defatted-meal spot index [FEED-MARKET][MDPI-BSFLM-SHRIMP-2023]", confidence: low, tag: ESTIMATE}
+        high: {value: 0.05, source: "optimistic adoption prior requiring cost and authorization progress beyond current public evidence [RETHINK-BSFL-COSTS-2024]", confidence: low, tag: ESTIMATE}
       - id: insect_meal_price_usd_per_t
         name: "Insect-meal price (USD/tonne)"
         # Unit check: Mt (1e6 t) x share x USD/t, divided by 1e6 (USD->USD millions),
         # = Mt x share x (USD/t). So the raw product of mids is already in USD millions.
-        # Verified spot range $2,000-3,500/t (Global Seafood Alliance, MDPI shrimp-diet
-        # studies); vs fishmeal benchmark ~$1,500/t (IFFO). High = premium/early-market.
-        low: {value: 2000, source: "verified BSF-meal spot floor (USD/t) [FEED-MARKET]", confidence: medium, tag: ESTIMATE}
-        mid: {value: 3500, source: "verified BSF-meal spot ceiling ~$3,500/t [FEED-MARKET]", confidence: medium, tag: ESTIMATE}
-        high: {value: 5000, source: "premium/early-market price (USD/t)", confidence: low, tag: ESTIMATE}
+        low: {value: 2000, source: "BSFLM diet/ROI favorable at USD 2.00/kg; no public spot index [MDPI-BSFLM-SHRIMP-2023]", confidence: medium, tag: ESTIMATE}
+        mid: {value: 3500, source: "partial replacement cost-competitive up to USD 3.50/kg, but Rethink cost gap remains [MDPI-BSFLM-SHRIMP-2023][RETHINK-BSFL-COSTS-2024]", confidence: medium, tag: ESTIMATE}
+        high: {value: 5000, source: "premium/early-market stress case above sourced ROI band", confidence: low, tag: ESTIMATE}
 
   - id: edible_insect_market
     name: "Edible-insect human-food addressable market"
@@ -51,17 +49,17 @@ models:
       - id: addressable_consumers_m
         name: "Addressable consumers (millions)"
         low: {value: 200, source: "early-adopter base (low)", confidence: low, tag: ESTIMATE}
-        mid: {value: 500, source: "domain estimate", confidence: low, tag: ESTIMATE}
-        high: {value: 900, source: "broad acceptance (high)", confidence: low, tag: ESTIMATE}
+        mid: {value: 500, source: "consumer-base prior inside edible-insect vendor range and EU novel-food authorization context [EDIBLE-FOOD][EC-NOVELFOOD]", confidence: low, tag: ESTIMATE}
+        high: {value: 900, source: "broad acceptance prior; consumer disgust/price-premium risks remain in sector source [EDIBLE-FOOD]", confidence: low, tag: ESTIMATE}
       - id: adoption_rate
         name: "Active-buyer adoption rate"
-        low: {value: 0.02, source: "low acceptance", confidence: low, tag: ESTIMATE}
-        mid: {value: 0.06, source: "domain estimate", confidence: low, tag: ESTIMATE}
-        high: {value: 0.15, source: "high acceptance", confidence: low, tag: ESTIMATE}
+        low: {value: 0.02, source: "low consumer-acceptance prior within edible-insect adoption uncertainty [EDIBLE-FOOD]", confidence: low, tag: ESTIMATE}
+        mid: {value: 0.06, source: "active-buyer adoption prior; no public conversion-rate series [EDIBLE-FOOD]", confidence: low, tag: ESTIMATE}
+        high: {value: 0.15, source: "high acceptance prior requiring mainstream food-channel uptake [EC-NOVELFOOD]", confidence: low, tag: ESTIMATE}
       - id: annual_spend_usd
         name: "Annual per-buyer spend (USD)"
         low: {value: 30, source: "occasional buyer", confidence: low, tag: ESTIMATE}
-        mid: {value: 60, source: "domain estimate", confidence: low, tag: ESTIMATE}
+        mid: {value: 60, source: "annual-spend prior for ingredient/snack buyers; no public basket-size series found [EDIBLE-FOOD]", confidence: low, tag: ESTIMATE}
         high: {value: 120, source: "regular buyer", confidence: low, tag: ESTIMATE}
 
   - id: bsf_farm_unit_economics
@@ -75,12 +73,12 @@ models:
       - id: substrate_kt_per_yr
         name: "Substrate input (kilotonnes/yr)"
         low: {value: 20, source: "small plant", confidence: low, tag: ESTIMATE}
-        mid: {value: 50, source: "domain estimate", confidence: low, tag: ESTIMATE}
+        mid: {value: 50, source: "mid-scale BSF facility throughput prior; planned capacity is not operating output [INNOVAFEED-DECATUR-2023][INNOVAFEED-DECATUR-PAUSE-2025]", confidence: low, tag: ESTIMATE}
         high: {value: 100, source: "large plant", confidence: low, tag: ESTIMATE}
       - id: bioconversion_ratio
         name: "Substrate->FRESH larval biomass ratio"
         low: {value: 0.10, source: "low conversion (fresh/wet basis)", confidence: low, tag: ESTIMATE}
-        mid: {value: 0.18, source: "domain estimate (fresh/wet basis)", confidence: low, tag: ESTIMATE}
+        mid: {value: 0.18, source: "fresh-biomass conversion prior for BSF plant economics; facility yields are not publicly standardized [RETHINK-BSFL-COSTS-2024]", confidence: low, tag: ESTIMATE}
         high: {value: 0.25, source: "high conversion (fresh/wet basis)", confidence: low, tag: ESTIMATE}
       - id: larval_dry_matter_fraction
         name: "Larval dry-matter fraction (fresh->dry)"
@@ -89,18 +87,18 @@ models:
         # protein fraction is applied. Without this step the chain conflated fresh larvae
         # with dry meal and overstated protein-meal output (and revenue) ~2.5-3x.
         low: {value: 0.30, source: "BSF larvae ~70% moisture", confidence: low, tag: ESTIMATE}
-        mid: {value: 0.35, source: "BSF larvae ~65% moisture (domain estimate)", confidence: low, tag: ESTIMATE}
+        mid: {value: 0.35, source: "EntoTech midpoint within BSF larvae ~60-70% moisture range", confidence: low, tag: ESTIMATE}
         high: {value: 0.40, source: "BSF larvae ~60% moisture", confidence: low, tag: ESTIMATE}
       - id: protein_fraction
         name: "Protein-meal fraction of biomass (dry basis)"
         low: {value: 0.30, source: "low yield", confidence: low, tag: ESTIMATE}
-        mid: {value: 0.40, source: "domain estimate", confidence: low, tag: ESTIMATE}
+        mid: {value: 0.40, source: "dry-meal protein-fraction prior used for unit economics; not a producer-disclosed yield [MDPI-BSFLM-SHRIMP-2023]", confidence: low, tag: ESTIMATE}
         high: {value: 0.50, source: "high yield", confidence: low, tag: ESTIMATE}
       - id: meal_price_k_usd_per_t
         name: "Meal price (thousand-USD/tonne)"
-        low: {value: 2.0, source: "price floor", confidence: low, tag: ESTIMATE}
-        mid: {value: 3.5, source: "domain estimate", confidence: low, tag: ESTIMATE}
-        high: {value: 5.0, source: "premium", confidence: low, tag: ESTIMATE}
+        low: {value: 2.0, source: "BSFLM ROI band floor; no public spot index [MDPI-BSFLM-SHRIMP-2023]", confidence: low, tag: ESTIMATE}
+        mid: {value: 3.5, source: "partial-replacement ROI upper band; Rethink modeled producers remain above parity [MDPI-BSFLM-SHRIMP-2023][RETHINK-BSFL-COSTS-2024]", confidence: low, tag: ESTIMATE}
+        high: {value: 5.0, source: "premium/early-market stress case above sourced ROI band", confidence: low, tag: ESTIMATE}
 
   - id: managed_pollination_addressable
     name: "Managed-pollination fee-addressable value"
@@ -132,16 +130,13 @@ models:
         # (most pollinator-dependent crops set some fruit without managed bees); the
         # literature deficit band is wide. This is the dependence->at-risk conversion.
         low: {value: 0.05, source: "low pollination deficit (most output retained) [IPBES-2016]", confidence: low, tag: ESTIMATE}
-        mid: {value: 0.20, source: "central pollination-deficit estimate", confidence: low, tag: ESTIMATE}
-        high: {value: 0.40, source: "high pollination deficit (strongly dependent crops)", confidence: low, tag: ESTIMATE}
+        mid: {value: 0.20, source: "central pollination-deficit prior converting dependence value to at-risk value [IPBES-2016]", confidence: low, tag: ESTIMATE}
+        high: {value: 0.40, source: "high pollination-deficit prior for strongly dependent crops [IPBES-2016]", confidence: low, tag: ESTIMATE}
       - id: managed_fee_capture_rate
         name: "Fee captured as a share of at-risk protected value"
-        # Pollination fees as a fraction of the value pollination protects. US almonds:
-        # ~$181/colony (USDA 2024) against high per-acre crop value implies a low-
-        # single-digit-percent capture; band brackets the observed $2.5B market.
-        low: {value: 0.01, source: "low fee capture [USDA-POLLINATION-2024]", confidence: low, tag: ESTIMATE}
+        low: {value: 0.01, source: "low fee capture from USDA almond-fee anchors [USDA-POLLINATION-2024][USDA-POLLINATION-2025]", confidence: low, tag: ESTIMATE}
         mid: {value: 0.03, source: "fee capture implied by ~$2.5B market / at-risk value [POLLINATION-MKT]", confidence: low, tag: ESTIMATE}
-        high: {value: 0.05, source: "high fee capture", confidence: low, tag: ESTIMATE}
+        high: {value: 0.05, source: "high fee-capture prior bracketed against observed managed-services market [POLLINATION-MKT]", confidence: low, tag: ESTIMATE}
 
   - id: acoustic_abatement_addressable
     name: "Acoustic/EMF termite-abatement addressable revenue (FRONTIER)"
@@ -154,16 +149,151 @@ models:
     factors:
       - id: structures_at_risk_m
         name: "Structures at termite/ant risk (millions)"
-        low: {value: 50, source: "conservative", confidence: speculative, tag: ESTIMATE}
-        mid: {value: 120, source: "speculative", confidence: speculative, tag: ESTIMATE}
-        high: {value: 250, source: "broad", confidence: speculative, tag: ESTIMATE}
+        low: {value: 50, source: "narrow at-risk structure prior; acoustic/EMF abatement market is not separately sourced [TERMITE][FTC-ULTRASONIC-2001]", confidence: speculative, tag: ESTIMATE}
+        mid: {value: 120, source: "speculative at-risk structure prior inside termite and smart-pest context [TERMITE][SMART-PEST]", confidence: speculative, tag: ESTIMATE}
+        high: {value: 250, source: "broad at-risk structure prior; efficacy remains unvalidated for acoustic/EMF abatement [FTC-ULTRASONIC-2001]", confidence: speculative, tag: ESTIMATE}
       - id: frontier_adoption
         name: "Frontier acoustic/EMF adoption share"
         low: {value: 0.001, source: "barely adopted", confidence: speculative, tag: ESTIMATE}
-        mid: {value: 0.01, source: "speculative", confidence: speculative, tag: ESTIMATE}
+        mid: {value: 0.01, source: "speculative frontier adoption prior; monitoring and microwave evidence do not prove general abatement [SCI-REP-MICROWAVE-TERMITE-2020][APPL-SCI-TERMITE-EM-DETECTION-2023]", confidence: speculative, tag: ESTIMATE}
         high: {value: 0.05, source: "optimistic", confidence: speculative, tag: ESTIMATE}
       - id: annual_price_usd
         name: "Annual device/service price (USD)"
-        low: {value: 100, source: "low", confidence: speculative, tag: ESTIMATE}
-        mid: {value: 300, source: "speculative", confidence: speculative, tag: ESTIMATE}
-        high: {value: 600, source: "premium", confidence: speculative, tag: ESTIMATE}
+        low: {value: 100, source: "low device/service price prior for unproven abatement lane [FTC-ULTRASONIC-2001]", confidence: speculative, tag: ESTIMATE}
+        mid: {value: 300, source: "speculative annual price prior; no credible public acoustic/EMF abatement price index", confidence: speculative, tag: ESTIMATE}
+        high: {value: 600, source: "premium service-price prior for frontier treatment bundle; no public market pricing found [FTC-ULTRASONIC-2001]", confidence: speculative, tag: ESTIMATE}
+
+  - id: bioluminescent_novelty_product_option
+    name: "Bioluminescent novelty product option"
+    description: >-
+      Speculative option model: reachable education/novelty buyers x adoption x
+      annual kit spend. This is an experiment lane, not proof of a market.
+    combine: product
+    point_method: geometric
+    unit: USD_millions
+    factors:
+      - id: reachable_buyers_m
+        name: "Reachable buyers (millions)"
+        low: {value: 0.5, source: "narrow education-channel reach [APHIS-LIVE-INSECTS-2025]", confidence: speculative, tag: ESTIMATE}
+        mid: {value: 2.0, source: "frontier education/novelty reach prior; live-insect movement is permit-gated [APHIS-LIVE-INSECTS-2025]", confidence: speculative, tag: ESTIMATE}
+        high: {value: 8.0, source: "broad novelty reach prior for educational channels; no public market count found [APHIS-LIVE-INSECTS-2025]", confidence: speculative, tag: ESTIMATE}
+      - id: adoption_rate
+        name: "Annual buyer adoption"
+        low: {value: 0.005, source: "permit-gated adoption [APHIS-LIVE-INSECTS-2025]", confidence: speculative, tag: ESTIMATE}
+        mid: {value: 0.02, source: "speculative novelty adoption prior under permit and biosafety constraints [APHIS-LIVE-INSECTS-2025]", confidence: speculative, tag: ESTIMATE}
+        high: {value: 0.08, source: "optimistic novelty adoption", confidence: speculative, tag: ESTIMATE}
+      - id: annual_spend_usd
+        name: "Annual kit spend (USD)"
+        low: {value: 25, source: "low education-kit price prior; no public bioluminescent-insect kit index", confidence: speculative, tag: ESTIMATE}
+        mid: {value: 45, source: "education-kit estimate", confidence: speculative, tag: ESTIMATE}
+        high: {value: 90, source: "premium kit-bundle price prior for novelty/STEM route; no public market price found [APHIS-LIVE-INSECTS-2025]", confidence: speculative, tag: ESTIMATE}
+
+  - id: insect_pharma_bioactive_option
+    name: "Insect bioactive option revenue"
+    description: >-
+      Option model for discovery-stage insect bioactives: screened programs x
+      monetizable share x expected milestone/licensing value.
+    combine: product
+    point_method: geometric
+    unit: USD_millions
+    factors:
+      - id: screened_programs
+        name: "Screened programs"
+        low: {value: 8, source: "narrow discovery throughput [INSECT-AMP-REVIEW-2021]", confidence: speculative, tag: ESTIMATE}
+        mid: {value: 18, source: "platform-throughput prior from insect-AMP discovery literature; no commercial pipeline count [INSECT-AMP-REVIEW-2021]", confidence: speculative, tag: ESTIMATE}
+        high: {value: 40, source: "broad discovery-throughput prior for insect bioactive screening [INSECT-AMP-REVIEW-2021]", confidence: speculative, tag: ESTIMATE}
+      - id: monetizable_share
+        name: "Monetizable share"
+        low: {value: 0.03, source: "early discovery attrition prior for pre-commercial AMP/bioactive route [INSECT-AMP-REVIEW-2021]", confidence: speculative, tag: ESTIMATE}
+        mid: {value: 0.08, source: "option-stage conversion prior; no standalone insect-AMP commercial success series [INSECT-AMP-REVIEW-2021]", confidence: speculative, tag: ESTIMATE}
+        high: {value: 0.18, source: "optimistic option-conversion prior for discovery-stage bioactives [INSECT-AMP-REVIEW-2021]", confidence: speculative, tag: ESTIMATE}
+      - id: expected_value_musd
+        name: "Expected value per monetized program (USD millions)"
+        low: {value: 0.5, source: "small discovery-stage option value prior; not commercial revenue [INSECT-AMP-REVIEW-2021]", confidence: speculative, tag: ESTIMATE}
+        mid: {value: 2.5, source: "discovery-stage option value prior for licensing/milestone framing [INSECT-AMP-REVIEW-2021]", confidence: speculative, tag: ESTIMATE}
+        high: {value: 8.0, source: "optimistic option value prior for rare successful bioactive candidates [INSECT-AMP-REVIEW-2021]", confidence: speculative, tag: ESTIMATE}
+
+  - id: insect_chitosan_byproduct_revenue
+    name: "Insect chitosan byproduct revenue"
+    description: >-
+      Byproduct model: insect-farming output x recoverable chitin/chitosan fraction
+      x realized specialty price.
+    combine: product
+    point_method: geometric
+    unit: USD_millions
+    factors:
+      - id: processed_output_kt
+        name: "Processed insect biomass output (kt/yr)"
+        low: {value: 80, source: "low insect-farming output [INSECT-FARMING-INVEST]", confidence: low, tag: ESTIMATE}
+        mid: {value: 250, source: "insect-farming scale estimate [INSECT-FARMING-INVEST]", confidence: low, tag: ESTIMATE}
+        high: {value: 800, source: "optimistic output scale [IPIFF-PAP-2030]", confidence: low, tag: ESTIMATE}
+      - id: recoverable_fraction
+        name: "Recoverable chitin/chitosan fraction"
+        low: {value: 0.03, source: "low recoverable fraction [INSECT-CHITOSAN-2024]", confidence: low, tag: ESTIMATE}
+        mid: {value: 0.07, source: "byproduct recovery estimate [INSECT-CHITOSAN-2024]", confidence: low, tag: ESTIMATE}
+        high: {value: 0.12, source: "high byproduct recovery [INSECT-CHITOSAN-2024]", confidence: low, tag: ESTIMATE}
+      - id: realized_price_kusd_per_t
+        name: "Realized price (thousand USD/tonne)"
+        low: {value: 4, source: "industrial byproduct price prior; standalone insect-chitosan pricing is not public [GMR-INSECT-CHITIN-2024]", confidence: low, tag: ESTIMATE}
+        mid: {value: 10, source: "specialty chitosan price prior bounded by weak insect-chitin market evidence [GMR-INSECT-CHITIN-2024][CHITOSAN]", confidence: low, tag: ESTIMATE}
+        high: {value: 22, source: "high-purity specialty price prior for insect-derived chitosan route [CHITOSAN]", confidence: low, tag: ESTIMATE}
+
+  - id: silk_biomaterial_technical_revenue
+    name: "Technical silk biomaterial revenue"
+    description: >-
+      Specialty route: technical-material volume x realized fibroin/silk-material
+      price. This is a subset of the broader silk sector.
+    combine: product
+    point_method: geometric
+    unit: USD_millions
+    factors:
+      - id: technical_volume_t
+        name: "Technical-material volume (tonnes/yr)"
+        low: {value: 50, source: "narrow specialty route [SILK-FIBROIN-TE-2022]", confidence: low, tag: ESTIMATE}
+        mid: {value: 250, source: "technical silk volume estimate [INDIA-SILK-2025][SILK-FIBROIN-TE-2022]", confidence: low, tag: ESTIMATE}
+        high: {value: 1000, source: "broad specialty-volume prior spanning technical silk and fibroin routes [INDIA-SILK-2025][SILK-FIBROIN-TE-2022]", confidence: low, tag: ESTIMATE}
+      - id: realized_price_kusd_per_t
+        name: "Realized price (thousand USD/tonne)"
+        low: {value: 120, source: "low specialty material price prior for technical silk/fibroin route [SILK-FIBROIN-TE-2022]", confidence: low, tag: ESTIMATE}
+        mid: {value: 450, source: "technical fibroin price estimate", confidence: low, tag: ESTIMATE}
+        high: {value: 1200, source: "premium biomedical material price prior; high-purity route remains speculative [FIBROIN][SILK-FIBROIN-TE-2022]", confidence: speculative, tag: ESTIMATE}
+
+  - id: vector_control_program_revenue
+    name: "Vector-control program revenue"
+    description: >-
+      Program-services model: district-year programs x contract price. It covers
+      services and implementation, not the full vector-control products market.
+    combine: product
+    point_method: geometric
+    unit: USD_millions
+    factors:
+      - id: district_year_programs
+        name: "District-year programs"
+        low: {value: 20, source: "targeted program count [WHO-GVCR-2030]", confidence: low, tag: ESTIMATE}
+        mid: {value: 60, source: "program-services count estimate [WHO-GVCR-2030][CDC-WOLBACHIA-2024]", confidence: low, tag: ESTIMATE}
+        high: {value: 180, source: "broad district-year program count prior from WMP scale and WHO vector-control need [WMP-IMPACT-2026][WHO-GVCR-2030]", confidence: low, tag: ESTIMATE}
+      - id: contract_value_musd
+        name: "Contract value (USD millions per district-year)"
+        low: {value: 0.4, source: "small monitoring/release contract prior; program revenue is not separately disclosed [CDC-WOLBACHIA-2024]", confidence: low, tag: ESTIMATE}
+        mid: {value: 1.5, source: "district-year program value prior for monitoring plus releases [WHO-GVCR-2030][CDC-WOLBACHIA-2024]", confidence: low, tag: ESTIMATE}
+        high: {value: 4.0, source: "larger integrated-program value prior for multi-component vector-control services [WHO-GVCR-2030]", confidence: low, tag: ESTIMATE}
+
+  - id: biocontrol_specialty_crop_revenue
+    name: "Specialty-crop biocontrol revenue"
+    description: >-
+      Beneficial-insect route: treated specialty-crop acreage x release intensity x
+      per-acre biological-control spend.
+    combine: product
+    point_method: geometric
+    unit: USD_millions
+    factors:
+      - id: treated_acres_m
+        name: "Treated specialty-crop acres (millions)"
+        low: {value: 1.0, source: "narrow specialty-crop adoption [BIOCONTROL-PROACTIVE-2024]", confidence: low, tag: ESTIMATE}
+        mid: {value: 3.5, source: "macrobial biocontrol adoption estimate [BIOCONTROL]", confidence: low, tag: ESTIMATE}
+        high: {value: 8.0, source: "broad specialty-crop adoption prior within beneficial-insect scope [BIOCONTROL][BIOCONTROL-PROACTIVE-2024]", confidence: low, tag: ESTIMATE}
+      - id: annual_spend_usd_per_acre
+        name: "Annual beneficial-insect spend (USD/acre)"
+        low: {value: 80, source: "low release-intensity prior for specialty-crop beneficial insects [BIOCONTROL-PROACTIVE-2024]", confidence: low, tag: ESTIMATE}
+        mid: {value: 180, source: "specialty-crop release estimate", confidence: low, tag: ESTIMATE}
+        high: {value: 420, source: "high release-intensity prior for repeated specialty-crop biological-control programs [BIOCONTROL-PROACTIVE-2024]", confidence: low, tag: ESTIMATE}

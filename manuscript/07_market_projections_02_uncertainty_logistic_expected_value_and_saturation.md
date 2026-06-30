@@ -1,6 +1,6 @@
-# 7. Market Projections: Uncertainty, Logistic Rails, Expected Value, and Saturation {#sec-07-market-uncertainty-logistic-ev-saturation}
+## Uncertainty, Logistic Rails, Expected Value, and Saturation {#sec-07-market-uncertainty-logistic-ev-saturation}
 
-## 7.4 Aggregate uncertainty (corpus-level Monte-Carlo)
+### 7.4 Aggregate uncertainty (corpus-level Monte-Carlo)
 
 The single $114.1B base figure is a point. `aggregate_projection_mc()` instead
 samples *every* sector's CAGR from its scenario band on each of 40,000 draws and
@@ -24,7 +24,7 @@ interval, and the comonotonic band as the upper bound.
 
 *Figure 14. Corpus-level 2035 aggregate-market Monte-Carlo distribution.*
 
-## 7.5 CAGR vs logistic — bracketing the trajectory
+### 7.5 CAGR vs logistic — bracketing the trajectory
 
 For any sector, `cagr_vs_logistic()` plots unbounded CAGR compounding against a
 saturating logistic S-curve (rising from the 2024 market toward the adoption
@@ -36,7 +36,7 @@ logistic the saturating lower rail. For insect feed the two diverge sharply by
 
 *Figure 15. CAGR vs logistic projection for Insect-Based Animal Feed.*
 
-## 7.6 Logistic adoption (alternative model)
+### 7.6 Logistic adoption (alternative model)
 
 `logistic_adoption(t, ceiling, t50, steepness)` provides an S-curve where growth
 accelerates, inflects at the midpoint year `t50`, then saturates toward a ceiling.
@@ -45,7 +45,7 @@ CAGR compounding (which never saturates), and is the recommended lens for the 20
 tail — where the difference between the two rails ([§7.0](07_market_projections.md))
 is largest and most consequential for any terminal-value estimate.
 
-## 7.7 Scenario expected value (base is the mode, not the mean)
+### 7.7 Scenario expected value (base is the mode, not the mean)
 
 The base case is the *modal* path. `scenario_expected_value()` reports the
 probability-**weighted** 2035 aggregate using the subjective scenario probabilities in
@@ -63,7 +63,7 @@ a derived quantity.
 
 *Figure 29. Bear/base/bull 2035 aggregates with probability weights, against the probability-weighted expected value.*
 
-## 7.8 Time to TAM saturation — when the realistic rail hits the ceiling
+### 7.8 Time to TAM saturation — when the realistic rail hits the ceiling
 
 **Bottom line:** the saturating logistic answers a different question than the CAGR fan: not *how big* does each sector grow, but *when* does its realistic trajectory arrive at a substantial fraction of its own addressable ceiling.
 

@@ -4,6 +4,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 import pytest
+import yaml
 
 from entotech import analysis as an
 from entotech.corpus import HORIZON_YEARS, EntoTechCorpus
@@ -193,6 +194,34 @@ def test_sector_attractiveness_uses_fixed_return_ceiling(corpus):
     # ranking is computed against the fixed band, not the sample max.
     rows = an.sector_attractiveness(corpus, return_weight=1.0, return_ceiling=0.35)
     assert all(0.0 <= r.score <= 1.0 for r in rows)
+
+
+def test_sector_depth_config_validates_links_and_thresholds(corpus):
+    rows = an.sector_depth_audit(corpus)
+    assert len(rows) == len(corpus.sectors)
+    assert {row.sector_id for row in rows} == {sector.id for sector in corpus.sectors}
+    assert all(row.total_lanes == 9 for row in rows)
+    assert all(0.0 <= row.depth_score <= 1.0 for row in rows)
+
+
+def test_sector_depth_config_rejects_fractional_count_threshold(corpus, tmp_path, monkeypatch):
+    raw = yaml.safe_load(an.SECTOR_DEPTH_YAML.read_text(encoding="utf-8"))
+    raw["thresholds"]["min_business_plans"]["value"] = 1.5
+    p = tmp_path / "sector_depth.yaml"
+    p.write_text(yaml.safe_dump(raw), encoding="utf-8")
+    monkeypatch.setattr(an, "SECTOR_DEPTH_YAML", p)
+    with pytest.raises(ValueError, match="integer count"):
+        an.sector_depth_audit(corpus)
+
+
+def test_sector_depth_audit_scores_local_analysis_coverage(corpus):
+    rows = an.sector_depth_audit(corpus)
+    by_id = {row.sector_id: row for row in rows}
+    assert by_id["insect_feed"].complete
+    assert by_id["insect_feed"].fermi_model_count >= 1
+    assert by_id["insect_feed"].business_plan_count >= 1
+    assert all(row.business_plan_count >= 1 for row in rows)
+    assert all(row.fermi_model_count >= 1 for row in rows)
 
 
 def test_growth_contribution_shares_sum_to_one(corpus):

@@ -17,12 +17,17 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
 from entotech import analysis as an  # noqa: E402
-from entotech import figures  # noqa: E402
+from entotech import (
+    figure_quality,  # noqa: E402
+    figures,  # noqa: E402
+)
 from entotech.corpus import EntoTechCorpus  # noqa: E402
 from entotech.project_paths import FIGURES_DIR  # noqa: E402
 
 MIN_WIDTH = 1200
 MIN_HEIGHT = 800
+MAX_CLIPPED_TEXT = 7
+MAX_TEXT_OVERLAPS = 4
 CONTACT_ROWS = 3
 CONTACT_COLS = 3
 RUBRIC_COLUMNS = (
@@ -32,6 +37,8 @@ RUBRIC_COLUMNS = (
     ("provenance_visibility", "Provenance"),
     ("pdf_legibility", "PDF"),
     ("html_legibility", "HTML"),
+    ("editorial_framing", "Editorial framing"),
+    ("layout_readability", "Layout QA"),
     ("redundancy", "Redundancy"),
 )
 ENCODING_TERMS = (
@@ -57,6 +64,13 @@ ENCODING_TERMS = (
     "tile",
     "treemap",
     "waterfall",
+)
+EDITORIAL_BRIEF_FIELDS = (
+    "decision_question",
+    "insight_title",
+    "data_relationship",
+    "interpretation_risk",
+    "review_focus",
 )
 
 
@@ -114,6 +128,11 @@ def _rubric_for_row(row: dict[str, Any], *, min_width: int, min_height: int) -> 
     caption_lower = caption.lower()
     alt_text = row["alt_text"].strip()
     checks = row["checks"]
+    brief = row["editorial_brief"]
+    complete_brief = all(
+        isinstance(brief.get(field), str) and len(brief[field].strip()) >= 40
+        for field in EDITORIAL_BRIEF_FIELDS
+    )
     return {
         "question_clarity": _status(bool(row["section"] and row["role"] and len(caption) >= 100)),
         "encoding_fit": _status(any(term in caption_lower for term in ENCODING_TERMS)),
@@ -123,6 +142,20 @@ def _rubric_for_row(row: dict[str, Any], *, min_width: int, min_height: int) -> 
         ),
         "pdf_legibility": _status(row["width"] >= min_width and row["height"] >= min_height),
         "html_legibility": _status(checks["nonblank"] and row["file_size_bytes"] > 1000),
+        "editorial_framing": _status(
+            row["decision_question"].endswith("?") and len(row["insight_title"]) >= 40
+            and complete_brief
+            and row["data_relationship"] == brief["data_relationship"]
+            and row["interpretation_risk"] == brief["interpretation_risk"]
+            and row["review_focus"] == brief["review_focus"]
+        ),
+        "layout_readability": _status(
+            row["layout_readability"]["exists"]
+            and row["layout_readability"]["text_count"] > 0
+            and row["layout_readability"]["min_body_font_size"] >= 8.0
+            and row["layout_readability"]["clipped_text_count"] <= MAX_CLIPPED_TEXT
+            and row["layout_readability"]["text_overlap_count"] <= MAX_TEXT_OVERLAPS
+        ),
         "redundancy": _status(bool(row["renderer_key"]) and row["slug"] in row["filename"]),
     }
 
@@ -163,16 +196,20 @@ def _write_audit_report(report_path: Path, manifest: dict[str, Any]) -> None:
             "",
             "## Figure-Level Review",
             "",
-            "| # | Figure | Section | Role | Method lane | Sources | Dimensions | Status | Rubric |",
-            "| --- | --- | --- | --- | --- | ---: | --- | --- | --- |",
+            "| # | Figure | Section | Role | Decision brief | Method lane | Sources | Dimensions | Status | Rubric |",
+            "| --- | --- | --- | --- | --- | --- | ---: | --- | --- | --- |",
         ]
     )
     for row in figures_rows:
         rubric = ", ".join(f"{label}: {row['rubric'][key]}" for key, label in RUBRIC_COLUMNS)
         lane = ", ".join(row["method_validation_lanes"])
+        brief = (
+            f"{row['decision_question']} Data: {row['data_relationship']} "
+            f"Risk: {row['interpretation_risk']}"
+        )
         lines.append(
             f"| {row['number']} | {row['filename']} | {row['section']} | {row['role']} | "
-            f"{lane} | {row['source_key_count']} | {row['width']}x{row['height']} | "
+            f"{brief} | {lane} | {row['source_key_count']} | {row['width']}x{row['height']} | "
             f"{row['status']} | {rubric} |"
         )
     lines.append("")
@@ -250,6 +287,12 @@ def build_figure_manifest(
             "filename": entry.filename,
             "caption": entry.caption,
             "alt_text": entry.alt_text,
+            "decision_question": entry.decision_question,
+            "insight_title": entry.insight_title,
+            "data_relationship": entry.data_relationship,
+            "interpretation_risk": entry.interpretation_risk,
+            "review_focus": entry.review_focus,
+            "editorial_brief": entry.editorial_brief,
             "section": entry.section,
             "role": entry.role,
             "renderer_key": entry.renderer_key,
@@ -257,6 +300,7 @@ def build_figure_manifest(
             "height": height,
             "file_size_bytes": path.stat().st_size if path.exists() else 0,
             "pixel_stddev": round(std, 6),
+            "layout_readability": figure_quality.layout_readability(path),
             **provenance,
             **method_payload,
             "checks": checks,

@@ -1,6 +1,6 @@
-# 2. Methodology: Engines, Testing, Analytics, and Invariants {#sec-02-methodology-engines-testing-analytics}
+## Engines, Testing, Analytics, and Invariants {#sec-02-methodology-engines-testing-analytics}
 
-## 2.3 The calculation engines
+### 2.3 The calculation engines
 
 - **Sectors** (`sectors.py`) — typed `Sector`/`Subsector` objects; aggregate market.
 - **Tech Tree** (`tech_tree.py`) — builds a `networkx` DiGraph, validates it is a
@@ -20,7 +20,7 @@
   cross-references (every Tech-Tree sector, projection sector, and plan sector
   exists in `sectors.yaml`).
 
-## 2.4 Testing posture
+### 2.4 Testing posture
 
 - **No mocks.** Every test uses real numerical examples and real temp files.
 - **Hand-computed expectations.** Calculation tests assert against values worked
@@ -43,7 +43,7 @@ business-plan table, the exec-summary/conclusion headline prose, and the generat
 variables are all asserted against live
 corpus output, so a number in the prose cannot silently drift from the code.
 
-## 2.5 Cross-cutting analytical methods (`analysis.py` + extensions)
+### 2.5 Cross-cutting analytical methods (`analysis.py` + extensions)
 
 Beyond the per-object engines, the framework adds portfolio-level methods that
 combine sectors and quantify uncertainty:
@@ -94,7 +94,7 @@ combine sectors and quantify uncertainty:
   independence the lower; the true band lies between, its exact width unknown.
   Asserting a single width would be false precision.
 
-## 2.6 Units and invariants (pinned)
+### 2.6 Units and invariants (pinned)
 
 - Market size in **USD millions**; base year **2024**; horizon **2035** (11 years).
 - TAM ≥ SAM ≥ SOM, always (enforced at load).

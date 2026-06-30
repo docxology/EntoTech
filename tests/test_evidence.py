@@ -285,13 +285,14 @@ def test_topic_and_sector_helpers():
 def test_real_register_source_keys_exist_in_references():
     records = EntoTechCorpus.load().evidence_records
     ids = {r.id for r in records}
-    assert len(records) == 49
+    assert len(records) == 93
     assert {
         "ipbes_global_pollination_dependence_2016",
         "iffo_fishmeal_substitution_target_2025",
         "rabobank_insect_protein_demand_2030",
         "rethink_insect_farming_investment_2024",
         "rollins_incumbent_pest_control_revenue_2024",
+        "rollins_incumbent_pest_control_revenue_2025",
         "bsf_lauric_acid_lipid_optionality_2023",
     } <= ids
     assert {
@@ -299,6 +300,7 @@ def test_real_register_source_keys_exist_in_references():
         "wwf_bsf_meal_cost_model_2030",
         "fao_entomophagy_baseline_2013",
         "us_pollination_services_2024",
+        "us_pollination_cost_report_2025",
         "epa_termite_structural_damage_frame",
     } <= ids
     assert {
@@ -310,6 +312,8 @@ def test_real_register_source_keys_exist_in_references():
         "inserco_sericulture_global_footprint_2026",
         "faostat_cocoon_time_series_boundary_2024",
         "silk_fibroin_tissue_engineering_review_2022",
+        "silk_scaffold_translation_boundary_2026",
+        "insect_pain_welfare_precaution_2022",
         "bioluminescent_biosensors_drug_discovery_2024",
         "bioluminescent_systems_undercharacterized_2019",
         "aphis_modified_organism_regulatory_gate_2025",
@@ -326,6 +330,10 @@ def test_real_register_source_keys_exist_in_references():
         "who_global_vector_control_response_2030",
         "cdc_wolbachia_targeted_release_regulation_2024",
         "usda_screwworm_sit_infrastructure_2026",
+        "who_wolbachia_guideline_process_2026",
+        "who_gmm_testing_framework_2021",
+        "gene_drive_policy_phased_governance_2023",
+        "epa_pollinator_protection_bmp_2026",
     } <= ids
     assert {
         "who_vector_borne_disease_burden_2024",
@@ -340,15 +348,268 @@ def test_real_register_source_keys_exist_in_references():
         "proactive_biological_control_review_2024",
         "plos_honey_bee_virus_vector_colony_loss_2026",
         "gallai_pollination_value_evidence_2009",
+        "eu_novel_food_authorisation_timeline_2025",
+        "western_insect_food_acceptance_review_2022",
+        "efsa_edible_insect_allergenicity_cross_reactivity_2019",
+        "insect_food_safety_contaminant_fraud_risks_2023",
+        "fsa_edible_insect_process_allergen_risk_profile_2022",
+        "mealworm_occupational_asthma_allergen_exposure_2026",
+        "eu_insect_substrate_restrictions_2017",
+        "eu_insect_frass_fertiliser_hygienisation_2021",
+        "insect_frass_composition_safety_variability_2024",
+        "mealworm_frass_field_soil_fertility_boundary_2025",
+        "bsf_frass_composting_maize_performance_2025",
+        "ipm_monitoring_ai_iot_boundary_2024",
+        "epa_bed_bug_public_health_ipm_resistance_2025",
+        "stored_grain_phosphine_resistance_assay_boundary_2024",
+        "museum_heritage_ipm_monitoring_nonchemical_2015",
+        "industrial_insect_rearing_invasion_biosecurity_2020",
+        "who_amr_burden_pipeline_gap_2024",
+        "who_malaria_insecticide_resistance_threat_2026",
+        "lancet_countdown_dengue_climate_suitability_2024",
+    } <= ids
+    assert {
+        "bsflm_price_roi_band_2023",
+        "bsf_biowaste_lca_conditional_sustainability_2023",
+        "bsfl_producer_cost_gap_2024",
+        "insect_chitin_single_vendor_market_signal_2024",
+        "insect_chitosan_translation_boundary_2025",
+        "beneficial_insects_predatory_mite_vendor_split_2025",
+        "sit_public_donor_business_model_boundary_2008",
+        "innovafeed_decatur_pause_2025",
+        "ultrasonic_pest_claim_substantiation_2001",
+        "microwave_termite_thermal_control_limit_2020",
+        "em_induction_termite_monitoring_boundary_2023",
     } <= ids
     assert all(r.source_key for r in records)
 
 
 def test_real_register_checked_dates_are_valid_and_not_future():
     records = EntoTechCorpus.load().evidence_records
-    as_of = date(2026, 6, 5)
+    as_of = date(2026, 6, 30)
     assert all(record.checked_date <= as_of for record in records)
     assert {record.source_type for record in records} <= ev.VALID_SOURCE_TYPES
+
+
+def test_real_evidence_register_includes_2026_06_30_frass_scholarship_pass():
+    records = {record.id: record for record in EntoTechCorpus.load().evidence_records}
+    expected = {
+        "insect_frass_composition_safety_variability_2024": (
+            "INSECT-FRASS-COMPOSITION-2024",
+            "peer_reviewed",
+            ("insect_feed", "farming_infrastructure", "insect_biomaterials"),
+            "43/47/159",
+            "pct_more_c_pct_more_n_kg_n_per_ha_at_5_mg_per_ha",
+        ),
+        "mealworm_frass_field_soil_fertility_boundary_2025": (
+            "MEALWORM-FRASS-FIELD-2025",
+            "peer_reviewed",
+            ("insect_feed", "farming_infrastructure", "insect_biomaterials"),
+            "10/12/44/58/61",
+            "pct_soil_c_n_p_k_mg_increase_vs_ammonium_nitrate_high_frass_rate",
+        ),
+        "bsf_frass_composting_maize_performance_2025": (
+            "BSF-FRASS-COMPOSTING-MAIZE-2025",
+            "peer_reviewed",
+            ("insect_feed", "farming_infrastructure", "insect_biomaterials"),
+            "1.98/38",
+            "tonnes_per_ha_composted_bsf_frass_maize_yield_and_pct_above_cattle_manure",
+        ),
+    }
+    for record_id, (source_key, source_type, sectors, value, unit) in expected.items():
+        record = records[record_id]
+        assert record.source_key == source_key
+        assert record.source_type == source_type
+        assert record.tag == "FACT"
+        assert record.confidence == "high"
+        assert record.checked_date == date(2026, 6, 30)
+        assert record.sector_ids == sectors
+        assert record.value == value
+        assert record.unit == unit
+
+
+def test_real_evidence_register_includes_2026_perplexity_scholarship_refresh():
+    records = {record.id: record for record in EntoTechCorpus.load().evidence_records}
+    expected = {
+        "who_wolbachia_guideline_process_2026": (
+            "WHO-WOLBACHIA-GDG-2026",
+            "official",
+            ("vector_control_tech",),
+            2027,
+            "anticipated_who_recommendation_year_late",
+        ),
+        "eu_novel_food_authorisation_timeline_2025": (
+            "NATURE-NOVEL-FOOD-TIMELINES-2025",
+            "peer_reviewed",
+            ("insect_food",),
+            2.56,
+            "years_mean_submission_to_publication",
+        ),
+        "bsf_biowaste_lca_conditional_sustainability_2023": (
+            "BSF-BIOWASTE-LCA-2023",
+            "peer_reviewed",
+            ("insect_feed", "farming_infrastructure", "insect_biomaterials"),
+            None,
+            None,
+        ),
+        "western_insect_food_acceptance_review_2022": (
+            "WESTERN-INSECT-ACCEPTANCE-2022",
+            "peer_reviewed",
+            ("insect_food",),
+            None,
+            None,
+        ),
+        "epa_pollinator_protection_bmp_2026": (
+            "EPA-POLLINATOR-BMP-2026",
+            "official",
+            ("biocontrol", "managed_pollination", "apiculture_tech"),
+            None,
+            None,
+        ),
+        "who_gmm_testing_framework_2021": (
+            "WHO-GMM-FRAMEWORK-2021",
+            "official",
+            ("vector_control_tech",),
+            None,
+            None,
+        ),
+        "gene_drive_policy_phased_governance_2023": (
+            "GENE-DRIVE-POLICY-2023",
+            "peer_reviewed",
+            ("vector_control_tech",),
+            None,
+            None,
+        ),
+        "insect_pain_welfare_precaution_2022": (
+            "INSECT-PAIN-REVIEW-2022",
+            "peer_reviewed",
+            ("insect_feed", "farming_infrastructure", "bioluminescent_novelty"),
+            None,
+            None,
+        ),
+        "silk_scaffold_translation_boundary_2026": (
+            "SILK-DENTAL-SCAFFOLDS-2026",
+            "peer_reviewed",
+            ("sericulture_biomaterials", "insect_biomaterials"),
+            None,
+            None,
+        ),
+        "insect_chitosan_translation_boundary_2025": (
+            "INSECT-CHITOSAN-APPLICATIONS-2025",
+            "peer_reviewed",
+            ("insect_biomaterials", "insect_pharma"),
+            None,
+            None,
+        ),
+        "efsa_edible_insect_allergenicity_cross_reactivity_2019": (
+            "EFSA-INSECT-ALLERGENICITY-2019",
+            "official",
+            ("insect_food",),
+            None,
+            None,
+        ),
+        "eu_insect_substrate_restrictions_2017": (
+            "EU-INSECT-SUBSTRATES-2017",
+            "official",
+            ("insect_feed", "farming_infrastructure"),
+            None,
+            None,
+        ),
+        "eu_insect_frass_fertiliser_hygienisation_2021": (
+            "EU-FRASS-FERTILISER-2021",
+            "official",
+            ("insect_feed", "farming_infrastructure", "insect_biomaterials"),
+            70,
+            "celsius_minimum_frass_hygienisation_temperature",
+        ),
+        "ipm_monitoring_ai_iot_boundary_2024": (
+            "IPM-MONITORING-AI-IOT-2024",
+            "peer_reviewed",
+            ("structural_pest_control", "biocontrol", "vector_control_tech"),
+            None,
+            None,
+        ),
+        "epa_bed_bug_public_health_ipm_resistance_2025": (
+            "EPA-BED-BUG-IPM-2025",
+            "official",
+            ("structural_pest_control",),
+            None,
+            None,
+        ),
+        "stored_grain_phosphine_resistance_assay_boundary_2024": (
+            "STORED-GRAIN-PHOSPHINE-RESISTANCE-2024",
+            "peer_reviewed",
+            ("structural_pest_control",),
+            "13.3/37.7",
+            "pct_resistant_under_two_phosphine_assay_protocols",
+        ),
+        "museum_heritage_ipm_monitoring_nonchemical_2015": (
+            "MUSEUM-HERITAGE-IPM-2015",
+            "peer_reviewed",
+            ("structural_pest_control",),
+            None,
+            None,
+        ),
+        "insect_food_safety_contaminant_fraud_risks_2023": (
+            "INSECT-FOOD-SAFETY-FRAUD-2023",
+            "peer_reviewed",
+            ("insect_food", "insect_feed", "farming_infrastructure"),
+            None,
+            None,
+        ),
+        "fsa_edible_insect_process_allergen_risk_profile_2022": (
+            "FSA-EDIBLE-INSECT-RISK-2022",
+            "official",
+            ("insect_food", "insect_feed", "farming_infrastructure"),
+            None,
+            None,
+        ),
+        "mealworm_occupational_asthma_allergen_exposure_2026": (
+            "MEALWORM-OCCUPATIONAL-ASTHMA-2026",
+            "peer_reviewed",
+            ("insect_food", "insect_feed", "farming_infrastructure"),
+            None,
+            None,
+        ),
+        "industrial_insect_rearing_invasion_biosecurity_2020": (
+            "INDUSTRIAL-INSECT-INVASION-2020",
+            "peer_reviewed",
+            ("insect_feed", "insect_food", "farming_infrastructure", "bioluminescent_novelty"),
+            None,
+            None,
+        ),
+        "who_amr_burden_pipeline_gap_2024": (
+            "WHO-AMR-FACTSHEET-2024",
+            "official",
+            ("insect_pharma",),
+            1.27,
+            "million_deaths_directly_attributable_to_bacterial_amr_2019",
+        ),
+        "who_malaria_insecticide_resistance_threat_2026": (
+            "WHO-MALARIA-INSECTICIDE-RESISTANCE-2026",
+            "official",
+            ("vector_control_tech",),
+            None,
+            None,
+        ),
+        "lancet_countdown_dengue_climate_suitability_2024": (
+            "LANCET-COUNTDOWN-DENGUE-2024",
+            "peer_reviewed",
+            ("vector_control_tech",),
+            "46.3/10.7",
+            "pct_increase_aedes_albopictus_aegypti_climatic_suitability_1951_60_to_2014_23",
+        ),
+    }
+    for record_id, (source_key, source_type, sectors, value, unit) in expected.items():
+        record = records[record_id]
+        assert record.source_key == source_key
+        assert record.source_type == source_type
+        assert record.tag == "FACT"
+        assert record.confidence == "high"
+        assert record.checked_date == date(2026, 6, 29)
+        assert record.sector_ids == sectors
+        assert record.value == value
+        assert record.unit == unit
 
 
 def test_real_evidence_register_includes_latest_official_provenance_pass():
@@ -364,6 +625,33 @@ def test_real_evidence_register_includes_latest_official_provenance_pass():
         assert records[record_id].source_type == "official"
         assert records[record_id].tag == "FACT"
         assert records[record_id].confidence == "high"
+
+
+def test_real_evidence_register_includes_2026_current_source_refresh():
+    records = {record.id: record for record in EntoTechCorpus.load().evidence_records}
+    expected = {
+        "us_pollination_cost_report_2025": (
+            "USDA-POLLINATION-2025",
+            "official",
+            209,
+            "usd_per_colony_almond_pollination_fee_2025",
+        ),
+        "rollins_incumbent_pest_control_revenue_2025": (
+            "ROLLINS-2025",
+            "filing",
+            3.76105,
+            "billion_usd_fy2025_customer_service_revenue",
+        ),
+    }
+    for record_id, (source_key, source_type, value, unit) in expected.items():
+        record = records[record_id]
+        assert record.source_key == source_key
+        assert record.source_type == source_type
+        assert record.tag == "FACT"
+        assert record.confidence == "high"
+        assert record.checked_date == date(2026, 6, 27)
+        assert record.value == value
+        assert record.unit == unit
 
 
 def test_real_evidence_register_includes_source_gap_closure_pass():
@@ -407,6 +695,66 @@ def test_real_evidence_register_includes_source_gap_closure_pass():
         assert record.tag == "FACT"
         assert record.confidence == "high"
         assert record.checked_date == date(2026, 6, 5)
+        assert record.sector_ids == sectors
+
+
+def test_real_evidence_register_includes_2026_source_dossier_closure_pass():
+    records = {record.id: record for record in EntoTechCorpus.load().evidence_records}
+    expected = {
+        "bsflm_price_roi_band_2023": (
+            "MDPI-BSFLM-SHRIMP-2023",
+            "peer_reviewed",
+            "FACT",
+            ("insect_feed", "farming_infrastructure"),
+        ),
+        "bsfl_producer_cost_gap_2024": (
+            "RETHINK-BSFL-COSTS-2024",
+            "trade_report",
+            "ESTIMATE",
+            ("insect_feed", "farming_infrastructure"),
+        ),
+        "insect_chitin_single_vendor_market_signal_2024": (
+            "GMR-INSECT-CHITIN-2024",
+            "trade_report",
+            "ESTIMATE",
+            ("insect_biomaterials",),
+        ),
+        "sit_public_donor_business_model_boundary_2008": (
+            "IPPC-IAEA-SIT-BUSINESS",
+            "official",
+            "FACT",
+            ("biocontrol", "vector_control_tech"),
+        ),
+        "innovafeed_decatur_pause_2025": (
+            "INNOVAFEED-DECATUR-PAUSE-2025",
+            "trade_report",
+            "FACT",
+            ("insect_feed", "farming_infrastructure"),
+        ),
+        "ultrasonic_pest_claim_substantiation_2001": (
+            "FTC-ULTRASONIC-2001",
+            "official",
+            "FACT",
+            ("structural_pest_control",),
+        ),
+        "microwave_termite_thermal_control_limit_2020": (
+            "SCI-REP-MICROWAVE-TERMITE-2020",
+            "peer_reviewed",
+            "FACT",
+            ("structural_pest_control",),
+        ),
+    }
+    for record_id, (source_key, source_type, tag, sectors) in expected.items():
+        record = records[record_id]
+        assert record.source_key == source_key
+        assert record.source_type == source_type
+        assert record.tag == tag
+        expected_checked_date = (
+            date(2026, 6, 27)
+            if record_id == "innovafeed_decatur_pause_2025"
+            else date(2026, 6, 22)
+        )
+        assert record.checked_date == expected_checked_date
         assert record.sector_ids == sectors
 
 
