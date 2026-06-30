@@ -285,7 +285,7 @@ def test_topic_and_sector_helpers():
 def test_real_register_source_keys_exist_in_references():
     records = EntoTechCorpus.load().evidence_records
     ids = {r.id for r in records}
-    assert len(records) == 96
+    assert len(records) == 97
     assert {
         "ipbes_global_pollination_dependence_2016",
         "iffo_fishmeal_substitution_target_2025",
@@ -794,6 +794,21 @@ def test_real_evidence_register_includes_2026_06_30_agronutris_scaleup_pass():
         assert record.checked_date == date(2026, 6, 30)
         assert record.sector_ids == sectors
         assert record.value == value
+
+
+def test_real_evidence_register_includes_2026_06_30_operating_kpi_gap_pass():
+    records = {record.id: record for record in EntoTechCorpus.load().evidence_records}
+    record = records["industrial_insect_farming_kpi_data_gap_2025"]
+    assert record.source_key == "INSECT-FARM-KPI-DATA-GAP-2025"
+    assert record.source_type == "peer_reviewed"
+    assert record.tag == "FACT"
+    assert record.confidence == "high"
+    assert record.checked_date == date(2026, 6, 30)
+    assert record.sector_ids == ("insect_feed", "farming_infrastructure")
+    assert record.value == 12
+    assert record.unit == "western_actual_farm_lca_count_upper_bound_2025"
+    assert "capacity utilization" in record.paper_use
+    assert "automation downtime" in record.paper_use
 
 
 def test_recalibration_source_keys_exist_in_references():

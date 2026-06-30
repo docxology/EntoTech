@@ -266,6 +266,12 @@ cleaner bankability boundary around industrial insect-feed capacity:
   report [GLOBALPETS-AGRONUTRIS-RESCUE-2025]. It is not an official court filing,
   but it is a dated operating-distress signal that belongs beside the planned
   capacity evidence.
+- **Accepted as the stronger diligence boundary:** the peer-reviewed 2025
+  critical review behind [INSECT-FARM-KPI-DATA-GAP-2025]. It does not add a
+  market-size number; it explains why industrial KPI disclosure is the hard gate:
+  public evidence remains small-scale and sparse, producer data are often private,
+  actual-farm Western LCAs are rare, and mortality/contamination/pathogen risk is
+  still material under waste-fed and high-density production.
 - **Rejected for promotion:** broad biomass availability sources, generic insect
   nutrition trials, company homepages without output/profit data, CB
   Insights-style private-company financial summaries, and single-blog financial
@@ -276,7 +282,9 @@ The resulting rule is simple: financing releases, plant-design tonnage, and
 supplier project descriptions are scenario ceilings. A modeled plant should not
 graduate from option to operating evidence until commissioned throughput,
 capacity utilization, product yield, offtake, unit cost, and working-capital
-survival are public or diligenced.
+survival are public or diligenced. The stricter operating-KPI version adds
+mortality, feed conversion, pathogen or batch rejection, automation downtime, and
+plant-level substrate/energy LCA to that same evidence package.
 
 ## Honest gaps (no credible public figure — NOT invented)
 
@@ -297,6 +305,10 @@ survival are public or diligenced.
 - Industrial-scale LCA results for insect farms using real operating energy mixes,
   substrate portfolios, drying systems, and monetized frass/oil outlets; pilot and
   modeled LCAs are not enough to certify a category-wide sustainability premium.
+- Facility-level KPI time series for insect farms: public utilization, mortality,
+  feed-conversion or product-yield variance, pathogen or batch rejection,
+  automation downtime, and offtake data remain sparse enough that even sourced
+  capacity should stay scenario-bound.
 - Jurisdiction-specific substrate permissions and frass economics for plants that
   rely on mixed waste, manure-adjacent inputs, or fertiliser co-products; current
   EU law is clear enough to gate the model, but commercial treatment costs and
@@ -366,5 +378,6 @@ survival are public or diligenced.
   composted-frass maize field evidence
 - 2026-06-30 Perplexity scale-up bankability refresh: Bühler/Agronutris Rethel
   plant design release; Mirova/Agronutris financing and rollout PDF; GlobalPETS
-  Agronutris rescue/safeguard report; rejected broader leads that did not show
-  realized output, utilization, margins, or primary financials.
+  Agronutris rescue/safeguard report; peer-reviewed insect-farming KPI/LCA
+  data-gap review; rejected broader leads that did not show realized output,
+  utilization, margins, or primary financials.

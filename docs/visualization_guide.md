@@ -116,7 +116,11 @@ logic in `src/entotech/` so future scripts do not reimplement sidecar handling.
 For dense figures, prefer redesigning the encoding over shrinking labels. The
 market-composition figure uses a Pareto bar/line view instead of a treemap for
 that reason; the two waterfall figures use wrapped horizontal tick labels rather
-than angled strings.
+than angled strings. The venture-economics lane uses the same principle: the
+business-plan scorecard shares one row order across NPV, hurdle-spread, and
+payback panels; the payback-path figure uses direct end labels instead of a
+detached legend; and the terminal-value bracket uses compact short labels rather
+than repeating full plan names inside the plot.
 
 ## Manual Review Checklist
 

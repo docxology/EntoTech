@@ -20,6 +20,7 @@ failed on execution, not on demand.
 | **Substrate and frass legality** | feed, infrastructure, biomaterials | High | Map each feedstock and co-product to allowed feed/fertiliser rules before counting circular revenue |
 | **Frass agronomy and nutrient QA** | feed, infrastructure, biomaterials | Medium | Require batch NPK/contaminant/pathogen testing, stabilized product, crop trials, and rate guidance before counting fertilizer revenue |
 | **Nameplate capacity bankability** | feed, infrastructure | High | Treat financing releases and engineering design capacity as upper-bound diligence leads until commissioned output, utilization, unit cost, and offtake are proven |
+| **Operating-KPI disclosure gap** | feed, infrastructure | High | Require facility time series for utilization, mortality, yield/feed conversion, batch rejection, automation downtime, offtake, and plant-level LCA before capacity becomes evidence |
 | **Governance, welfare & biosecurity** | vector control, infrastructure, novelty products | High | Treat community engagement, organism movement, containment, and welfare controls as product gates |
 | **Surveillance workflow validity** | structural pest, biocontrol, vector control | Medium | Tie sensors and AI to IPM sampling, thresholds, records, and operator workflows |
 | **Resistance and domain-specific validation** | structural pest, stored-product, heritage | Medium | Validate against bed-bug resistance, phosphine diagnostics, material-safe heritage IPM, and field workflows |
@@ -115,6 +116,17 @@ did not by themselves settle financing resilience, utilization, or unit-cost
 bankability. Capacity belongs in the model only as a scenario ceiling until the
 operator can show commissioned throughput, sold product, gross margin, and
 working-capital survival.
+
+This Perplexity operating-KPI pass turns that boundary into a disclosure
+checklist. The most useful peer-reviewed source is not another plant announcement:
+it is the 2025 critical review arguing that industrial insect-farm evidence is
+still sparse, often private, and over-reliant on small-scale studies, with fewer
+than a dozen actual-farm Western LCAs available and unresolved mortality,
+contamination, and pathogen concerns in waste-fed or high-density systems
+[INSECT-FARM-KPI-DATA-GAP-2025]. Therefore the underwriting standard is explicit:
+capacity utilization, feed-conversion or product-yield variance, mortality, batch
+rejection, automation downtime, offtake, and real substrate/energy LCA move from
+"nice to have" to the core evidence package.
 
 ## 9.2 Data-quality posture (read this first)
 

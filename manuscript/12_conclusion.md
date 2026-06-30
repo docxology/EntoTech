@@ -154,9 +154,10 @@ than the growth curve alone implies.
    purchase plus allergen, microbiology, contaminant, and traceability evidence
    by processed product format for food.
 4. **Replace nameplate capacity with operating evidence** — collect plant-level
-   commissioned throughput, utilization, product yield, offtake, gross margin,
-   working-capital runway, and rescue/restructuring history before treating
-   capacity announcements as revenue.
+   commissioned throughput, utilization, mortality, feed-conversion or product
+   yield variance, batch rejection, automation downtime, offtake, gross margin,
+   plant-level LCA, working-capital runway, and rescue/restructuring history
+   before treating capacity announcements as revenue.
 5. **Add governance and welfare gates** — specify community engagement,
    environmental-risk assessment, post-release monitoring, husbandry, killing
    method, and containment controls before treating living-organism scale as

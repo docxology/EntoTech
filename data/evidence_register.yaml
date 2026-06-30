@@ -1964,6 +1964,32 @@ evidence:
       distress signal; this keeps insect-farming infrastructure demand tied to
       customers that can finance, commission, and operate plants.
 
+  - id: industrial_insect_farming_kpi_data_gap_2025
+    topic: plant_economics
+    sector_ids: [insect_feed, farming_infrastructure]
+    capability_ids: [feedstock_substrate, mass_rearing, automation_robotics, bioprocessing, protein_meal_product]
+    statement: >-
+      A 2025 peer-reviewed critical review argues that much of the insect-farming
+      evidence base remains small-scale and may not reflect industrial
+      conditions, notes that insect agriculture data are sparse because producers
+      often do not make data public, and reports fewer than a dozen insect-related
+      LCAs from actual Western farms as of 2025 while flagging mortality,
+      contamination, and pathogen concerns in waste-fed and high-density systems.
+    value: 12
+    unit: western_actual_farm_lca_count_upper_bound_2025
+    source_key: INSECT-FARM-KPI-DATA-GAP-2025
+    source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12783455/
+    source_type: peer_reviewed
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-30"
+    paper_use: >-
+      Convert industrial insect-farm scale claims into a KPI-disclosure gate:
+      require facility time series for capacity utilization, mortality,
+      feed-conversion/yield, pathogen or batch rejection, automation downtime,
+      product offtake, and real substrate/energy LCA before treating nameplate
+      plants as bankable operating evidence.
+
   - id: ultrasonic_pest_claim_substantiation_2001
     topic: frontier_efficacy
     sector_ids: [structural_pest_control]

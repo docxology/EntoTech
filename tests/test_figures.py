@@ -10,6 +10,7 @@ import numpy as np
 import pytest
 
 from entotech import analysis as an
+from entotech import business_plan as bp
 from entotech import figure_quality, figures
 from entotech import tech_tree as tt
 from entotech.corpus import EntoTechCorpus
@@ -95,6 +96,32 @@ def test_business_plan_analytics_figures(tmp_path):
     assert _nonzero_png(figures.fig_terminal_value_bracket(corpus, tmp_path / "tv_bracket.png"))
     assert _nonzero_png(figures.fig_tam_overlap_waterfall(corpus, tmp_path / "tam_overlap.png"))
     assert _nonzero_png(figures.fig_mirr_vs_irr(corpus, tmp_path / "mirr_irr.png"))
+
+
+def test_business_plan_dense_labels_are_contact_sheet_safe():
+    labels = [
+        _short
+        for plan in bp.load_business_plans().values()
+        if (_short := figures._short_plan_label(plan.name))
+    ]
+    assert max(len(label) for label in labels) <= 27
+    assert "IoT smart-trap pest-monitoring SaaS (non-ag)" not in labels
+
+
+def test_business_plan_dense_figures_keep_layout_readability_sidecars(tmp_path):
+    corpus = EntoTechCorpus.load()
+    renderers = [
+        figures.fig_business_plan_comparison,
+        figures.fig_payback_curves,
+        figures.fig_terminal_value_bracket,
+    ]
+    for renderer in renderers:
+        png = renderer(corpus, tmp_path / f"{renderer.__name__}.png")
+        layout = figure_quality.layout_readability(png)
+        assert layout["exists"] is True
+        assert layout["min_body_font_size"] >= 9
+        assert layout["clipped_text_count"] <= 3
+        assert layout["text_overlap_count"] <= 1
 
 
 def test_frontier_figures(tmp_path):

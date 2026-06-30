@@ -81,6 +81,18 @@ ambition are diligence leads, not bankable output. Underwrite insect-feed plants
 on commissioned throughput, utilization, unit cost, offtake, and working-capital
 survival, not on nameplate tonnage.
 
+**Operating-KPI opacity boundary (sourced):** the missing diligence evidence is
+often the operating series between pilot biology and public nameplate capacity. A
+2025 peer-reviewed critical review argues that much of the insect-farming evidence
+base remains small-scale, that producers often do not make industrial data public,
+and that fewer than a dozen insect-related LCAs from actual Western farms were
+available as of 2025; it also flags mortality, contamination, and pathogen
+concerns under waste-fed or high-density production
+[INSECT-FARM-KPI-DATA-GAP-2025]. Treat capacity utilization, feed-conversion or
+product-yield variance, mortality, batch rejection, automation downtime, real
+substrate/energy LCA, and offtake as minimum KPI disclosures before converting a
+plant announcement into revenue confidence.
+
 ### 4.2 Edible Insects (Human Food) — $1.2B · 26% CAGR · TRL 7
 
 Insect ingredients for human consumption.

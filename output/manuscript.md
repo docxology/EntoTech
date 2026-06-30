@@ -154,7 +154,7 @@ pollination** provide the mature, cash-generative base.
 | Figure 16 | Twin heatmaps with sectors as rows (sorted by composite risk): a left return column and a right block of maturity-, confidence-, and composite-risk columns. The return column uses its own high-is-good scale while the risk block uses low-is-good scale, so green = better in BOTH panels — high return and low risk both read green — letting the safest, highest-return sectors be spotted at a glance. |
 | Figure 17 | Two horizontal P10–P90 bands for the same Fermi estimate, computed under independent versus perfectly-correlated (comonotonic) factors, with the P50 marked. Independence narrows the band, perfect correlation widens it; the truth lies between — reporting both is the honest alternative to inventing one width. |
 | Figure 18 | Provenance dashboard: a left panel of the corpus FACT/ESTIMATE/MODEL share and a right panel of each sector's metric-confidence mix (high → speculative). The honesty watermark — a small FACT share, the rest ESTIMATE — shows where the sourced anchors actually exist. |
-| Figure 19 | Three panels compare the archetypal ventures on NPV, IRR (against a cost-of-capital hurdle line), and payback period. The mature biocontrol insectary leads on IRR and payback despite modest growth; capital-heavy plans can return below cost of capital — high gross margin does not rescue a slow, heavy ramp. |
+| Figure 19 | Three aligned panels compare the archetypal ventures on NPV, IRR spread against a 10% cost-of-capital hurdle, and payback period. The mature biocontrol insectary leads on IRR and payback despite modest growth; capital-heavy plans can return below cost of capital — high gross margin does not rescue a slow, heavy ramp. |
 | Figure 20 | Cumulative cash-flow trajectories per venture (USD millions on y, years from launch on x), with each plan's payback crossing of the zero line marked. The curves show how long each venture stays underwater and how steeply it recovers — the capital-light insectary crosses first, the heavy CPG and robotic-hive plans last. |
 | Figure 21 | Horizontal bars rank sectors by a tunable composite attractiveness score (balanced return versus risk, 0–1), frontier sectors colored red and each bar annotated with its CAGR and risk. The frontier sector ranks below the high-CAGR leaders because risk, not growth, dominates the weighting; the lowest scorers are low-TRL/low-confidence established sectors — this is a triage ordering, not a verdict on truth. |
 | Figure 22 | Waterfall stepping from the 2024 aggregate market up through each sector's 2024→2035 growth contribution to the 2035 total (USD billions). A few sectors supply over half of the expansion — the 'twelve sectors' framing overstates how diversified the growth actually is. |
@@ -581,10 +581,10 @@ incomplete under the generated audit. No sector currently has a missing local de
 | Biological Control & Beneficial Insects | 100% | 9/9 | 11 | 7 | 3 | 1 | 1 | monitor |
 | Bioluminescent & Novelty Insect Products | 100% | 9/9 | 7 | 5 | 2 | 1 | 1 | monitor |
 | Edible Insects (Human Food) | 100% | 9/9 | 11 | 10 | 2 | 1 | 1 | monitor |
-| Insect-Based Animal Feed | 100% | 9/9 | 32 | 21 | 3 | 2 | 1 | monitor |
+| Insect-Based Animal Feed | 100% | 9/9 | 33 | 21 | 3 | 2 | 1 | monitor |
 | Insect-Derived Biomaterials & Chemicals | 100% | 9/9 | 13 | 11 | 3 | 1 | 1 | monitor |
 | Insect-Derived Pharmaceuticals & Bioactives | 100% | 9/9 | 7 | 7 | 2 | 1 | 1 | monitor |
-| Insect-Farming Infrastructure (Picks & Shovels) | 100% | 9/9 | 29 | 18 | 3 | 1 | 1 | monitor |
+| Insect-Farming Infrastructure (Picks & Shovels) | 100% | 9/9 | 30 | 18 | 3 | 1 | 1 | monitor |
 | Managed Pollination Services | 100% | 9/9 | 9 | 7 | 2 | 1 | 1 | monitor |
 | Sericulture & Silk Biomaterials | 100% | 9/9 | 5 | 3 | 2 | 1 | 1 | monitor |
 | Structural & Urban Pest Control Technology (non-agricultural) | 100% | 9/9 | 13 | 9 | 3 | 1 | 1 | monitor |
@@ -745,6 +745,18 @@ right lane [GLOBALPETS-AGRONUTRIS-RESCUE-2025]: engineered capacity and financin
 ambition are diligence leads, not bankable output. Underwrite insect-feed plants
 on commissioned throughput, utilization, unit cost, offtake, and working-capital
 survival, not on nameplate tonnage.
+
+**Operating-KPI opacity boundary (sourced):** the missing diligence evidence is
+often the operating series between pilot biology and public nameplate capacity. A
+2025 peer-reviewed critical review argues that much of the insect-farming evidence
+base remains small-scale, that producers often do not make industrial data public,
+and that fewer than a dozen insect-related LCAs from actual Western farms were
+available as of 2025; it also flags mortality, contamination, and pathogen
+concerns under waste-fed or high-density production
+[INSECT-FARM-KPI-DATA-GAP-2025]. Treat capacity utilization, feed-conversion or
+product-yield variance, mortality, batch rejection, automation downtime, real
+substrate/energy LCA, and offtake as minimum KPI disclosures before converting a
+plant announcement into revenue confidence.
 
 ### 4.2 Edible Insects (Human Food) — $1.2B · 26% CAGR · TRL 7 {#sec-04-2}
 
@@ -1510,7 +1522,7 @@ period.
 
 ![](figures/19_business_plan_comparison.png)
 
-*Figure 19. Three panels compare the archetypal ventures on NPV, IRR (against a cost-of-capital hurdle line), and payback period. The mature biocontrol insectary leads on IRR and payback despite modest growth; capital-heavy plans can return below cost of capital — high gross margin does not rescue a slow, heavy ramp.*
+*Figure 19. Three aligned panels compare the archetypal ventures on NPV, IRR spread against a 10% cost-of-capital hurdle, and payback period. The mature biocontrol insectary leads on IRR and payback despite modest growth; capital-heavy plans can return below cost of capital — high gross margin does not rescue a slow, heavy ramp.*
 
 ![](figures/20_payback_curves.png)
 
@@ -1630,6 +1642,7 @@ failed on execution, not on demand.
 | **Substrate and frass legality** | feed, infrastructure, biomaterials | High | Map each feedstock and co-product to allowed feed/fertiliser rules before counting circular revenue |
 | **Frass agronomy and nutrient QA** | feed, infrastructure, biomaterials | Medium | Require batch NPK/contaminant/pathogen testing, stabilized product, crop trials, and rate guidance before counting fertilizer revenue |
 | **Nameplate capacity bankability** | feed, infrastructure | High | Treat financing releases and engineering design capacity as upper-bound diligence leads until commissioned output, utilization, unit cost, and offtake are proven |
+| **Operating-KPI disclosure gap** | feed, infrastructure | High | Require facility time series for utilization, mortality, yield/feed conversion, batch rejection, automation downtime, offtake, and plant-level LCA before capacity becomes evidence |
 | **Governance, welfare & biosecurity** | vector control, infrastructure, novelty products | High | Treat community engagement, organism movement, containment, and welfare controls as product gates |
 | **Surveillance workflow validity** | structural pest, biocontrol, vector control | Medium | Tie sensors and AI to IPM sampling, thresholds, records, and operator workflows |
 | **Resistance and domain-specific validation** | structural pest, stored-product, heritage | Medium | Validate against bed-bug resistance, phosphine diagnostics, material-safe heritage IPM, and field workflows |
@@ -1725,6 +1738,17 @@ did not by themselves settle financing resilience, utilization, or unit-cost
 bankability. Capacity belongs in the model only as a scenario ceiling until the
 operator can show commissioned throughput, sold product, gross margin, and
 working-capital survival.
+
+This Perplexity operating-KPI pass turns that boundary into a disclosure
+checklist. The most useful peer-reviewed source is not another plant announcement:
+it is the 2025 critical review arguing that industrial insect-farm evidence is
+still sparse, often private, and over-reliant on small-scale studies, with fewer
+than a dozen actual-farm Western LCAs available and unresolved mortality,
+contamination, and pathogen concerns in waste-fed or high-density systems
+[INSECT-FARM-KPI-DATA-GAP-2025]. Therefore the underwriting standard is explicit:
+capacity utilization, feed-conversion or product-yield variance, mortality, batch
+rejection, automation downtime, offtake, and real substrate/energy LCA move from
+"nice to have" to the core evidence package.
 
 ## 9.2 Data-quality posture (read this first) {#sec-09-2}
 
@@ -2389,9 +2413,10 @@ than the growth curve alone implies.
    purchase plus allergen, microbiology, contaminant, and traceability evidence
    by processed product format for food.
 4. **Replace nameplate capacity with operating evidence** — collect plant-level
-   commissioned throughput, utilization, product yield, offtake, gross margin,
-   working-capital runway, and rescue/restructuring history before treating
-   capacity announcements as revenue.
+   commissioned throughput, utilization, mortality, feed-conversion or product
+   yield variance, batch rejection, automation downtime, offtake, gross margin,
+   plant-level LCA, working-capital runway, and rescue/restructuring history
+   before treating capacity announcements as revenue.
 5. **Add governance and welfare gates** — specify community engagement,
    environmental-risk assessment, post-release monitoring, husbandry, killing
    method, and containment controls before treating living-organism scale as
@@ -2855,6 +2880,7 @@ loaded fail-closed against a reference key.
 - **[BUHLER-AGRONUTRIS-RETHEL-2021]** Bühler official release on Agronutris' Rethel black-soldier-fly plant design capacity. https://www.buhlergroup.com/content/buhlergroup/global/en/media/media-releases/buehler_builds_large-scaleinsectplantforagronutrisinfrance.html
 - **[MIROVA-AGRONUTRIS-FINANCING-2021]** Mirova/Agronutris financing release on EUR 100M raise, Rethel deployment, and planned site capacity. https://www.mirova.com/sites/default/files/2021-09/agronutris-raises-100-million-euros-to-industrialize-its-insect-based-protein-production.pdf
 - **[GLOBALPETS-AGRONUTRIS-RESCUE-2025]** GlobalPETS report on Agronutris rescue investment, Rethel plant preservation, safeguard filing, and holding-company liquidation. https://globalpetindustry.com/news/agronutris-secures-future-with-e10m-investment/
+- **[INSECT-FARM-KPI-DATA-GAP-2025]** Peer-reviewed critical review of insect-farming environmental claims, industrial data scarcity, and mortality/contamination/pathogen risks under waste-fed and high-density production. https://pmc.ncbi.nlm.nih.gov/articles/PMC12783455/
 - **[FTC-ULTRASONIC-2001]** FTC warning on unsubstantiated ultrasonic pest-control device claims. https://www.ftc.gov/news-events/news/press-releases/2001/05/ftc-warns-manufacturers-retailers-ultrasonic-pest-control-devices
 - **[SCI-REP-MICROWAVE-TERMITE-2020]** Scientific Reports paper on microwave termite control and energy-consumption limits. https://www.nature.com/articles/s41598-020-61902-6
 - **[APPL-SCI-TERMITE-EM-DETECTION-2023]** Applied Sciences paper on electromagnetic-induction termite detection and monitoring. https://www.mdpi.com/2076-3417/13/21/11956

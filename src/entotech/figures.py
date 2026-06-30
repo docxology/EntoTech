@@ -872,10 +872,10 @@ FIGURE_CAPTIONS: dict[int, tuple[str, str]] = {
     ),
     19: (
         "19_business_plan_comparison",
-        "Three panels compare the archetypal ventures on NPV, IRR (against a cost-of-capital "
-        "hurdle line), and payback period. The mature biocontrol insectary leads on IRR and "
-        "payback despite modest growth; capital-heavy plans can return below cost of capital — "
-        "high gross margin does not rescue a slow, heavy ramp.",
+        "Three aligned panels compare the archetypal ventures on NPV, IRR spread against a "
+        "10% cost-of-capital hurdle, and payback period. The mature biocontrol insectary leads "
+        "on IRR and payback despite modest growth; capital-heavy plans can return below cost of "
+        "capital — high gross margin does not rescue a slow, heavy ramp.",
     ),
     20: (
         "20_payback_curves",
@@ -2705,42 +2705,59 @@ def fig_provenance(corpus: EntoTechCorpus, path: Path) -> Path:
     return _save(fig, path)
 
 
+def _short_plan_label(name: str) -> str:
+    replacements = {
+        "Black Soldier Fly feed plant": "BSF feed plant",
+        "Edible-insect protein CPG brand": "Edible CPG",
+        "Beneficial-insect insectary": "Biocontrol insectary",
+        "Robotic-hive hardware + SaaS": "Robotic hive SaaS",
+        "IoT smart-trap pest-monitoring SaaS (non-ag)": "Smart-trap SaaS",
+        "Managed-pollination logistics network": "Pollination logistics",
+        "Technical-silk biomaterial supplier": "Technical silk",
+        "Insect chitosan byproduct processor": "Insect chitosan",
+        "Insect bioactive option studio": "Bioactive option studio",
+        "Vector-control program integrator": "Vector-control integrator",
+        "Insect-farming equipment OEM": "Farm equipment OEM",
+        "Bioluminescent education kit": "Bioluminescent kit",
+    }
+    return replacements.get(name, name)
+
+
 def fig_business_plan_comparison(corpus: EntoTechCorpus, path: Path) -> Path:
     """Three-panel comparison of the archetypal ventures: NPV, IRR, payback period."""
-    plans = list(bp.load_business_plans().values())
-    names = [p.name for p in plans]
+    plans = sorted(bp.load_business_plans().values(), key=lambda p: p.npv(), reverse=True)
+    names = [_short_plan_label(p.name) for p in plans]
     npvs = [p.npv() for p in plans]
     irrs = [p.irr() * 100 for p in plans]
+    hurdle_pct = 10.0
+    irr_spreads = [v - hurdle_pct for v in irrs]
     paybacks_raw = [p.payback_period() for p in plans]
     payback_cap = max(len(p.cashflows_musd) - 1 for p in plans)
     paybacks = [v if np.isfinite(v) else payback_cap for v in paybacks_raw]
     payback_labels = [f"{v:.1f}y" if np.isfinite(v) else "not reached" for v in paybacks_raw]
-    # Illustrative cost-of-capital reference for the IRR panel — a 10% IRR should
-    # be read against a hurdle rate, not against zero.
-    hurdle_pct = 10.0
-    fig, axes = plt.subplots(1, 3, figsize=(23, 11))
-    fig.subplots_adjust(wspace=0.48, right=0.98, top=0.88, left=0.16)
+    fig, axes = plt.subplots(1, 3, figsize=(18, 10.5), sharey=True)
+    fig.subplots_adjust(wspace=0.16, right=0.98, top=0.86, left=0.16)
     panels = [
         (
-            "NPV (USD millions)",
+            "Value created\nNPV (USD millions)",
             npvs,
             [_fmt_m(v) for v in npvs],
             [C_POSITIVE if v >= 0 else C_NEGATIVE for v in npvs],
         ),
         (
-            "IRR (%)",
-            irrs,
+            "Hurdle spread\nIRR minus 10% (pp)",
+            irr_spreads,
             [_fmt_pct(v) for v in irrs],
-            [C_ACCENT if v >= 0 else C_NEGATIVE for v in irrs],
+            [C_POSITIVE if v >= 0 else C_NEGATIVE for v in irr_spreads],
         ),
         (
-            "Payback (years)",
+            "Cash recovery\nPayback (years)",
             paybacks,
             payback_labels,
             [C_BASE if np.isfinite(v) else "#777777" for v in paybacks_raw],
         ),
     ]
-    for ax, (title, vals, annot, colors) in zip(axes, panels, strict=True):
+    for index, (ax, (title, vals, annot, colors)) in enumerate(zip(axes, panels, strict=True)):
         _labelled_barh(
             ax,
             names,
@@ -2752,17 +2769,28 @@ def fig_business_plan_comparison(corpus: EntoTechCorpus, path: Path) -> Path:
             pad_from_value=False,
         )
         ax.axvline(0, color="black", lw=1)
-        if title.startswith("IRR"):
-            ax.axvline(
-                hurdle_pct, color=C_FRONTIER, ls="--", lw=2, label=f"hurdle {hurdle_pct:.0f}%"
+        ax.invert_yaxis()
+        if index == 1:
+            ax.text(
+                0,
+                -0.75,
+                f"{hurdle_pct:.0f}% hurdle",
+                ha="center",
+                va="top",
+                fontsize=9,
+                fontweight="bold",
+                color="#333333",
             )
-            ax.legend(fontsize=11, loc="lower right")
-        if title.startswith("Payback"):
-            ax.set_xlim(left=0, right=payback_cap * 1.25)
+        if index == 2:
+            ax.axvline(5, color="#555555", ls=":", lw=1.6)
+            ax.text(5, -0.75, "5y wait", ha="center", va="top", fontsize=9, color="#333333")
+            ax.set_xlim(left=0, right=payback_cap * 1.35)
+        if index > 0:
+            ax.tick_params(axis="y", left=False, labelleft=False)
         ax.set_title(title, pad=10)
         ax.margins(x=0.22)
     fig.suptitle(
-        "Archetypal Venture Economics — NPV · IRR · Payback (illustrative MODEL)",
+        "Venture Economics Scorecard - value, hurdle spread, and financing wait",
         fontsize=18,
         fontweight="bold",
     )
@@ -2771,21 +2799,75 @@ def fig_business_plan_comparison(corpus: EntoTechCorpus, path: Path) -> Path:
 
 def fig_payback_curves(corpus: EntoTechCorpus, path: Path) -> Path:
     """Cumulative cash-flow trajectories per venture, with the break-even crossing."""
-    plans = list(bp.load_business_plans().values())
+    plans = sorted(
+        bp.load_business_plans().values(),
+        key=lambda p: (p.payback_period() if np.isfinite(p.payback_period()) else 99, -p.npv()),
+    )
     fig, ax = _styled_ax(
-        figsize=(15, 9),
-        title="Venture Cumulative Cash Flow & Payback\n(dotted = payback crossing)",
+        figsize=(17, 9.5),
+        title="Venture Payback Paths - direct labels replace the legend",
         xlabel="Year from launch",
         ylabel="Cumulative cash flow (USD millions)",
     )
-    for p, c in zip(plans, _colors(len(plans)), strict=True):
+    label_specs = []
+    for p in plans:
         cum = bp.cumulative_cashflow(p.cashflows_musd)
-        ax.plot(range(len(cum)), cum, marker="o", lw=2.5, color=c, label=p.name)
         pb = p.payback_period()
+        if np.isfinite(pb) and pb <= 4:
+            color = C_POSITIVE
+            alpha = 0.95
+        elif np.isfinite(pb):
+            color = C_ACCENT
+            alpha = 0.85
+        else:
+            color = "#777777"
+            alpha = 0.55
+        ax.plot(range(len(cum)), cum, marker="o", lw=2.5, color=color, alpha=alpha)
         if np.isfinite(pb):
-            ax.axvline(pb, color=c, ls=":", lw=1.5, alpha=0.7)
+            ax.axvline(pb, color=color, ls=":", lw=1.2, alpha=0.35)
+        label = f"{_short_plan_label(p.name)} - {pb:.1f}y" if np.isfinite(pb) else (
+            f"{_short_plan_label(p.name)} - no payback"
+        )
+        label_specs.append(
+            {"target": float(cum[-1]), "label": label, "color": color, "x": len(cum) - 1}
+        )
     ax.axhline(0, color="black", lw=1.5)
-    ax.legend(fontsize=9, loc="upper left", ncol=2, framealpha=0.92)
+    if label_specs:
+        y_values = [float(spec["target"]) for spec in label_specs]
+        span = max(y_values) - min(y_values)
+        min_gap = max(span * 0.035, 2.5)
+        last_y = float("-inf")
+        for spec in sorted(label_specs, key=lambda item: item["target"]):
+            label_y = max(float(spec["target"]), last_y + min_gap)
+            last_y = label_y
+            label_x = float(spec["x"]) + 0.25
+            ax.plot(
+                [float(spec["x"]), label_x - 0.05],
+                [float(spec["target"]), label_y],
+                color=cast(str, spec["color"]),
+                lw=1,
+                alpha=0.35,
+            )
+            ax.text(
+                label_x,
+                label_y,
+                cast(str, spec["label"]),
+                color=cast(str, spec["color"]),
+                fontsize=9,
+                fontweight="bold",
+                va="center",
+            )
+        ax.set_xlim(right=max(float(spec["x"]) for spec in label_specs) + 2.6)
+        ax.set_ylim(top=last_y + min_gap)
+    ax.text(
+        0.01,
+        0.03,
+        "Dotted verticals mark model payback; gray paths do not recover within the horizon.",
+        transform=ax.transAxes,
+        fontsize=9,
+        color="#333333",
+        va="bottom",
+    )
     return _save(fig, path)
 
 
@@ -2978,11 +3060,13 @@ def fig_terminal_value_bracket(corpus: EntoTechCorpus, path: Path) -> Path:
     Bracket color encodes whether the range straddles zero (accept/reject is
     ambiguous), with a redundant text marker so the cue does not rely on color alone.
     """
-    plans = list(bp.load_business_plans().values())
-    names = [p.name for p in plans]
+    plans = sorted(
+        bp.load_business_plans().values(), key=lambda p: p.npv_with_terminal(), reverse=True
+    )
+    names = [_short_plan_label(p.name) for p in plans]
     ypos = list(range(len(plans)))
     fig, ax = _styled_ax(
-        figsize=(15, 11),
+        figsize=(17, 10.5),
         title=(
             "Venture NPV Bracket — Truncation Floor vs Perpetuity Ceiling\n"
             "(the truth lies between; straddling brackets are decision-dependent)"
@@ -3014,14 +3098,14 @@ def fig_terminal_value_bracket(corpus: EntoTechCorpus, path: Path) -> Path:
         ax.scatter([floor], [y], color="black", s=70, zorder=4, marker="|", linewidths=2)
         ax.scatter([ceiling], [y], color=color, s=120, zorder=4, edgecolors="black", linewidths=1)
         # Redundant (non-color) cue for straddling brackets: an explicit text tag.
-        tag = "\nSTRADDLES 0" if straddles else ""
+        tag = " | straddles 0" if straddles else ""
         ax.text(
             hi,
             y + 0.18,
-            f"  floor {_fmt_m(floor)}\n  ceiling {_fmt_m(ceiling)}{tag}",
+            f"  {_fmt_m(floor)} to {_fmt_m(ceiling)}{tag}",
             va="bottom",
             ha="left",
-            fontsize=8.5,
+            fontsize=9,
             fontweight="bold",
             color=color,
         )
@@ -3045,7 +3129,8 @@ def fig_terminal_value_bracket(corpus: EntoTechCorpus, path: Path) -> Path:
         fontsize=10,
         framealpha=0.95,
     )
-    ax.set_yticks(ypos, names, fontsize=9)
+    ax.set_yticks(ypos, names, fontsize=10)
+    ax.invert_yaxis()
     return _save(fig, path)
 
 
