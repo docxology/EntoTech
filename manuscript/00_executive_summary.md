@@ -1,4 +1,4 @@
-# Executive Summary
+# Executive Summary — EntoTech Market, Capability, and Diligence Findings
 
 > **Provenance note.** Every quantitative figure in this document is generated
 > from a configurable YAML corpus (`data/*.yaml`) and carries an explicit tag:
@@ -54,11 +54,9 @@ test-covered calculations.
 | Fermi: addressable insect-feed protein revenue (a *different* quantity — global feed-protein revenue insect meal could displace, **not** the sum of 2024 markets; anchored to Alltech tonnage and BSF price, not back-solved, so its nearness to the aggregate is coincidental scale, not a cross-check — do not add the two) | ${{fermi_feed_point_busd:.1f}}B point (P10 ${{fermi_feed_p10_busd:.1f}}B – P90 ${{fermi_feed_p90_busd:.1f}}B) | MODEL |
 | Frontier example — acoustic/EMF termite abatement (Fermi) | ${{fermi_frontier_point_musd:.0f}}M point (P10 ${{fermi_frontier_p10_busd:.1f}}B – P90 ${{fermi_frontier_p90_busd:.1f}}B), speculative | MODEL |
 
-![Sectors by 2024 market size](../output/figures/01_sector_market_bar.png)
+{{figure:sector_market_bar}}
 
-*Figure 1. EntoTech sectors ranked by 2024 market size (USD billions).*
-
-## What this framework delivers
+## What the Framework Delivers Across Evidence, Models, and Figures
 
 1. **A configurable corpus.** Sectors, subsectors, the Tech Tree, Fermi models,
    projection knobs, and business plans all live in versioned YAML with
@@ -82,7 +80,7 @@ test-covered calculations.
    dashboard (Figure 18) showing the live FACT/ESTIMATE/MODEL mix and per-sector
    confidence.
 
-## The investment thesis in one line
+## The Investment Thesis in One Line
 
 EntoTech is a **circular-bioeconomy platform**: mass-rearing and bioprocessing are
 the shared foundation (Tech Tree roots), and the highest-growth value accrues to

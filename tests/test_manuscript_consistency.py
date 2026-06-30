@@ -304,7 +304,7 @@ def test_generated_sector_depth_variables_match_engine():
 
 def test_assembled_manuscript_uses_sector_depth_audit():
     md = _assembled()
-    assert "## 3.2 Sector depth audit" in md
+    assert "## 3.2 Sector Evidence-Depth Audit" in md
     assert "analysis.sector_depth_audit()" in md
     assert "{{table:sector_depth}}" not in md
     for row in EntoTechCorpus.load().sectors:

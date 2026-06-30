@@ -1,4 +1,4 @@
-# 8. Business Plans (Illustrative Unit Economics)
+# 8. Business Plans and Illustrative Unit Economics
 
 **Bottom line:** every sector now has an illustrative venture archetype, but
 venture viability remains a model question, not a market-size conclusion. Margin,
@@ -11,7 +11,7 @@ MODEL/ESTIMATE figures, not investment advice.** All inputs live in
 break-even, NPV, IRR, **payback period, and profitability index** from the
 cash-flow series.
 
-## 8.1 Summary
+## 8.1 Business-Plan Summary
 
 {{table:business_plans}}
 
@@ -26,15 +26,11 @@ initial outlay) is the discount-rate-aware sibling of NPV: PI > 1 means NPV > 0.
 **Payback** is undiscounted years-to-recover, interpolated within the crossing
 period.
 
-![Venture economics — NPV, IRR, payback](../output/figures/19_business_plan_comparison.png)
+{{figure:business_plan_comparison}}
 
-*Figure 19. Archetypal venture economics — NPV, IRR, payback period.*
+{{figure:payback_curves}}
 
-![Cumulative cash flow & payback](../output/figures/20_payback_curves.png)
-
-*Figure 20. Venture cumulative cash flow and payback crossings.*
-
-### The venture set
+### 8.1.1 The Venture Set
 
 The venture set is deliberately broad rather than selective: feed plant, edible
 protein brand, beneficial-insect insectary, managed-pollination logistics,
@@ -44,7 +40,7 @@ equipment, smart pest monitoring, and bioluminescent education kits. That breadt
 prevents the business-plan lane from certifying only the easy sectors while leaving
 frontier or infrastructure sectors unmodeled.
 
-## 8.2 What the unit economics say
+## 8.2 What the Unit Economics Say
 
 - **High margin is not enough.** A plan can show attractive gross margin and still
   fail its hurdle if the cash-flow ramp is slow, fixed cost is heavy, or adoption
@@ -60,7 +56,7 @@ frontier or infrastructure sectors unmodeled.
   exposure; NPV and PI show whether the ramp clears the plan-specific cost of
   capital.
 
-## 8.3 Continuing value: the terminal-value bracket
+## 8.3 Continuing Value and the Terminal-Value Bracket
 
 The headline NPVs above are **deliberately conservative**: they discount only the
 six explicit years and assign **zero continuing value** beyond year 5. That is a
@@ -86,19 +82,13 @@ discount rate is one call away.
 > operating models. Underwrite to your own stage-appropriate rate using Figure 24
 > / `npv_profile()`.
 
-![Terminal-value bracket](../output/figures/25_terminal_value_bracket.png)
+{{figure:terminal_value_bracket}}
 
-*Figure 25. Each venture's NPV from the truncated floor to the Gordon-perpetuity ceiling, against the NPV=0 line.*
+{{figure:mirr_vs_irr}}
 
-![MIRR vs IRR](../output/figures/27_mirr_vs_irr.png)
+{{figure:npv_discount_sensitivity}}
 
-*Figure 27. Headline IRR vs MIRR (interim cash reinvested at the cost of capital, not at the IRR) — IRR overstates return for the strong performers.*
-
-![NPV vs discount rate](../output/figures/24_npv_discount_sensitivity.png)
-
-*Figure 24. NPV-vs-discount-rate curves with the NPV=0 hurdle; where a curve crosses zero is its IRR, and the steepest, latest-crossing ventures are the most discount-rate-sensitive.*
-
-## 8.4 Tuning a plan
+## 8.4 How to Tune a Business Plan
 
 Each plan is a YAML block: `price_per_unit`, `variable_cost_per_unit`,
 `fixed_cost_annual` (plain USD), `annual_units`, `discount_rate`, and a

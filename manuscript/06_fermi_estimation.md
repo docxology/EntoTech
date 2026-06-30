@@ -1,4 +1,4 @@
-# 6. Fermi Estimation of Key Variables
+# 6. Fermi Estimates, Monte Carlo Bands, and Price-Parity Assumptions
 
 **Bottom line:** when a number can't be looked up, build it from parts you *can*
 reason about, show every part, and let the reader see which one assumption the whole
@@ -14,7 +14,7 @@ individually. The payoff is transparency: instead of "the market is $22B, trust 
 the reader sees the three factors that multiply to $22B and can challenge any one of
 them.
 
-## 6.1 The models
+## 6.1 Fermi Models and Factor Assumptions
 
 | Model | Decomposition | Point (mid) | P10 – P90 |
 | --- | --- | ---: | --- |
@@ -60,7 +60,7 @@ agreeing is corroboration, not proof — see §6.4), where the old $4.8B (depend
 a single bundled "share") overshot the real market ~2×. Every band is editable in
 `fermi_models.yaml`.
 
-## 6.2 Sensitivity — what actually moves the answer
+## 6.2 Sensitivity: What Actually Moves the Answer
 
 The tornado chart ranks each factor by the output swing it produces when varied
 low→high with the others held at mid. For the feed-protein model, the
@@ -74,21 +74,17 @@ headline?" — solving for the substitution share that yields the $22.4B point r
 the 2% mid (and 4% would double it). It turns any headline into a falsifiable claim
 about its most-binding input.
 
-![Fermi tornado](../output/figures/04_fermi_tornado.png)
+{{figure:fermi_tornado}}
 
-*Figure 4. Fermi tornado — factor sensitivity for addressable insect-feed protein revenue.*
-
-## 6.3 Distribution
+## 6.3 Monte Carlo Distribution for Feed-Protein Displacement
 
 The Monte-Carlo distribution makes the asymmetry visible: the feed-protein estimate
 is right-skewed (a long upper tail from the multiplicative combination), so the
 **mean exceeds the median** and point estimates understate upside optionality.
 
-![Fermi distribution](../output/figures/05_fermi_distribution.png)
+{{figure:fermi_distribution}}
 
-*Figure 5. Seeded Monte-Carlo distribution for addressable insect-feed protein revenue (P10/P50/P90).*
-
-## 6.4 What the bands do and do not mean
+## 6.4 What the Fermi Bands Do and Do Not Mean
 
 The Monte-Carlo intervals are **conditional on the assumed factor independence and
 on the low/mid/high bands themselves — both of which are estimates.** Real sector
@@ -109,18 +105,16 @@ sits ~3% higher — perfect correlation removes the averaging that depresses the
 independent median); reporting the pair is the honest alternative to asserting one
 invented width.
 
-![Fermi correlation bands](../output/figures/17_fermi_correlation_bands.png)
+{{figure:fermi_correlation_bands}}
 
-*Figure 17. Fermi uncertainty bracketing — independent vs comonotonic factor bands.*
-
-## 6.5 Tuning
+## 6.5 How to Tune Fermi Assumptions
 
 Every factor band lives in `fermi_models.yaml`. To test a thesis — *"what if
 substitution reaches 5%?"* — edit the `high` value and re-run; the point, the
 distribution, and the tornado all update. Adding a new Fermi model is a YAML entry,
 not a code change.
 
-## 6.6 Price parity — an experience-curve view
+## 6.6 Price Parity as an Experience-Curve View
 
 The feed thesis ultimately rests on one question the substitution share only encodes
 *implicitly*: **can insect meal reach price parity with the incumbent it displaces?**
@@ -137,6 +131,4 @@ assumed share: tune the learning rate, the starting cost, or the volume trajecto
 posture as everywhere else — the inputs are ESTIMATE/speculative, so read the parity
 year as "when parity arrives *if* a 15% learning rate holds," not a forecast.
 
-![Experience curve — insect meal vs fishmeal](../output/figures/28_experience_curve.png)
-
-*Figure 28. Wright's-law cost-down for insect meal vs the fishmeal benchmark, with the modeled parity year.*
+{{figure:experience_curve}}

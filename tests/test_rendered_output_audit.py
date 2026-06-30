@@ -80,7 +80,7 @@ def test_source_built_markdown_starts_with_cover_graphical_abstract():
     rendered = _load_build().assemble()
     assert "# Entomology Technology (EntoTech):" in rendered
     assert "**Authors:** Daniel Ari Friedman*" in rendered
-    assert "**DOI:** forthcoming" in rendered
+    assert "**DOI:** [forthcoming](https://doi.org/)" in rendered
     assert "# Contents" in rendered
     assert "figures/00_graphical_abstract.png" in rendered
     assert "_generated/list_of_figures.md" not in rendered
@@ -106,7 +106,7 @@ def test_manuscript_structure_scanner_catches_missing_cover_metadata(tmp_path):
     audit = _load_audit()
     build = _load_build()
     md = tmp_path / "manuscript.md"
-    md.write_text(build.assemble().replace("**DOI:** forthcoming", ""), encoding="utf-8")
+    md.write_text(build.assemble().replace("**DOI:**", ""), encoding="utf-8")
     findings = audit.scan_manuscript_structure(md, tmp_path / "missing.html")
     assert any(finding.kind == "missing_cover_metadata" for finding in findings)
 

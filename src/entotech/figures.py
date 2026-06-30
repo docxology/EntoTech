@@ -38,6 +38,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import textwrap
 from collections import Counter
 from collections.abc import Callable, Sequence
@@ -980,38 +981,38 @@ FIGURE_CAPTIONS: dict[int, tuple[str, str]] = {
 }
 
 _FIGURE_SECTIONS: dict[int, str] = {
-    1: "00 Executive Summary",
-    2: "03 Sector Landscape",
-    3: "05 Tech Tree",
-    4: "06 Fermi Estimation",
-    5: "06 Fermi Estimation",
-    6: "07 Market Projections",
-    7: "07 Market Projections",
-    8: "03 Sector Landscape",
-    9: "10 Frontier Technologies",
-    10: "03 Sector Landscape",
-    11: "10 Frontier Technologies",
-    12: "05 Tech Tree",
-    13: "11 Portfolio",
-    14: "07 Market Projections",
-    15: "07 Market Projections",
-    16: "11 Portfolio",
-    17: "06 Fermi Estimation",
-    18: "02 Methodology",
-    19: "08 Business Plans",
-    20: "08 Business Plans",
-    21: "11 Portfolio",
-    22: "11 Portfolio",
-    23: "07 Market Projections",
-    24: "08 Business Plans",
-    25: "08 Business Plans",
-    26: "03 Sector Landscape",
-    27: "08 Business Plans",
-    28: "06 Fermi Estimation",
-    29: "07 Market Projections",
-    30: "07 Market Projections",
-    31: "05 Tech Tree",
-    32: "11 Portfolio",
+    1: "00 Executive Summary — Market, Capability, and Diligence Findings",
+    2: "03 Cross-Sector Market Landscape and Evidence Depth",
+    3: "05 EntoTech Capability Tech Tree",
+    4: "06 Fermi Estimates, Monte Carlo Bands, and Price-Parity Assumptions",
+    5: "06 Fermi Estimates, Monte Carlo Bands, and Price-Parity Assumptions",
+    6: "07 Market Projections, TAM Caps, and Scenario Expected Value",
+    7: "07 Market Projections, TAM Caps, and Scenario Expected Value",
+    8: "03 Cross-Sector Market Landscape and Evidence Depth",
+    9: "10 Frontier Technologies and Speculative Insect Applications",
+    10: "03 Cross-Sector Market Landscape and Evidence Depth",
+    11: "10 Frontier Technologies and Speculative Insect Applications",
+    12: "05 EntoTech Capability Tech Tree",
+    13: "11 Portfolio Construction and Capital Allocation",
+    14: "07 Market Projections, TAM Caps, and Scenario Expected Value",
+    15: "07 Market Projections, TAM Caps, and Scenario Expected Value",
+    16: "11 Portfolio Construction and Capital Allocation",
+    17: "06 Fermi Estimates, Monte Carlo Bands, and Price-Parity Assumptions",
+    18: "02 Methodology — Configurable Data, Tested Engines, and Analytical Invariants",
+    19: "08 Business Plans and Illustrative Unit Economics",
+    20: "08 Business Plans and Illustrative Unit Economics",
+    21: "11 Portfolio Construction and Capital Allocation",
+    22: "11 Portfolio Construction and Capital Allocation",
+    23: "07 Market Projections, TAM Caps, and Scenario Expected Value",
+    24: "08 Business Plans and Illustrative Unit Economics",
+    25: "08 Business Plans and Illustrative Unit Economics",
+    26: "03 Cross-Sector Market Landscape and Evidence Depth",
+    27: "08 Business Plans and Illustrative Unit Economics",
+    28: "06 Fermi Estimates, Monte Carlo Bands, and Price-Parity Assumptions",
+    29: "07 Market Projections, TAM Caps, and Scenario Expected Value",
+    30: "07 Market Projections, TAM Caps, and Scenario Expected Value",
+    31: "05 EntoTech Capability Tech Tree",
+    32: "11 Portfolio Construction and Capital Allocation",
 }
 
 _FIGURE_ROLES: dict[int, str] = {
@@ -1326,12 +1327,66 @@ def figure_provenance_payload(entry: FigureEntry, corpus: EntoTechCorpus) -> dic
     }
 
 
+_FIGURE_REFERENCE = re.compile(
+    r"(?<!\[)\b(Figures?|Figs?)(\.?)\s+(\d+(?:\s*(?:,|and)\s*\d+)*)"
+)
+
+
+def figure_anchor(number: int) -> str:
+    return f"figure-{number:02d}"
+
+
+def figure_href(number: int) -> str:
+    return f"#{figure_anchor(number)}"
+
+
+def link_figure_references(text: str, *, skip_self: int | None = None) -> str:
+    skip = {skip_self} if skip_self is not None else set()
+
+    def linked_number(match: re.Match[str]) -> str:
+        raw = match.group(0)
+        num = int(raw)
+        if num in skip or num not in FIGURE_CAPTIONS:
+            return raw
+        return f"[{raw}]({figure_href(num)})"
+
+    def repl(match: re.Match[str]) -> str:
+        label, dot, number_text = match.groups()
+        nums = [int(value) for value in re.findall(r"\d+", number_text)]
+        linkable = [num for num in nums if num in FIGURE_CAPTIONS and num not in skip]
+        if not linkable:
+            return match.group(0)
+        if len(nums) == 1:
+            num = nums[0]
+            if num not in FIGURE_CAPTIONS or num in skip:
+                return match.group(0)
+            label_text = f"{label}{dot} {number_text}"
+            return f"[{label_text}]({figure_href(num)})"
+        return f"{label}{dot} " + re.sub(r"\d+", linked_number, number_text)
+
+    return _FIGURE_REFERENCE.sub(repl, text)
+
+
+def figure_caption_markdown(number: int, *, include_anchor: bool = True) -> str:
+    _slug, caption = FIGURE_CAPTIONS[number]
+    caption = link_figure_references(caption, skip_self=number)
+    anchor = f'<span id="{figure_anchor(number)}"></span>\n' if include_anchor else ""
+    return f"{anchor}*Figure {number}. {caption}*"
+
+
+def figure_block_markdown(number: int, *, include_anchor: bool = True) -> str:
+    slug, _caption = FIGURE_CAPTIONS[number]
+    caption = figure_caption_markdown(number, include_anchor=include_anchor)
+    return f"![](figures/{slug}.png)\n\n{caption}"
+
+
 def list_of_figures_markdown() -> str:
     """Render the manuscript List of Figures from the canonical registry."""
-    lines = ["# List of Figures", "", "| # | Figure |", "| --- | --- |"]
+    lines = ["# List of Figures", "", "| # | Figure description |", "| ---: | --- |"]
     for num in sorted(FIGURE_CAPTIONS):
         _slug, caption = FIGURE_CAPTIONS[num]
-        lines.append(f"| Figure {num} | {caption} |")
+        caption = link_figure_references(caption, skip_self=num).replace("|", "\\|")
+        lines.append(f"| [{num}]({figure_href(num)}) | {caption} |")
     return "\n".join(lines) + "\n"
 
 
@@ -1509,29 +1564,57 @@ def fig_graphical_abstract(corpus: EntoTechCorpus, path: Path) -> Path:
     """Cover-only graphical abstract summarizing corpus scale and audit posture."""
     bd = corpus.provenance_breakdown()
     fig, ax = plt.subplots(figsize=(18, 10))
-    fig.subplots_adjust(left=0.03, right=0.97, top=0.93, bottom=0.06)
+    fig.patch.set_facecolor("#f6f8f4")
+    fig.subplots_adjust(left=0.025, right=0.975, top=0.965, bottom=0.035)
     ax.set_xlim(0, 1)
     ax.set_ylim(0, 1)
     ax.axis("off")
+    ax.set_facecolor("#f6f8f4")
+    ax.add_patch(Rectangle((0.0, 0.78), 1.0, 0.22, facecolor="#173d36", edgecolor="none"))
+    ax.add_patch(Rectangle((0.0, 0.758), 1.0, 0.022, facecolor=C_NEUTRAL_GREEN, edgecolor="none"))
     ax.text(
-        0.5,
-        0.965,
-        "EntoTech Evidence-to-Decisions Graphical Abstract",
-        ha="center",
+        0.055,
+        0.935,
+        "Entomology Technology (EntoTech)",
+        ha="left",
         va="center",
-        fontsize=24,
+        fontsize=36,
         fontweight="bold",
+        color="white",
     )
     ax.text(
-        0.5,
-        0.928,
-        "Source-governed assumptions flow through a configurable corpus into diligence surfaces",
-        ha="center",
+        0.055,
+        0.885,
+        (
+            "A configurable, evidence-registered framework for cross-sector "
+            "insect technology diligence"
+        ),
+        ha="left",
+        va="center",
+        fontsize=17,
+        color="#dceee6",
+    )
+    ax.text(
+        0.945,
+        0.925,
+        "Evidence -> Models -> Decisions",
+        ha="right",
+        va="center",
+        fontsize=16,
+        fontweight="bold",
+        color="#f3d39b",
+    )
+    ax.text(
+        0.945,
+        0.885,
+        "all headline values generated from data/*.yaml",
+        ha="right",
         va="center",
         fontsize=12,
-        color=C_NEUTRAL_DARK,
+        color="#dceee6",
+        style="italic",
     )
-    for motif in _cover_insect_motifs(corpus):
+    for motif in _cover_insect_motifs(corpus)[:10]:
         _draw_cover_insect(ax, motif)
 
     def panel(
@@ -1555,29 +1638,49 @@ def fig_graphical_abstract(corpus: EntoTechCorpus, path: Path) -> Path:
                 zorder=1,
             )
         )
+        ax.add_patch(
+            FancyBboxPatch(
+                (x + 0.013, y + h - 0.092),
+                w - 0.026,
+                0.066,
+                boxstyle="round,pad=0.007,rounding_size=0.014",
+                linewidth=0,
+                facecolor=edge,
+                alpha=0.12,
+                zorder=1.1,
+            )
+        )
         ax.text(
-            x + w / 2,
-            y + h - 0.045,
+            x + 0.03,
+            y + h - 0.05,
             title,
-            ha="center",
-            va="top",
-            fontsize=14,
+            ha="left",
+            va="center",
+            fontsize=17,
             fontweight="bold",
             color=edge,
+            zorder=3,
         )
 
-    panel(0.055, 0.31, 0.25, 0.46, "REAL-WORLD ANCHORS", C_NEUTRAL_GREEN, "#f5fbf7")
-    panel(0.375, 0.28, 0.25, 0.43, "CONFIGURABLE CORPUS", C_ACCENT, "#fff8ec")
-    panel(0.695, 0.31, 0.25, 0.46, "DECISION SURFACES", C_ESTABLISHED, "#f3f7fc")
+    panel(0.055, 0.29, 0.25, 0.42, "1. Evidence Register", C_NEUTRAL_GREEN, "#f3fbf5")
+    panel(0.375, 0.26, 0.25, 0.45, "2. Capability Core", C_ACCENT, "#fff8ef")
+    panel(0.695, 0.29, 0.25, 0.42, "3. Decision Outputs", C_ESTABLISHED, "#f2f7fc")
 
     source_counts = Counter(
         record.source_type.replace("_", " ") for record in corpus.evidence_records
     )
     official = source_counts.get("official", 0)
     peer_reviewed = source_counts.get("peer reviewed", 0)
-    trade = source_counts.get("trade report", 0)
+    primary_source = source_counts.get("primary source", 0)
     fact_records = sum(1 for record in corpus.evidence_records if record.tag == "FACT")
     estimate_records = sum(1 for record in corpus.evidence_records if record.tag == "ESTIMATE")
+    pre1500_records = [
+        record
+        for record in corpus.evidence_records
+        if record.topic == "premodern_entotech_history"
+        and record.value is not None
+        and int(record.value) < 1500
+    ]
     latest_check = max(record.checked_date for record in corpus.evidence_records)
     anchor_boxes = [
         ("records", len(corpus.evidence_records), C_NEUTRAL_GREEN),
@@ -1585,12 +1688,12 @@ def fig_graphical_abstract(corpus: EntoTechCorpus, path: Path) -> Path:
         ("ESTIMATE", estimate_records, C_ACCENT),
         ("official", official, C_ESTABLISHED),
         ("peer-reviewed", peer_reviewed, "#7b3294"),
-        ("trade", trade, C_NEUTRAL_DARK),
+        ("pre-1500 texts", len(pre1500_records), C_NEUTRAL_DARK),
     ]
     for idx, (label, anchor_value, color) in enumerate(anchor_boxes):
         col, row = idx % 2, idx // 2
         x = 0.08 + col * 0.105
-        y = 0.625 - row * 0.105
+        y = 0.535 - row * 0.095
         ax.add_patch(
             FancyBboxPatch(
                 (x, y),
@@ -1608,7 +1711,7 @@ def fig_graphical_abstract(corpus: EntoTechCorpus, path: Path) -> Path:
             f"{anchor_value}",
             ha="center",
             va="center",
-            fontsize=16,
+            fontsize=19,
             fontweight="bold",
             color=color,
         )
@@ -1618,27 +1721,27 @@ def fig_graphical_abstract(corpus: EntoTechCorpus, path: Path) -> Path:
             label.upper(),
             ha="center",
             va="center",
-            fontsize=8.2,
+            fontsize=10,
             fontweight="bold",
         )
     ax.text(
         0.18,
-        0.375,
+        0.318,
         (
             f"latest checked {latest_check.isoformat()}\n"
-            "source keys, dates, and tags retained in manifest"
+            f"{primary_source} primary-source rows; source keys retained in manifest"
         ),
         ha="center",
         va="center",
-        fontsize=9,
+        fontsize=9.2,
         color=C_NEUTRAL_DARK,
     )
 
     engine_tiles = [
-        ("Fermi\nMonte Carlo", 0.397, 0.59, C_BASE),
-        ("projection\nbands", 0.505, 0.59, C_ESTABLISHED),
-        ("venture\neconomics", 0.397, 0.38, C_ACCENT),
-        ("risk + source\ngovernance", 0.505, 0.38, C_NEUTRAL_GREEN),
+        ("Feedstock\nsubstrate", 0.397, 0.535, C_NEUTRAL_GREEN),
+        ("Automation\n+ CV", 0.505, 0.535, C_ESTABLISHED),
+        ("Bioprocessing\n+ products", 0.397, 0.365, "#7b3294"),
+        ("Governance\n+ tests", 0.505, 0.365, C_ACCENT),
     ]
     for label, x, y, color in engine_tiles:
         ax.add_patch(
@@ -1652,13 +1755,14 @@ def fig_graphical_abstract(corpus: EntoTechCorpus, path: Path) -> Path:
                 facecolor="white",
             )
         )
+        ax.plot([x + 0.0465, 0.5], [y + 0.033, 0.507], color=color, linewidth=1.2, alpha=0.55)
         ax.text(
             x + 0.0465,
             y + 0.033,
             label,
             ha="center",
             va="center",
-            fontsize=8.5,
+            fontsize=9.6,
             fontweight="bold",
             color=color,
         )
@@ -1675,19 +1779,19 @@ def fig_graphical_abstract(corpus: EntoTechCorpus, path: Path) -> Path:
     )
     ax.text(
         0.5,
-        0.51,
-        "CORPUS",
+        0.518,
+        "MASS REARING",
         ha="center",
         va="center",
-        fontsize=15,
+        fontsize=16,
         fontweight="bold",
         color=C_NEUTRAL_DARK,
     )
     ax.text(
         0.5,
-        0.478,
+        0.485,
         (
-            f"{len(corpus.sectors)} sectors\n"
+            f"{len(corpus.sectors)} sectors / "
             f"{corpus.tech_tree.number_of_nodes()} nodes / "
             f"{corpus.tech_tree.number_of_edges()} links"
         ),
@@ -1710,7 +1814,7 @@ def fig_graphical_abstract(corpus: EntoTechCorpus, path: Path) -> Path:
     for idx, (label, decision_value, color) in enumerate(decision_tiles):
         col, row = idx % 2, idx // 2
         x = 0.73 + col * 0.11
-        y = 0.6 - row * 0.095
+        y = 0.525 - row * 0.096
         ax.add_patch(
             FancyBboxPatch(
                 (x, y),
@@ -1728,7 +1832,7 @@ def fig_graphical_abstract(corpus: EntoTechCorpus, path: Path) -> Path:
             decision_value,
             ha="center",
             va="center",
-            fontsize=14,
+            fontsize=17,
             fontweight="bold",
             color=color,
         )
@@ -1738,12 +1842,12 @@ def fig_graphical_abstract(corpus: EntoTechCorpus, path: Path) -> Path:
             label.upper(),
             ha="center",
             va="center",
-            fontsize=8.2,
+            fontsize=10,
             fontweight="bold",
         )
     ax.text(
         0.82,
-        0.385,
+        0.335,
         (
             f"{len(corpus.frontier_sectors())} frontier sector;\n"
             f"{_fmt_pct(bd.get('FACT', 0.0) * 100, 1)} FACT sector metrics;\n"
@@ -1751,7 +1855,7 @@ def fig_graphical_abstract(corpus: EntoTechCorpus, path: Path) -> Path:
         ),
         ha="center",
         va="center",
-        fontsize=9,
+        fontsize=10.2,
         color=C_NEUTRAL_DARK,
     )
 
@@ -1775,11 +1879,11 @@ def fig_graphical_abstract(corpus: EntoTechCorpus, path: Path) -> Path:
             label,
             ha="center",
             va="center",
-            fontsize=8.5,
+            fontsize=9.8,
             fontweight="bold",
         )
 
-    ribbon_x, ribbon_y, ribbon_w, ribbon_h = 0.07, 0.11, 0.86, 0.12
+    ribbon_x, ribbon_y, ribbon_w, ribbon_h = 0.07, 0.105, 0.86, 0.125
     ax.add_patch(
         FancyBboxPatch(
             (ribbon_x, ribbon_y),
@@ -1794,80 +1898,44 @@ def fig_graphical_abstract(corpus: EntoTechCorpus, path: Path) -> Path:
     ax.text(
         0.5,
         ribbon_y + ribbon_h - 0.025,
-        "CROSS-SECTOR LANDSCAPE",
+        "MANUSCRIPT ARCHITECTURE",
         ha="center",
         va="top",
-        fontsize=11,
+        fontsize=13,
         fontweight="bold",
         color=C_NEUTRAL_DARK,
     )
-    df = corpus.summary_table().sort_values("market_2024_musd", ascending=False)
-    total = float(df["market_2024_musd"].sum())
-    frontier_ids = {sector.id for sector in corpus.frontier_sectors()}
-    x = ribbon_x + 0.02
-    y = ribbon_y + 0.028
-    h = 0.055
-    usable_w = ribbon_w - 0.04
-    small_share = 0.0
-    small_labels: list[str] = []
-    for i, row in enumerate(df.itertuples(index=False)):
-        share = float(row.market_2024_musd) / total
-        if share < 0.045:
-            small_share += share
-            small_labels.append(str(row.id).replace("_", " "))
-            continue
-        width = usable_w * share
-        color = C_FRONTIER if row.id in frontier_ids else PALETTE[i % len(PALETTE)]
+    section_lanes = [
+        ("1-4", "sources, sectors,\nlandscape", C_NEUTRAL_GREEN),
+        ("5-7", "capabilities, Fermi,\nprojections", C_ACCENT),
+        ("8-10", "unit economics,\nrisk, frontier gates", C_ESTABLISHED),
+        ("11-13", "portfolio,\nconclusion, glossary", "#7b3294"),
+    ]
+    for idx, (section_range, label, color) in enumerate(section_lanes):
+        x = 0.095 + idx * 0.207
         ax.add_patch(
-            Rectangle((x, y), width, h, facecolor=color, edgecolor="white", linewidth=1.2)
+            Rectangle((x, 0.125), 0.19, 0.054, facecolor=color, edgecolor="white", linewidth=1.2)
         )
         ax.text(
-            x + width / 2,
-            y + h / 2,
-            "\n".join(textwrap.wrap(str(row.sector).split(" (")[0], width=12)[:2]),
+            x + 0.032,
+            0.152,
+            section_range,
             ha="center",
             va="center",
-            fontsize=8.1,
+            fontsize=12,
             color="white",
             fontweight="bold",
         )
-        x += width
-    if small_share:
-        width = usable_w * small_share
-        ax.add_patch(
-            Rectangle(
-                (x, y),
-                width,
-                h,
-                facecolor="#666666",
-                edgecolor="white",
-                linewidth=1.2,
-            )
-        )
         ax.text(
-            x + width / 2,
-            y + h / 2,
-            f"Other sectors\n{len(small_labels)}",
+            x + 0.11,
+            0.152,
+            label,
             ha="center",
             va="center",
-            fontsize=8.1,
+            fontsize=9.0,
             color="white",
             fontweight="bold",
         )
-    ax.text(
-        0.5,
-        0.065,
-        (
-            "All numbers are generated from data/*.yaml; FACT/ESTIMATE/MODEL "
-            "tags remain visible in manifests and prose. Not investment advice."
-        ),
-        ha="center",
-        va="center",
-        fontsize=8.5,
-        color="#555555",
-        style="italic",
-    )
-
     return _save(fig, path)
 
 

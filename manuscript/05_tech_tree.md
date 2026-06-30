@@ -1,4 +1,4 @@
-# 5. The EntoTech Tech Tree
+# 5. EntoTech Capability Tech Tree
 
 **Bottom line:** map the sectors as a dependency graph and one capability —
 mass-rearing — sits upstream of all twelve, which turns "what should we build first?"
@@ -13,11 +13,9 @@ that *position* carries information: a capability that many others depend on is
 structurally more important than one at a dead end, regardless of how exciting the
 dead-end product sounds.
 
-![Tech Tree](../output/figures/03_tech_tree.png)
+{{figure:tech_tree}}
 
-*Figure 3. The capability dependency DAG: foundational (left) to product (right), TRL-colored, frontier nodes red-ringed.*
-
-## 5.1 Layers
+## 5.1 Capability Layers
 
 | Layer | Capabilities |
 | --- | --- |
@@ -26,7 +24,7 @@ dead-end product sounds.
 | **Advanced** | gene editing/drive, sterile-insect technique, Wolbachia, chitin extraction, silk processing, recombinant expression, AMP discovery, colony-health sensing |
 | **Product** | protein meal, food ingredient, biocontrol agent, robotic hive, biomedical silk, GM/biological vector product |
 
-## 5.2 What the structure reveals
+## 5.2 What the Tech Tree Structure Reveals
 
 - **Roots are shared.** `feedstock_substrate` and `climate_control` have no
   prerequisites; `mass_rearing` sits one level up and **directly enables five
@@ -44,7 +42,7 @@ dead-end product sounds.
   product capabilities; the early-TRL pharma and gene-editing nodes remain blocked
   upstream.
 
-## 5.3 Capability leverage (computed)
+## 5.3 Capability Leverage (Computed)
 
 `leverage_scores()` ranks every capability by **sectors unlocked** (transitive
 reach), **downstream dependents**, and **betweenness centrality** — turning "what
@@ -54,11 +52,9 @@ foundational roots (`feedstock_substrate`, `mass_rearing`) unlock all 12 sectors
 true structural bottleneck — the single capability whose improvement propagates
 furthest. This is the framework's quantitative restatement of the platform thesis.
 
-![Capability leverage](../output/figures/12_capability_leverage.png)
+{{figure:capability_leverage}}
 
-*Figure 12. Tech-Tree capability leverage (sectors unlocked + betweenness centrality).*
-
-## 5.4 Capability downstream reach — the structural bottleneck metric
+## 5.4 Capability Downstream Reach as the Structural Bottleneck Metric
 
 **Bottom line:** beyond betweenness, *transitive descendant count* (reach) is the cleanest structural-bottleneck signal — it answers "how many downstream nodes does this capability unlock?"
 
@@ -66,11 +62,9 @@ furthest. This is the framework's quantitative restatement of the platform thesi
 
 This is a cleaner complement to betweenness centrality for strict DAGs: on a DAG where many node-pairs have no connecting path, betweenness can be misleading (only paths between connected pairs are counted). Transitive reach counts purely "what does this node unlock?" — the more direct question for R&D prioritisation.
 
-![Capability reach](../output/figures/31_capability_reach.png)
+{{figure:capability_reach}}
 
-*Figure 31. Horizontal bars rank the top 15 tech-tree capability nodes by downstream reach (transitive descendant count). High-reach nodes are structural bottlenecks whose improvement or delay propagates across the entire portfolio; leaf-level capabilities affect only their immediate downstream node.*
-
-## 5.5 Using the Tech Tree for diligence
+## 5.5 Using the Tech Tree for Diligence
 
 For any sector, `capabilities_for_sector(sector_id)` lists the capabilities that
 enable it, and `prerequisites(node)` returns the full upstream chain. A diligence

@@ -33,7 +33,12 @@ from typing import Any
 
 import _bootstrap  # noqa: F401  (sys.path setup so `entotech` imports)
 from entotech.config import load_yaml
-from entotech.figures import FIGURE_CAPTIONS
+from entotech.figures import (
+    FIGURE_CAPTIONS,
+    figure_block_markdown,
+    figure_caption_markdown,
+    link_figure_references,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 MANUSCRIPT_DIR = ROOT / "manuscript"
@@ -60,7 +65,12 @@ _SUBSECTION_HEADING = re.compile(r"^(#{2,3})\s+(\d+)\.(\d+[a-z]?)(\s.*)?$", re.M
 # following ``## N.M`` heading needs (blank_before_header), so pandoc renders the heading
 # as literal text and its #sec-NN-M cross-reference anchors vanish from the PDF.
 _FIGURE_CAPTION_LINE = re.compile(r"^\*Figure\s+(\d+)\.[^\n]*\*[ \t]*$", re.MULTILINE)
+_FIGURE_TOKEN_LINE = re.compile(r"^\{\{figure:([a-z0-9_]+)\}\}[ \t]*$", re.MULTILINE)
 _HEADING_LINE = re.compile(r"^(#{1,6})\s+(.+?)(?:\s+\{#([A-Za-z0-9_.-]+)\})?\s*$")
+_FIGURE_NUMBERS_BY_SLUG: dict[str, int] = {}
+for _number, (_slug, _caption) in FIGURE_CAPTIONS.items():
+    _FIGURE_NUMBERS_BY_SLUG[_slug] = _number
+    _FIGURE_NUMBERS_BY_SLUG[re.sub(r"^\d{2}_", "", _slug)] = _number
 
 
 # --------------------------------------------------------------------------- vars
@@ -152,10 +162,30 @@ def _sector_depth_table(raw: dict) -> str:
     return "\n".join([head, *rows])
 
 
+def _md_cell(value: object) -> str:
+    return str(value).replace("\n", " ").replace("|", "\\|")
+
+
+def _historical_source_table(raw: dict) -> str:
+    head = (
+        "| Date | Citation | Historical function | EntoTech reading |\n"
+        "| ---: | --- | --- | --- |"
+    )
+    rows = []
+    for row in raw["pre1500_source_chronology_rows"]:
+        citation = f"[{_md_cell(row['source_key'])}]({_md_cell(row['source_url'])})"
+        rows.append(
+            f"| {_md_cell(row['date'])} | {citation} | "
+            f"{_md_cell(row['historical_function'])} | {_md_cell(row['entotech_reading'])} |"
+        )
+    return "\n".join([head, *rows])
+
+
 def _expand_tables(text: str, raw_nested: dict) -> str:
     text = text.replace("{{table:sectors}}", _sector_table(raw_nested))
     text = text.replace("{{table:business_plans}}", _business_plan_table(raw_nested))
     text = text.replace("{{table:sector_depth}}", _sector_depth_table(raw_nested))
+    text = text.replace("{{table:historical_sources}}", _historical_source_table(raw_nested))
     return text
 
 
@@ -174,19 +204,41 @@ def _substitute_vars(text: str, flat: dict[str, object]) -> str:
 # ----------------------------------------------------------------------- captions
 
 
-def _insert_captions(text: str) -> str:
-    """Replace every ``*Figure N. ...*`` line with the complete registry caption."""
+def _insert_captions(text: str, anchored_figures: set[int] | None = None) -> str:
+    anchored = anchored_figures if anchored_figures is not None else set()
+
+    def include_anchor(number: int) -> bool:
+        if number in anchored:
+            return False
+        anchored.add(number)
+        return True
+
+    def token_repl(m: re.Match[str]) -> str:
+        slug = m.group(1)
+        number = _FIGURE_NUMBERS_BY_SLUG.get(slug)
+        if number is None:
+            raise KeyError(f"unknown figure slug in manuscript token: {slug}")
+        return figure_block_markdown(number, include_anchor=include_anchor(number))
 
     def repl(m: re.Match[str]) -> str:
         n = int(m.group(1))
-        entry = FIGURE_CAPTIONS.get(n)
-        if entry is None:
+        if n not in FIGURE_CAPTIONS:
             return m.group(0)
-        # Registry values are (filename_slug, caption_text); tolerate a bare string too.
-        caption = entry[1] if isinstance(entry, tuple) else entry
-        return f"*Figure {n}. {caption}*"
+        return figure_caption_markdown(n, include_anchor=include_anchor(n))
 
+    text = _FIGURE_TOKEN_LINE.sub(token_repl, text)
     return _FIGURE_CAPTION_LINE.sub(repl, text)
+
+
+def _link_figure_references_in_lines(text: str) -> str:
+    linked_lines: list[str] = []
+    for line in text.splitlines(keepends=True):
+        stripped = line.lstrip()
+        if stripped.startswith('<span id="figure-') or stripped.startswith("*Figure "):
+            linked_lines.append(line)
+        else:
+            linked_lines.append(link_figure_references(line))
+    return "".join(linked_lines)
 
 
 # -------------------------------------------------------------------------- links
@@ -280,6 +332,27 @@ def _author_affiliations() -> str:
     return "; ".join(affiliations)
 
 
+def _markdown_link(label: str, url: str) -> str:
+    return f"[{label}]({url})"
+
+
+def _html_link(label: str, url: str) -> str:
+    return f'<a href="{html_escape(url)}">{html_escape(label)}</a>'
+
+
+def _orcid_url(orcid: str) -> str:
+    return f"https://orcid.org/{orcid.strip()}"
+
+
+def _doi_url(doi: str) -> str:
+    value = doi.strip()
+    if value.startswith(("http://", "https://")):
+        return value
+    if not value or value.lower() == "forthcoming":
+        return "https://doi.org/"
+    return f"https://doi.org/{value}"
+
+
 def _corresponding_author_line() -> str:
     for author in _author_metadata():
         if author.get("corresponding"):
@@ -296,6 +369,64 @@ def _orcid_line() -> str:
     return "; ".join(pairs)
 
 
+def _orcid_markdown_line() -> str:
+    pairs = []
+    for author in _author_metadata():
+        orcid = str(author.get("orcid", "")).strip()
+        if orcid:
+            pairs.append(f"{author['name']}: {_markdown_link(orcid, _orcid_url(orcid))}")
+    return "; ".join(pairs)
+
+
+def _orcid_html_line() -> str:
+    pairs = []
+    for author in _author_metadata():
+        orcid = str(author.get("orcid", "")).strip()
+        if orcid:
+            pairs.append(f"{html_escape(str(author['name']))}: {_html_link(orcid, _orcid_url(orcid))}")
+    return "; ".join(pairs)
+
+
+def _orcid_tex_line() -> str:
+    pairs = []
+    for author in _author_metadata():
+        orcid = str(author.get("orcid", "")).strip()
+        if orcid:
+            pairs.append(f"{_latex_escape(str(author['name']))}: {_latex_href(orcid, _orcid_url(orcid))}")
+    return "; ".join(pairs)
+
+
+def _corresponding_author_markdown_line() -> str:
+    for author in _author_metadata():
+        if author.get("corresponding"):
+            email = str(author.get("email", "")).strip()
+            email_part = f" <{_markdown_link(email, f'mailto:{email}')}>"
+            return f"Corresponding author: {author['name']}{email_part}"
+    return ""
+
+
+def _corresponding_author_html_line() -> str:
+    for author in _author_metadata():
+        if author.get("corresponding"):
+            email = str(author.get("email", "")).strip()
+            email_part = f" &lt;{_html_link(email, f'mailto:{email}')}&gt;" if email else ""
+            return f"Corresponding author: {html_escape(str(author['name']))}{email_part}"
+    return ""
+
+
+def _corresponding_author_tex_line() -> str:
+    for author in _author_metadata():
+        if author.get("corresponding"):
+            email = str(author.get("email", "")).strip()
+            email_part = (
+                rf" \textless{{}}{_latex_href(email, f'mailto:{email}')}\textgreater{{}}"
+                if email
+                else ""
+            )
+            return f"Corresponding author: {_latex_escape(str(author['name']))}{email_part}"
+    return ""
+
+
 def _cover_block() -> str:
     metadata = paper_metadata()
     lines = [
@@ -310,11 +441,11 @@ def _cover_block() -> str:
             "",
             f"**Affiliations:** {_author_affiliations()}",
             "",
-            f"**ORCID:** {_orcid_line()}",
+            f"**ORCID:** {_orcid_markdown_line()}",
             "",
-            f"**{_corresponding_author_line()}**",
+            f"**{_corresponding_author_markdown_line()}**",
             "",
-            f"**DOI:** {metadata['doi']}",
+            f"**DOI:** {_markdown_link(metadata['doi'], _doi_url(metadata['doi']))}",
             "",
         ]
     )
@@ -359,14 +490,16 @@ def _body_document() -> str:
     flat = _load_variables()
     lof = GENERATED / "list_of_figures.md"
     parts: list[str] = []
+    anchored_figures: set[int] = set()
     for i, section in enumerate(_ordered_sections()):
         text = section.read_text(encoding="utf-8")
         text = _inject_section_id(text, section.stem)
         text = text.replace("../output/figures/", "figures/")
         text = _IMG_ALT.sub("![](figures/", text)  # drop alt → single, complete caption
         text = _expand_tables(text, raw_nested)
-        text = _insert_captions(text)
+        text = _insert_captions(text, anchored_figures)
         text = _rewrite_links(text)
+        text = _link_figure_references_in_lines(text)
         parts.append(text)
         if i == 0 and lof.exists():
             parts.append(lof.read_text(encoding="utf-8"))
@@ -389,6 +522,7 @@ def _cover_html() -> str:
     metadata = paper_metadata()
     title = html_escape(metadata["title"])
     subtitle = html_escape(metadata["subtitle"])
+    doi = metadata["doi"]
     return "\n".join(
         [
             '<section class="cover-page">',
@@ -396,9 +530,9 @@ def _cover_html() -> str:
             f'<p class="cover-subtitle">{subtitle}</p>',
             f'<p class="cover-authors">{html_escape(_author_names())}</p>',
             f'<p class="cover-affiliations">{html_escape(_author_affiliations())}</p>',
-            f'<p class="cover-orcid">ORCID: {html_escape(_orcid_line())}</p>',
-            f'<p class="cover-corresponding">{html_escape(_corresponding_author_line())}</p>',
-            f'<p class="cover-doi">DOI: {html_escape(metadata["doi"])}</p>',
+            f'<p class="cover-orcid">ORCID: {_orcid_html_line()}</p>',
+            f'<p class="cover-corresponding">{_corresponding_author_html_line()}</p>',
+            f'<p class="cover-doi">DOI: {_html_link(doi, _doi_url(metadata["doi"]))}</p>',
             '<img class="cover-abstract" src="figures/00_graphical_abstract.png" ',
             'alt="EntoTech graphical abstract">',
             '<p class="cover-caption">Cover graphical abstract. Data-driven synthesis of corpus scale, '
@@ -430,6 +564,10 @@ def _latex_escape(text: str) -> str:
     return "".join(replacements.get(ch, ch) for ch in _pdf_safe_text(text))
 
 
+def _latex_href(label: str, url: str) -> str:
+    return rf"\href{{{_latex_escape(url)}}}{{{_latex_escape(label)}}}"
+
+
 def _cover_tex() -> str:
     metadata = paper_metadata()
     fields = [
@@ -441,11 +579,11 @@ def _cover_tex() -> str:
         r"\vspace{0.25em}",
         rf"{{\small {_latex_escape(_author_affiliations())}\par}}",
         r"\vspace{0.25em}",
-        rf"{{\small ORCID: {_latex_escape(_orcid_line())}\par}}",
+        rf"{{\small ORCID: {_orcid_tex_line()}\par}}",
         r"\vspace{0.25em}",
-        rf"{{\small {_latex_escape(_corresponding_author_line())}\par}}",
+        rf"{{\small {_corresponding_author_tex_line()}\par}}",
         r"\vspace{0.25em}",
-        rf"{{\small DOI: {_latex_escape(metadata['doi'])}\par}}",
+        rf"{{\small DOI: {_latex_href(metadata['doi'], _doi_url(metadata['doi']))}\par}}",
     ]
     return "\n".join(
         [

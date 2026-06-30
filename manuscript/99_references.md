@@ -1,4 +1,4 @@
-# References & Sources
+# References and Source Ledger
 
 > **Provenance status.** As of the 2026-05-29 scholarship-grounding pass, this
 > framework's seed values are **no longer 100% unsourced**. Load-bearing anchors
@@ -11,13 +11,17 @@
 > source string. Full triangulation and confidence grading:
 > [`docs/market_research_dossier.md`](../docs/market_research_dossier.md).
 
-## How sourcing works here
+## How Sourcing Works Here
 
 Every number is bound in `data/claim_ledger.yaml` and `data/*.yaml` to a `source`
 string, a `confidence` level, and a `tag` (FACT / ESTIMATE / MODEL). To convert an
 ESTIMATE into a sourced FACT: edit the `value` and `source`, flip `tag` to `FACT`,
 add the citation below, and re-run the three scripts — `corpus.provenance_breakdown()`
 shows the FACT share rising.
+
+Historical primary sources are FACT-grade only for the existence, date, and
+content-bound framing of the cited work. They do not promote market-size,
+adoption, or venture-return estimates.
 
 ---
 
@@ -145,11 +149,52 @@ shows the FACT share rising.
   planned; Ÿnsect ~200,000 t/yr full design, >USD 600 M raised.
   https://www.salmonbusiness.com/innovafeed-launches-worlds-largest-insect-factory-announces-new-us-site-and-closes-e140-million-in-new-fundraising/
 
-## Evidence-register source keys
+## Evidence-Register Source Keys
 
 These rows mirror `data/evidence_register.yaml` so every diligence fact can be
 loaded fail-closed against a reference key.
 
+- **[ARISTOTLE-HISTORIA-ANIMALIUM]** Aristotle, *History of Animals*, c. 350 BCE.
+  https://topostext.org/work/101
+- **[VARRO-DE-RUSTICA]** Marcus Terentius Varro, *Rerum rusticarum libri tres*
+  / *De re rustica*, Book III, c. 37 BCE. https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Varro/de_Re_Rustica/3%2A.html
+- **[VIRGIL-GEORGICS-IV]** Virgil, *Georgics*, Book IV, c. 29 BCE.
+  https://www.perseus.tufts.edu/hopper/text?doc=Verg.+G.+4
+- **[COLUMELLA-DE-RE-RUSTICA-IX]** Lucius Junius Moderatus Columella,
+  *De Re Rustica*, Book IX, c. 50 CE; digitized Loeb volume covers Books 5-9.
+  https://archive.org/details/L407ColumellaOnAgricultureII59
+- **[DIOSCORIDES-DE-MATERIA-MEDICA]** Pedanius Dioscorides, *De materia medica*,
+  c. 50-70 CE; translated as *Dioscorides' On Medical Matters*.
+  https://archive.org/details/dioscorides-de-materia-medica-2000-english
+- **[PLINY-NATURAL-HISTORY-XI]** Pliny the Elder, *Natural History*, Book XI,
+  c. 77 CE. http://attalus.org/pliny/hn11a.html
+- **[PALLADIUS-OPUS-AGRICULTURAE]** Rutilius Taurus Aemilianus Palladius,
+  *Opus agriculturae*, c. 400 CE; Teubner Latin text.
+  https://archive.org/details/opusagriculturae00pall
+- **[JIA-QIMIN-YAOSHU-544]** Jia Sixie, *Qimin Yaoshu*, c. 544 CE.
+  https://ctext.org/wiki.pl?if=en&res=537732
+- **[GEOPONICA-AGRICULTURAL-PURSUITS]** *Geoponica*, c. 950 CE compilation;
+  English translation *Agricultural Pursuits*.
+  https://www.mori.bz.it/gastronomia/Geoponica.pdf
+- **[IBN-AL-AWWAM-KITAB-AL-FILAHA]** Ibn al-Awwam, *Kitab al-Filaha*,
+  c. late 12th century. https://www.filaha.org/author_ibn_al_awwam.html
+- **[ALDROVANDI-DE-INSECTIS-1602]** Ulisse Aldrovandi, *De animalibus insectis
+  libri septem*, 1602. https://archive.org/details/bp_2892433
+- **[SONG-TIANGONG-KAIWU-1637]** Song Yingxing, *Tiangong Kaiwu*,
+  1637. https://ctext.org/tiangong-kaiwu
+- **[HOOKE-MICROGRAPHIA-1665]** Robert Hooke, *Micrographia*, 1665.
+  https://www.gutenberg.org/ebooks/15491
+- **[REDI-GENERATION-INSECTS-1668]** Francesco Redi, *Esperienze intorno alla
+  generazione degli insetti*, original work 1668; digitized later edition.
+  https://archive.org/details/esperienzeintorn00redi
+- **[MALPIGHI-BOMBYCE-1669]** Marcello Malpighi, *Dissertatio epistolica de
+  bombyce*, 1669. https://archive.org/details/dissertatioepist00malp
+- **[MERIAN-RAUPEN-1679]** Maria Sibylla Merian, *Der Raupen wunderbare
+  Verwandelung und sonderbare Blumen-Nahrung*, 1679.
+  https://archive.org/details/raupenwunderbar00meri
+- **[SWAMMERDAM-HISTORIA-INSECTORUM-1685]** Jan Swammerdam, *Historia insectorum
+  generalis*, 1685 illustrated edition.
+  https://archive.org/details/CUbiodiversity1125373
 - **[EFSA-INSECT-RISK-2015]** EFSA insect food/feed risk profile. https://www.efsa.europa.eu/en/press/news/151008a
 - **[EFSA-INSECT-ALLERGENICITY-2019]** EFSA allergenicity assessment for insects in food and feed. https://efsa.onlinelibrary.wiley.com/doi/10.2903/j.efsa.2019.e170907
 - **[INSECT-FOOD-SAFETY-FRAUD-2023]** Peer-reviewed analysis of emerging food safety and fraud risks of novel insect-based foods. https://pmc.ncbi.nlm.nih.gov/articles/PMC10799884/
@@ -238,7 +283,7 @@ loaded fail-closed against a reference key.
 - **[SCI-REP-MICROWAVE-TERMITE-2020]** Scientific Reports paper on microwave termite control and energy-consumption limits. https://www.nature.com/articles/s41598-020-61902-6
 - **[APPL-SCI-TERMITE-EM-DETECTION-2023]** Applied Sciences paper on electromagnetic-induction termite detection and monitoring. https://www.mdpi.com/2076-3417/13/21/11956
 
-## Statistical visualization scholarship sources
+## Statistical Visualization Scholarship Sources
 
 These sources back `data/visualization_scholarship.yaml` and the visualization
 audit helpers. They govern disclosure standards only; they do not change market
@@ -342,7 +387,7 @@ values, CAGRs, TRLs, or sector-priority data.
 - **[HYNDMAN-FAN-QUANTILES-1996]** Sample Quantiles in Statistical Packages. https://doi.org/10.1080/00031305.1996.10473566
 - **[KIRSCHENBAUM-UNCERTAINTY-2014]** Visualizing Uncertainty: The Impact on Performance. https://doi.org/10.1177/0018720813498093
 
-## Framework provenance
+## Framework Provenance
 
 The analysis machinery (sectors, Tech Tree, Fermi, projections, business plans,
 portfolio analysis) is implemented in `src/entotech/` and tested in `tests/`.

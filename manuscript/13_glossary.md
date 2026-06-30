@@ -1,11 +1,11 @@
-# 13. Glossary
+# 13. Glossary of Provenance, Market, Risk, and Biology Terms
 
 Terms and metrics used throughout this document, with where each is defined or
 computed in the framework. Entries are grouped by theme; a non-specialist can read
 this section first as an orientation. Related terms mentioned within an entry are
 shown in *italics* and are themselves defined in this section.
 
-## Provenance tags
+## Provenance Tags
 
 - **FACT** — a figure bound to a primary, regulatory, peer-reviewed, trade-association,
   or SEC source (or an exact unit conversion). See [§2.1](02_methodology.md),
@@ -16,7 +16,7 @@ shown in *italics* and are themselves defined in this section.
 - **MODEL** — a value computed by the framework from FACT/ESTIMATE inputs (its
   derivation is named in `data/claim_ledger.yaml`).
 
-## Market-sizing terms
+## Market-Sizing Terms
 
 - **TAM / SAM / SOM** — Total / Serviceable / Serviceable-Obtainable Addressable
   Market. A nested funnel that narrows from "every dollar the problem represents
@@ -41,7 +41,7 @@ shown in *italics* and are themselves defined in this section.
   within the search horizon at all (reported as undefined). Computed by
   `time_to_tam_saturation` ([§7](07_market_projections.md)).
 
-## Uncertainty terms
+## Uncertainty Terms
 
 - **Fermi estimate** — estimating a hard-to-source number by breaking it into a
   product (or sum) of explicit low/mid/high factors you *can* reason about, then
@@ -74,7 +74,7 @@ shown in *italics* and are themselves defined in this section.
   uncertain factors (as a Fermi product does) produces this shape, so a point estimate
   *understates* upside optionality ([§6.3](06_fermi_estimation.md)).
 
-## Capability / readiness terms
+## Capability and Readiness Terms
 
 - **TRL** — Technology Readiness Level, a 1–9 scale: 1 is basic research (an idea or
   observed principle), 9 is mature, routinely-deployed commercial technology. A rough
@@ -100,7 +100,7 @@ shown in *italics* and are themselves defined in this section.
   shortest paths. `feedstock_substrate` tops the ranking (reach 25), the root the whole
   pipeline depends on (`capability_reach_scores`, [§5.4](05_tech_tree.md)).
 
-## Business / portfolio terms
+## Business and Portfolio Terms
 
 - **Gross margin** — the share of each sales dollar left after the direct cost of the
   unit sold: `(price − variable cost) / price`. Higher up the value chain (brand,
@@ -165,7 +165,7 @@ shown in *italics* and are themselves defined in this section.
   behaves like ~7 equal sectors, i.e. diversified
   ([§11.2](11_portfolio_and_capital_allocation.md)).
 
-## Domain (biology & regulatory) terms
+## Domain Biology and Regulatory Terms
 
 - **BSF** — Black Soldier Fly (*Hermetia illucens*): the workhorse species of insect
   farming, reared on organic waste and processed into protein meal, lipids (lauric

@@ -1,4 +1,4 @@
-# 4. Sector Deep-Dives
+# 4. Sector Deep Dives Across the Twelve EntoTech Markets
 
 **Bottom line:** the same diligence template applied to all twelve sectors — so you
 can read any one in isolation, or scan one column (every sector's top risk, every

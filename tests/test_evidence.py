@@ -46,14 +46,18 @@ def _valid_yaml(record_id: str = "r1", source_key: str = "TEST-SOURCE") -> str:
     """
 
 
-def test_load_evidence_register_accepts_filing_source_type(tmp_path):
+@pytest.mark.parametrize("source_type", ["filing", "primary_source"])
+def test_load_evidence_register_accepts_additional_source_types(tmp_path, source_type):
     records = ev.load_evidence_register(
-        _register(tmp_path, _valid_yaml().replace("source_type: official", "source_type: filing")),
+        _register(
+            tmp_path,
+            _valid_yaml().replace("source_type: official", f"source_type: {source_type}"),
+        ),
         valid_sector_ids={"insect_feed"},
         valid_capability_ids={"mass_rearing"},
         references_path=_refs(tmp_path),
     )
-    assert records[0].source_type == "filing"
+    assert records[0].source_type == source_type
 
 
 def test_load_evidence_register_accepts_valid_record(tmp_path):
@@ -285,7 +289,26 @@ def test_topic_and_sector_helpers():
 def test_real_register_source_keys_exist_in_references():
     records = EntoTechCorpus.load().evidence_records
     ids = {r.id for r in records}
-    assert len(records) == 99
+    assert len(records) == 116
+    assert {
+        "aristotle_historia_animalium_insects_bees_pre1500",
+        "varro_beekeeping_agronomy_pre1500",
+        "virgil_georgics_book_iv_beekeeping_pre1500",
+        "columella_de_re_rustica_book_ix_beekeeping_pre1500",
+        "dioscorides_de_materia_medica_insect_products_pre1500",
+        "pliny_natural_history_insects_bees_silk_pre1500",
+        "palladius_opus_agriculturae_beekeeping_pre1500",
+        "jia_qimin_yaoshu_sericulture_pre1500",
+        "geoponica_bees_pest_compilation_pre1500",
+        "ibn_al_awwam_kitab_al_filaha_beekeeping_pre1500",
+        "song_tiangong_kaiwu_sericulture_1637",
+        "aldrovandi_de_insectis_1602",
+        "hooke_micrographia_insect_microscopy_1665",
+        "redi_insect_generation_experiments_1668",
+        "malpighi_bombyx_anatomy_1669",
+        "swammerdam_historia_insectorum_1685",
+        "merian_caterpillar_metamorphosis_1679",
+    } <= ids
     assert {
         "ipbes_global_pollination_dependence_2016",
         "iffo_fishmeal_substitution_target_2025",
@@ -841,6 +864,81 @@ def test_real_evidence_register_includes_2026_06_30_us_human_food_regulatory_pas
         assert "food-additive" in record.paper_use or "additive" in record.paper_use
         if required_text is not None:
             assert required_text in record.statement
+
+
+def test_real_evidence_register_includes_pre1500_primary_source_chronology():
+    records = {record.id: record for record in EntoTechCorpus.load().evidence_records}
+    expected = {
+        "aristotle_historia_animalium_insects_bees_pre1500": (
+            "ARISTOTLE-HISTORIA-ANIMALIUM",
+            -350,
+            ("managed_pollination", "apiculture_tech", "farming_infrastructure"),
+        ),
+        "varro_beekeeping_agronomy_pre1500": (
+            "VARRO-DE-RUSTICA",
+            -37,
+            ("managed_pollination", "apiculture_tech"),
+        ),
+        "virgil_georgics_book_iv_beekeeping_pre1500": (
+            "VIRGIL-GEORGICS-IV",
+            -29,
+            ("managed_pollination", "apiculture_tech"),
+        ),
+        "columella_de_re_rustica_book_ix_beekeeping_pre1500": (
+            "COLUMELLA-DE-RE-RUSTICA-IX",
+            50,
+            ("managed_pollination", "apiculture_tech"),
+        ),
+        "dioscorides_de_materia_medica_insect_products_pre1500": (
+            "DIOSCORIDES-DE-MATERIA-MEDICA",
+            70,
+            ("insect_pharma", "apiculture_tech", "insect_biomaterials"),
+        ),
+        "pliny_natural_history_insects_bees_silk_pre1500": (
+            "PLINY-NATURAL-HISTORY-XI",
+            77,
+            (
+                "managed_pollination",
+                "apiculture_tech",
+                "sericulture_biomaterials",
+                "structural_pest_control",
+            ),
+        ),
+        "palladius_opus_agriculturae_beekeeping_pre1500": (
+            "PALLADIUS-OPUS-AGRICULTURAE",
+            400,
+            ("managed_pollination", "apiculture_tech", "structural_pest_control"),
+        ),
+        "jia_qimin_yaoshu_sericulture_pre1500": (
+            "JIA-QIMIN-YAOSHU-544",
+            544,
+            ("sericulture_biomaterials", "farming_infrastructure"),
+        ),
+        "geoponica_bees_pest_compilation_pre1500": (
+            "GEOPONICA-AGRICULTURAL-PURSUITS",
+            950,
+            ("managed_pollination", "apiculture_tech", "biocontrol", "structural_pest_control"),
+        ),
+        "ibn_al_awwam_kitab_al_filaha_beekeeping_pre1500": (
+            "IBN-AL-AWWAM-KITAB-AL-FILAHA",
+            1180,
+            ("managed_pollination", "apiculture_tech", "structural_pest_control"),
+        ),
+    }
+    years = []
+    for record_id, (source_key, year, sectors) in expected.items():
+        record = records[record_id]
+        years.append(record.value)
+        assert record.source_key == source_key
+        assert record.source_type == "primary_source"
+        assert record.tag == "FACT"
+        assert record.checked_date == date(2026, 6, 30)
+        assert record.value == year
+        assert record.sector_ids == sectors
+        assert record.topic == "premodern_entotech_history"
+        assert record.paper_use
+    assert years == sorted(years)
+    assert all(year < 1500 for year in years)
 
 
 def test_recalibration_source_keys_exist_in_references():

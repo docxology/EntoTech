@@ -1,4 +1,4 @@
-# 12. Conclusion
+# 12. Conclusion — What the Framework Changes
 
 **Bottom line:** growth, sensitivity, and capability-leverage all converge on
 mass-rearing-fed feed and food — so the operator's first capability dollar and the
@@ -82,7 +82,7 @@ ledger bound to the engine, a clean FACT-swap contract, a provenance watermark o
 every figure, an explicit speculative tier, and uncertainty bands that bracket
 rather than assert — is what makes it trustworthy as scaffolding for real diligence.
 
-## The one non-obvious synthesis
+## The One Non-Obvious Synthesis
 
 The whole analysis produces a single counter-intuitive result worth stating plainly:
 **the EntoTech opportunity is more concentrated than the "twelve sectors" framing
@@ -113,7 +113,7 @@ approvals, and offtake contracts (§9.6) — not in the rearing the leverage met
 rewards. The thesis is a bet that scale economics and moats arrive *later* in feed
 than the growth curve alone implies.
 
-## The bets, named
+## The Bets, Named
 
 - **Highest conviction:** Insect-Based Animal Feed — top attractiveness score (0.79),
   fastest CAGR (28%), largest aggregate lever, on already-commercial (TRL 8)
@@ -142,7 +142,7 @@ than the growth curve alone implies.
   `confidence: speculative` with no market data; treat as cheap-experiment options,
   not allocations.
 
-## Next steps
+## Next Steps for Evidence, Models, and Deployment
 
 1. **Ingest sourced figures** from the literature review into `data/*.yaml`
    (FACT-tag them); the framework absorbs them with zero code change.

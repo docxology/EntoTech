@@ -1,4 +1,4 @@
-## Feed, Food, Biocontrol, and Pollination {#sec-04-sector-feed-food-biocontrol-pollination}
+## Feed, Food, Biocontrol, and Pollination Sectors {#sec-04-sector-feed-food-biocontrol-pollination}
 
 ### 4.1 Insect-Based Animal Feed — $1.5B · 28% CAGR · TRL 8
 

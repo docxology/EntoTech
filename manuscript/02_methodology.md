@@ -1,4 +1,4 @@
-# 2. Methodology — A Configurable, Tested Analysis Engine
+# 2. Methodology — Configurable Data, Tested Engines, and Analytical Invariants
 
 **Bottom line:** the numbers in this document are outputs of a tested machine, not
 hand-typed assertions — every assumption is a labeled, editable input, and "the tests

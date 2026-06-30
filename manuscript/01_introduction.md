@@ -1,4 +1,4 @@
-# 1. Introduction — What is EntoTech?
+# 1. Introduction — Entomology Technology as a Cross-Sector Platform
 
 **Bottom line:** EntoTech is one analyzable category, not twelve unrelated
 verticals — because a single industrial capability, mass-rearing insects, sits
@@ -12,7 +12,38 @@ mass-rearing capability that feeds an aquaculture-feed plant also produces the
 sterile males of a vector-control program and the beneficial wasps of a biocontrol
 insectary.
 
-## 1.1 Why insects are an industrial platform, not a set of niches
+## 1.1 Premodern Insect Technologies Before the Market Category
+
+Modern EntoTech is new as an investment label, but not as a technical pattern. A
+pre-1500 reading shows four durable lines of practice. First, insects had already
+become objects of repeatable observation: Aristotle separates insects, bees, ants,
+wasps, morphology, dwellings, diet, and social behavior into a comparative
+zoological frame. Second, apiculture was already treated as managed productive
+livestock: Virgil, Varro, Columella, Pliny, Palladius, and later Ibn al-Awwam turn
+bees into questions of siting, forage, hive materials, swarming, harvest, colony
+condition, and farm management rather than mere curiosity. Third, insect-derived
+materials were already technical inputs: Dioscorides treats cantharides, beeswax,
+and propolis as medicinal substances with selection and preparation constraints.
+Fourth, sericulture and agronomic compilation were already forms of process
+control: Jia Sixie's *Qimin Yaoshu* connects mulberry culture with silkworm
+rearing, while the *Geoponica* preserves insect-relevant farm practice across
+bees, honey, locusts, and pest remedies.
+
+That history does **not** make the market estimates more certain. None of the
+pre-1500 citations below changes a TAM, CAGR, TRL, or NPV. Their role is
+analytical: they keep the manuscript from implying that insect industrialization
+begins with venture-scale farming, and they sharpen the claim boundary. EntoTech
+is a modern category for an old technical pattern: observing insect life cycles,
+managing them under operational constraints, and converting biological
+regularities into useful production systems. The chronology is generated from
+`data/evidence_register.yaml`, sorted by source date, and makes every pre-1500
+citation added in this pass visible by date.
+
+**Pre-1500 source chronology.**
+
+{{table:historical_sources}}
+
+## 1.2 Why Insects Form One Industrial Platform, Not Twelve Niches
 
 The reason these markets belong in one analysis is biological, and it runs in three
 steps. **First, the biology converges on one input.** Whether the end product is
@@ -35,7 +66,7 @@ bets what is structurally one platform bet with twelve product surfaces — and 
 misses that the highest-leverage investment may be in the shared root (rearing,
 bioprocessing) rather than in any single product market.
 
-## 1.2 Why a unified framework
+## 1.3 Why a Unified Analytical Framework Is Needed
 
 Insect-derived markets are usually analyzed one vertical at a time. That hides the
 structure that matters most to an operator or investor:
@@ -52,7 +83,7 @@ structure that matters most to an operator or investor:
   pins units (USD millions, base year 2024) and tags provenance makes them comparable
   for the first time.
 
-## 1.3 The twelve sectors
+## 1.4 The Twelve EntoTech Sectors
 
 | # | Sector | Essence |
 | --- | --- | --- |
@@ -77,7 +108,7 @@ They are mapped in detail in [§10 Frontier Technologies](10_frontier_technologi
 Each sector is decomposed into subsectors with their own market size and growth
 rate in [§3](03_sector_landscape.md) and [§4](04_sector_deep_dives.md).
 
-## 1.4 How to read this document
+## 1.5 How to Read the Provenance, Models, and Outputs
 
 This is a diligence document, but it is also meant to be readable by a smart
 non-specialist. Three things will keep you oriented.

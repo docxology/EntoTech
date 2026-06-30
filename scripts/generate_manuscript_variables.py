@@ -30,6 +30,8 @@ from entotech.project_paths import MANUSCRIPT_DIR
 # variables.json can never drift onto different seeds.
 FERMI_MC_SEED = 2024
 FERMI_MC_N = 40000
+HISTORICAL_TOPIC = "premodern_entotech_history"
+PRE1500_SOURCE_CUTOFF_YEAR = 1500
 
 
 def _rounded_finite(value: float, digits: int) -> float | None:
@@ -38,6 +40,47 @@ def _rounded_finite(value: float, digits: int) -> float | None:
 
 def _payback_label(value: float | None) -> str:
     return f"{value:g} y" if value is not None else "not reached"
+
+
+def _historical_source_date_label(year: int, unit: str | None) -> str:
+    prefix = "c. " if unit == "circa_source_year" else ""
+    return f"{prefix}{abs(year)} BCE" if year < 0 else f"{prefix}{year}"
+
+
+def _build_historical_source_vars(corpus: EntoTechCorpus) -> dict:
+    records = [record for record in corpus.evidence_records if record.topic == HISTORICAL_TOPIC]
+    chronology_rows = []
+    for record in sorted(records, key=lambda r: int(r.value) if r.value is not None else math.inf):
+        if record.value is None:
+            raise ValueError(f"{record.id} needs a source year for historical chronology")
+        year = int(record.value)
+        chronology_rows.append(
+            {
+                "date": _historical_source_date_label(year, record.unit),
+                "source_key": record.source_key,
+                "source_url": record.source_url,
+                "source_year": year,
+                "historical_function": record.statement,
+                "entotech_reading": record.paper_use,
+            }
+        )
+    pre1500_rows = [
+        row for row in chronology_rows if row["source_year"] < PRE1500_SOURCE_CUTOFF_YEAR
+    ]
+    return {
+        "historical_source_count": len(chronology_rows),
+        "historical_source_first_date": (
+            chronology_rows[0]["date"] if chronology_rows else "none"
+        ),
+        "historical_source_last_date": (
+            chronology_rows[-1]["date"] if chronology_rows else "none"
+        ),
+        "historical_source_chronology_rows": chronology_rows,
+        "pre1500_source_count": len(pre1500_rows),
+        "pre1500_source_first_date": pre1500_rows[0]["date"] if pre1500_rows else "none",
+        "pre1500_source_last_date": pre1500_rows[-1]["date"] if pre1500_rows else "none",
+        "pre1500_source_chronology_rows": pre1500_rows,
+    }
 
 
 def build_variables(corpus: EntoTechCorpus) -> dict:
@@ -193,6 +236,7 @@ def build_variables(corpus: EntoTechCorpus) -> dict:
             "return_per_risk": round(frontier["return_per_risk"], 2),
         },
         # ── E5 comprehensive pass: saturation timing + capability reach ──────
+        **_build_historical_source_vars(corpus),
         **_build_saturation_reach_vars(corpus),
         **_build_sector_depth_vars(corpus),
         **_build_method_visualization_vars(corpus),
@@ -372,6 +416,8 @@ def to_markdown(v: dict) -> str:
         "sectors",
         "business_plans",
         "sector_depth_rows",
+        "historical_source_chronology_rows",
+        "pre1500_source_chronology_rows",
         "top_attractiveness",
         "top_growth_share",
     }
@@ -416,6 +462,19 @@ def to_markdown(v: dict) -> str:
             f"{row['evidence_record_count']} | {row['evidence_topic_count']} | "
             f"{row['source_type_count']} | {row['fermi_model_count']} | "
             f"{row['business_plan_count']} | {row['next_lane']} |"
+        )
+    lines += [
+        "",
+        "## Pre-1500 source chronology (engine-computed)",
+        "",
+        "| date | source | source year | historical function | EntoTech reading |",
+        "| ---: | --- | ---: | --- | --- |",
+    ]
+    for row in v["pre1500_source_chronology_rows"]:
+        lines.append(
+            f"| {row['date']} | [{row['source_key']}]({row['source_url']}) | "
+            f"{row['source_year']} | {row['historical_function']} | "
+            f"{row['entotech_reading']} |"
         )
     return "\n".join(lines) + "\n"
 

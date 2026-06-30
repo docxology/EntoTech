@@ -1,4 +1,4 @@
-# 11. Portfolio & Capital Allocation
+# 11. Portfolio Construction and Capital Allocation
 
 **Bottom line:** the growth is concentrated (three sectors supply over half of it),
 but on estimated inputs equal-weight is the honest default — the clever allocator
@@ -8,7 +8,7 @@ Treating the 12 sectors as an investable set, this section combines their
 risk/return profiles into capital-allocation views. All figures are
 ESTIMATE/MODEL — illustrative allocation *machinery*, not advice.
 
-## 11.1 Risk / return
+## 11.1 Risk-Return Map
 
 `sector_risk_return()` assigns each sector a **composite risk** ∈ [0,1] (half from
 maturity = (9−TRL)/8, half from the market metric's provenance confidence) and a
@@ -17,15 +17,11 @@ the structure: mature sectors (biocontrol, pollination) cluster at low risk /
 moderate return; frontier sectors (bioluminescent novelty) sit at maximal risk;
 insect feed offers the best **return-per-risk** of the large markets.
 
-![Risk / return](../output/figures/13_risk_return.png)
+{{figure:risk_return}}
 
-*Figure 13. Sector risk/return scatter (bubble = 2024 market; red = frontier).*
+{{figure:risk_heatmap}}
 
-![Risk heatmap](../output/figures/16_risk_heatmap.png)
-
-*Figure 16. Sector risk/return heatmap (sorted by composite risk).*
-
-## 11.2 Capital allocation
+## 11.2 Capital Allocation Under Risk Floors and Caps
 
 `portfolio_allocation()` produces weights (summing to 1) under three policies:
 
@@ -70,7 +66,7 @@ largest (sericulture) at a **27% share**. The 2024 landscape is *diversified*, n
 dominated; the concentration the analysis flags is in *growth* (§11.4), not in
 *current market size*.
 
-## 11.3 Sector attractiveness (composite score)
+## 11.3 Sector Attractiveness Composite Score
 
 `sector_attractiveness()` collapses return and risk into a single tunable score ∈
 [0,1]: `score = w·normalized_return + (1−w)·(1−risk)`. Return is normalized against a
@@ -92,11 +88,9 @@ growth, low to favour proven markets.
 > transparent, tunable heuristic for *triage*, not a derived truth; the weights are
 > arguments to the function precisely so the reader can substitute their own.
 
-![Sector attractiveness ranking](../output/figures/21_sector_attractiveness.png)
+{{figure:sector_attractiveness}}
 
-*Figure 21. Sector attractiveness ranking (composite return-vs-risk score).*
-
-## 11.4 Where the growth actually comes from
+## 11.4 Where the Growth Actually Comes From
 
 `growth_contribution()` decomposes the 2024→2035 aggregate expansion into per-sector
 dollar growth. It is concentrated: **Insect Feed alone supplies ~23%** of total
@@ -107,15 +101,11 @@ Feed adds ~$2.0B to the 2035 aggregate — the largest single-sector lever, ahea
 Sericulture (~$1.5B) and Edible Insects (~$1.4B). Growth share and sensitivity
 together tell you which assumptions the whole-portfolio result actually rides on.
 
-![Growth waterfall 2024→2035](../output/figures/22_growth_waterfall.png)
+{{figure:growth_waterfall}}
 
-*Figure 22. Growth waterfall — where the 2024→2035 expansion comes from.*
+{{figure:aggregate_cagr_sensitivity}}
 
-![Aggregate CAGR sensitivity](../output/figures/32_aggregate_cagr_sensitivity.png)
-
-*Figure 32. Corpus-level CAGR sensitivity — 2035 aggregate impact from a +1 percentage-point sector-CAGR surprise.*
-
-## 11.5 Aggregate uncertainty
+## 11.5 Aggregate Portfolio Uncertainty
 
 Two complementary corpus-level views bracket the 2035 outcome. The
 **scenario fan** (`aggregate_scenario_band()`) sums every sector's deterministic
@@ -126,15 +116,11 @@ diversifies away correlated shocks (the within-vs-cross independence caveat, §2
 §9.4). Read the scenario fan as the honest *wide* bracket and the Monte-Carlo P10–P90
 as the *diversified lower bound*; the truth lies between.
 
-![Aggregate scenario fan](../output/figures/23_aggregate_scenario_fan.png)
+{{figure:aggregate_scenario_fan}}
 
-*Figure 23. Corpus-level bear/base/bull aggregate scenario fan to 2035.*
+{{figure:aggregate_mc}}
 
-![Aggregate Monte-Carlo](../output/figures/14_aggregate_mc.png)
-
-*Figure 14. Corpus-level 2035 aggregate-market Monte-Carlo distribution.*
-
-## 11.6 How to use it
+## 11.6 How to Use the Portfolio Outputs
 
 These weights are a **starting prior**, not a recommendation. The honest workflow:
 (1) replace ESTIMATE market/CAGR figures with sourced FACTs (§9.3); (2) re-run —
@@ -143,7 +129,7 @@ tuning `maturity_weight` (the maturity-vs-provenance risk split). Because every
 input is configurable, the allocation is a living function of your assumptions, not
 a fixed table.
 
-## 11.7 Exit landscape & comparables
+## 11.7 Exit Landscape and Comparables
 
 Allocation is only half the return equation; an investment committee asks equally
 hard *how the capital comes back*. The honest picture for EntoTech:

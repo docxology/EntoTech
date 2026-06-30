@@ -385,6 +385,232 @@
     "portfolio_composite_risk": 0.356,
     "return_per_risk": 0.55
   },
+  "historical_source_count": 17,
+  "historical_source_first_date": "c. 350 BCE",
+  "historical_source_last_date": "1685",
+  "historical_source_chronology_rows": [
+    {
+      "date": "c. 350 BCE",
+      "source_key": "ARISTOTLE-HISTORIA-ANIMALIUM",
+      "source_url": "https://topostext.org/work/101",
+      "source_year": -350,
+      "historical_function": "Aristotle's History of Animals treats insects as a distinct animal group and discusses bees, wasps, ants, wings, feet, dwellings, diet, and social or foraging behavior in comparative zoology.",
+      "entotech_reading": "Establish the pre-market knowledge layer: insects were systematized as observable life-cycle and social animals before they were industrial inputs."
+    },
+    {
+      "date": "c. 37 BCE",
+      "source_key": "VARRO-DE-RUSTICA",
+      "source_url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Varro/de_Re_Rustica/3%2A.html",
+      "source_year": -37,
+      "historical_function": "Varro's De re rustica Book III treats bees as managed agricultural animals: hive siting, forage, swarming, harvest, and colony condition are discussed as estate-management decisions rather than as curiosities.",
+      "entotech_reading": "Establish that EntoTech's platform logic has an ancient apiculture antecedent: insects were already being managed as productive livestock with site, forage, and operational controls."
+    },
+    {
+      "date": "c. 29 BCE",
+      "source_key": "VIRGIL-GEORGICS-IV",
+      "source_url": "https://www.perseus.tufts.edu/hopper/text?doc=Verg.+G.+4",
+      "source_year": -29,
+      "historical_function": "Virgil's Georgics Book IV devotes a sustained didactic section to bees, hive siting, honey, wax, colony loss, and the care of bee communities.",
+      "entotech_reading": "Show that apiculture entered technical-didactic literature as managed production, not just symbolic natural history."
+    },
+    {
+      "date": "c. 50",
+      "source_key": "COLUMELLA-DE-RE-RUSTICA-IX",
+      "source_url": "https://archive.org/details/L407ColumellaOnAgricultureII59",
+      "source_year": 50,
+      "historical_function": "Columella's De Re Rustica includes Book IX on beekeeping in a systematic farm-management treatise; the digitized Loeb volume covers Books 5-9.",
+      "entotech_reading": "Reinforce the farm-operations lineage for hive construction, siting, swarming, and honey management."
+    },
+    {
+      "date": "c. 70",
+      "source_key": "DIOSCORIDES-DE-MATERIA-MEDICA",
+      "source_url": "https://archive.org/details/dioscorides-de-materia-medica-2000-english",
+      "source_year": 70,
+      "historical_function": "Dioscorides' De materia medica includes Book 2 entries for cantharides (Spanish-fly beetles), beeswax, and propolis as medicinal substances, with selection, storage, and preparation guidance.",
+      "entotech_reading": "Add an insect-pharma and materials lane to the pre-1500 chronology: useful insect products were pharmacological inputs before they were modern bioactive or biomaterial markets."
+    },
+    {
+      "date": "c. 77",
+      "source_key": "PLINY-NATURAL-HISTORY-XI",
+      "source_url": "http://attalus.org/pliny/hn11a.html",
+      "source_year": 77,
+      "historical_function": "Pliny's Natural History Book XI opens with insects, praises bees as useful to humans, describes honey, wax, comb materials and propolis, and transmits Roman knowledge and misunderstandings about silk.",
+      "entotech_reading": "Put useful insect products and silk knowledge inside an encyclopedic Roman knowledge system while preserving the boundary between observation and rumor."
+    },
+    {
+      "date": "c. 400",
+      "source_key": "PALLADIUS-OPUS-AGRICULTURAE",
+      "source_url": "https://archive.org/details/opusagriculturae00pall",
+      "source_year": 400,
+      "historical_function": "Palladius' Opus agriculturae is a late antique agricultural handbook whose Latin text includes practical apiary chapters on forming bee vessels and buying bees, alongside pest-control recipes involving cantharides.",
+      "entotech_reading": "Mark the continuity between Roman agronomic beekeeping and later medieval compilation: insect management persisted as farm operations knowledge, not only natural-history description."
+    },
+    {
+      "date": "c. 544",
+      "source_key": "JIA-QIMIN-YAOSHU-544",
+      "source_url": "https://ctext.org/wiki.pl?if=en&res=537732",
+      "source_year": 544,
+      "historical_function": "Jia Sixie's Qimin Yaoshu is a Northern/Eastern Wei agricultural text; CText identifies its author and includes a chapter on planting mulberry with silkworm rearing attached.",
+      "entotech_reading": "Anchor sericulture as process control before 1500: mulberry cultivation, silkworm husbandry, and farm technique are integrated."
+    },
+    {
+      "date": "c. 950",
+      "source_key": "GEOPONICA-AGRICULTURAL-PURSUITS",
+      "source_url": "https://www.mori.bz.it/gastronomia/Geoponica.pdf",
+      "source_year": 950,
+      "historical_function": "The Byzantine Geoponica compiles agricultural material on bees, honey, locusts, and pest-control recipes, preserving earlier agronomic practice in a tenth-century handbook.",
+      "entotech_reading": "Treat medieval compilation as transmission evidence: operational insect knowledge is preserved, mixed, and reused across centuries."
+    },
+    {
+      "date": "c. 1180",
+      "source_key": "IBN-AL-AWWAM-KITAB-AL-FILAHA",
+      "source_url": "https://www.filaha.org/author_ibn_al_awwam.html",
+      "source_year": 1180,
+      "historical_function": "The Filaha Texts Project describes Ibn al-Awwam's Kitab al-Filaha as a late-twelfth-century comprehensive Arabic agricultural treatise whose chapter list includes bee-keeping and broader plant disease and farm-management material.",
+      "entotech_reading": "Add the Arabic agronomic transmission line: premodern EntoTech knowledge was Mediterranean and Islamic as well as Greek, Roman, and Chinese."
+    },
+    {
+      "date": "1602",
+      "source_key": "ALDROVANDI-DE-INSECTIS-1602",
+      "source_url": "https://archive.org/details/bp_2892433",
+      "source_year": 1602,
+      "historical_function": "Aldrovandi's De animalibus insectis libri septem is a 1602 printed work devoted to insects and other small animals, with descriptions and images that consolidate pre-Linnaean insect natural history.",
+      "entotech_reading": "Mark the transition from scattered agronomic insect practice to a printed insect knowledge corpus that could support later classification, identification, and applied control."
+    },
+    {
+      "date": "1637",
+      "source_key": "SONG-TIANGONG-KAIWU-1637",
+      "source_url": "https://ctext.org/tiangong-kaiwu",
+      "source_year": 1637,
+      "historical_function": "Song Yingxing's Tiangong Kaiwu documents sericulture inside a broader technology encyclopedia, placing silkworm rearing, cocoon handling, silk reeling, and textile production in an applied process sequence.",
+      "entotech_reading": "Use as the premodern process-engineering counterexample to any claim that insect industrialization begins with modern venture-scale farming."
+    },
+    {
+      "date": "1665",
+      "source_key": "HOOKE-MICROGRAPHIA-1665",
+      "source_url": "https://www.gutenberg.org/ebooks/15491",
+      "source_year": 1665,
+      "historical_function": "Hooke's Micrographia, published in 1665, made microscopic insect structures visible in a public scientific work and included magnified insects such as fleas and flies.",
+      "entotech_reading": "Connect modern computer-vision and sensor-heavy insect infrastructure to an older instrumentation lineage: EntoTech advances when insects become more observable."
+    },
+    {
+      "date": "1668",
+      "source_key": "REDI-GENERATION-INSECTS-1668",
+      "source_url": "https://archive.org/details/esperienzeintorn00redi",
+      "source_year": 1668,
+      "historical_function": "Redi's Esperienze intorno alla generazione degli insetti used controlled exposure and exclusion experiments to argue that maggots arise from fly eggs rather than spontaneous generation.",
+      "entotech_reading": "Add an experimental-method anchor: the manuscript's diligence posture is not only market triangulation, but a demand for controlled tests before mechanism or efficacy claims are priced."
+    },
+    {
+      "date": "1669",
+      "source_key": "MALPIGHI-BOMBYCE-1669",
+      "source_url": "https://archive.org/details/dissertatioepist00malp",
+      "source_year": 1669,
+      "historical_function": "Malpighi's 1669 Dissertatio epistolica de bombyce studies the silkworm as an anatomical and developmental object, linking an industrial insect to early microscopy and dissection.",
+      "entotech_reading": "Show that sericulture is both industrial practice and biological inquiry: optimizing silk requires anatomical and developmental knowledge, not only market demand."
+    },
+    {
+      "date": "1679",
+      "source_key": "MERIAN-RAUPEN-1679",
+      "source_url": "https://archive.org/details/raupenwunderbar00meri",
+      "source_year": 1679,
+      "historical_function": "Merian's 1679 Der Raupen wunderbare Verwandelung documents caterpillar transformations with host plants, making insect development legible together with the plant context in which it occurs.",
+      "entotech_reading": "Strengthen the ecological claim boundary: useful insect technology depends on life stage and host-plant context, not just species labels or market category names."
+    },
+    {
+      "date": "1685",
+      "source_key": "SWAMMERDAM-HISTORIA-INSECTORUM-1685",
+      "source_url": "https://archive.org/details/CUbiodiversity1125373",
+      "source_year": 1685,
+      "historical_function": "Swammerdam's Historia insectorum generalis, represented here by the 1685 illustrated edition, treats insect anatomy and metamorphosis as structured life-cycle evidence rather than as simple curiosity.",
+      "entotech_reading": "Ground the modern life-cycle and rearing emphasis in a premodern anatomy and metamorphosis tradition, while keeping later institutional economic entomology separate."
+    }
+  ],
+  "pre1500_source_count": 10,
+  "pre1500_source_first_date": "c. 350 BCE",
+  "pre1500_source_last_date": "c. 1180",
+  "pre1500_source_chronology_rows": [
+    {
+      "date": "c. 350 BCE",
+      "source_key": "ARISTOTLE-HISTORIA-ANIMALIUM",
+      "source_url": "https://topostext.org/work/101",
+      "source_year": -350,
+      "historical_function": "Aristotle's History of Animals treats insects as a distinct animal group and discusses bees, wasps, ants, wings, feet, dwellings, diet, and social or foraging behavior in comparative zoology.",
+      "entotech_reading": "Establish the pre-market knowledge layer: insects were systematized as observable life-cycle and social animals before they were industrial inputs."
+    },
+    {
+      "date": "c. 37 BCE",
+      "source_key": "VARRO-DE-RUSTICA",
+      "source_url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Varro/de_Re_Rustica/3%2A.html",
+      "source_year": -37,
+      "historical_function": "Varro's De re rustica Book III treats bees as managed agricultural animals: hive siting, forage, swarming, harvest, and colony condition are discussed as estate-management decisions rather than as curiosities.",
+      "entotech_reading": "Establish that EntoTech's platform logic has an ancient apiculture antecedent: insects were already being managed as productive livestock with site, forage, and operational controls."
+    },
+    {
+      "date": "c. 29 BCE",
+      "source_key": "VIRGIL-GEORGICS-IV",
+      "source_url": "https://www.perseus.tufts.edu/hopper/text?doc=Verg.+G.+4",
+      "source_year": -29,
+      "historical_function": "Virgil's Georgics Book IV devotes a sustained didactic section to bees, hive siting, honey, wax, colony loss, and the care of bee communities.",
+      "entotech_reading": "Show that apiculture entered technical-didactic literature as managed production, not just symbolic natural history."
+    },
+    {
+      "date": "c. 50",
+      "source_key": "COLUMELLA-DE-RE-RUSTICA-IX",
+      "source_url": "https://archive.org/details/L407ColumellaOnAgricultureII59",
+      "source_year": 50,
+      "historical_function": "Columella's De Re Rustica includes Book IX on beekeeping in a systematic farm-management treatise; the digitized Loeb volume covers Books 5-9.",
+      "entotech_reading": "Reinforce the farm-operations lineage for hive construction, siting, swarming, and honey management."
+    },
+    {
+      "date": "c. 70",
+      "source_key": "DIOSCORIDES-DE-MATERIA-MEDICA",
+      "source_url": "https://archive.org/details/dioscorides-de-materia-medica-2000-english",
+      "source_year": 70,
+      "historical_function": "Dioscorides' De materia medica includes Book 2 entries for cantharides (Spanish-fly beetles), beeswax, and propolis as medicinal substances, with selection, storage, and preparation guidance.",
+      "entotech_reading": "Add an insect-pharma and materials lane to the pre-1500 chronology: useful insect products were pharmacological inputs before they were modern bioactive or biomaterial markets."
+    },
+    {
+      "date": "c. 77",
+      "source_key": "PLINY-NATURAL-HISTORY-XI",
+      "source_url": "http://attalus.org/pliny/hn11a.html",
+      "source_year": 77,
+      "historical_function": "Pliny's Natural History Book XI opens with insects, praises bees as useful to humans, describes honey, wax, comb materials and propolis, and transmits Roman knowledge and misunderstandings about silk.",
+      "entotech_reading": "Put useful insect products and silk knowledge inside an encyclopedic Roman knowledge system while preserving the boundary between observation and rumor."
+    },
+    {
+      "date": "c. 400",
+      "source_key": "PALLADIUS-OPUS-AGRICULTURAE",
+      "source_url": "https://archive.org/details/opusagriculturae00pall",
+      "source_year": 400,
+      "historical_function": "Palladius' Opus agriculturae is a late antique agricultural handbook whose Latin text includes practical apiary chapters on forming bee vessels and buying bees, alongside pest-control recipes involving cantharides.",
+      "entotech_reading": "Mark the continuity between Roman agronomic beekeeping and later medieval compilation: insect management persisted as farm operations knowledge, not only natural-history description."
+    },
+    {
+      "date": "c. 544",
+      "source_key": "JIA-QIMIN-YAOSHU-544",
+      "source_url": "https://ctext.org/wiki.pl?if=en&res=537732",
+      "source_year": 544,
+      "historical_function": "Jia Sixie's Qimin Yaoshu is a Northern/Eastern Wei agricultural text; CText identifies its author and includes a chapter on planting mulberry with silkworm rearing attached.",
+      "entotech_reading": "Anchor sericulture as process control before 1500: mulberry cultivation, silkworm husbandry, and farm technique are integrated."
+    },
+    {
+      "date": "c. 950",
+      "source_key": "GEOPONICA-AGRICULTURAL-PURSUITS",
+      "source_url": "https://www.mori.bz.it/gastronomia/Geoponica.pdf",
+      "source_year": 950,
+      "historical_function": "The Byzantine Geoponica compiles agricultural material on bees, honey, locusts, and pest-control recipes, preserving earlier agronomic practice in a tenth-century handbook.",
+      "entotech_reading": "Treat medieval compilation as transmission evidence: operational insect knowledge is preserved, mixed, and reused across centuries."
+    },
+    {
+      "date": "c. 1180",
+      "source_key": "IBN-AL-AWWAM-KITAB-AL-FILAHA",
+      "source_url": "https://www.filaha.org/author_ibn_al_awwam.html",
+      "source_year": 1180,
+      "historical_function": "The Filaha Texts Project describes Ibn al-Awwam's Kitab al-Filaha as a late-twelfth-century comprehensive Arabic agricultural treatise whose chapter list includes bee-keeping and broader plant disease and farm-management material.",
+      "entotech_reading": "Add the Arabic agronomic transmission line: premodern EntoTech knowledge was Mediterranean and Islamic as well as Greek, Roman, and Chinese."
+    }
+  ],
   "saturation_soonest_sector": "Biological Control & Beneficial Insects",
   "saturation_soonest_year": 2035,
   "saturation_none_count": 0,
@@ -406,9 +632,9 @@
       "depth_score_pct": 100.0,
       "passed_lanes": 9,
       "total_lanes": 9,
-      "evidence_record_count": 9,
-      "evidence_topic_count": 7,
-      "source_type_count": 2,
+      "evidence_record_count": 19,
+      "evidence_topic_count": 8,
+      "source_type_count": 3,
       "strong_source_count": 9,
       "fermi_model_count": 1,
       "business_plan_count": 1,
@@ -420,9 +646,9 @@
       "depth_score_pct": 100.0,
       "passed_lanes": 9,
       "total_lanes": 9,
-      "evidence_record_count": 11,
-      "evidence_topic_count": 7,
-      "source_type_count": 3,
+      "evidence_record_count": 15,
+      "evidence_topic_count": 8,
+      "source_type_count": 4,
       "strong_source_count": 10,
       "fermi_model_count": 1,
       "business_plan_count": 1,
@@ -476,9 +702,9 @@
       "depth_score_pct": 100.0,
       "passed_lanes": 9,
       "total_lanes": 9,
-      "evidence_record_count": 13,
-      "evidence_topic_count": 11,
-      "source_type_count": 3,
+      "evidence_record_count": 14,
+      "evidence_topic_count": 12,
+      "source_type_count": 4,
       "strong_source_count": 11,
       "fermi_model_count": 1,
       "business_plan_count": 1,
@@ -490,9 +716,9 @@
       "depth_score_pct": 100.0,
       "passed_lanes": 9,
       "total_lanes": 9,
-      "evidence_record_count": 7,
-      "evidence_topic_count": 7,
-      "source_type_count": 2,
+      "evidence_record_count": 9,
+      "evidence_topic_count": 8,
+      "source_type_count": 3,
       "strong_source_count": 7,
       "fermi_model_count": 1,
       "business_plan_count": 1,
@@ -504,9 +730,9 @@
       "depth_score_pct": 100.0,
       "passed_lanes": 9,
       "total_lanes": 9,
-      "evidence_record_count": 30,
-      "evidence_topic_count": 18,
-      "source_type_count": 3,
+      "evidence_record_count": 36,
+      "evidence_topic_count": 19,
+      "source_type_count": 4,
       "strong_source_count": 15,
       "fermi_model_count": 1,
       "business_plan_count": 1,
@@ -518,9 +744,9 @@
       "depth_score_pct": 100.0,
       "passed_lanes": 9,
       "total_lanes": 9,
-      "evidence_record_count": 9,
-      "evidence_topic_count": 7,
-      "source_type_count": 2,
+      "evidence_record_count": 19,
+      "evidence_topic_count": 8,
+      "source_type_count": 3,
       "strong_source_count": 9,
       "fermi_model_count": 1,
       "business_plan_count": 1,
@@ -532,9 +758,9 @@
       "depth_score_pct": 100.0,
       "passed_lanes": 9,
       "total_lanes": 9,
-      "evidence_record_count": 5,
-      "evidence_topic_count": 3,
-      "source_type_count": 2,
+      "evidence_record_count": 10,
+      "evidence_topic_count": 4,
+      "source_type_count": 3,
       "strong_source_count": 5,
       "fermi_model_count": 1,
       "business_plan_count": 1,
@@ -546,9 +772,9 @@
       "depth_score_pct": 100.0,
       "passed_lanes": 9,
       "total_lanes": 9,
-      "evidence_record_count": 13,
-      "evidence_topic_count": 9,
-      "source_type_count": 3,
+      "evidence_record_count": 22,
+      "evidence_topic_count": 10,
+      "source_type_count": 4,
       "strong_source_count": 13,
       "fermi_model_count": 1,
       "business_plan_count": 1,

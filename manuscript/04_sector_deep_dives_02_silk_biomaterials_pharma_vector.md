@@ -1,4 +1,4 @@
-## Silk, Biomaterials, Pharma, and Vector Control {#sec-04-sector-silk-biomaterials-pharma-vector}
+## Silk, Biomaterials, Pharmaceuticals, and Vector Control Sectors {#sec-04-sector-silk-biomaterials-pharma-vector}
 
 ### 4.5 Sericulture & Silk Biomaterials — $6.0B · 8% CAGR · TRL 7
 

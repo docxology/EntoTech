@@ -2092,3 +2092,353 @@ evidence:
     paper_use: >-
       Keep detection and treatment separated: EM sensing can support smart
       monitoring without validating acoustic/EMF abatement revenue.
+
+  - id: aristotle_historia_animalium_insects_bees_pre1500
+    topic: premodern_entotech_history
+    sector_ids: [managed_pollination, apiculture_tech, farming_infrastructure]
+    capability_ids: [mass_rearing, colony_health_sensing]
+    statement: >-
+      Aristotle's History of Animals treats insects as a distinct animal group
+      and discusses bees, wasps, ants, wings, feet, dwellings, diet, and
+      social or foraging behavior in comparative zoology.
+    value: -350
+    unit: circa_source_year
+    source_key: ARISTOTLE-HISTORIA-ANIMALIUM
+    source_url: https://topostext.org/work/101
+    source_type: primary_source
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-30"
+    paper_use: >-
+      Establish the pre-market knowledge layer: insects were systematized as
+      observable life-cycle and social animals before they were industrial
+      inputs.
+
+  - id: varro_beekeeping_agronomy_pre1500
+    topic: premodern_entotech_history
+    sector_ids: [managed_pollination, apiculture_tech]
+    capability_ids: [mass_rearing, colony_health_sensing]
+    statement: >-
+      Varro's De re rustica Book III treats bees as managed agricultural animals:
+      hive siting, forage, swarming, harvest, and colony condition are discussed
+      as estate-management decisions rather than as curiosities.
+    value: -37
+    unit: circa_source_year
+    source_key: VARRO-DE-RUSTICA
+    source_url: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Varro/de_Re_Rustica/3%2A.html
+    source_type: primary_source
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-30"
+    paper_use: >-
+      Establish that EntoTech's platform logic has an ancient apiculture
+      antecedent: insects were already being managed as productive livestock with
+      site, forage, and operational controls.
+
+  - id: virgil_georgics_book_iv_beekeeping_pre1500
+    topic: premodern_entotech_history
+    sector_ids: [managed_pollination, apiculture_tech]
+    capability_ids: [mass_rearing, colony_health_sensing]
+    statement: >-
+      Virgil's Georgics Book IV devotes a sustained didactic section to bees,
+      hive siting, honey, wax, colony loss, and the care of bee communities.
+    value: -29
+    unit: circa_source_year
+    source_key: VIRGIL-GEORGICS-IV
+    source_url: "https://www.perseus.tufts.edu/hopper/text?doc=Verg.+G.+4"
+    source_type: primary_source
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-30"
+    paper_use: >-
+      Show that apiculture entered technical-didactic literature as managed
+      production, not just symbolic natural history.
+
+  - id: columella_de_re_rustica_book_ix_beekeeping_pre1500
+    topic: premodern_entotech_history
+    sector_ids: [managed_pollination, apiculture_tech]
+    capability_ids: [mass_rearing, colony_health_sensing]
+    statement: >-
+      Columella's De Re Rustica includes Book IX on beekeeping in a systematic
+      farm-management treatise; the digitized Loeb volume covers Books 5-9.
+    value: 50
+    unit: circa_source_year
+    source_key: COLUMELLA-DE-RE-RUSTICA-IX
+    source_url: https://archive.org/details/L407ColumellaOnAgricultureII59
+    source_type: primary_source
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-30"
+    paper_use: >-
+      Reinforce the farm-operations lineage for hive construction, siting,
+      swarming, and honey management.
+
+  - id: dioscorides_de_materia_medica_insect_products_pre1500
+    topic: premodern_entotech_history
+    sector_ids: [insect_pharma, apiculture_tech, insect_biomaterials]
+    capability_ids: [bioprocessing]
+    statement: >-
+      Dioscorides' De materia medica includes Book 2 entries for cantharides
+      (Spanish-fly beetles), beeswax, and propolis as medicinal substances, with
+      selection, storage, and preparation guidance.
+    value: 70
+    unit: circa_source_year
+    source_key: DIOSCORIDES-DE-MATERIA-MEDICA
+    source_url: https://archive.org/details/dioscorides-de-materia-medica-2000-english
+    source_type: primary_source
+    confidence: medium
+    tag: FACT
+    checked_date: "2026-06-30"
+    paper_use: >-
+      Add an insect-pharma and materials lane to the pre-1500 chronology:
+      useful insect products were pharmacological inputs before they were modern
+      bioactive or biomaterial markets.
+
+  - id: pliny_natural_history_insects_bees_silk_pre1500
+    topic: premodern_entotech_history
+    sector_ids: [managed_pollination, apiculture_tech, sericulture_biomaterials, structural_pest_control]
+    capability_ids: [mass_rearing, silk_processing, colony_health_sensing]
+    statement: >-
+      Pliny's Natural History Book XI opens with insects, praises bees as useful
+      to humans, describes honey, wax, comb materials and propolis, and transmits
+      Roman knowledge and misunderstandings about silk.
+    value: 77
+    unit: circa_source_year
+    source_key: PLINY-NATURAL-HISTORY-XI
+    source_url: http://attalus.org/pliny/hn11a.html
+    source_type: primary_source
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-30"
+    paper_use: >-
+      Put useful insect products and silk knowledge inside an encyclopedic Roman
+      knowledge system while preserving the boundary between observation and
+      rumor.
+
+  - id: palladius_opus_agriculturae_beekeeping_pre1500
+    topic: premodern_entotech_history
+    sector_ids: [managed_pollination, apiculture_tech, structural_pest_control]
+    capability_ids: [mass_rearing, colony_health_sensing]
+    statement: >-
+      Palladius' Opus agriculturae is a late antique agricultural handbook whose
+      Latin text includes practical apiary chapters on forming bee vessels and
+      buying bees, alongside pest-control recipes involving cantharides.
+    value: 400
+    unit: circa_source_year
+    source_key: PALLADIUS-OPUS-AGRICULTURAE
+    source_url: https://archive.org/details/opusagriculturae00pall
+    source_type: primary_source
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-30"
+    paper_use: >-
+      Mark the continuity between Roman agronomic beekeeping and later medieval
+      compilation: insect management persisted as farm operations knowledge, not
+      only natural-history description.
+
+  - id: jia_qimin_yaoshu_sericulture_pre1500
+    topic: premodern_entotech_history
+    sector_ids: [sericulture_biomaterials, farming_infrastructure]
+    capability_ids: [mass_rearing, silk_processing]
+    statement: >-
+      Jia Sixie's Qimin Yaoshu is a Northern/Eastern Wei agricultural text;
+      CText identifies its author and includes a chapter on planting mulberry
+      with silkworm rearing attached.
+    value: 544
+    unit: circa_source_year
+    source_key: JIA-QIMIN-YAOSHU-544
+    source_url: "https://ctext.org/wiki.pl?if=en&res=537732"
+    source_type: primary_source
+    confidence: medium
+    tag: FACT
+    checked_date: "2026-06-30"
+    paper_use: >-
+      Anchor sericulture as process control before 1500: mulberry cultivation,
+      silkworm husbandry, and farm technique are integrated.
+
+  - id: geoponica_bees_pest_compilation_pre1500
+    topic: premodern_entotech_history
+    sector_ids: [managed_pollination, apiculture_tech, biocontrol, structural_pest_control]
+    capability_ids: [mass_rearing, biocontrol_agent_product, colony_health_sensing]
+    statement: >-
+      The Byzantine Geoponica compiles agricultural material on bees, honey,
+      locusts, and pest-control recipes, preserving earlier agronomic practice
+      in a tenth-century handbook.
+    value: 950
+    unit: circa_source_year
+    source_key: GEOPONICA-AGRICULTURAL-PURSUITS
+    source_url: https://www.mori.bz.it/gastronomia/Geoponica.pdf
+    source_type: primary_source
+    confidence: medium
+    tag: FACT
+    checked_date: "2026-06-30"
+    paper_use: >-
+      Treat medieval compilation as transmission evidence: operational insect
+      knowledge is preserved, mixed, and reused across centuries.
+
+  - id: ibn_al_awwam_kitab_al_filaha_beekeeping_pre1500
+    topic: premodern_entotech_history
+    sector_ids: [managed_pollination, apiculture_tech, structural_pest_control]
+    capability_ids: [mass_rearing, colony_health_sensing, biocontrol_agent_product]
+    statement: >-
+      The Filaha Texts Project describes Ibn al-Awwam's Kitab al-Filaha as a
+      late-twelfth-century comprehensive Arabic agricultural treatise whose
+      chapter list includes bee-keeping and broader plant disease and
+      farm-management material.
+    value: 1180
+    unit: circa_source_year
+    source_key: IBN-AL-AWWAM-KITAB-AL-FILAHA
+    source_url: https://www.filaha.org/author_ibn_al_awwam.html
+    source_type: primary_source
+    confidence: medium
+    tag: FACT
+    checked_date: "2026-06-30"
+    paper_use: >-
+      Add the Arabic agronomic transmission line: premodern EntoTech knowledge
+      was Mediterranean and Islamic as well as Greek, Roman, and Chinese.
+
+  - id: song_tiangong_kaiwu_sericulture_1637
+    topic: premodern_entotech_history
+    sector_ids: [sericulture_biomaterials, farming_infrastructure]
+    capability_ids: [mass_rearing, silk_processing]
+    statement: >-
+      Song Yingxing's Tiangong Kaiwu documents sericulture inside a broader
+      technology encyclopedia, placing silkworm rearing, cocoon handling, silk
+      reeling, and textile production in an applied process sequence.
+    value: 1637
+    unit: source_year
+    source_key: SONG-TIANGONG-KAIWU-1637
+    source_url: https://ctext.org/tiangong-kaiwu
+    source_type: primary_source
+    confidence: medium
+    tag: FACT
+    checked_date: "2026-06-30"
+    paper_use: >-
+      Use as the premodern process-engineering counterexample to any claim that
+      insect industrialization begins with modern venture-scale farming.
+
+  - id: aldrovandi_de_insectis_1602
+    topic: premodern_entotech_history
+    sector_ids: [biocontrol, managed_pollination, sericulture_biomaterials, structural_pest_control]
+    capability_ids: [mass_rearing, biocontrol_agent_product, colony_health_sensing]
+    statement: >-
+      Aldrovandi's De animalibus insectis libri septem is a 1602 printed work
+      devoted to insects and other small animals, with descriptions and images
+      that consolidate pre-Linnaean insect natural history.
+    value: 1602
+    unit: source_year
+    source_key: ALDROVANDI-DE-INSECTIS-1602
+    source_url: https://archive.org/details/bp_2892433
+    source_type: primary_source
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-30"
+    paper_use: >-
+      Mark the transition from scattered agronomic insect practice to a printed
+      insect knowledge corpus that could support later classification,
+      identification, and applied control.
+
+  - id: hooke_micrographia_insect_microscopy_1665
+    topic: premodern_entotech_history
+    sector_ids: [farming_infrastructure, structural_pest_control, apiculture_tech]
+    capability_ids: [cv_monitoring, colony_health_sensing]
+    statement: >-
+      Hooke's Micrographia, published in 1665, made microscopic insect
+      structures visible in a public scientific work and included magnified
+      insects such as fleas and flies.
+    value: 1665
+    unit: source_year
+    source_key: HOOKE-MICROGRAPHIA-1665
+    source_url: https://www.gutenberg.org/ebooks/15491
+    source_type: primary_source
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-30"
+    paper_use: >-
+      Connect modern computer-vision and sensor-heavy insect infrastructure to
+      an older instrumentation lineage: EntoTech advances when insects become
+      more observable.
+
+  - id: redi_insect_generation_experiments_1668
+    topic: premodern_entotech_history
+    sector_ids: [farming_infrastructure, insect_pharma, structural_pest_control]
+    capability_ids: [mass_rearing, bioprocessing]
+    statement: >-
+      Redi's Esperienze intorno alla generazione degli insetti used controlled
+      exposure and exclusion experiments to argue that maggots arise from fly
+      eggs rather than spontaneous generation.
+    value: 1668
+    unit: source_year
+    source_key: REDI-GENERATION-INSECTS-1668
+    source_url: https://archive.org/details/esperienzeintorn00redi
+    source_type: primary_source
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-30"
+    paper_use: >-
+      Add an experimental-method anchor: the manuscript's diligence posture is
+      not only market triangulation, but a demand for controlled tests before
+      mechanism or efficacy claims are priced.
+
+  - id: malpighi_bombyx_anatomy_1669
+    topic: premodern_entotech_history
+    sector_ids: [sericulture_biomaterials]
+    capability_ids: [silk_processing, bioprocessing]
+    statement: >-
+      Malpighi's 1669 Dissertatio epistolica de bombyce studies the silkworm as
+      an anatomical and developmental object, linking an industrial insect to
+      early microscopy and dissection.
+    value: 1669
+    unit: source_year
+    source_key: MALPIGHI-BOMBYCE-1669
+    source_url: https://archive.org/details/dissertatioepist00malp
+    source_type: primary_source
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-30"
+    paper_use: >-
+      Show that sericulture is both industrial practice and biological inquiry:
+      optimizing silk requires anatomical and developmental knowledge, not only
+      market demand.
+
+  - id: swammerdam_historia_insectorum_1685
+    topic: premodern_entotech_history
+    sector_ids: [farming_infrastructure, biocontrol, structural_pest_control]
+    capability_ids: [mass_rearing, biocontrol_agent_product]
+    statement: >-
+      Swammerdam's Historia insectorum generalis, represented here by the 1685
+      illustrated edition, treats insect anatomy and metamorphosis as structured
+      life-cycle evidence rather than as simple curiosity.
+    value: 1685
+    unit: source_year
+    source_key: SWAMMERDAM-HISTORIA-INSECTORUM-1685
+    source_url: https://archive.org/details/CUbiodiversity1125373
+    source_type: primary_source
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-30"
+    paper_use: >-
+      Ground the modern life-cycle and rearing emphasis in a premodern anatomy
+      and metamorphosis tradition, while keeping later institutional economic
+      entomology separate.
+
+  - id: merian_caterpillar_metamorphosis_1679
+    topic: premodern_entotech_history
+    sector_ids: [biocontrol, structural_pest_control, managed_pollination]
+    capability_ids: [biocontrol_agent_product, phototactic_guidance]
+    statement: >-
+      Merian's 1679 Der Raupen wunderbare Verwandelung documents caterpillar
+      transformations with host plants, making insect development legible
+      together with the plant context in which it occurs.
+    value: 1679
+    unit: source_year
+    source_key: MERIAN-RAUPEN-1679
+    source_url: https://archive.org/details/raupenwunderbar00meri
+    source_type: primary_source
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-30"
+    paper_use: >-
+      Strengthen the ecological claim boundary: useful insect technology depends
+      on life stage and host-plant context, not just species labels or market
+      category names.

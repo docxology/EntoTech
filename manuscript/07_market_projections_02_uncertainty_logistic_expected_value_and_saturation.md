@@ -1,6 +1,6 @@
 ## Uncertainty, Logistic Rails, Expected Value, and Saturation {#sec-07-market-uncertainty-logistic-ev-saturation}
 
-### 7.4 Aggregate uncertainty (corpus-level Monte-Carlo)
+### 7.4 Aggregate Uncertainty (Corpus-Level Monte Carlo)
 
 The single $114.1B base figure is a point. `aggregate_projection_mc()` instead
 samples *every* sector's CAGR from its scenario band on each of 40,000 draws and
@@ -20,11 +20,9 @@ reproducible). This is the same independence caveat the Fermi layer brackets
 band as the honest *lower-spread* companion to the point roll-up, not a calibrated
 interval, and the comonotonic band as the upper bound.
 
-![Aggregate Monte-Carlo](../output/figures/14_aggregate_mc.png)
+{{figure:aggregate_mc}}
 
-*Figure 14. Corpus-level 2035 aggregate-market Monte-Carlo distribution.*
-
-### 7.5 CAGR vs logistic — bracketing the trajectory
+### 7.5 CAGR vs Logistic Adoption Rails
 
 For any sector, `cagr_vs_logistic()` plots unbounded CAGR compounding against a
 saturating logistic S-curve (rising from the 2024 market toward the adoption
@@ -32,11 +30,9 @@ ceiling). They bracket the plausible path: CAGR is the optimistic upper rail,
 logistic the saturating lower rail. For insect feed the two diverge sharply by
 2035, making the model-choice sensitivity explicit rather than hidden.
 
-![CAGR vs logistic](../output/figures/15_cagr_vs_logistic.png)
+{{figure:cagr_vs_logistic}}
 
-*Figure 15. CAGR vs logistic projection for Insect-Based Animal Feed.*
-
-### 7.6 Logistic adoption (alternative model)
+### 7.6 Logistic Adoption as an Alternative Model
 
 `logistic_adoption(t, ceiling, t50, steepness)` provides an S-curve where growth
 accelerates, inflects at the midpoint year `t50`, then saturates toward a ceiling.
@@ -45,7 +41,7 @@ CAGR compounding (which never saturates), and is the recommended lens for the 20
 tail — where the difference between the two rails ([§7.0](07_market_projections.md))
 is largest and most consequential for any terminal-value estimate.
 
-### 7.7 Scenario expected value (base is the mode, not the mean)
+### 7.7 Scenario Expected Value (Base Is the Mode, Not the Mean)
 
 The base case is the *modal* path. `scenario_expected_value()` reports the
 probability-**weighted** 2035 aggregate using the subjective scenario probabilities in
@@ -59,11 +55,9 @@ distribution's expected value; it is the single most-likely path, which is a dif
 statistic. Tune the probabilities and the EV moves; they are an explicit judgment, not
 a derived quantity.
 
-![Scenario expected value](../output/figures/29_scenario_expected_value.png)
+{{figure:scenario_expected_value}}
 
-*Figure 29. Bear/base/bull 2035 aggregates with probability weights, against the probability-weighted expected value.*
-
-### 7.8 Time to TAM saturation — when the realistic rail hits the ceiling
+### 7.8 Time to TAM Saturation
 
 **Bottom line:** the saturating logistic answers a different question than the CAGR fan: not *how big* does each sector grow, but *when* does its realistic trajectory arrive at a substantial fraction of its own addressable ceiling.
 
@@ -71,6 +65,4 @@ a derived quantity.
 
 This is the bounded complement to the aggregate-vs-TAM analysis ([§7.1](07_market_projections.md)). Where §7.1 asks *whether* the uncapped CAGR rail overshoots the TAM sum, §7.8 asks *when* the realistic bounded rail arrives at 90% of that ceiling for each sector individually. Together they bracket the saturation story.
 
-![Time to TAM saturation](../output/figures/30_time_to_tam_saturation.png)
-
-*Figure 30. Horizontal bars show the year each sector's logistic projection first reaches 90% of its TAM ceiling, sorted soonest first. Sectors reaching saturation within the projection decade face near-term market-ceiling risk; late-saturating sectors retain runway beyond 2035.*
+{{figure:time_to_tam_saturation}}

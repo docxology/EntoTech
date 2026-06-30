@@ -324,10 +324,11 @@ def test_list_of_figures_markdown():
 
     lof = F.list_of_figures_markdown()
     assert lof.startswith("# List of Figures")
-    # One data row per registry entry (regex avoids matching the '| # | Figure |' header).
-    data_rows = re.findall(r"\| Figure \d+ \|", lof)
+    data_rows = re.findall(r"\| \[\d+\]\(#figure-\d{2}\) \|", lof)
     assert len(data_rows) == len(F.FIGURE_CAPTIONS)
-    assert all(f"Figure {n} |" in lof for n in F.FIGURE_CAPTIONS)
+    assert "| # | Figure description |" in lof
+    assert all(f"[{n}](#figure-{n:02d})" in lof for n in F.FIGURE_CAPTIONS)
+    assert "cf. [Fig 6](#figure-06)" in lof
 
 
 # --------------------------------------------------------------------------- #

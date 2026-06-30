@@ -1,4 +1,4 @@
-# 3. Cross-Sector Landscape
+# 3. Cross-Sector Market Landscape and Evidence Depth
 
 **Bottom line:** a ~$22.4B market in 2024 where the biggest sector (silk) is not the
 fastest grower (feed) — so today's size and tomorrow's winners are different lists.
@@ -7,7 +7,7 @@ This section presents the whole EntoTech landscape on commensurable axes. All
 figures are generated from `sectors.yaml`; see
 [`_generated/variables.md`](_generated/variables.md) for the authoritative table.
 
-## 3.1 Market size and growth (2024, ESTIMATE)
+## 3.1 Market Size and Growth by Sector (2024, ESTIMATE)
 
 {{table:sectors}}
 
@@ -20,26 +20,18 @@ figures are generated from `sectors.yaml`; see
 > ~$21.9B** (`net_total_market_2024()`). The haircut is modest (~2.5%), but reporting
 > gross *and* net makes the no-double-count assumption auditable rather than silent.
 
-![Gross vs net market overlap waterfall](../output/figures/26_tam_overlap_waterfall.png)
+{{figure:tam_overlap_waterfall}}
 
-*Figure 26. Gross-to-net waterfall: the $22.4B headline steps down through each pairwise sector overlap to a de-double-counted ~$21.9B net market.*
-
-![Sectors by 2024 market size](../output/figures/01_sector_market_bar.png)
-
-*Figure 1. EntoTech sectors ranked by 2024 market size (USD billions).*
+{{figure:sector_market_bar}}
 
 Sectors are split into **established** (TRL ≥ 5, proven markets) and **frontier**
 (flagged or TRL ≤ 4) — see the figure below.
 
-![Established vs frontier](../output/figures/08_frontier_landscape.png)
+{{figure:frontier_landscape}}
 
-*Figure 8. Established vs frontier sectors by 2024 market and TRL.*
+{{figure:market_composition}}
 
-![Market composition](../output/figures/10_market_composition.png)
-
-*Figure 10. Market-composition Pareto view: sorted market-share bars and a cumulative-share curve replace a dense treemap so concentration and frontier share stay legible at PDF size.*
-
-## 3.2 Sector depth audit
+## 3.2 Sector Evidence-Depth Audit
 
 The `ento-5` expansion adds a local sector-depth audit. It asks a narrower
 question than the market table: for each sector, has the framework built enough
@@ -60,7 +52,7 @@ incomplete under the generated audit. {{sector_depth_status_sentence}}
 
 {{table:sector_depth}}
 
-## 3.3 Growth vs. maturity
+## 3.3 Growth vs. Maturity (CAGR vs TRL)
 
 The bubble chart maps each sector by **CAGR (x)**, **TRL (y)**, and **2024 market
 (bubble area)**. With high CAGR to the right and high TRL at the top, four quadrants
@@ -79,11 +71,9 @@ emerge:
   (TRL 5, long clinical timelines) — sparse, and rightly so: low maturity without
   high growth is the least attractive corner.
 
-![Landscape bubble](../output/figures/02_landscape_bubble.png)
+{{figure:landscape_bubble}}
 
-*Figure 2. Growth-vs-maturity landscape: CAGR (x) against TRL (y), bubble area = 2024 market.*
-
-## 3.4 Reading the landscape
+## 3.4 How to Read the Landscape
 
 The largest 2024 market (Sericulture & Silk Biomaterials, $6.0B) is **not** the
 fastest grower; the fastest grower (Insect-Based Animal Feed, 28%) is mid-sized

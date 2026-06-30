@@ -19,7 +19,14 @@ from .project_paths import EVIDENCE_REGISTER_YAML, MANUSCRIPT_DIR
 from .provenance import VALID_CONFIDENCE, VALID_TAGS
 
 REFERENCES_MD = MANUSCRIPT_DIR / "99_references.md"
-VALID_SOURCE_TYPES = {"official", "peer_reviewed", "filing", "trade_report", "program_report"}
+VALID_SOURCE_TYPES = {
+    "official",
+    "peer_reviewed",
+    "filing",
+    "trade_report",
+    "program_report",
+    "primary_source",
+}
 
 _SOURCE_KEY_RE = re.compile(r"\[([A-Z0-9][A-Z0-9_-]+)\]")
 _SOURCE_KEY_VALUE_RE = re.compile(r"[A-Z0-9][A-Z0-9_-]+")

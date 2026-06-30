@@ -1,4 +1,4 @@
-# 10. Frontier Technologies (Speculative)
+# 10. Frontier Technologies and Speculative Insect Applications
 
 **Bottom line:** these are mapped hypotheses, not forecasts — the discipline is to
 name the one thing that would kill each idea and run a cheap experiment against it
@@ -28,15 +28,11 @@ size for a possibly-impossible effect would be false precision dressed as analys
 The distinction between "we don't know if people will buy it" and "we don't know if it
 works at all" is the line this tier is built to hold.
 
-![Tech Tree with frontier ring](../output/figures/03_tech_tree.png)
+{{figure:tech_tree}}
 
-*Figure 3. The capability dependency DAG: foundational (left) to product (right), TRL-colored, frontier nodes red-ringed.*
+{{figure:trl_readiness}}
 
-![Capability readiness distribution](../output/figures/09_trl_readiness.png)
-
-*Figure 9. Tech-Tree capability readiness (TRL) distribution.*
-
-## 10.1 Acoustic & EMF abatement of termites and ants
+## 10.1 Acoustic and EMF Abatement of Termites and Ants
 
 **Idea.** Suppress or repel wood-destroying insects (subterranean and drywood
 termites, carpenter ants) using acoustic energy or electromagnetic fields instead
@@ -56,11 +52,9 @@ revenue at a ~${{fermi_frontier_point_musd:.0f}}M point with a wide P10–P90 ba
 (~${{fermi_frontier_p10_busd:.1f}}B–${{fermi_frontier_p90_busd:.1f}}B), dominated by
 the adoption-share assumption.
 
-![Frontier Fermi — acoustic abatement](../output/figures/11_frontier_fermi.png)
+{{figure:frontier_fermi}}
 
-*Figure 11. Frontier Fermi distribution — acoustic/EMF termite-abatement addressable revenue (speculative).*
-
-### Other non-agricultural pest problems (the broader opportunity)
+### 10.1.1 Other Non-Agricultural Pest Problems
 
 The question "what are other non-ag pest problems?" maps the rest of sector 11:
 
@@ -91,7 +85,7 @@ preventive conservation: trap maps, quarantine, microclimate, housekeeping, and
 object-safe non-chemical treatments [MUSEUM-HERITAGE-IPM-2015]. The common
 software opportunity is workflow evidence; the control method is domain-specific.
 
-## 10.2 EMF / fluctuating-field tree pollination
+## 10.2 EMF and Fluctuating-Field Tree Pollination
 
 **Idea.** Enhance or substitute pollination using electromagnetic or fluctuating
 electrostatic fields. **Status (TRL 1 — most speculative node in the tree).** There
@@ -106,7 +100,7 @@ bench measurement of field-induced pollen transfer per flower vs. an insect-visi
 control, before any field trial. (Not separately Fermi-sized: with viability
 unproven, a market band would be false precision.)
 
-## 10.3 Phototactic light-guiding of moths
+## 10.3 Phototactic Light-Guiding of Moths
 
 **Idea.** Exploit moth phototaxis to **guide** nocturnal moths — away from crops or
 structures (pest management) or toward target trees (moths are significant nocturnal
@@ -118,7 +112,7 @@ which is exactly the cross-sector leverage the framework is built to surface.
 whether tuned wavelengths redirect target moths *without* disrupting non-target
 nocturnal pollinators, before any open-field deployment.
 
-## 10.4 Bioluminescent insects as living light ("bulbs-as-pets")
+## 10.4 Bioluminescent Insects as Living Light ("Bulbs-as-Pets")
 
 **Idea.** Bioluminescent insects (or engineered bioluminescent cultures) sold as
 ambient "living light", novelty pets, and educational kits. **Status (TRL 2–3).**
@@ -135,7 +129,7 @@ precautionary diligence posture without proving pain across every insect and lif
 stage [INSECT-PAIN-REVIEW-2022]. A credible product therefore needs husbandry,
 containment, end-of-life, and organism-permission evidence in parallel with demand.
 
-## 10.5 How to treat this section
+## 10.5 How to Treat Frontier Claims
 
 Every figure and number here is `speculative`-tagged. The disciplined use is:
 **pick the binding uncertainty** (for acoustic abatement, adoption share; for EMF

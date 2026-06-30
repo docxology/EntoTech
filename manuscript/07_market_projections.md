@@ -1,4 +1,4 @@
-# 7. Market Projections
+# 7. Market Projections, TAM Caps, and Scenario Expected Value
 
 **Bottom line:** the base case takes EntoTech from ~$22.4B to ~$114.1B by 2035, but
 that single number is the *middle* of a wide fan — read the band, not the point.

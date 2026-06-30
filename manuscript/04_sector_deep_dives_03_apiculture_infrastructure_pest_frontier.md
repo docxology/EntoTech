@@ -1,4 +1,4 @@
-## Apiculture, Infrastructure, Pest Control, and Frontier Products {#sec-04-sector-apiculture-infrastructure-pest-frontier}
+## Apiculture, Infrastructure, Pest Control, and Frontier Product Sectors {#sec-04-sector-apiculture-infrastructure-pest-frontier}
 
 ### 4.9 Apiculture Technology — $0.7B · 16% CAGR · TRL 6
 

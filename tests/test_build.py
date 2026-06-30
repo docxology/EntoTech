@@ -19,11 +19,17 @@ def _load_build():
 def test_assemble_includes_all_sections_and_lof():
     mod = _load_build()
     combined = mod.assemble()
-    assert "# Executive Summary" in combined
+    assert "# Executive Summary — EntoTech Market, Capability, and Diligence Findings" in combined
     assert "# Contents" in combined
-    assert "# 13. Glossary" in combined
-    assert "# References & Sources" in combined
+    assert "# 13. Glossary of Provenance, Market, Risk, and Biology Terms" in combined
+    assert "# References and Source Ledger" in combined
     assert "# List of Figures" in combined
+    assert "Premodern Insect Technologies Before the Market Category" in combined
+    assert "Pre-1500 source chronology" in combined
+    assert (
+        "[VARRO-DE-RUSTICA]"
+        "(https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Varro/de_Re_Rustica/3%2A.html)"
+    ) in combined
     assert "../output/figures/" not in combined
     assert "figures/01_sector_market_bar.png" in combined
     assert "\\newpage" in combined
@@ -34,12 +40,33 @@ def test_cover_block_includes_author_block_and_forthcoming_doi():
     cover = mod._cover_block()
     assert "**Authors:** Daniel Ari Friedman*" in cover
     assert "**Affiliations:** Active Inference Institute; FractAI" in cover
-    assert "**ORCID:** Daniel Ari Friedman: 0000-0001-6232-9096" in cover
+    assert (
+        "**ORCID:** Daniel Ari Friedman: "
+        "[0000-0001-6232-9096](https://orcid.org/0000-0001-6232-9096)"
+    ) in cover
     assert (
         "**Corresponding author: Daniel Ari Friedman "
-        "<daniel@activeinference.institute>**"
+        "<[daniel@activeinference.institute](mailto:daniel@activeinference.institute)>**"
     ) in cover
-    assert "**DOI:** forthcoming" in cover
+    assert "**DOI:** [forthcoming](https://doi.org/)" in cover
+
+
+def test_cover_metadata_links_are_rendered_for_html_and_pdf():
+    mod = _load_build()
+    html = mod._cover_html()
+    tex = mod._cover_tex()
+    assert 'href="https://orcid.org/0000-0001-6232-9096"' in html
+    assert 'href="mailto:daniel@activeinference.institute"' in html
+    assert '<a href="https://doi.org/">forthcoming</a>' in html
+    assert (
+        r"\href{https://orcid.org/0000-0001-6232-9096}"
+        r"{0000-0001-6232-9096}"
+    ) in tex
+    assert (
+        r"\href{mailto:daniel@activeinference.institute}"
+        r"{daniel@activeinference.institute}"
+    ) in tex
+    assert r"\href{https://doi.org/}{forthcoming}" in tex
 
 
 def test_manual_contents_excludes_cover_and_keeps_single_top_level_entries():
@@ -48,9 +75,12 @@ def test_manual_contents_excludes_cover_and_keeps_single_top_level_entries():
     contents = combined.split("# Contents", 1)[1].split("\\newpage", 1)[0]
     assert "Entomology Technology (EntoTech)" not in contents
     assert contents.count("2. Methodology") == 1
-    assert contents.count("4. Sector Deep-Dives") == 1
+    assert contents.count("4. Sector Deep Dives") == 1
     assert contents.count("7. Market Projections") == 1
-    assert "- [Executive Summary](#sec-00)" in contents
+    assert (
+        "- [Executive Summary — EntoTech Market, Capability, and Diligence Findings](#sec-00)"
+        in contents
+    )
 
 
 def test_body_document_has_no_duplicate_split_file_h1s_and_preserves_section_anchors():
@@ -58,15 +88,52 @@ def test_body_document_has_no_duplicate_split_file_h1s_and_preserves_section_anc
     body = mod._body_document()
     h1s = [line for line in body.splitlines() if line.startswith("# ")]
     assert sum("2. Methodology" in line for line in h1s) == 1
-    assert sum("4. Sector Deep-Dives" in line for line in h1s) == 1
+    assert sum("4. Sector Deep Dives" in line for line in h1s) == 1
     assert sum("7. Market Projections" in line for line in h1s) == 1
     assert (
-        "## Modeling, Provenance, and Data Files "
+        "## Modeling Philosophy, Provenance, and Data Files "
         "{#sec-02-methodology-modeling-provenance-data}"
     ) in body
-    assert "### 2.1 Provenance — the honesty spine {#sec-02-1}" in body
+    assert "### 2.1 Provenance as the Honesty Spine {#sec-02-1}" in body
     assert "### 4.1 Insect-Based Animal Feed" in body
-    assert "### 7.4 Aggregate uncertainty" in body
+    assert "### 7.4 Aggregate Uncertainty (Corpus-Level Monte Carlo)" in body
+
+
+def test_historical_source_table_orders_pre1500_citations_by_date():
+    mod = _load_build()
+    body = mod._body_document()
+    assert "{{table:historical_sources}}" not in body
+    assert "| Date | Citation | Historical function | EntoTech reading |" in body
+    table = body.split("**Pre-1500 source chronology.**", 1)[1].split("## 1.2", 1)[0]
+    ordered = [
+        "[ARISTOTLE-HISTORIA-ANIMALIUM]",
+        "[VARRO-DE-RUSTICA]",
+        "[VIRGIL-GEORGICS-IV]",
+        "[COLUMELLA-DE-RE-RUSTICA-IX]",
+        "[DIOSCORIDES-DE-MATERIA-MEDICA]",
+        "[PLINY-NATURAL-HISTORY-XI]",
+        "[PALLADIUS-OPUS-AGRICULTURAE]",
+        "[JIA-QIMIN-YAOSHU-544]",
+        "[GEOPONICA-AGRICULTURAL-PURSUITS]",
+        "[IBN-AL-AWWAM-KITAB-AL-FILAHA]",
+    ]
+    positions = [table.index(key) for key in ordered]
+    assert positions == sorted(positions)
+    assert "| c. 350 BCE | [ARISTOTLE-HISTORIA-ANIMALIUM](" in table
+    assert "| c. 37 BCE | [VARRO-DE-RUSTICA](" in table
+    assert "| c. 70 | [DIOSCORIDES-DE-MATERIA-MEDICA](" in table
+    assert "| c. 400 | [PALLADIUS-OPUS-AGRICULTURAE](" in table
+    assert "| c. 1180 | [IBN-AL-AWWAM-KITAB-AL-FILAHA](" in table
+    for later_key in [
+        "[ALDROVANDI-DE-INSECTIS-1602]",
+        "[SONG-TIANGONG-KAIWU-1637]",
+        "[HOOKE-MICROGRAPHIA-1665]",
+        "[REDI-GENERATION-INSECTS-1668]",
+        "[MALPIGHI-BOMBYCE-1669]",
+        "[MERIAN-RAUPEN-1679]",
+        "[SWAMMERDAM-HISTORIA-INSECTORUM-1685]",
+    ]:
+        assert later_key not in table
 
 
 def test_ordered_sections_are_numeric_sorted():
@@ -88,6 +155,72 @@ def test_insert_captions_preserves_trailing_blank_line():
     # Exactly one blank line must remain between the (expanded) caption and the heading.
     assert "\n\n## 6.3 Distribution" in out
     assert "*\n## 6.3" not in out  # caption must NOT be glued onto the heading
+
+
+def test_figure_tokens_expand_to_canonical_linkable_blocks():
+    mod = _load_build()
+    out = mod._insert_captions("{{figure:sector_market_bar}}\n")
+    assert "![](figures/01_sector_market_bar.png)" in out
+    assert '<span id="figure-01"></span>' in out
+    assert "*Figure 1." in out
+    assert "[Fig 6](#figure-06)" in out
+
+
+def test_repeated_figure_tokens_only_anchor_first_occurrence():
+    mod = _load_build()
+    src = "{{figure:sector_market_bar}}\n\n{{figure:sector_market_bar}}\n"
+    out = mod._insert_captions(src)
+    assert out.count('id="figure-01"') == 1
+    assert out.count("![](figures/01_sector_market_bar.png)") == 2
+
+
+def test_prose_figure_references_are_hyperlinked():
+    mod = _load_build()
+    src = "See Figure 18, Fig 24, and Figs 12 and 31.\n*Figure 18. caption.*\n"
+    out = mod._link_figure_references_in_lines(src)
+    assert "[Figure 18](#figure-18)" in out
+    assert "[Fig 24](#figure-24)" in out
+    assert "Figs [12](#figure-12) and [31](#figure-31)" in out
+    assert "*Figure 18. caption.*" in out
+
+
+def test_authored_manuscript_uses_registry_figure_tokens():
+    mod = _load_build()
+    offenders: list[str] = []
+    for path in mod.MANUSCRIPT_DIR.glob("[0-9][0-9]_*.md"):
+        text = path.read_text(encoding="utf-8")
+        if (
+            "../output/figures/" in text
+            or mod._FIGURE_CAPTION_LINE.search(text)
+            or mod.re.search(r"\{\{figure:\d", text)
+        ):
+            offenders.append(path.name)
+    assert offenders == []
+
+
+def test_assembled_figure_anchors_resolve_once():
+    mod = _load_build()
+    body = mod._body_document()
+    missing = [
+        number for number in mod.FIGURE_CAPTIONS if f'id="figure-{number:02d}"' not in body
+    ]
+    duplicated = [
+        number for number in mod.FIGURE_CAPTIONS if body.count(f'id="figure-{number:02d}"') > 1
+    ]
+    assert missing == []
+    assert duplicated == []
+
+
+def test_assembled_figure_references_are_hyperlinked():
+    mod = _load_build()
+    plain_reference = mod.re.compile(r"(?<!\[)\b(Figures?|Figs?)\.?\s+\d+")
+    offenders: list[str] = []
+    for line_number, line in enumerate(mod.assemble().splitlines(), 1):
+        if line.lstrip().startswith("*Figure "):
+            continue
+        if plain_reference.search(line):
+            offenders.append(f"{line_number}: {line}")
+    assert offenders == []
 
 
 def test_assembled_captions_never_glued_to_headings():

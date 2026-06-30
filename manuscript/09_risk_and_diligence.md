@@ -1,10 +1,10 @@
-# 9. Risk Register & Due-Diligence Checklist
+# 9. Risk Register and Due-Diligence Checklist
 
 **Bottom line:** the binding risks are regulatory timing, price parity with
 incumbents, and surviving a capital-heavy scale-up — and the recent sector casualties
 failed on execution, not on demand.
 
-## 9.1 Cross-cutting risks
+## 9.1 Cross-Cutting Risks
 
 | Risk | Affected sectors | Severity | Mitigation lens |
 | --- | --- | --- | --- |
@@ -138,7 +138,7 @@ capacity utilization, feed-conversion or product-yield variance, mortality, batc
 rejection, automation downtime, offtake, and real substrate/energy LCA move from
 "nice to have" to the core evidence package.
 
-## 9.2 Data-quality posture (read this first)
+## 9.2 Data-Quality Posture (Read This First)
 
 After the 2026-05-29 scholarship-grounding pass the corpus is **mixed-provenance**:
 **~3% of sector metrics are FACT** (conservatively scoped to primary/regulatory
@@ -150,7 +150,7 @@ honest consequences:
 
 - **Treat only FACT-tagged anchors as sourced; everything else is a tunable prior.**
   The `provenance_breakdown()` in the corpus reports the live FACT/ESTIMATE/MODEL
-  split (rendered in [figure 18](../output/figures/18_provenance.png)), and the claim
+  split (rendered in Figure 18), and the claim
   ledger (`data/claim_ledger.yaml`) records the basis of every headline number.
 - **Vendor market sizes for nascent niches disagree 5–15×.** Where firms diverge,
   the source string names the triangulated range rather than a single number, and
@@ -162,7 +162,7 @@ honest consequences:
   now ground a growing share of the inputs, and the remaining evidence layer is the
   reader's to supply.
 
-## 9.3 Diligence checklist (per sector)
+## 9.3 Diligence Checklist by Sector
 
 1. **Replace ESTIMATE with FACT** — drop sourced market size, CAGR, and TRL into
    `sectors.yaml`; flip the tag. Re-run; everything updates.
@@ -175,7 +175,7 @@ honest consequences:
 5. **Check the claim ledger** — every number used in a decision should resolve to a
    FACT entry before capital is committed.
 
-## 9.4 Methodological limitations (read before using the methods)
+## 9.4 Methodological Limitations (Read Before Using the Methods)
 
 The analytical methods are honest *machinery*; their outputs inherit the limits of
 the inputs:
@@ -261,7 +261,7 @@ the inputs:
   (FACT tag) means the citation supports the number, not that the number is the
   market's true value.
 
-## 9.5 What would falsify the thesis
+## 9.5 What Would Falsify the Thesis
 
 The central thesis (Executive Summary) — that feed/food/infrastructure capture the growth while
 biocontrol/pollination provide the cash base — is falsified if: (a) feed/food
@@ -272,7 +272,7 @@ processed formats. These are testable by editing the corresponding YAML and
 re-running, then replacing the remaining adoption priors with retail and operating
 data when available.
 
-## 9.6 Competitive moats & value capture
+## 9.6 Competitive Moats and Value Capture
 
 The Tech-Tree leverage metric (§5.3) measures how many sectors a capability
 *unlocks* — its **reach**. It says nothing about whether the company doing the
@@ -302,7 +302,7 @@ IRR {{best_near_term_irr_pct:.0f}}% in §8). Growth-leverage and defensible
 return-on-capital point to different places — the reconciliation is temporal,
 treated in [§12](12_conclusion.md).
 
-## 9.7 Regulatory timeline (the binding clock)
+## 9.7 Regulatory Timeline as the Binding Clock
 
 Regulation is named the top cross-cutting risk (§9.1) *and* the binding driver for
 three of the highest-conviction sectors — so the value inflection for feed, food,

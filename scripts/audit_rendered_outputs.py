@@ -135,7 +135,8 @@ def _required_cover_terms() -> tuple[str, ...]:
         "**Affiliations:**",
         "**ORCID:**",
         "**Corresponding author:",
-        f"**DOI:** {paper.get('doi', 'forthcoming')}",
+        "**DOI:**",
+        str(paper.get("doi", "forthcoming")),
         *author_names,
     )
 

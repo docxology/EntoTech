@@ -66,6 +66,12 @@
 | `portfolio_expected_return_pct` | {'equal': 17.1, 'market_cap': 14.1, 'risk_adjusted': 19.4} |
 | `market_concentration` | {'hhi': 0.136, 'hhi_normalized': 0.06, 'effective_sectors': 7.3, 'max_share_pct': 27.0} |
 | `risk_return_frontier` | {'expected_return_pct': 19.4, 'portfolio_composite_risk': 0.356, 'return_per_risk': 0.55} |
+| `historical_source_count` | 17 |
+| `historical_source_first_date` | c. 350 BCE |
+| `historical_source_last_date` | 1685 |
+| `pre1500_source_count` | 10 |
+| `pre1500_source_first_date` | c. 350 BCE |
+| `pre1500_source_last_date` | c. 1180 |
 | `saturation_soonest_sector` | Biological Control & Beneficial Insects |
 | `saturation_soonest_year` | 2035 |
 | `saturation_none_count` | 0 |
@@ -149,15 +155,30 @@
 
 | sector | score | lanes | evidence | topics | source types | Fermi models | plans | next lane |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Apiculture Technology | 100% | 9/9 | 9 | 7 | 2 | 1 | 1 | monitor |
-| Biological Control & Beneficial Insects | 100% | 9/9 | 11 | 7 | 3 | 1 | 1 | monitor |
+| Apiculture Technology | 100% | 9/9 | 19 | 8 | 3 | 1 | 1 | monitor |
+| Biological Control & Beneficial Insects | 100% | 9/9 | 15 | 8 | 4 | 1 | 1 | monitor |
 | Bioluminescent & Novelty Insect Products | 100% | 9/9 | 7 | 5 | 2 | 1 | 1 | monitor |
 | Edible Insects (Human Food) | 100% | 9/9 | 13 | 11 | 2 | 1 | 1 | monitor |
 | Insect-Based Animal Feed | 100% | 9/9 | 33 | 21 | 3 | 2 | 1 | monitor |
-| Insect-Derived Biomaterials & Chemicals | 100% | 9/9 | 13 | 11 | 3 | 1 | 1 | monitor |
-| Insect-Derived Pharmaceuticals & Bioactives | 100% | 9/9 | 7 | 7 | 2 | 1 | 1 | monitor |
-| Insect-Farming Infrastructure (Picks & Shovels) | 100% | 9/9 | 30 | 18 | 3 | 1 | 1 | monitor |
-| Managed Pollination Services | 100% | 9/9 | 9 | 7 | 2 | 1 | 1 | monitor |
-| Sericulture & Silk Biomaterials | 100% | 9/9 | 5 | 3 | 2 | 1 | 1 | monitor |
-| Structural & Urban Pest Control Technology (non-agricultural) | 100% | 9/9 | 13 | 9 | 3 | 1 | 1 | monitor |
+| Insect-Derived Biomaterials & Chemicals | 100% | 9/9 | 14 | 12 | 4 | 1 | 1 | monitor |
+| Insect-Derived Pharmaceuticals & Bioactives | 100% | 9/9 | 9 | 8 | 3 | 1 | 1 | monitor |
+| Insect-Farming Infrastructure (Picks & Shovels) | 100% | 9/9 | 36 | 19 | 4 | 1 | 1 | monitor |
+| Managed Pollination Services | 100% | 9/9 | 19 | 8 | 3 | 1 | 1 | monitor |
+| Sericulture & Silk Biomaterials | 100% | 9/9 | 10 | 4 | 3 | 1 | 1 | monitor |
+| Structural & Urban Pest Control Technology (non-agricultural) | 100% | 9/9 | 22 | 10 | 4 | 1 | 1 | monitor |
 | Vector Control Technology | 100% | 9/9 | 16 | 12 | 3 | 1 | 1 | monitor |
+
+## Pre-1500 source chronology (engine-computed)
+
+| date | source | source year | historical function | EntoTech reading |
+| ---: | --- | ---: | --- | --- |
+| c. 350 BCE | [ARISTOTLE-HISTORIA-ANIMALIUM](https://topostext.org/work/101) | -350 | Aristotle's History of Animals treats insects as a distinct animal group and discusses bees, wasps, ants, wings, feet, dwellings, diet, and social or foraging behavior in comparative zoology. | Establish the pre-market knowledge layer: insects were systematized as observable life-cycle and social animals before they were industrial inputs. |
+| c. 37 BCE | [VARRO-DE-RUSTICA](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Varro/de_Re_Rustica/3%2A.html) | -37 | Varro's De re rustica Book III treats bees as managed agricultural animals: hive siting, forage, swarming, harvest, and colony condition are discussed as estate-management decisions rather than as curiosities. | Establish that EntoTech's platform logic has an ancient apiculture antecedent: insects were already being managed as productive livestock with site, forage, and operational controls. |
+| c. 29 BCE | [VIRGIL-GEORGICS-IV](https://www.perseus.tufts.edu/hopper/text?doc=Verg.+G.+4) | -29 | Virgil's Georgics Book IV devotes a sustained didactic section to bees, hive siting, honey, wax, colony loss, and the care of bee communities. | Show that apiculture entered technical-didactic literature as managed production, not just symbolic natural history. |
+| c. 50 | [COLUMELLA-DE-RE-RUSTICA-IX](https://archive.org/details/L407ColumellaOnAgricultureII59) | 50 | Columella's De Re Rustica includes Book IX on beekeeping in a systematic farm-management treatise; the digitized Loeb volume covers Books 5-9. | Reinforce the farm-operations lineage for hive construction, siting, swarming, and honey management. |
+| c. 70 | [DIOSCORIDES-DE-MATERIA-MEDICA](https://archive.org/details/dioscorides-de-materia-medica-2000-english) | 70 | Dioscorides' De materia medica includes Book 2 entries for cantharides (Spanish-fly beetles), beeswax, and propolis as medicinal substances, with selection, storage, and preparation guidance. | Add an insect-pharma and materials lane to the pre-1500 chronology: useful insect products were pharmacological inputs before they were modern bioactive or biomaterial markets. |
+| c. 77 | [PLINY-NATURAL-HISTORY-XI](http://attalus.org/pliny/hn11a.html) | 77 | Pliny's Natural History Book XI opens with insects, praises bees as useful to humans, describes honey, wax, comb materials and propolis, and transmits Roman knowledge and misunderstandings about silk. | Put useful insect products and silk knowledge inside an encyclopedic Roman knowledge system while preserving the boundary between observation and rumor. |
+| c. 400 | [PALLADIUS-OPUS-AGRICULTURAE](https://archive.org/details/opusagriculturae00pall) | 400 | Palladius' Opus agriculturae is a late antique agricultural handbook whose Latin text includes practical apiary chapters on forming bee vessels and buying bees, alongside pest-control recipes involving cantharides. | Mark the continuity between Roman agronomic beekeeping and later medieval compilation: insect management persisted as farm operations knowledge, not only natural-history description. |
+| c. 544 | [JIA-QIMIN-YAOSHU-544](https://ctext.org/wiki.pl?if=en&res=537732) | 544 | Jia Sixie's Qimin Yaoshu is a Northern/Eastern Wei agricultural text; CText identifies its author and includes a chapter on planting mulberry with silkworm rearing attached. | Anchor sericulture as process control before 1500: mulberry cultivation, silkworm husbandry, and farm technique are integrated. |
+| c. 950 | [GEOPONICA-AGRICULTURAL-PURSUITS](https://www.mori.bz.it/gastronomia/Geoponica.pdf) | 950 | The Byzantine Geoponica compiles agricultural material on bees, honey, locusts, and pest-control recipes, preserving earlier agronomic practice in a tenth-century handbook. | Treat medieval compilation as transmission evidence: operational insect knowledge is preserved, mixed, and reused across centuries. |
+| c. 1180 | [IBN-AL-AWWAM-KITAB-AL-FILAHA](https://www.filaha.org/author_ibn_al_awwam.html) | 1180 | The Filaha Texts Project describes Ibn al-Awwam's Kitab al-Filaha as a late-twelfth-century comprehensive Arabic agricultural treatise whose chapter list includes bee-keeping and broader plant disease and farm-management material. | Add the Arabic agronomic transmission line: premodern EntoTech knowledge was Mediterranean and Islamic as well as Greek, Roman, and Chinese. |
