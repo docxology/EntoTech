@@ -147,8 +147,9 @@ than the growth curve alone implies.
 1. **Ingest sourced figures** from the literature review into `data/*.yaml`
    (FACT-tag them); the framework absorbs them with zero code change.
 2. **Convert regulation into dated milestones** — underwrite edible-insect food
-   plans against dossier submission-to-publication timing, and vector-control plans
-   against WHO guidance/procurement gates rather than smooth CAGR alone.
+   plans against EU dossier submission-to-publication timing and US ingredient-
+   by-ingredient GRAS or food-additive support, and vector-control plans against
+   WHO guidance/procurement gates rather than smooth CAGR alone.
 3. **Add plant-level LCA and retail-velocity gates** — require real substrate,
    energy, drying, emissions, and co-product assumptions for feed, and repeat
    purchase plus allergen, microbiology, contaminant, and traceability evidence

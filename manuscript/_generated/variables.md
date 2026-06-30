@@ -152,7 +152,7 @@
 | Apiculture Technology | 100% | 9/9 | 9 | 7 | 2 | 1 | 1 | monitor |
 | Biological Control & Beneficial Insects | 100% | 9/9 | 11 | 7 | 3 | 1 | 1 | monitor |
 | Bioluminescent & Novelty Insect Products | 100% | 9/9 | 7 | 5 | 2 | 1 | 1 | monitor |
-| Edible Insects (Human Food) | 100% | 9/9 | 11 | 10 | 2 | 1 | 1 | monitor |
+| Edible Insects (Human Food) | 100% | 9/9 | 13 | 11 | 2 | 1 | 1 | monitor |
 | Insect-Based Animal Feed | 100% | 9/9 | 33 | 21 | 3 | 2 | 1 | monitor |
 | Insect-Derived Biomaterials & Chemicals | 100% | 9/9 | 13 | 11 | 3 | 1 | 1 | monitor |
 | Insect-Derived Pharmaceuticals & Bioactives | 100% | 9/9 | 7 | 7 | 2 | 1 | 1 | monitor |

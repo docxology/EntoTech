@@ -285,7 +285,7 @@ def test_topic_and_sector_helpers():
 def test_real_register_source_keys_exist_in_references():
     records = EntoTechCorpus.load().evidence_records
     ids = {r.id for r in records}
-    assert len(records) == 97
+    assert len(records) == 99
     assert {
         "ipbes_global_pollination_dependence_2016",
         "iffo_fishmeal_substitution_target_2025",
@@ -348,6 +348,8 @@ def test_real_register_source_keys_exist_in_references():
         "proactive_biological_control_review_2024",
         "plos_honey_bee_virus_vector_colony_loss_2026",
         "gallai_pollination_value_evidence_2009",
+        "fda_human_food_ingredient_gras_additive_gate_2026",
+        "north_america_edible_insect_regulatory_boundary_2023",
         "eu_novel_food_authorisation_timeline_2025",
         "western_insect_food_acceptance_review_2022",
         "efsa_edible_insect_allergenicity_cross_reactivity_2019",
@@ -809,6 +811,36 @@ def test_real_evidence_register_includes_2026_06_30_operating_kpi_gap_pass():
     assert record.unit == "western_actual_farm_lca_count_upper_bound_2025"
     assert "capacity utilization" in record.paper_use
     assert "automation downtime" in record.paper_use
+
+
+def test_real_evidence_register_includes_2026_06_30_us_human_food_regulatory_pass():
+    records = {record.id: record for record in EntoTechCorpus.load().evidence_records}
+    expected = {
+        "fda_human_food_ingredient_gras_additive_gate_2026": (
+            "FDA-HUMAN-FOOD-INGREDIENT-GRAS-2026",
+            "official",
+            ("insect_food",),
+            None,
+        ),
+        "north_america_edible_insect_regulatory_boundary_2023": (
+            "NORTH-AMERICA-EDIBLE-INSECT-REGULATION-2023",
+            "peer_reviewed",
+            ("insect_food",),
+            "GMP",
+        ),
+    }
+    for record_id, (source_key, source_type, sectors, required_text) in expected.items():
+        record = records[record_id]
+        assert record.source_key == source_key
+        assert record.source_type == source_type
+        assert record.tag == "FACT"
+        assert record.confidence == "high"
+        assert record.checked_date == date(2026, 6, 30)
+        assert record.sector_ids == sectors
+        assert "GRAS" in record.statement
+        assert "food-additive" in record.paper_use or "additive" in record.paper_use
+        if required_text is not None:
+            assert required_text in record.statement
 
 
 def test_recalibration_source_keys_exist_in_references():

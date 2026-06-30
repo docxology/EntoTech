@@ -286,6 +286,30 @@ survival are public or diligenced. The stricter operating-KPI version adds
 mortality, feed conversion, pathogen or batch rejection, automation downtime, and
 plant-level substrate/energy LCA to that same evidence package.
 
+## 2026-06-30 Perplexity US edible-insect human-food regulatory refresh
+
+This refresh did not change the edible-insect market size. It converted the US
+human-food row from shorthand into a sourced ingredient-pathway boundary:
+
+- **Accepted:** FDA's official human-food ingredient regulatory-status page
+  [FDA-HUMAN-FOOD-INGREDIENT-GRAS-2026]. It supports the general rule that an
+  intentionally added food component needs a food-additive approval path unless it
+  is GRAS for the intended use or otherwise excluded.
+- **Accepted:** the peer-reviewed North America edible-insect sector review
+  [NORTH-AMERICA-EDIBLE-INSECT-REGULATION-2023]. It applies the FD&C/GRAS/additive
+  frame directly to insects as food, while emphasizing clean/wholesome production,
+  sanitary GMP, labeling, species-specific support, and separation from animal-feed
+  or wild-collected insect channels.
+- **Rejected for promotion:** regulatory-consulting blogs, law-firm posts, social
+  media claims of "FDA licenses," and practitioner slide decks. They were useful
+  discovery leads, but the official FDA page plus peer-reviewed review provide the
+  stronger source of record for this pass.
+
+The resulting rule is practical: a US edible-insect launch should be underwritten
+by ingredient/form/intended-use GRAS or additive rationale, GMP evidence, labeling,
+and human-food supply segregation. EU novel-food authorisation, Western acceptance
+studies, or a general "insects are food" claim do not clear that US pathway.
+
 ## Honest gaps (no credible public figure — NOT invented)
 
 - Cricket-flour and insect-snack standalone market sizes (vendor estimates span an order of magnitude).
@@ -302,6 +326,10 @@ plant-level substrate/energy LCA to that same evidence package.
 - Product-level EU insect-food adoption after data-protection expiry and follow-on
   entry: regulatory approvals are observable, but repeat demand, retail velocity,
   and follower economics remain thinly public.
+- US edible-insect human-food dossiers by species, product form, and intended use:
+  public GRAS/additive rationales, GMP controls, label language, and proof of
+  human-food supply segregation remain more important than generic category
+  approval claims.
 - Industrial-scale LCA results for insect farms using real operating energy mixes,
   substrate portfolios, drying systems, and monetized frass/oil outlets; pilot and
   modeled LCAs are not enough to certify a category-wide sustainability premium.
@@ -381,3 +409,7 @@ plant-level substrate/energy LCA to that same evidence package.
   Agronutris rescue/safeguard report; peer-reviewed insect-farming KPI/LCA
   data-gap review; rejected broader leads that did not show realized output,
   utilization, margins, or primary financials.
+- 2026-06-30 Perplexity US edible-insect human-food regulatory refresh: FDA
+  human-food ingredient regulatory-status page; peer-reviewed North America
+  edible-insect regulatory review; rejected lower-authority blogs, slide decks,
+  and social-media licensing claims.

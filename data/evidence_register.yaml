@@ -30,6 +30,52 @@ evidence:
       Treat EU food authorisation as a cleared regulatory gate for specific
       species/forms, not as blanket category approval or proof of consumer demand.
 
+  - id: fda_human_food_ingredient_gras_additive_gate_2026
+    topic: food_regulation
+    sector_ids: [insect_food]
+    capability_ids: [food_ingredient_product]
+    statement: >-
+      FDA's food-ingredient regulatory-status page states that any substance
+      reasonably expected to become a component of food is a food additive subject
+      to FDA premarket approval unless it is generally recognized as safe (GRAS)
+      among qualified experts under the conditions of its intended use or meets
+      another exclusion from the food-additive definition in section 201(s) of
+      the Federal Food, Drug, and Cosmetic Act.
+    source_key: FDA-HUMAN-FOOD-INGREDIENT-GRAS-2026
+    source_url: https://www.fda.gov/food/food-ingredients-packaging/determining-regulatory-status-food-ingredient
+    source_type: official
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-30"
+    paper_use: >-
+      Make US edible-insect diligence prove the intended-use GRAS or
+      food-additive basis for each ingredient/form; EU novel-food approval and
+      general "food" status do not by themselves clear the US ingredient gate.
+
+  - id: north_america_edible_insect_regulatory_boundary_2023
+    topic: food_regulation
+    sector_ids: [insect_food]
+    capability_ids: [mass_rearing, food_ingredient_product]
+    statement: >-
+      A peer-reviewed review of the edible-insect sector in Canada and the United
+      States states that FDA controls insects as food under the FD&C Act; edible
+      insects could be GRAS if supported by relevant scientific opinion, otherwise
+      may be food additives requiring FDA premarket review and approval; and FDA
+      written opinions treat insects as food when intended for that use if they
+      are clean and wholesome, produced under sanitary GMP conditions, properly
+      labeled, and not diverted from animal-feed or wild collection channels.
+    source_key: NORTH-AMERICA-EDIBLE-INSECT-REGULATION-2023
+    source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10425141/
+    source_type: peer_reviewed
+    confidence: high
+    tag: FACT
+    checked_date: "2026-06-30"
+    paper_use: >-
+      Turn the US edible-insect pathway into a species- and form-specific
+      regulatory workload: diligence should request GRAS/FDA-additive rationale,
+      GMP controls, labeling basis, and human-food supply segregation before
+      treating cricket flour or mealworm ingredients as nationally launch-ready.
+
   - id: efsa_insect_food_feed_hazard_frame
     topic: safety
     sector_ids: [insect_food, insect_feed, farming_infrastructure]

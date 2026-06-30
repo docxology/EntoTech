@@ -580,7 +580,7 @@ incomplete under the generated audit. No sector currently has a missing local de
 | Apiculture Technology | 100% | 9/9 | 9 | 7 | 2 | 1 | 1 | monitor |
 | Biological Control & Beneficial Insects | 100% | 9/9 | 11 | 7 | 3 | 1 | 1 | monitor |
 | Bioluminescent & Novelty Insect Products | 100% | 9/9 | 7 | 5 | 2 | 1 | 1 | monitor |
-| Edible Insects (Human Food) | 100% | 9/9 | 11 | 10 | 2 | 1 | 1 | monitor |
+| Edible Insects (Human Food) | 100% | 9/9 | 13 | 11 | 2 | 1 | 1 | monitor |
 | Insect-Based Animal Feed | 100% | 9/9 | 33 | 21 | 3 | 2 | 1 | monitor |
 | Insect-Derived Biomaterials & Chemicals | 100% | 9/9 | 13 | 11 | 3 | 1 | 1 | monitor |
 | Insect-Derived Pharmaceuticals & Bioactives | 100% | 9/9 | 7 | 7 | 2 | 1 | 1 | monitor |
@@ -786,6 +786,19 @@ mechanism [EFSA-INSECT-ALLERGENICITY-2019]. Edible-insect diligence therefore
 needs label-warning review, feed-derived residual allergen controls, cleaning and
 segregation evidence, and post-market reaction monitoring alongside the usual
 consumer-adoption work.
+
+**US ingredient-pathway boundary (sourced):** EU novel-food approval is not a
+passport into the US human-food channel. FDA's general human-food ingredient rule
+states that a substance reasonably expected to become a food component is a food
+additive requiring premarket approval unless it is GRAS for the intended use or
+falls under another exclusion [FDA-HUMAN-FOOD-INGREDIENT-GRAS-2026]. A
+peer-reviewed North America edible-insect review applies that framework directly
+to insects: FDA controls insects as food under the FD&C Act, but insect ingredients
+may still need species- and form-specific GRAS or food-additive support, plus GMP,
+labeling, and human-food supply segregation rather than diversion from feed or
+wild collection [NORTH-AMERICA-EDIBLE-INSECT-REGULATION-2023]. Underwrite cricket
+flour, mealworm powder, and insect isolates by intended-use dossier, not by
+category enthusiasm.
 
 ### 4.3 Biological Control & Beneficial Insects — $3.0B · 13% CAGR · TRL 9 {#sec-04-3}
 
@@ -1678,6 +1691,16 @@ update strengthens the efficacy-to-guidance pathway, but it also reinforces that
 near-term capture is public-health implementation, monitoring, and procurement
 services rather than a clean private product market.
 
+This US human-food follow-up closes the prose-only gap in the regulatory table.
+FDA's general ingredient rule makes intentionally added food components a
+food-additive/GRAS question unless another exclusion applies
+[FDA-HUMAN-FOOD-INGREDIENT-GRAS-2026], and the North America edible-insect review
+maps that rule back to insects as food under the FD&C Act while warning that GRAS
+or additive support may be species- and form-specific
+[NORTH-AMERICA-EDIBLE-INSECT-REGULATION-2023]. US edible-insect plans therefore
+need a regulatory dossier by ingredient and intended use, not only an EU approval,
+an allergy label, or a consumer-acceptance survey.
+
 The follow-on scholarship pass sharpens the softer claims. Sustainability is a
 conditional LCA result, not an entitlement of the insect category: substrate,
 drying energy, nitrogen emissions, and co-product displacement can decide whether
@@ -1926,7 +1949,7 @@ where the clock currently stands:
 | Insect PAP in feed | EU | **Yes** — aquaculture (2017); poultry & swine (2021) | Ruminant feed (blocked by BSE/TSE rules) |
 | Insect protein in feed | US | AAFCO-defined for some species/uses; BSF in poultry advancing | Broader species/use approvals |
 | Novel food (human) | EU | **Yes** — house cricket, mealworm, migratory locust (2021–23) | Additional species dossiers in queue |
-| Novel food (human) | US | GRAS/FDA path slow, case-by-case | No blanket category approval |
+| Novel food (human) | US | Food-additive/GRAS basis required by ingredient and intended use | No blanket category approval; species/form dossier and GMP/labeling proof |
 | GM mosquito | US/BR | **Yes** — limited deployments (Oxitec) | Scaled, multi-state authorization |
 | Wolbachia replacement | Global | **Deployed** — epidemiological impact recognized by WHO's advisory process | WHO guideline recommendations anticipated in late 2027 |
 | Gene drive | Global | **No** — no commercial framework anywhere | Governance regime must exist first |
@@ -2406,8 +2429,9 @@ than the growth curve alone implies.
 1. **Ingest sourced figures** from the literature review into `data/*.yaml`
    (FACT-tag them); the framework absorbs them with zero code change.
 2. **Convert regulation into dated milestones** — underwrite edible-insect food
-   plans against dossier submission-to-publication timing, and vector-control plans
-   against WHO guidance/procurement gates rather than smooth CAGR alone.
+   plans against EU dossier submission-to-publication timing and US ingredient-
+   by-ingredient GRAS or food-additive support, and vector-control plans against
+   WHO guidance/procurement gates rather than smooth CAGR alone.
 3. **Add plant-level LCA and retail-velocity gates** — require real substrate,
    energy, drying, emissions, and co-product assumptions for feed, and repeat
    purchase plus allergen, microbiology, contaminant, and traceability evidence
@@ -2854,11 +2878,13 @@ loaded fail-closed against a reference key.
 - **[EPA-BIOPESTICIDES-2026]** EPA biopesticides registration page. https://www.epa.gov/pesticides/biopesticides
 - **[EPA-POLLINATOR-BMP-2026]** EPA tools and strategies for pollinator protection. https://www.epa.gov/pollinator-protection/tools-and-strategies-pollinator-protection
 - **[FDA-ANIMAL-FOOD-INGREDIENTS-2026]** FDA animal-food-ingredients page. https://www.fda.gov/animal-veterinary/animal-foods-feeds/animal-food-ingredients
+- **[FDA-HUMAN-FOOD-INGREDIENT-GRAS-2026]** FDA page on determining the regulatory status of a human-food ingredient, including food-additive and GRAS pathways under the FD&C Act. https://www.fda.gov/food/food-ingredients-packaging/determining-regulatory-status-food-ingredient
 - **[USDA-HONEY-2026]** USDA NASS Honey report released 2026. https://www.nass.usda.gov/Publications/Todays_Reports/reports/hony0326.pdf
 - **[APHIS-LIVE-INSECTS-2025]** USDA APHIS insects and mites permit page. https://www.aphis.usda.gov/organism-soil-imports/insects-mites
 - **[CORDIS-CHITINBIOPLASTIC-2023]** European Commission CORDIS ChitinBioPlastic project factsheet. https://cordis.europa.eu/project/id/101108572
 - **[EDIBLE-INSECT-ACCEPTANCE-2023]** Foods systematic review on edible-insect acceptance and commercialization. https://www.mdpi.com/2304-8158/12/4/886
 - **[WESTERN-INSECT-ACCEPTANCE-2022]** Systematic review of insect-based food acceptance in Western societies. https://pmc.ncbi.nlm.nih.gov/articles/PMC8901202/
+- **[NORTH-AMERICA-EDIBLE-INSECT-REGULATION-2023]** Peer-reviewed review of edible-insect sector status and regulatory frameworks in Canada and the United States. https://pmc.ncbi.nlm.nih.gov/articles/PMC10425141/
 - **[NATURE-NOVEL-FOOD-TIMELINES-2025]** Peer-reviewed analysis of EU novel-food authorisation timelines, 2018-2024. https://www.nature.com/articles/s41538-025-00492-x
 - **[BIOCONTROL-PROACTIVE-2024]** BioControl review on proactive biological control. https://link.springer.com/article/10.1007/s10526-023-10206-5
 - **[PLOS-HONEY-BEE-LOSS-2026]** PLOS Pathogens study on US commercial honey-bee colony losses. https://journals.plos.org/plospathogens/article?id=10.1371/journal.ppat.1013939

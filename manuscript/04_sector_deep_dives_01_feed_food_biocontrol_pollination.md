@@ -122,6 +122,19 @@ needs label-warning review, feed-derived residual allergen controls, cleaning an
 segregation evidence, and post-market reaction monitoring alongside the usual
 consumer-adoption work.
 
+**US ingredient-pathway boundary (sourced):** EU novel-food approval is not a
+passport into the US human-food channel. FDA's general human-food ingredient rule
+states that a substance reasonably expected to become a food component is a food
+additive requiring premarket approval unless it is GRAS for the intended use or
+falls under another exclusion [FDA-HUMAN-FOOD-INGREDIENT-GRAS-2026]. A
+peer-reviewed North America edible-insect review applies that framework directly
+to insects: FDA controls insects as food under the FD&C Act, but insect ingredients
+may still need species- and form-specific GRAS or food-additive support, plus GMP,
+labeling, and human-food supply segregation rather than diversion from feed or
+wild collection [NORTH-AMERICA-EDIBLE-INSECT-REGULATION-2023]. Underwrite cricket
+flour, mealworm powder, and insect isolates by intended-use dossier, not by
+category enthusiasm.
+
 ### 4.3 Biological Control & Beneficial Insects — $3.0B · 13% CAGR · TRL 9
 
 Mass-reared predators, parasitoids, and sterile insects for crop protection.

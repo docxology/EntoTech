@@ -56,6 +56,16 @@ update strengthens the efficacy-to-guidance pathway, but it also reinforces that
 near-term capture is public-health implementation, monitoring, and procurement
 services rather than a clean private product market.
 
+This US human-food follow-up closes the prose-only gap in the regulatory table.
+FDA's general ingredient rule makes intentionally added food components a
+food-additive/GRAS question unless another exclusion applies
+[FDA-HUMAN-FOOD-INGREDIENT-GRAS-2026], and the North America edible-insect review
+maps that rule back to insects as food under the FD&C Act while warning that GRAS
+or additive support may be species- and form-specific
+[NORTH-AMERICA-EDIBLE-INSECT-REGULATION-2023]. US edible-insect plans therefore
+need a regulatory dossier by ingredient and intended use, not only an EU approval,
+an allergy label, or a consumer-acceptance survey.
+
 The follow-on scholarship pass sharpens the softer claims. Sustainability is a
 conditional LCA result, not an entitlement of the insect category: substrate,
 drying energy, nitrogen emissions, and co-product displacement can decide whether
@@ -304,7 +314,7 @@ where the clock currently stands:
 | Insect PAP in feed | EU | **Yes** — aquaculture (2017); poultry & swine (2021) | Ruminant feed (blocked by BSE/TSE rules) |
 | Insect protein in feed | US | AAFCO-defined for some species/uses; BSF in poultry advancing | Broader species/use approvals |
 | Novel food (human) | EU | **Yes** — house cricket, mealworm, migratory locust (2021–23) | Additional species dossiers in queue |
-| Novel food (human) | US | GRAS/FDA path slow, case-by-case | No blanket category approval |
+| Novel food (human) | US | Food-additive/GRAS basis required by ingredient and intended use | No blanket category approval; species/form dossier and GMP/labeling proof |
 | GM mosquito | US/BR | **Yes** — limited deployments (Oxitec) | Scaled, multi-state authorization |
 | Wolbachia replacement | Global | **Deployed** — epidemiological impact recognized by WHO's advisory process | WHO guideline recommendations anticipated in late 2027 |
 | Gene drive | Global | **No** — no commercial framework anywhere | Governance regime must exist first |

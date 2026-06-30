@@ -448,10 +448,10 @@
       "depth_score_pct": 100.0,
       "passed_lanes": 9,
       "total_lanes": 9,
-      "evidence_record_count": 11,
-      "evidence_topic_count": 10,
+      "evidence_record_count": 13,
+      "evidence_topic_count": 11,
       "source_type_count": 2,
-      "strong_source_count": 11,
+      "strong_source_count": 13,
       "fermi_model_count": 1,
       "business_plan_count": 1,
       "next_lane": "monitor"
