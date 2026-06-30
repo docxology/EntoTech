@@ -39,6 +39,16 @@ containment, quarantine, post-entry monitoring, and early-response plans
 [INDUSTRIAL-INSECT-INVASION-2020]. The investable infrastructure claim is
 therefore automation plus hygienic, worker-safe, escape-aware production.
 
+**Customer-solvency boundary (sourced):** picks-and-shovels demand is only as
+durable as the plants buying the equipment. Agronutris' Rethel plan illustrates
+the difference: official financing and engineering sources support large
+designed capacity [MIROVA-AGRONUTRIS-FINANCING-2021][BUHLER-AGRONUTRIS-RETHEL-2021],
+but the later rescue/safeguard report keeps that capacity from becoming a clean
+equipment-demand proof [GLOBALPETS-AGRONUTRIS-RESCUE-2025]. Insect-farm
+infrastructure vendors should be underwritten against customer financing,
+commissioning milestones, service revenue, and utilization after handover, not
+only against announced plant pipelines.
+
 ### 4.11 Structural & Urban Pest Control Technology (non-ag) — $2.5B · 17% CAGR · TRL 5
 
 Tech-enabled, non-chemical management of non-agricultural pests. Acoustic/EMF

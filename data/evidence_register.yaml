@@ -1897,6 +1897,73 @@ evidence:
       separate live-larvae equivalent capacity from defatted meal output and
       profitability.
 
+  - id: agronutris_rethel_planned_capacity_2021
+    topic: plant_economics
+    sector_ids: [insect_feed, farming_infrastructure]
+    capability_ids: [feedstock_substrate, mass_rearing, automation_robotics, bioprocessing, protein_meal_product]
+    statement: >-
+      Bühler's official release for Agronutris' Rethel black-soldier-fly plant
+      states that the 16,000-square-meter site was planned to go into operation
+      in 2023 and, at full capacity, process up to 70,000 tons of organic
+      residues annually into protein, lipids, and frass.
+    value: 70000
+    unit: tons_organic_residues_per_year_planned_full_capacity
+    source_key: BUHLER-AGRONUTRIS-RETHEL-2021
+    source_url: https://www.buhlergroup.com/content/buhlergroup/global/en/media/media-releases/buehler_builds_large-scaleinsectplantforagronutrisinfrance.html
+    source_type: official
+    confidence: medium
+    tag: FACT
+    checked_date: "2026-06-30"
+    paper_use: >-
+      Add a second planned-capacity case to the feed and infrastructure boundary:
+      supplier-engineered capacity documents design ambition and capex exposure,
+      not realized output or unit profitability.
+
+  - id: agronutris_financing_capacity_ambition_2021
+    topic: plant_economics
+    sector_ids: [insect_feed, farming_infrastructure]
+    capability_ids: [feedstock_substrate, mass_rearing, bioprocessing, protein_meal_product]
+    statement: >-
+      The Mirova/Agronutris financing release states that Agronutris raised EUR
+      100 million to deploy its first Rethel industrial unit by the end of 2022,
+      fund a second larger site, and target 280,000 tons per year of bio-waste
+      conversion across the first two sites plus 1.5 million tons by 2029 across
+      nine sites.
+    value: 280000
+    unit: tons_biowaste_conversion_per_year_first_two_sites_planned
+    source_key: MIROVA-AGRONUTRIS-FINANCING-2021
+    source_url: https://www.mirova.com/sites/default/files/2021-09/agronutris-raises-100-million-euros-to-industrialize-its-insect-based-protein-production.pdf
+    source_type: official
+    confidence: medium
+    tag: FACT
+    checked_date: "2026-06-30"
+    paper_use: >-
+      Keep financing and site-rollout ambitions visible as planned capacity, not
+      as evidence of bankable throughput; compare with later rescue and
+      safeguard reporting before treating the rollout as durable.
+
+  - id: agronutris_rescue_safeguard_boundary_2025
+    topic: plant_economics
+    sector_ids: [insect_feed, farming_infrastructure]
+    capability_ids: [mass_rearing, automation_robotics, bioprocessing, protein_meal_product]
+    statement: >-
+      GlobalPETS reports that La Compagnie des Insectes invested more than EUR
+      10 million to save part of Agronutris' operations and its Rethel plant,
+      while EAP Group would be liquidated after filing a safeguard plan in a
+      French commercial court.
+    value: 10
+    unit: million_eur_reported_rescue_investment_floor
+    source_key: GLOBALPETS-AGRONUTRIS-RESCUE-2025
+    source_url: https://globalpetindustry.com/news/agronutris-secures-future-with-e10m-investment/
+    source_type: trade_report
+    confidence: medium
+    tag: FACT
+    checked_date: "2026-06-30"
+    paper_use: >-
+      Pair Agronutris' planned-capacity and financing evidence with a later
+      distress signal; this keeps insect-farming infrastructure demand tied to
+      customers that can finance, commission, and operate plants.
+
   - id: ultrasonic_pest_claim_substantiation_2001
     topic: frontier_efficacy
     sector_ids: [structural_pest_control]

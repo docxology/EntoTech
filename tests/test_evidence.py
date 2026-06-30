@@ -285,7 +285,7 @@ def test_topic_and_sector_helpers():
 def test_real_register_source_keys_exist_in_references():
     records = EntoTechCorpus.load().evidence_records
     ids = {r.id for r in records}
-    assert len(records) == 93
+    assert len(records) == 96
     assert {
         "ipbes_global_pollination_dependence_2016",
         "iffo_fishmeal_substitution_target_2025",
@@ -380,6 +380,9 @@ def test_real_register_source_keys_exist_in_references():
         "ultrasonic_pest_claim_substantiation_2001",
         "microwave_termite_thermal_control_limit_2020",
         "em_induction_termite_monitoring_boundary_2023",
+        "agronutris_rethel_planned_capacity_2021",
+        "agronutris_financing_capacity_ambition_2021",
+        "agronutris_rescue_safeguard_boundary_2025",
     } <= ids
     assert all(r.source_key for r in records)
 
@@ -756,6 +759,41 @@ def test_real_evidence_register_includes_2026_source_dossier_closure_pass():
         )
         assert record.checked_date == expected_checked_date
         assert record.sector_ids == sectors
+
+
+def test_real_evidence_register_includes_2026_06_30_agronutris_scaleup_pass():
+    records = {record.id: record for record in EntoTechCorpus.load().evidence_records}
+    expected = {
+        "agronutris_rethel_planned_capacity_2021": (
+            "BUHLER-AGRONUTRIS-RETHEL-2021",
+            "official",
+            "FACT",
+            ("insect_feed", "farming_infrastructure"),
+            70000,
+        ),
+        "agronutris_financing_capacity_ambition_2021": (
+            "MIROVA-AGRONUTRIS-FINANCING-2021",
+            "official",
+            "FACT",
+            ("insect_feed", "farming_infrastructure"),
+            280000,
+        ),
+        "agronutris_rescue_safeguard_boundary_2025": (
+            "GLOBALPETS-AGRONUTRIS-RESCUE-2025",
+            "trade_report",
+            "FACT",
+            ("insect_feed", "farming_infrastructure"),
+            10,
+        ),
+    }
+    for record_id, (source_key, source_type, tag, sectors, value) in expected.items():
+        record = records[record_id]
+        assert record.source_key == source_key
+        assert record.source_type == source_type
+        assert record.tag == tag
+        assert record.checked_date == date(2026, 6, 30)
+        assert record.sector_ids == sectors
+        assert record.value == value
 
 
 def test_recalibration_source_keys_exist_in_references():

@@ -108,9 +108,11 @@ change. Pricing and capacity anchors are now cited where available, with their
 limits kept visible: BSF meal has a $2,000-3,500/t diet/ROI band but no public
 defatted-meal spot index; Rethink's modeled producers still sit above fishmeal
 parity; InnovaFeed Decatur is a 60 kt planned-protein capacity that was paused
-for 18 months in 2025, not current output; Protix/Tyson supports live-larvae
-equivalent scale, not defatted-meal profitability. Other anchors include cricket
-protein ~$55/kg wholesale and Beewise ~$400/mo per 24-colony unit — see
+for 18 months in 2025, not current output; Agronutris' Rethel plan supports
+designed conversion capacity but has to be read beside the later
+rescue/safeguard report; Protix/Tyson supports live-larvae equivalent scale, not
+defatted-meal profitability. Other anchors include cricket protein ~$55/kg
+wholesale and Beewise ~$400/mo per 24-colony unit — see
 [§99 References](99_references.md).
 
 > **Unit convention.** Price, variable cost, and fixed cost are in plain USD (so

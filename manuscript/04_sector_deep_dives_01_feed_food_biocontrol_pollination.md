@@ -67,6 +67,20 @@ reduction in the absence of established occupational limits
 [MEALWORM-OCCUPATIONAL-ASTHMA-2026]. Treat rearing, separation, drying, milling,
 and packaging design as EHS capex, not only throughput engineering.
 
+**Scale-up bankability boundary (sourced):** capacity announcements are not
+production evidence. Bühler's Rethel release for Agronutris describes a
+16,000-square-meter BSF plant planned for 2023 and designed to process up to
+70,000 tons of organic residues per year [BUHLER-AGRONUTRIS-RETHEL-2021], while
+the Mirova/Agronutris financing release described EUR 100 million of financing
+and a first-two-site conversion ambition of 280,000 tons per year
+[MIROVA-AGRONUTRIS-FINANCING-2021]. The later GlobalPETS report that a EUR 10M+
+rescue investment would save part of Agronutris' operations while its holding
+company entered liquidation after a safeguard filing keeps that evidence in the
+right lane [GLOBALPETS-AGRONUTRIS-RESCUE-2025]: engineered capacity and financing
+ambition are diligence leads, not bankable output. Underwrite insect-feed plants
+on commissioned throughput, utilization, unit cost, offtake, and working-capital
+survival, not on nameplate tonnage.
+
 ### 4.2 Edible Insects (Human Food) — $1.2B · 26% CAGR · TRL 7
 
 Insect ingredients for human consumption.

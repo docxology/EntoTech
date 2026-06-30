@@ -23,6 +23,12 @@ larvae can digest is not automatically a feed-chain input, and frass becomes
 revenue only after regulated treatment, nutrient QA, stabilized product form, and
 crop-specific market acceptance.
 
+Scale-up has the same structure. A supplier-built nameplate plant and a financing
+release are evidence that an industrial option exists, not that the output is
+bankable. The feed/infrastructure thesis should now read capacity announcements
+as scenario ceilings until commissioned throughput, utilization, product yield,
+unit cost, offtake, and working-capital survival are observable.
+
 The same logic applies to biological governance. Technologies that move living
 organisms through farms, homes, or ecosystems do not scale on engineering
 readiness alone: welfare practice, organism containment, community engagement,
@@ -120,9 +126,10 @@ than the growth curve alone implies.
   the dated milestone the feed thesis should be underwritten against.
 - **Highest claim-boundary risk:** sustainability and adoption. The feed thesis
   needs legal substrate classification, LCA proof under the plant's real substrate
-  and energy mix, and frass compliance plus agronomic proof, while the food thesis
-  needs repeat purchase in processed/familiar formats plus allergen labeling and
-  cross-contact controls. Neither is solved by a favorable category narrative.
+  and energy mix, frass compliance plus agronomic proof, and commissioned capacity
+  evidence that survives financing stress, while the food thesis needs repeat
+  purchase in processed/familiar formats plus allergen labeling and cross-contact
+  controls. Neither is solved by a favorable category narrative.
 - **Highest governance risk:** self-dispersing and living products. GM/gene-drive
   vector control, large-scale mass rearing, and consumer living-insect products
   need governance and welfare evidence before technical efficacy can become
@@ -146,18 +153,22 @@ than the growth curve alone implies.
    energy, drying, emissions, and co-product assumptions for feed, and repeat
    purchase plus allergen, microbiology, contaminant, and traceability evidence
    by processed product format for food.
-4. **Add governance and welfare gates** — specify community engagement,
+4. **Replace nameplate capacity with operating evidence** — collect plant-level
+   commissioned throughput, utilization, product yield, offtake, gross margin,
+   working-capital runway, and rescue/restructuring history before treating
+   capacity announcements as revenue.
+5. **Add governance and welfare gates** — specify community engagement,
    environmental-risk assessment, post-release monitoring, husbandry, killing
    method, and containment controls before treating living-organism scale as
    engineering-complete.
-5. **Validate smart-pest workflows** — measure AI/IoT traps against field
+6. **Validate smart-pest workflows** — measure AI/IoT traps against field
    identification quality, false positives/negatives, action thresholds,
    recordkeeping, routing, and operator response time.
-6. **Map burden to payer pathways** — tie vector-control resistance/climate
+7. **Map burden to payer pathways** — tie vector-control resistance/climate
    indicators to procurement channels, and tie insect AMP candidates to
    WHO-priority pathogens with route, toxicity, stability, manufacturing, and
    reimbursement gates.
-7. **Test the frontier binding uncertainties** — design cheap experiments against
+8. **Test the frontier binding uncertainties** — design cheap experiments against
    acoustic-abatement adoption and EMF-pollination physical viability (§10.5).
-8. **Estimate factor correlations** to narrow the independent↔comonotonic band.
-9. **Render to PDF** for distribution as a diligence pack.
+9. **Estimate factor correlations** to narrow the independent↔comonotonic band.
+10. **Render to PDF** for distribution as a diligence pack.

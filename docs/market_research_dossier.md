@@ -135,7 +135,10 @@ do not deserve promotion to FACT.
   Decatur release supports planned scale (60 kt protein, 20 kt oils), but the
   2025 18-month pause means the plan cannot be cited as current output. Ÿnsect
   liquidation coverage and Rethink's distressed-investment share are now explicit
-  downside anchors. Protix/Tyson support partnership and LLE capacity evidence,
+  downside anchors. Agronutris adds the same planned-capacity lesson: financing
+  and Bühler's Rethel design capacity support an industrialization ambition, but
+  the later rescue/safeguard report blocks any shortcut from nameplate tonnage to
+  bankable output. Protix/Tyson support partnership and LLE capacity evidence,
   while current private revenue remains mostly undisclosed.
 - **Acoustic/EMF pest-control claims:** FTC's ultrasonic-device warning is now a
   direct false-promise gate. Microwave termite work supports a high-energy
@@ -250,6 +253,31 @@ Its value is sharper timing and capture boundaries:
   preventive-conservation workflows built around trap maps, microclimate,
   quarantine, and object-safe nonchemical treatment [MUSEUM-HERITAGE-IPM-2015].
 
+## 2026-06-30 Perplexity scale-up bankability refresh
+
+This refresh did not change the modeled feed market size or CAGR. It added a
+cleaner bankability boundary around industrial insect-feed capacity:
+
+- **Accepted:** Bühler's official Agronutris Rethel release
+  [BUHLER-AGRONUTRIS-RETHEL-2021] and the Mirova/Agronutris financing release
+  [MIROVA-AGRONUTRIS-FINANCING-2021]. These support planned capacity, financing,
+  site sequence, automation/process design, and supplier involvement.
+- **Accepted with trade-report caution:** GlobalPETS' Agronutris rescue/safeguard
+  report [GLOBALPETS-AGRONUTRIS-RESCUE-2025]. It is not an official court filing,
+  but it is a dated operating-distress signal that belongs beside the planned
+  capacity evidence.
+- **Rejected for promotion:** broad biomass availability sources, generic insect
+  nutrition trials, company homepages without output/profit data, CB
+  Insights-style private-company financial summaries, and single-blog financial
+  interpretations. They may be discovery leads, but they do not directly support
+  a claim about bankable insect-feed capacity.
+
+The resulting rule is simple: financing releases, plant-design tonnage, and
+supplier project descriptions are scenario ceilings. A modeled plant should not
+graduate from option to operating evidence until commissioned throughput,
+capacity utilization, product yield, offtake, unit cost, and working-capital
+survival are public or diligenced.
+
 ## Honest gaps (no credible public figure — NOT invented)
 
 - Cricket-flour and insect-snack standalone market sizes (vendor estimates span an order of magnitude).
@@ -258,6 +286,10 @@ Its value is sharper timing and capture boundaries:
 - Insect-AMP therapeutic market (pre-commercial).
 - Acoustic/EMF termite abatement market and field efficacy at structural scale (speculative frontier; monitoring and microwave-thermal evidence are not general abatement proof).
 - Private-company current revenues and operating margins (Koppert, Biobest, BioMonde, Beewise, BeeHero, Protix, InnovaFeed, Ÿnsect); a few capacity/revenue floor signals exist, but not a complete financial dossier.
+- Commissioned output and utilization for named insect-feed plants after
+  financing announcements: Rethel, Decatur, and other industrial sites still need
+  public realized-throughput, gross-margin, offtake, and working-capital evidence
+  before their nameplate tonnage becomes bankable revenue.
 - A defensible $/t spot-price index for *defatted* insect protein meal; current public anchors are diet/ROI and modeled-cost bands, not an index.
 - Product-level EU insect-food adoption after data-protection expiry and follow-on
   entry: regulatory approvals are observable, but repeat demand, retail velocity,
@@ -332,3 +364,7 @@ Its value is sharper timing and capture boundaries:
   asthma/allergen report; industrial edible-insect rearing biosecurity and invasion
   scholarship; frass composition/safety, mealworm field-fertility, and BSF
   composted-frass maize field evidence
+- 2026-06-30 Perplexity scale-up bankability refresh: Bühler/Agronutris Rethel
+  plant design release; Mirova/Agronutris financing and rollout PDF; GlobalPETS
+  Agronutris rescue/safeguard report; rejected broader leads that did not show
+  realized output, utilization, margins, or primary financials.

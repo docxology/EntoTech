@@ -19,6 +19,7 @@ failed on execution, not on demand.
 | **Conditional sustainability proof** | feed, infrastructure, biomaterials | Medium | Require substrate, energy, drying, emissions, and co-product LCA scenarios |
 | **Substrate and frass legality** | feed, infrastructure, biomaterials | High | Map each feedstock and co-product to allowed feed/fertiliser rules before counting circular revenue |
 | **Frass agronomy and nutrient QA** | feed, infrastructure, biomaterials | Medium | Require batch NPK/contaminant/pathogen testing, stabilized product, crop trials, and rate guidance before counting fertilizer revenue |
+| **Nameplate capacity bankability** | feed, infrastructure | High | Treat financing releases and engineering design capacity as upper-bound diligence leads until commissioned output, utilization, unit cost, and offtake are proven |
 | **Governance, welfare & biosecurity** | vector control, infrastructure, novelty products | High | Treat community engagement, organism movement, containment, and welfare controls as product gates |
 | **Surveillance workflow validity** | structural pest, biocontrol, vector control | Medium | Tie sensors and AI to IPM sampling, thresholds, records, and operator workflows |
 | **Resistance and domain-specific validation** | structural pest, stored-product, heritage | Medium | Validate against bed-bug resistance, phosphine diagnostics, material-safe heritage IPM, and field workflows |
@@ -106,6 +107,15 @@ and crop response are product- and substrate-specific; mealworm and BSF field
 studies support soil-fertility optionality, but also show rate discipline,
 stabilization, phosphorus loading, and local crop trials as revenue gates.
 
+This pass adds a second scale-up reality check. Agronutris' Rethel evidence is
+useful precisely because it contains both sides of the boundary: official
+financing and engineering sources describe a large planned BSF plant and site
+rollout, while later rescue/safeguard reporting shows that those announcements
+did not by themselves settle financing resilience, utilization, or unit-cost
+bankability. Capacity belongs in the model only as a scenario ceiling until the
+operator can show commissioned throughput, sold product, gross margin, and
+working-capital survival.
+
 ## 9.2 Data-quality posture (read this first)
 
 After the 2026-05-29 scholarship-grounding pass the corpus is **mixed-provenance**:
@@ -191,6 +201,10 @@ the inputs:
   trace-element, pathogen, stability, salinity, and crop-response data determine
   whether frass is a premium fertilizer, a local compost substitute, or a costly
   disposal stream. Product claims should be rate- and crop-specific.
+- **Nameplate capacity is an option, not revenue.** Financing releases, supplier
+  process-design claims, and planned plant tonnage should be discounted until
+  commissioning, utilization, product yield, offtake, unit cost, and customer
+  solvency are observable.
 - **AI pest monitoring needs an IPM endpoint.** Smart-trap accuracy, camera
   models, and IoT coverage are insufficient unless they improve validated
   identification, sampling, thresholding, recordkeeping, routing, or response.

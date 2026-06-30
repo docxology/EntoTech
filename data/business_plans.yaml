@@ -18,8 +18,8 @@ plans:
     unit: "tonne of protein meal"
     price_per_unit: {value: 3500, source: "diet/ROI band supports USD 2,000-3,500/t for partial replacement; no public defatted-meal spot index [MDPI-BSFLM-SHRIMP-2023][RETHINK-BSFL-COSTS-2024][IFFO-FISHMEAL]", confidence: medium, tag: ESTIMATE}
     variable_cost_per_unit: {value: 2200, source: "opex est.; Rethink modeled cost gap remains above fishmeal parity for most producers [RETHINK-BSFL-COSTS-2024]", confidence: low, tag: ESTIMATE}
-    fixed_cost_annual: {value: 18000000, source: "plant fixed opex (USD/yr); capacity/capex claims carry pause and distress risk [INNOVAFEED-DECATUR-PAUSE-2025][AGFUNDER-YNSECT-LIQUIDATION-2025]", confidence: low, tag: ESTIMATE}
-    annual_units: {value: 20000, source: "plant output (tonnes); Decatur 60kt planned is not operating output; Protix LLE capacity is live-larvae equivalent [INNOVAFEED-DECATUR-2023][INNOVAFEED-DECATUR-PAUSE-2025][TYSON-PROTIX-2023]", confidence: medium, tag: ESTIMATE}
+    fixed_cost_annual: {value: 18000000, source: "plant fixed opex (USD/yr); capacity/capex claims carry pause, rescue, and distress risk [INNOVAFEED-DECATUR-PAUSE-2025][AGFUNDER-YNSECT-LIQUIDATION-2025][GLOBALPETS-AGRONUTRIS-RESCUE-2025]", confidence: low, tag: ESTIMATE}
+    annual_units: {value: 20000, source: "plant output (tonnes); Decatur 60kt and Agronutris Rethel 70k-residue-tonne plans are not operating output; Protix LLE capacity is live-larvae equivalent [INNOVAFEED-DECATUR-2023][INNOVAFEED-DECATUR-PAUSE-2025][BUHLER-AGRONUTRIS-RETHEL-2021][TYSON-PROTIX-2023]", confidence: medium, tag: ESTIMATE}
     discount_rate: {value: 0.12, source: "venture discount rate", confidence: low, tag: MODEL}
     cashflows_musd: {value: [-60, -10, 8, 22, 35, 48], source: "illustrative ramp", confidence: low, tag: MODEL}
     terminal_growth: {value: 0.025, source: "long-run perpetuity growth ~ low single-digit (GDP-like); modest, < discount rate", confidence: low, tag: MODEL}
@@ -145,7 +145,7 @@ plans:
     name: "Insect-farming equipment OEM"
     sector: farming_infrastructure
     unit: "modular farm line"
-    price_per_unit: {value: 850000, source: "insect-farming investment and BSF capacity anchors, discounted for Decatur pause and Ÿnsect liquidation risk [INSECT-FARMING-INVEST][INNOVAFEED-DECATUR-PAUSE-2025][AGFUNDER-YNSECT-LIQUIDATION-2025]", confidence: low, tag: ESTIMATE}
+    price_per_unit: {value: 850000, source: "insect-farming investment and BSF capacity anchors, discounted for Decatur pause, Agronutris rescue/safeguard, and Ÿnsect liquidation risk [INSECT-FARMING-INVEST][INNOVAFEED-DECATUR-PAUSE-2025][GLOBALPETS-AGRONUTRIS-RESCUE-2025][AGFUNDER-YNSECT-LIQUIDATION-2025]", confidence: low, tag: ESTIMATE}
     variable_cost_per_unit: {value: 560000, source: "automation, sensors, installation and support cost estimate", confidence: low, tag: ESTIMATE}
     fixed_cost_annual: {value: 15000000, source: "equipment-platform engineering, sales and support fixed opex estimate", confidence: low, tag: ESTIMATE}
     annual_units: {value: 65, source: "modular-line shipment volume estimate", confidence: low, tag: ESTIMATE}

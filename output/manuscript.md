@@ -581,10 +581,10 @@ incomplete under the generated audit. No sector currently has a missing local de
 | Biological Control & Beneficial Insects | 100% | 9/9 | 11 | 7 | 3 | 1 | 1 | monitor |
 | Bioluminescent & Novelty Insect Products | 100% | 9/9 | 7 | 5 | 2 | 1 | 1 | monitor |
 | Edible Insects (Human Food) | 100% | 9/9 | 11 | 10 | 2 | 1 | 1 | monitor |
-| Insect-Based Animal Feed | 100% | 9/9 | 29 | 21 | 3 | 2 | 1 | monitor |
+| Insect-Based Animal Feed | 100% | 9/9 | 32 | 21 | 3 | 2 | 1 | monitor |
 | Insect-Derived Biomaterials & Chemicals | 100% | 9/9 | 13 | 11 | 3 | 1 | 1 | monitor |
 | Insect-Derived Pharmaceuticals & Bioactives | 100% | 9/9 | 7 | 7 | 2 | 1 | 1 | monitor |
-| Insect-Farming Infrastructure (Picks & Shovels) | 100% | 9/9 | 26 | 18 | 3 | 1 | 1 | monitor |
+| Insect-Farming Infrastructure (Picks & Shovels) | 100% | 9/9 | 29 | 18 | 3 | 1 | 1 | monitor |
 | Managed Pollination Services | 100% | 9/9 | 9 | 7 | 2 | 1 | 1 | monitor |
 | Sericulture & Silk Biomaterials | 100% | 9/9 | 5 | 3 | 2 | 1 | 1 | monitor |
 | Structural & Urban Pest Control Technology (non-agricultural) | 100% | 9/9 | 13 | 9 | 3 | 1 | 1 | monitor |
@@ -731,6 +731,20 @@ recommends PPE, environmental controls, routine allergen monitoring, and exposur
 reduction in the absence of established occupational limits
 [MEALWORM-OCCUPATIONAL-ASTHMA-2026]. Treat rearing, separation, drying, milling,
 and packaging design as EHS capex, not only throughput engineering.
+
+**Scale-up bankability boundary (sourced):** capacity announcements are not
+production evidence. Bühler's Rethel release for Agronutris describes a
+16,000-square-meter BSF plant planned for 2023 and designed to process up to
+70,000 tons of organic residues per year [BUHLER-AGRONUTRIS-RETHEL-2021], while
+the Mirova/Agronutris financing release described EUR 100 million of financing
+and a first-two-site conversion ambition of 280,000 tons per year
+[MIROVA-AGRONUTRIS-FINANCING-2021]. The later GlobalPETS report that a EUR 10M+
+rescue investment would save part of Agronutris' operations while its holding
+company entered liquidation after a safeguard filing keeps that evidence in the
+right lane [GLOBALPETS-AGRONUTRIS-RESCUE-2025]: engineered capacity and financing
+ambition are diligence leads, not bankable output. Underwrite insect-feed plants
+on commissioned throughput, utilization, unit cost, offtake, and working-capital
+survival, not on nameplate tonnage.
 
 ### 4.2 Edible Insects (Human Food) — $1.2B · 26% CAGR · TRL 7 {#sec-04-2}
 
@@ -962,6 +976,16 @@ escape and invasion pathway if non-native species are traded or housed without
 containment, quarantine, post-entry monitoring, and early-response plans
 [INDUSTRIAL-INSECT-INVASION-2020]. The investable infrastructure claim is
 therefore automation plus hygienic, worker-safe, escape-aware production.
+
+**Customer-solvency boundary (sourced):** picks-and-shovels demand is only as
+durable as the plants buying the equipment. Agronutris' Rethel plan illustrates
+the difference: official financing and engineering sources support large
+designed capacity [MIROVA-AGRONUTRIS-FINANCING-2021][BUHLER-AGRONUTRIS-RETHEL-2021],
+but the later rescue/safeguard report keeps that capacity from becoming a clean
+equipment-demand proof [GLOBALPETS-AGRONUTRIS-RESCUE-2025]. Insect-farm
+infrastructure vendors should be underwritten against customer financing,
+commissioning milestones, service revenue, and utilization after handover, not
+only against announced plant pipelines.
 
 ### 4.11 Structural & Urban Pest Control Technology (non-ag) — $2.5B · 17% CAGR · TRL 5 {#sec-04-11}
 
@@ -1566,9 +1590,11 @@ change. Pricing and capacity anchors are now cited where available, with their
 limits kept visible: BSF meal has a $2,000-3,500/t diet/ROI band but no public
 defatted-meal spot index; Rethink's modeled producers still sit above fishmeal
 parity; InnovaFeed Decatur is a 60 kt planned-protein capacity that was paused
-for 18 months in 2025, not current output; Protix/Tyson supports live-larvae
-equivalent scale, not defatted-meal profitability. Other anchors include cricket
-protein ~$55/kg wholesale and Beewise ~$400/mo per 24-colony unit — see
+for 18 months in 2025, not current output; Agronutris' Rethel plan supports
+designed conversion capacity but has to be read beside the later
+rescue/safeguard report; Protix/Tyson supports live-larvae equivalent scale, not
+defatted-meal profitability. Other anchors include cricket protein ~$55/kg
+wholesale and Beewise ~$400/mo per 24-colony unit — see
 [§99 References](#sec-99).
 
 > **Unit convention.** Price, variable cost, and fixed cost are in plain USD (so
@@ -1603,6 +1629,7 @@ failed on execution, not on demand.
 | **Conditional sustainability proof** | feed, infrastructure, biomaterials | Medium | Require substrate, energy, drying, emissions, and co-product LCA scenarios |
 | **Substrate and frass legality** | feed, infrastructure, biomaterials | High | Map each feedstock and co-product to allowed feed/fertiliser rules before counting circular revenue |
 | **Frass agronomy and nutrient QA** | feed, infrastructure, biomaterials | Medium | Require batch NPK/contaminant/pathogen testing, stabilized product, crop trials, and rate guidance before counting fertilizer revenue |
+| **Nameplate capacity bankability** | feed, infrastructure | High | Treat financing releases and engineering design capacity as upper-bound diligence leads until commissioned output, utilization, unit cost, and offtake are proven |
 | **Governance, welfare & biosecurity** | vector control, infrastructure, novelty products | High | Treat community engagement, organism movement, containment, and welfare controls as product gates |
 | **Surveillance workflow validity** | structural pest, biocontrol, vector control | Medium | Tie sensors and AI to IPM sampling, thresholds, records, and operator workflows |
 | **Resistance and domain-specific validation** | structural pest, stored-product, heritage | Medium | Validate against bed-bug resistance, phosphine diagnostics, material-safe heritage IPM, and field workflows |
@@ -1690,6 +1717,15 @@ and crop response are product- and substrate-specific; mealworm and BSF field
 studies support soil-fertility optionality, but also show rate discipline,
 stabilization, phosphorus loading, and local crop trials as revenue gates.
 
+This pass adds a second scale-up reality check. Agronutris' Rethel evidence is
+useful precisely because it contains both sides of the boundary: official
+financing and engineering sources describe a large planned BSF plant and site
+rollout, while later rescue/safeguard reporting shows that those announcements
+did not by themselves settle financing resilience, utilization, or unit-cost
+bankability. Capacity belongs in the model only as a scenario ceiling until the
+operator can show commissioned throughput, sold product, gross margin, and
+working-capital survival.
+
 ## 9.2 Data-quality posture (read this first) {#sec-09-2}
 
 After the 2026-05-29 scholarship-grounding pass the corpus is **mixed-provenance**:
@@ -1775,6 +1811,10 @@ the inputs:
   trace-element, pathogen, stability, salinity, and crop-response data determine
   whether frass is a premium fertilizer, a local compost substitute, or a costly
   disposal stream. Product claims should be rate- and crop-specific.
+- **Nameplate capacity is an option, not revenue.** Financing releases, supplier
+  process-design claims, and planned plant tonnage should be discounted until
+  commissioning, utilization, product yield, offtake, unit cost, and customer
+  solvency are observable.
 - **AI pest monitoring needs an IPM endpoint.** Smart-trap accuracy, camera
   models, and IoT coverage are insufficient unless they improve validated
   identification, sampling, thresholding, recordkeeping, routing, or response.
@@ -2218,6 +2258,12 @@ larvae can digest is not automatically a feed-chain input, and frass becomes
 revenue only after regulated treatment, nutrient QA, stabilized product form, and
 crop-specific market acceptance.
 
+Scale-up has the same structure. A supplier-built nameplate plant and a financing
+release are evidence that an industrial option exists, not that the output is
+bankable. The feed/infrastructure thesis should now read capacity announcements
+as scenario ceilings until commissioned throughput, utilization, product yield,
+unit cost, offtake, and working-capital survival are observable.
+
 The same logic applies to biological governance. Technologies that move living
 organisms through farms, homes, or ecosystems do not scale on engineering
 readiness alone: welfare practice, organism containment, community engagement,
@@ -2315,9 +2361,10 @@ than the growth curve alone implies.
   the dated milestone the feed thesis should be underwritten against.
 - **Highest claim-boundary risk:** sustainability and adoption. The feed thesis
   needs legal substrate classification, LCA proof under the plant's real substrate
-  and energy mix, and frass compliance plus agronomic proof, while the food thesis
-  needs repeat purchase in processed/familiar formats plus allergen labeling and
-  cross-contact controls. Neither is solved by a favorable category narrative.
+  and energy mix, frass compliance plus agronomic proof, and commissioned capacity
+  evidence that survives financing stress, while the food thesis needs repeat
+  purchase in processed/familiar formats plus allergen labeling and cross-contact
+  controls. Neither is solved by a favorable category narrative.
 - **Highest governance risk:** self-dispersing and living products. GM/gene-drive
   vector control, large-scale mass rearing, and consumer living-insect products
   need governance and welfare evidence before technical efficacy can become
@@ -2341,21 +2388,25 @@ than the growth curve alone implies.
    energy, drying, emissions, and co-product assumptions for feed, and repeat
    purchase plus allergen, microbiology, contaminant, and traceability evidence
    by processed product format for food.
-4. **Add governance and welfare gates** — specify community engagement,
+4. **Replace nameplate capacity with operating evidence** — collect plant-level
+   commissioned throughput, utilization, product yield, offtake, gross margin,
+   working-capital runway, and rescue/restructuring history before treating
+   capacity announcements as revenue.
+5. **Add governance and welfare gates** — specify community engagement,
    environmental-risk assessment, post-release monitoring, husbandry, killing
    method, and containment controls before treating living-organism scale as
    engineering-complete.
-5. **Validate smart-pest workflows** — measure AI/IoT traps against field
+6. **Validate smart-pest workflows** — measure AI/IoT traps against field
    identification quality, false positives/negatives, action thresholds,
    recordkeeping, routing, and operator response time.
-6. **Map burden to payer pathways** — tie vector-control resistance/climate
+7. **Map burden to payer pathways** — tie vector-control resistance/climate
    indicators to procurement channels, and tie insect AMP candidates to
    WHO-priority pathogens with route, toxicity, stability, manufacturing, and
    reimbursement gates.
-7. **Test the frontier binding uncertainties** — design cheap experiments against
+8. **Test the frontier binding uncertainties** — design cheap experiments against
    acoustic-abatement adoption and EMF-pollination physical viability (§10.5).
-8. **Estimate factor correlations** to narrow the independent↔comonotonic band.
-9. **Render to PDF** for distribution as a diligence pack.
+9. **Estimate factor correlations** to narrow the independent↔comonotonic band.
+10. **Render to PDF** for distribution as a diligence pack.
 
 \newpage
 
@@ -2801,6 +2852,9 @@ loaded fail-closed against a reference key.
 - **[AGFUNDER-YNSECT-LIQUIDATION-2025]** AgFunder report on Ÿnsect judicial liquidation. https://agfundernews.com/judicial-liquidation-for-ynsect-as-insect-farming-sector-struggles-to-become-competitive
 - **[AGFUNDER-PROTIX-2023]** AgFunder interview with Protix founder on insect-ag scale and revenue disclosure. https://agfundernews.com/meet-the-founder-protixs-kees-arts-on-insect-ag-you-cant-come-in-with-a-silicon-valley-playbook-and-outcompete-a-legacy-industry-in-3-years
 - **[TYSON-PROTIX-2023]** Tyson Foods official release on Protix investment, US joint venture, and Netherlands capacity. https://www.tysonfoods.com/news/news-releases/2023/10/tyson-foods-announces-partnership-protix-more-sustainable-protein
+- **[BUHLER-AGRONUTRIS-RETHEL-2021]** Bühler official release on Agronutris' Rethel black-soldier-fly plant design capacity. https://www.buhlergroup.com/content/buhlergroup/global/en/media/media-releases/buehler_builds_large-scaleinsectplantforagronutrisinfrance.html
+- **[MIROVA-AGRONUTRIS-FINANCING-2021]** Mirova/Agronutris financing release on EUR 100M raise, Rethel deployment, and planned site capacity. https://www.mirova.com/sites/default/files/2021-09/agronutris-raises-100-million-euros-to-industrialize-its-insect-based-protein-production.pdf
+- **[GLOBALPETS-AGRONUTRIS-RESCUE-2025]** GlobalPETS report on Agronutris rescue investment, Rethel plant preservation, safeguard filing, and holding-company liquidation. https://globalpetindustry.com/news/agronutris-secures-future-with-e10m-investment/
 - **[FTC-ULTRASONIC-2001]** FTC warning on unsubstantiated ultrasonic pest-control device claims. https://www.ftc.gov/news-events/news/press-releases/2001/05/ftc-warns-manufacturers-retailers-ultrasonic-pest-control-devices
 - **[SCI-REP-MICROWAVE-TERMITE-2020]** Scientific Reports paper on microwave termite control and energy-consumption limits. https://www.nature.com/articles/s41598-020-61902-6
 - **[APPL-SCI-TERMITE-EM-DETECTION-2023]** Applied Sciences paper on electromagnetic-induction termite detection and monitoring. https://www.mdpi.com/2076-3417/13/21/11956
