@@ -385,9 +385,9 @@
     "portfolio_composite_risk": 0.356,
     "return_per_risk": 0.55
   },
-  "historical_source_count": 17,
+  "historical_source_count": 37,
   "historical_source_first_date": "c. 350 BCE",
-  "historical_source_last_date": "1685",
+  "historical_source_last_date": "1897",
   "historical_source_chronology_rows": [
     {
       "date": "c. 350 BCE",
@@ -524,6 +524,166 @@
       "source_year": 1685,
       "historical_function": "Swammerdam's Historia insectorum generalis, represented here by the 1685 illustrated edition, treats insect anatomy and metamorphosis as structured life-cycle evidence rather than as simple curiosity.",
       "entotech_reading": "Ground the modern life-cycle and rearing emphasis in a premodern anatomy and metamorphosis tradition, while keeping later institutional economic entomology separate."
+    },
+    {
+      "date": "1730",
+      "source_key": "SOUTHALL-TREATISE-BUGGS-1730",
+      "source_url": "https://www.gutenberg.org/ebooks/49564",
+      "source_year": 1730,
+      "historical_function": "Southall's 1730 Treatise of Buggs describes bedbug arrival, detection, reproduction, household infestation, and extermination directions in a dedicated domestic pest-control manual.",
+      "entotech_reading": "Add the structural-pest lane before modern devices: EntoTech includes inspection, household infestation management, and treatment practice, not only crop pests or laboratory insects."
+    },
+    {
+      "date": "1734",
+      "source_key": "REAUMUR-MEMOIRES-INSECTES-1734",
+      "source_url": "https://www.biodiversitylibrary.org/bibliography/34174",
+      "source_year": 1734,
+      "historical_function": "Reaumur's Memoires pour servir a l'histoire des insectes began in 1734 and organized caterpillars, butterflies, aphids, galls, flies, bees, enemies of insects, and life histories into a multi-volume experimental natural-history program.",
+      "entotech_reading": "Add the eighteenth-century instrumentation bridge: EntoTech depends on repeatable life-cycle observation before it becomes a market or a factory."
+    },
+    {
+      "date": "1758",
+      "source_key": "LINNAEUS-SYSTEMA-NATURAE-1758",
+      "source_url": "https://www.biodiversitylibrary.org/bibliography/542",
+      "source_year": 1758,
+      "historical_function": "Linnaeus' 1758-1759 tenth edition of Systema naturae organized animals by classes, orders, genera, and species and includes the animal kingdom volume that made insect names part of a standardized taxonomic infrastructure.",
+      "entotech_reading": "Add the naming-infrastructure layer: cross-sector EntoTech comparisons, pest reports, vector studies, and biological-control transfers require insects to be identified in a portable species system before they can be managed as shared technical objects."
+    },
+    {
+      "date": "1792",
+      "source_key": "HUBER-NOUVELLES-OBSERVATIONS-ABEILLES-1792",
+      "source_url": "https://www.biodiversitylibrary.org/bibliography/16104",
+      "source_year": 1792,
+      "historical_function": "Huber's 1792 Nouvelles observations sur les abeilles is a dedicated bee observation work tied to controlled hive observation and experimental apiculture.",
+      "entotech_reading": "Bridge ancient beekeeping and precision apiculture: managed-pollinator technology improves when the hive becomes an inspectable experimental system."
+    },
+    {
+      "date": "1816",
+      "source_key": "KIRBY-SPENCE-INTRO-ENTOMOLOGY-1816",
+      "source_url": "https://www.biodiversitylibrary.org/bibliography/105744",
+      "source_year": 1816,
+      "historical_function": "Kirby and Spence's 1816-1826 Introduction to Entomology synthesized useful and noxious insects, metamorphosis, food, habitations, societies, and behavior into a widely read English-language disciplinary frame.",
+      "entotech_reading": "Add disciplinary and political-economy context: insects become legitimate objects of public science, practical classification, and economic reasoning before specialized economic-entomology manuals dominate the timeline."
+    },
+    {
+      "date": "1840",
+      "source_key": "KOLLAR-INSECTS-INJURIOUS-1840",
+      "source_url": "https://catalog.hathitrust.org/Record/006910594",
+      "source_year": 1840,
+      "historical_function": "Kollar's 1840 Treatise on insects injurious to gardeners, foresters, and farmers explicitly targets harmful and beneficial insects for practical plant-protection users.",
+      "entotech_reading": "Mark the shift from general natural history into field-facing pest and beneficial-insect manuals, without treating the source as a modern market estimate."
+    },
+    {
+      "date": "1841",
+      "source_key": "HARRIS-MASSACHUSETTS-INSECTS-1841",
+      "source_url": "https://www.biodiversitylibrary.org/bibliography/6091",
+      "source_year": 1841,
+      "historical_function": "Harris' 1841 Report on the insects of Massachusetts, injurious to vegetation, issued through the Massachusetts Zoological and Botanical Survey, treats beneficial insects, insect pests, and regional crop damage as state-level agricultural knowledge.",
+      "entotech_reading": "Sharpen the economic-entomology transition: before the federal locust commission, US state surveys were already turning insect identification and crop injury into extension-style operating knowledge."
+    },
+    {
+      "date": "1853",
+      "source_key": "LANGSTROTH-HIVE-HONEY-BEE-1853",
+      "source_url": "https://archive.org/details/langstrothonhiv00lang",
+      "source_year": 1853,
+      "historical_function": "Langstroth's 1853 Hive and the Honey-Bee manual codified a movable-frame beekeeping system and helped turn colony inspection into repeatable apicultural infrastructure.",
+      "entotech_reading": "Connect premodern beekeeping to modern apiculture technology through inspectability, modular equipment, and operational control."
+    },
+    {
+      "date": "1860",
+      "source_key": "CURTIS-FARM-INSECTS-1860",
+      "source_url": "https://www.biodiversitylibrary.org/bibliography/34896",
+      "source_year": 1860,
+      "historical_function": "Curtis' 1860 Farm insects frames the natural history and economy of insects injurious to field crops in Great Britain and Ireland as agricultural operating knowledge.",
+      "entotech_reading": "Add a field-crop economic-entomology bridge: insect knowledge becomes a crop-risk and farm-management discipline before twentieth-century agritech."
+    },
+    {
+      "date": "1870",
+      "source_key": "PASTEUR-VERS-A-SOIE-1870",
+      "source_url": "https://archive.org/details/b28124583_0001",
+      "source_year": 1870,
+      "historical_function": "Pasteur's 1870 Etudes sur la maladie des vers a soie presents a practical means to combat silkworm disease and prevent its return, linking sericulture to diagnostics and biosecurity.",
+      "entotech_reading": "Tighten the sericulture analysis: industrial insects fail without health diagnostics, disease exclusion, and flock-level quality control."
+    },
+    {
+      "date": "1878",
+      "source_key": "MANSON-FILARIA-MOSQUITO-1878",
+      "source_url": "https://www.biodiversitylibrary.org/part/376953",
+      "source_year": 1878,
+      "historical_function": "Manson's 1878 paper on Filaria sanguinis hominis and the mosquito as a nurse made insect-mediated disease transmission a testable biological mechanism.",
+      "entotech_reading": "Anchor vector-control technology in mechanism-first evidence: suppressing insects as disease infrastructure requires proof of transmission, not just nuisance abatement."
+    },
+    {
+      "date": "1878",
+      "source_key": "US-ENTOMOLOGICAL-COMMISSION-LOCUST-1878",
+      "source_url": "https://catalog.hathitrust.org/Record/002003377",
+      "source_year": 1878,
+      "historical_function": "The United States Entomological Commission's first annual report for 1877, published in 1878, turned Rocky Mountain locust damage into a federal investigation with maps, life-history evidence, and control-oriented reporting.",
+      "entotech_reading": "Add the institutional layer: applied entomology becomes public infrastructure for crop-loss prevention, not only individual naturalists' observations."
+    },
+    {
+      "date": "1881",
+      "source_key": "ORMEROD-MANUAL-INJURIOUS-INSECTS-1881",
+      "source_url": "https://www.biodiversitylibrary.org/bibliography/106966",
+      "source_year": 1881,
+      "historical_function": "Ormerod's 1881 Manual of injurious insects gives prevention and remedy methods for attacks on food crops, forest trees, and fruit, with beneficial and injurious insects treated as practical categories.",
+      "entotech_reading": "Strengthen the operator-facing pest-control lineage: the analysis should read pest and beneficial-insect knowledge as applied practice, not only taxonomy."
+    },
+    {
+      "date": "1881",
+      "source_key": "FINLAY-MOSQUITO-YELLOW-FEVER-1881",
+      "source_url": "https://archive.org/details/b33448541/page/590/mode/1up",
+      "source_year": 1881,
+      "historical_function": "Finlay's 1881 paper, The mosquito hypothetically considered as an agent in the transmission of yellow fever poison, proposed the mosquito as a disease transmission agent before later experimental confirmation.",
+      "entotech_reading": "Broaden vector-control history beyond malaria: mosquito management begins as a hypothesis-and-infrastructure problem before mechanism is universally accepted or operationalized."
+    },
+    {
+      "date": "1882",
+      "source_key": "DZIERZON-RATIONAL-BEEKEEPING-1882",
+      "source_url": "https://books.google.com/books?id=l6NbAAAAMAAJ",
+      "source_year": 1882,
+      "historical_function": "Dzierzon's Rational Bee-Keeping presents hive architecture, colony management, breeding, and bee biology as a rational apicultural system tied to movable-comb practice and controlled observation.",
+      "entotech_reading": "Deepen the apiculture-technology lane: hive design, reproduction theory, and colony inspection are infrastructure for treating bees as managed biological production systems."
+    },
+    {
+      "date": "1882",
+      "source_key": "TASCHENBERG-SCHADEN-NUTZEN-1882",
+      "source_url": "https://www.biodiversitylibrary.org/bibliography/1317",
+      "source_year": 1882,
+      "historical_function": "Taschenberg's 1882 Die Insekten nach ihrem Schaden und Nutzen organizes insects by their damage and benefit, making harmful and useful insects part of one applied economic-entomology frame.",
+      "entotech_reading": "Correct Anglophone bias and make the harm-benefit axis explicit: modern EntoTech values insects as both risks to suppress and services or products to cultivate."
+    },
+    {
+      "date": "1885",
+      "source_key": "HOLT-WHY-NOT-EAT-INSECTS-1885",
+      "source_url": "https://books.google.com/books/about/Why_Not_Eat_Insects.html?id=awNbAAAAQAAJ",
+      "source_year": 1885,
+      "historical_function": "Holt's 1885 Why Not Eat Insects? argues directly for human insect consumption in Victorian Britain, including menu-style proposals and a critique of selective disgust toward terrestrial insects.",
+      "entotech_reading": "Add the edible-insect lane: Western consumer resistance and food-framing problems are historically visible before modern sustainability narratives or novel-food regulation."
+    },
+    {
+      "date": "1888",
+      "source_key": "RILEY-KOEBELE-VEDALIA-1888",
+      "source_url": "https://www.nal.usda.gov/collections/special-collections/charles-valentine-riley-collection",
+      "source_year": 1888,
+      "historical_function": "USDA's National Agricultural Library records Riley's 1888 decision to send Albert Koebele to Australia for natural enemies of cottony cushion scale and the introduction of Vedalia/Rodolia into California.",
+      "entotech_reading": "Put classical biological control into the pre-1900 timeline and separate living-agent deployment evidence from chemical or device-based pest control."
+    },
+    {
+      "date": "1896",
+      "source_key": "SMITH-ECONOMIC-ENTOMOLOGY-1896",
+      "source_url": "https://www.biodiversitylibrary.org/bibliography/51208",
+      "source_year": 1896,
+      "historical_function": "Smith's 1896 Economic entomology for the farmer and fruit-grower codified injurious-insect identification and response as a textbook for farms, orchards, and agricultural schools.",
+      "entotech_reading": "Close the nineteenth-century pest-management lane with a named economic entomology text: applied insect knowledge had become training infrastructure before modern venture markets."
+    },
+    {
+      "date": "1897",
+      "source_key": "ROSS-MALARIAL-MOSQUITOES-BMJ-1897",
+      "source_url": "https://www.bmj.com/content/2/1929/1786",
+      "source_year": 1897,
+      "historical_function": "Ross' 1897 British Medical Journal paper reported pigmented cells in mosquitos fed on malarial blood, a key experimental publication in the mosquito-malaria transmission line.",
+      "entotech_reading": "Add the vector-control endpoint before 1900: public-health EntoTech rests on experimentally connecting insect bodies, pathogens, and disease risk."
     }
   ],
   "pre1500_source_count": 10,
@@ -611,6 +771,544 @@
       "entotech_reading": "Add the Arabic agronomic transmission line: premodern EntoTech knowledge was Mediterranean and Islamic as well as Greek, Roman, and Chinese."
     }
   ],
+  "pre1900_source_count": 37,
+  "pre1900_source_first_date": "c. 350 BCE",
+  "pre1900_source_last_date": "1897",
+  "pre1900_source_chronology_rows": [
+    {
+      "date": "c. 350 BCE",
+      "source_key": "ARISTOTLE-HISTORIA-ANIMALIUM",
+      "source_url": "https://topostext.org/work/101",
+      "source_year": -350,
+      "historical_function": "Aristotle's History of Animals treats insects as a distinct animal group and discusses bees, wasps, ants, wings, feet, dwellings, diet, and social or foraging behavior in comparative zoology.",
+      "entotech_reading": "Establish the pre-market knowledge layer: insects were systematized as observable life-cycle and social animals before they were industrial inputs."
+    },
+    {
+      "date": "c. 37 BCE",
+      "source_key": "VARRO-DE-RUSTICA",
+      "source_url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Varro/de_Re_Rustica/3%2A.html",
+      "source_year": -37,
+      "historical_function": "Varro's De re rustica Book III treats bees as managed agricultural animals: hive siting, forage, swarming, harvest, and colony condition are discussed as estate-management decisions rather than as curiosities.",
+      "entotech_reading": "Establish that EntoTech's platform logic has an ancient apiculture antecedent: insects were already being managed as productive livestock with site, forage, and operational controls."
+    },
+    {
+      "date": "c. 29 BCE",
+      "source_key": "VIRGIL-GEORGICS-IV",
+      "source_url": "https://www.perseus.tufts.edu/hopper/text?doc=Verg.+G.+4",
+      "source_year": -29,
+      "historical_function": "Virgil's Georgics Book IV devotes a sustained didactic section to bees, hive siting, honey, wax, colony loss, and the care of bee communities.",
+      "entotech_reading": "Show that apiculture entered technical-didactic literature as managed production, not just symbolic natural history."
+    },
+    {
+      "date": "c. 50",
+      "source_key": "COLUMELLA-DE-RE-RUSTICA-IX",
+      "source_url": "https://archive.org/details/L407ColumellaOnAgricultureII59",
+      "source_year": 50,
+      "historical_function": "Columella's De Re Rustica includes Book IX on beekeeping in a systematic farm-management treatise; the digitized Loeb volume covers Books 5-9.",
+      "entotech_reading": "Reinforce the farm-operations lineage for hive construction, siting, swarming, and honey management."
+    },
+    {
+      "date": "c. 70",
+      "source_key": "DIOSCORIDES-DE-MATERIA-MEDICA",
+      "source_url": "https://archive.org/details/dioscorides-de-materia-medica-2000-english",
+      "source_year": 70,
+      "historical_function": "Dioscorides' De materia medica includes Book 2 entries for cantharides (Spanish-fly beetles), beeswax, and propolis as medicinal substances, with selection, storage, and preparation guidance.",
+      "entotech_reading": "Add an insect-pharma and materials lane to the pre-1500 chronology: useful insect products were pharmacological inputs before they were modern bioactive or biomaterial markets."
+    },
+    {
+      "date": "c. 77",
+      "source_key": "PLINY-NATURAL-HISTORY-XI",
+      "source_url": "http://attalus.org/pliny/hn11a.html",
+      "source_year": 77,
+      "historical_function": "Pliny's Natural History Book XI opens with insects, praises bees as useful to humans, describes honey, wax, comb materials and propolis, and transmits Roman knowledge and misunderstandings about silk.",
+      "entotech_reading": "Put useful insect products and silk knowledge inside an encyclopedic Roman knowledge system while preserving the boundary between observation and rumor."
+    },
+    {
+      "date": "c. 400",
+      "source_key": "PALLADIUS-OPUS-AGRICULTURAE",
+      "source_url": "https://archive.org/details/opusagriculturae00pall",
+      "source_year": 400,
+      "historical_function": "Palladius' Opus agriculturae is a late antique agricultural handbook whose Latin text includes practical apiary chapters on forming bee vessels and buying bees, alongside pest-control recipes involving cantharides.",
+      "entotech_reading": "Mark the continuity between Roman agronomic beekeeping and later medieval compilation: insect management persisted as farm operations knowledge, not only natural-history description."
+    },
+    {
+      "date": "c. 544",
+      "source_key": "JIA-QIMIN-YAOSHU-544",
+      "source_url": "https://ctext.org/wiki.pl?if=en&res=537732",
+      "source_year": 544,
+      "historical_function": "Jia Sixie's Qimin Yaoshu is a Northern/Eastern Wei agricultural text; CText identifies its author and includes a chapter on planting mulberry with silkworm rearing attached.",
+      "entotech_reading": "Anchor sericulture as process control before 1500: mulberry cultivation, silkworm husbandry, and farm technique are integrated."
+    },
+    {
+      "date": "c. 950",
+      "source_key": "GEOPONICA-AGRICULTURAL-PURSUITS",
+      "source_url": "https://www.mori.bz.it/gastronomia/Geoponica.pdf",
+      "source_year": 950,
+      "historical_function": "The Byzantine Geoponica compiles agricultural material on bees, honey, locusts, and pest-control recipes, preserving earlier agronomic practice in a tenth-century handbook.",
+      "entotech_reading": "Treat medieval compilation as transmission evidence: operational insect knowledge is preserved, mixed, and reused across centuries."
+    },
+    {
+      "date": "c. 1180",
+      "source_key": "IBN-AL-AWWAM-KITAB-AL-FILAHA",
+      "source_url": "https://www.filaha.org/author_ibn_al_awwam.html",
+      "source_year": 1180,
+      "historical_function": "The Filaha Texts Project describes Ibn al-Awwam's Kitab al-Filaha as a late-twelfth-century comprehensive Arabic agricultural treatise whose chapter list includes bee-keeping and broader plant disease and farm-management material.",
+      "entotech_reading": "Add the Arabic agronomic transmission line: premodern EntoTech knowledge was Mediterranean and Islamic as well as Greek, Roman, and Chinese."
+    },
+    {
+      "date": "1602",
+      "source_key": "ALDROVANDI-DE-INSECTIS-1602",
+      "source_url": "https://archive.org/details/bp_2892433",
+      "source_year": 1602,
+      "historical_function": "Aldrovandi's De animalibus insectis libri septem is a 1602 printed work devoted to insects and other small animals, with descriptions and images that consolidate pre-Linnaean insect natural history.",
+      "entotech_reading": "Mark the transition from scattered agronomic insect practice to a printed insect knowledge corpus that could support later classification, identification, and applied control."
+    },
+    {
+      "date": "1637",
+      "source_key": "SONG-TIANGONG-KAIWU-1637",
+      "source_url": "https://ctext.org/tiangong-kaiwu",
+      "source_year": 1637,
+      "historical_function": "Song Yingxing's Tiangong Kaiwu documents sericulture inside a broader technology encyclopedia, placing silkworm rearing, cocoon handling, silk reeling, and textile production in an applied process sequence.",
+      "entotech_reading": "Use as the premodern process-engineering counterexample to any claim that insect industrialization begins with modern venture-scale farming."
+    },
+    {
+      "date": "1665",
+      "source_key": "HOOKE-MICROGRAPHIA-1665",
+      "source_url": "https://www.gutenberg.org/ebooks/15491",
+      "source_year": 1665,
+      "historical_function": "Hooke's Micrographia, published in 1665, made microscopic insect structures visible in a public scientific work and included magnified insects such as fleas and flies.",
+      "entotech_reading": "Connect modern computer-vision and sensor-heavy insect infrastructure to an older instrumentation lineage: EntoTech advances when insects become more observable."
+    },
+    {
+      "date": "1668",
+      "source_key": "REDI-GENERATION-INSECTS-1668",
+      "source_url": "https://archive.org/details/esperienzeintorn00redi",
+      "source_year": 1668,
+      "historical_function": "Redi's Esperienze intorno alla generazione degli insetti used controlled exposure and exclusion experiments to argue that maggots arise from fly eggs rather than spontaneous generation.",
+      "entotech_reading": "Add an experimental-method anchor: the manuscript's diligence posture is not only market triangulation, but a demand for controlled tests before mechanism or efficacy claims are priced."
+    },
+    {
+      "date": "1669",
+      "source_key": "MALPIGHI-BOMBYCE-1669",
+      "source_url": "https://archive.org/details/dissertatioepist00malp",
+      "source_year": 1669,
+      "historical_function": "Malpighi's 1669 Dissertatio epistolica de bombyce studies the silkworm as an anatomical and developmental object, linking an industrial insect to early microscopy and dissection.",
+      "entotech_reading": "Show that sericulture is both industrial practice and biological inquiry: optimizing silk requires anatomical and developmental knowledge, not only market demand."
+    },
+    {
+      "date": "1679",
+      "source_key": "MERIAN-RAUPEN-1679",
+      "source_url": "https://archive.org/details/raupenwunderbar00meri",
+      "source_year": 1679,
+      "historical_function": "Merian's 1679 Der Raupen wunderbare Verwandelung documents caterpillar transformations with host plants, making insect development legible together with the plant context in which it occurs.",
+      "entotech_reading": "Strengthen the ecological claim boundary: useful insect technology depends on life stage and host-plant context, not just species labels or market category names."
+    },
+    {
+      "date": "1685",
+      "source_key": "SWAMMERDAM-HISTORIA-INSECTORUM-1685",
+      "source_url": "https://archive.org/details/CUbiodiversity1125373",
+      "source_year": 1685,
+      "historical_function": "Swammerdam's Historia insectorum generalis, represented here by the 1685 illustrated edition, treats insect anatomy and metamorphosis as structured life-cycle evidence rather than as simple curiosity.",
+      "entotech_reading": "Ground the modern life-cycle and rearing emphasis in a premodern anatomy and metamorphosis tradition, while keeping later institutional economic entomology separate."
+    },
+    {
+      "date": "1730",
+      "source_key": "SOUTHALL-TREATISE-BUGGS-1730",
+      "source_url": "https://www.gutenberg.org/ebooks/49564",
+      "source_year": 1730,
+      "historical_function": "Southall's 1730 Treatise of Buggs describes bedbug arrival, detection, reproduction, household infestation, and extermination directions in a dedicated domestic pest-control manual.",
+      "entotech_reading": "Add the structural-pest lane before modern devices: EntoTech includes inspection, household infestation management, and treatment practice, not only crop pests or laboratory insects."
+    },
+    {
+      "date": "1734",
+      "source_key": "REAUMUR-MEMOIRES-INSECTES-1734",
+      "source_url": "https://www.biodiversitylibrary.org/bibliography/34174",
+      "source_year": 1734,
+      "historical_function": "Reaumur's Memoires pour servir a l'histoire des insectes began in 1734 and organized caterpillars, butterflies, aphids, galls, flies, bees, enemies of insects, and life histories into a multi-volume experimental natural-history program.",
+      "entotech_reading": "Add the eighteenth-century instrumentation bridge: EntoTech depends on repeatable life-cycle observation before it becomes a market or a factory."
+    },
+    {
+      "date": "1758",
+      "source_key": "LINNAEUS-SYSTEMA-NATURAE-1758",
+      "source_url": "https://www.biodiversitylibrary.org/bibliography/542",
+      "source_year": 1758,
+      "historical_function": "Linnaeus' 1758-1759 tenth edition of Systema naturae organized animals by classes, orders, genera, and species and includes the animal kingdom volume that made insect names part of a standardized taxonomic infrastructure.",
+      "entotech_reading": "Add the naming-infrastructure layer: cross-sector EntoTech comparisons, pest reports, vector studies, and biological-control transfers require insects to be identified in a portable species system before they can be managed as shared technical objects."
+    },
+    {
+      "date": "1792",
+      "source_key": "HUBER-NOUVELLES-OBSERVATIONS-ABEILLES-1792",
+      "source_url": "https://www.biodiversitylibrary.org/bibliography/16104",
+      "source_year": 1792,
+      "historical_function": "Huber's 1792 Nouvelles observations sur les abeilles is a dedicated bee observation work tied to controlled hive observation and experimental apiculture.",
+      "entotech_reading": "Bridge ancient beekeeping and precision apiculture: managed-pollinator technology improves when the hive becomes an inspectable experimental system."
+    },
+    {
+      "date": "1816",
+      "source_key": "KIRBY-SPENCE-INTRO-ENTOMOLOGY-1816",
+      "source_url": "https://www.biodiversitylibrary.org/bibliography/105744",
+      "source_year": 1816,
+      "historical_function": "Kirby and Spence's 1816-1826 Introduction to Entomology synthesized useful and noxious insects, metamorphosis, food, habitations, societies, and behavior into a widely read English-language disciplinary frame.",
+      "entotech_reading": "Add disciplinary and political-economy context: insects become legitimate objects of public science, practical classification, and economic reasoning before specialized economic-entomology manuals dominate the timeline."
+    },
+    {
+      "date": "1840",
+      "source_key": "KOLLAR-INSECTS-INJURIOUS-1840",
+      "source_url": "https://catalog.hathitrust.org/Record/006910594",
+      "source_year": 1840,
+      "historical_function": "Kollar's 1840 Treatise on insects injurious to gardeners, foresters, and farmers explicitly targets harmful and beneficial insects for practical plant-protection users.",
+      "entotech_reading": "Mark the shift from general natural history into field-facing pest and beneficial-insect manuals, without treating the source as a modern market estimate."
+    },
+    {
+      "date": "1841",
+      "source_key": "HARRIS-MASSACHUSETTS-INSECTS-1841",
+      "source_url": "https://www.biodiversitylibrary.org/bibliography/6091",
+      "source_year": 1841,
+      "historical_function": "Harris' 1841 Report on the insects of Massachusetts, injurious to vegetation, issued through the Massachusetts Zoological and Botanical Survey, treats beneficial insects, insect pests, and regional crop damage as state-level agricultural knowledge.",
+      "entotech_reading": "Sharpen the economic-entomology transition: before the federal locust commission, US state surveys were already turning insect identification and crop injury into extension-style operating knowledge."
+    },
+    {
+      "date": "1853",
+      "source_key": "LANGSTROTH-HIVE-HONEY-BEE-1853",
+      "source_url": "https://archive.org/details/langstrothonhiv00lang",
+      "source_year": 1853,
+      "historical_function": "Langstroth's 1853 Hive and the Honey-Bee manual codified a movable-frame beekeeping system and helped turn colony inspection into repeatable apicultural infrastructure.",
+      "entotech_reading": "Connect premodern beekeeping to modern apiculture technology through inspectability, modular equipment, and operational control."
+    },
+    {
+      "date": "1860",
+      "source_key": "CURTIS-FARM-INSECTS-1860",
+      "source_url": "https://www.biodiversitylibrary.org/bibliography/34896",
+      "source_year": 1860,
+      "historical_function": "Curtis' 1860 Farm insects frames the natural history and economy of insects injurious to field crops in Great Britain and Ireland as agricultural operating knowledge.",
+      "entotech_reading": "Add a field-crop economic-entomology bridge: insect knowledge becomes a crop-risk and farm-management discipline before twentieth-century agritech."
+    },
+    {
+      "date": "1870",
+      "source_key": "PASTEUR-VERS-A-SOIE-1870",
+      "source_url": "https://archive.org/details/b28124583_0001",
+      "source_year": 1870,
+      "historical_function": "Pasteur's 1870 Etudes sur la maladie des vers a soie presents a practical means to combat silkworm disease and prevent its return, linking sericulture to diagnostics and biosecurity.",
+      "entotech_reading": "Tighten the sericulture analysis: industrial insects fail without health diagnostics, disease exclusion, and flock-level quality control."
+    },
+    {
+      "date": "1878",
+      "source_key": "MANSON-FILARIA-MOSQUITO-1878",
+      "source_url": "https://www.biodiversitylibrary.org/part/376953",
+      "source_year": 1878,
+      "historical_function": "Manson's 1878 paper on Filaria sanguinis hominis and the mosquito as a nurse made insect-mediated disease transmission a testable biological mechanism.",
+      "entotech_reading": "Anchor vector-control technology in mechanism-first evidence: suppressing insects as disease infrastructure requires proof of transmission, not just nuisance abatement."
+    },
+    {
+      "date": "1878",
+      "source_key": "US-ENTOMOLOGICAL-COMMISSION-LOCUST-1878",
+      "source_url": "https://catalog.hathitrust.org/Record/002003377",
+      "source_year": 1878,
+      "historical_function": "The United States Entomological Commission's first annual report for 1877, published in 1878, turned Rocky Mountain locust damage into a federal investigation with maps, life-history evidence, and control-oriented reporting.",
+      "entotech_reading": "Add the institutional layer: applied entomology becomes public infrastructure for crop-loss prevention, not only individual naturalists' observations."
+    },
+    {
+      "date": "1881",
+      "source_key": "ORMEROD-MANUAL-INJURIOUS-INSECTS-1881",
+      "source_url": "https://www.biodiversitylibrary.org/bibliography/106966",
+      "source_year": 1881,
+      "historical_function": "Ormerod's 1881 Manual of injurious insects gives prevention and remedy methods for attacks on food crops, forest trees, and fruit, with beneficial and injurious insects treated as practical categories.",
+      "entotech_reading": "Strengthen the operator-facing pest-control lineage: the analysis should read pest and beneficial-insect knowledge as applied practice, not only taxonomy."
+    },
+    {
+      "date": "1881",
+      "source_key": "FINLAY-MOSQUITO-YELLOW-FEVER-1881",
+      "source_url": "https://archive.org/details/b33448541/page/590/mode/1up",
+      "source_year": 1881,
+      "historical_function": "Finlay's 1881 paper, The mosquito hypothetically considered as an agent in the transmission of yellow fever poison, proposed the mosquito as a disease transmission agent before later experimental confirmation.",
+      "entotech_reading": "Broaden vector-control history beyond malaria: mosquito management begins as a hypothesis-and-infrastructure problem before mechanism is universally accepted or operationalized."
+    },
+    {
+      "date": "1882",
+      "source_key": "DZIERZON-RATIONAL-BEEKEEPING-1882",
+      "source_url": "https://books.google.com/books?id=l6NbAAAAMAAJ",
+      "source_year": 1882,
+      "historical_function": "Dzierzon's Rational Bee-Keeping presents hive architecture, colony management, breeding, and bee biology as a rational apicultural system tied to movable-comb practice and controlled observation.",
+      "entotech_reading": "Deepen the apiculture-technology lane: hive design, reproduction theory, and colony inspection are infrastructure for treating bees as managed biological production systems."
+    },
+    {
+      "date": "1882",
+      "source_key": "TASCHENBERG-SCHADEN-NUTZEN-1882",
+      "source_url": "https://www.biodiversitylibrary.org/bibliography/1317",
+      "source_year": 1882,
+      "historical_function": "Taschenberg's 1882 Die Insekten nach ihrem Schaden und Nutzen organizes insects by their damage and benefit, making harmful and useful insects part of one applied economic-entomology frame.",
+      "entotech_reading": "Correct Anglophone bias and make the harm-benefit axis explicit: modern EntoTech values insects as both risks to suppress and services or products to cultivate."
+    },
+    {
+      "date": "1885",
+      "source_key": "HOLT-WHY-NOT-EAT-INSECTS-1885",
+      "source_url": "https://books.google.com/books/about/Why_Not_Eat_Insects.html?id=awNbAAAAQAAJ",
+      "source_year": 1885,
+      "historical_function": "Holt's 1885 Why Not Eat Insects? argues directly for human insect consumption in Victorian Britain, including menu-style proposals and a critique of selective disgust toward terrestrial insects.",
+      "entotech_reading": "Add the edible-insect lane: Western consumer resistance and food-framing problems are historically visible before modern sustainability narratives or novel-food regulation."
+    },
+    {
+      "date": "1888",
+      "source_key": "RILEY-KOEBELE-VEDALIA-1888",
+      "source_url": "https://www.nal.usda.gov/collections/special-collections/charles-valentine-riley-collection",
+      "source_year": 1888,
+      "historical_function": "USDA's National Agricultural Library records Riley's 1888 decision to send Albert Koebele to Australia for natural enemies of cottony cushion scale and the introduction of Vedalia/Rodolia into California.",
+      "entotech_reading": "Put classical biological control into the pre-1900 timeline and separate living-agent deployment evidence from chemical or device-based pest control."
+    },
+    {
+      "date": "1896",
+      "source_key": "SMITH-ECONOMIC-ENTOMOLOGY-1896",
+      "source_url": "https://www.biodiversitylibrary.org/bibliography/51208",
+      "source_year": 1896,
+      "historical_function": "Smith's 1896 Economic entomology for the farmer and fruit-grower codified injurious-insect identification and response as a textbook for farms, orchards, and agricultural schools.",
+      "entotech_reading": "Close the nineteenth-century pest-management lane with a named economic entomology text: applied insect knowledge had become training infrastructure before modern venture markets."
+    },
+    {
+      "date": "1897",
+      "source_key": "ROSS-MALARIAL-MOSQUITOES-BMJ-1897",
+      "source_url": "https://www.bmj.com/content/2/1929/1786",
+      "source_year": 1897,
+      "historical_function": "Ross' 1897 British Medical Journal paper reported pigmented cells in mosquitos fed on malarial blood, a key experimental publication in the mosquito-malaria transmission line.",
+      "entotech_reading": "Add the vector-control endpoint before 1900: public-health EntoTech rests on experimentally connecting insect bodies, pathogens, and disease risk."
+    }
+  ],
+  "pre1900_source_era_rows": [
+    {
+      "date_band": "c. 350 BCE-c. 400",
+      "era": "Classical and late antique",
+      "source_count": 7,
+      "source_keys": [
+        "ARISTOTLE-HISTORIA-ANIMALIUM",
+        "VARRO-DE-RUSTICA",
+        "VIRGIL-GEORGICS-IV",
+        "COLUMELLA-DE-RE-RUSTICA-IX",
+        "DIOSCORIDES-DE-MATERIA-MEDICA",
+        "PLINY-NATURAL-HISTORY-XI",
+        "PALLADIUS-OPUS-AGRICULTURAE"
+      ],
+      "sources": [
+        {
+          "source_key": "ARISTOTLE-HISTORIA-ANIMALIUM",
+          "source_url": "https://topostext.org/work/101"
+        },
+        {
+          "source_key": "VARRO-DE-RUSTICA",
+          "source_url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Varro/de_Re_Rustica/3%2A.html"
+        },
+        {
+          "source_key": "VIRGIL-GEORGICS-IV",
+          "source_url": "https://www.perseus.tufts.edu/hopper/text?doc=Verg.+G.+4"
+        },
+        {
+          "source_key": "COLUMELLA-DE-RE-RUSTICA-IX",
+          "source_url": "https://archive.org/details/L407ColumellaOnAgricultureII59"
+        },
+        {
+          "source_key": "DIOSCORIDES-DE-MATERIA-MEDICA",
+          "source_url": "https://archive.org/details/dioscorides-de-materia-medica-2000-english"
+        },
+        {
+          "source_key": "PLINY-NATURAL-HISTORY-XI",
+          "source_url": "http://attalus.org/pliny/hn11a.html"
+        },
+        {
+          "source_key": "PALLADIUS-OPUS-AGRICULTURAE",
+          "source_url": "https://archive.org/details/opusagriculturae00pall"
+        }
+      ],
+      "reading": "Observation, apiculture, insect products, and farm-handbook practice."
+    },
+    {
+      "date_band": "c. 544-c. 1180",
+      "era": "Medieval agronomy",
+      "source_count": 3,
+      "source_keys": [
+        "JIA-QIMIN-YAOSHU-544",
+        "GEOPONICA-AGRICULTURAL-PURSUITS",
+        "IBN-AL-AWWAM-KITAB-AL-FILAHA"
+      ],
+      "sources": [
+        {
+          "source_key": "JIA-QIMIN-YAOSHU-544",
+          "source_url": "https://ctext.org/wiki.pl?if=en&res=537732"
+        },
+        {
+          "source_key": "GEOPONICA-AGRICULTURAL-PURSUITS",
+          "source_url": "https://www.mori.bz.it/gastronomia/Geoponica.pdf"
+        },
+        {
+          "source_key": "IBN-AL-AWWAM-KITAB-AL-FILAHA",
+          "source_url": "https://www.filaha.org/author_ibn_al_awwam.html"
+        }
+      ],
+      "reading": "Sericulture, apiculture, and pest practice transmitted through agronomic compilations."
+    },
+    {
+      "date_band": "1602-1685",
+      "era": "Early modern observability",
+      "source_count": 7,
+      "source_keys": [
+        "ALDROVANDI-DE-INSECTIS-1602",
+        "SONG-TIANGONG-KAIWU-1637",
+        "HOOKE-MICROGRAPHIA-1665",
+        "REDI-GENERATION-INSECTS-1668",
+        "MALPIGHI-BOMBYCE-1669",
+        "MERIAN-RAUPEN-1679",
+        "SWAMMERDAM-HISTORIA-INSECTORUM-1685"
+      ],
+      "sources": [
+        {
+          "source_key": "ALDROVANDI-DE-INSECTIS-1602",
+          "source_url": "https://archive.org/details/bp_2892433"
+        },
+        {
+          "source_key": "SONG-TIANGONG-KAIWU-1637",
+          "source_url": "https://ctext.org/tiangong-kaiwu"
+        },
+        {
+          "source_key": "HOOKE-MICROGRAPHIA-1665",
+          "source_url": "https://www.gutenberg.org/ebooks/15491"
+        },
+        {
+          "source_key": "REDI-GENERATION-INSECTS-1668",
+          "source_url": "https://archive.org/details/esperienzeintorn00redi"
+        },
+        {
+          "source_key": "MALPIGHI-BOMBYCE-1669",
+          "source_url": "https://archive.org/details/dissertatioepist00malp"
+        },
+        {
+          "source_key": "MERIAN-RAUPEN-1679",
+          "source_url": "https://archive.org/details/raupenwunderbar00meri"
+        },
+        {
+          "source_key": "SWAMMERDAM-HISTORIA-INSECTORUM-1685",
+          "source_url": "https://archive.org/details/CUbiodiversity1125373"
+        }
+      ],
+      "reading": "Printed insect natural history, microscopy, experiment, anatomy, and metamorphosis."
+    },
+    {
+      "date_band": "1730-1792",
+      "era": "Eighteenth-century observation, taxonomy, and pest practice",
+      "source_count": 4,
+      "source_keys": [
+        "SOUTHALL-TREATISE-BUGGS-1730",
+        "REAUMUR-MEMOIRES-INSECTES-1734",
+        "LINNAEUS-SYSTEMA-NATURAE-1758",
+        "HUBER-NOUVELLES-OBSERVATIONS-ABEILLES-1792"
+      ],
+      "sources": [
+        {
+          "source_key": "SOUTHALL-TREATISE-BUGGS-1730",
+          "source_url": "https://www.gutenberg.org/ebooks/49564"
+        },
+        {
+          "source_key": "REAUMUR-MEMOIRES-INSECTES-1734",
+          "source_url": "https://www.biodiversitylibrary.org/bibliography/34174"
+        },
+        {
+          "source_key": "LINNAEUS-SYSTEMA-NATURAE-1758",
+          "source_url": "https://www.biodiversitylibrary.org/bibliography/542"
+        },
+        {
+          "source_key": "HUBER-NOUVELLES-OBSERVATIONS-ABEILLES-1792",
+          "source_url": "https://www.biodiversitylibrary.org/bibliography/16104"
+        }
+      ],
+      "reading": "Domestic pest practice, life-cycle observation, taxonomy, and apiculture become practical infrastructure."
+    },
+    {
+      "date_band": "1816-1897",
+      "era": "Nineteenth-century applied entomology",
+      "source_count": 16,
+      "source_keys": [
+        "KIRBY-SPENCE-INTRO-ENTOMOLOGY-1816",
+        "KOLLAR-INSECTS-INJURIOUS-1840",
+        "HARRIS-MASSACHUSETTS-INSECTS-1841",
+        "LANGSTROTH-HIVE-HONEY-BEE-1853",
+        "CURTIS-FARM-INSECTS-1860",
+        "PASTEUR-VERS-A-SOIE-1870",
+        "MANSON-FILARIA-MOSQUITO-1878",
+        "US-ENTOMOLOGICAL-COMMISSION-LOCUST-1878",
+        "ORMEROD-MANUAL-INJURIOUS-INSECTS-1881",
+        "FINLAY-MOSQUITO-YELLOW-FEVER-1881",
+        "DZIERZON-RATIONAL-BEEKEEPING-1882",
+        "TASCHENBERG-SCHADEN-NUTZEN-1882",
+        "HOLT-WHY-NOT-EAT-INSECTS-1885",
+        "RILEY-KOEBELE-VEDALIA-1888",
+        "SMITH-ECONOMIC-ENTOMOLOGY-1896",
+        "ROSS-MALARIAL-MOSQUITOES-BMJ-1897"
+      ],
+      "sources": [
+        {
+          "source_key": "KIRBY-SPENCE-INTRO-ENTOMOLOGY-1816",
+          "source_url": "https://www.biodiversitylibrary.org/bibliography/105744"
+        },
+        {
+          "source_key": "KOLLAR-INSECTS-INJURIOUS-1840",
+          "source_url": "https://catalog.hathitrust.org/Record/006910594"
+        },
+        {
+          "source_key": "HARRIS-MASSACHUSETTS-INSECTS-1841",
+          "source_url": "https://www.biodiversitylibrary.org/bibliography/6091"
+        },
+        {
+          "source_key": "LANGSTROTH-HIVE-HONEY-BEE-1853",
+          "source_url": "https://archive.org/details/langstrothonhiv00lang"
+        },
+        {
+          "source_key": "CURTIS-FARM-INSECTS-1860",
+          "source_url": "https://www.biodiversitylibrary.org/bibliography/34896"
+        },
+        {
+          "source_key": "PASTEUR-VERS-A-SOIE-1870",
+          "source_url": "https://archive.org/details/b28124583_0001"
+        },
+        {
+          "source_key": "MANSON-FILARIA-MOSQUITO-1878",
+          "source_url": "https://www.biodiversitylibrary.org/part/376953"
+        },
+        {
+          "source_key": "US-ENTOMOLOGICAL-COMMISSION-LOCUST-1878",
+          "source_url": "https://catalog.hathitrust.org/Record/002003377"
+        },
+        {
+          "source_key": "ORMEROD-MANUAL-INJURIOUS-INSECTS-1881",
+          "source_url": "https://www.biodiversitylibrary.org/bibliography/106966"
+        },
+        {
+          "source_key": "FINLAY-MOSQUITO-YELLOW-FEVER-1881",
+          "source_url": "https://archive.org/details/b33448541/page/590/mode/1up"
+        },
+        {
+          "source_key": "DZIERZON-RATIONAL-BEEKEEPING-1882",
+          "source_url": "https://books.google.com/books?id=l6NbAAAAMAAJ"
+        },
+        {
+          "source_key": "TASCHENBERG-SCHADEN-NUTZEN-1882",
+          "source_url": "https://www.biodiversitylibrary.org/bibliography/1317"
+        },
+        {
+          "source_key": "HOLT-WHY-NOT-EAT-INSECTS-1885",
+          "source_url": "https://books.google.com/books/about/Why_Not_Eat_Insects.html?id=awNbAAAAQAAJ"
+        },
+        {
+          "source_key": "RILEY-KOEBELE-VEDALIA-1888",
+          "source_url": "https://www.nal.usda.gov/collections/special-collections/charles-valentine-riley-collection"
+        },
+        {
+          "source_key": "SMITH-ECONOMIC-ENTOMOLOGY-1896",
+          "source_url": "https://www.biodiversitylibrary.org/bibliography/51208"
+        },
+        {
+          "source_key": "ROSS-MALARIAL-MOSQUITOES-BMJ-1897",
+          "source_url": "https://www.bmj.com/content/2/1929/1786"
+        }
+      ],
+      "reading": "Disciplinary synthesis, economic entomology, edible insects, apiculture, biocontrol, sericulture pathology, and vector theory."
+    }
+  ],
   "saturation_soonest_sector": "Biological Control & Beneficial Insects",
   "saturation_soonest_year": 2035,
   "saturation_none_count": 0,
@@ -632,7 +1330,7 @@
       "depth_score_pct": 100.0,
       "passed_lanes": 9,
       "total_lanes": 9,
-      "evidence_record_count": 19,
+      "evidence_record_count": 23,
       "evidence_topic_count": 8,
       "source_type_count": 3,
       "strong_source_count": 9,
@@ -646,10 +1344,10 @@
       "depth_score_pct": 100.0,
       "passed_lanes": 9,
       "total_lanes": 9,
-      "evidence_record_count": 15,
+      "evidence_record_count": 26,
       "evidence_topic_count": 8,
       "source_type_count": 4,
-      "strong_source_count": 10,
+      "strong_source_count": 11,
       "fermi_model_count": 1,
       "business_plan_count": 1,
       "next_lane": "monitor"
@@ -674,9 +1372,9 @@
       "depth_score_pct": 100.0,
       "passed_lanes": 9,
       "total_lanes": 9,
-      "evidence_record_count": 13,
-      "evidence_topic_count": 11,
-      "source_type_count": 2,
+      "evidence_record_count": 14,
+      "evidence_topic_count": 12,
+      "source_type_count": 3,
       "strong_source_count": 13,
       "fermi_model_count": 1,
       "business_plan_count": 1,
@@ -730,10 +1428,10 @@
       "depth_score_pct": 100.0,
       "passed_lanes": 9,
       "total_lanes": 9,
-      "evidence_record_count": 36,
+      "evidence_record_count": 50,
       "evidence_topic_count": 19,
       "source_type_count": 4,
-      "strong_source_count": 15,
+      "strong_source_count": 16,
       "fermi_model_count": 1,
       "business_plan_count": 1,
       "next_lane": "monitor"
@@ -744,7 +1442,7 @@
       "depth_score_pct": 100.0,
       "passed_lanes": 9,
       "total_lanes": 9,
-      "evidence_record_count": 19,
+      "evidence_record_count": 23,
       "evidence_topic_count": 8,
       "source_type_count": 3,
       "strong_source_count": 9,
@@ -758,7 +1456,7 @@
       "depth_score_pct": 100.0,
       "passed_lanes": 9,
       "total_lanes": 9,
-      "evidence_record_count": 10,
+      "evidence_record_count": 12,
       "evidence_topic_count": 4,
       "source_type_count": 3,
       "strong_source_count": 5,
@@ -772,7 +1470,7 @@
       "depth_score_pct": 100.0,
       "passed_lanes": 9,
       "total_lanes": 9,
-      "evidence_record_count": 22,
+      "evidence_record_count": 31,
       "evidence_topic_count": 10,
       "source_type_count": 4,
       "strong_source_count": 13,
@@ -786,9 +1484,9 @@
       "depth_score_pct": 100.0,
       "passed_lanes": 9,
       "total_lanes": 9,
-      "evidence_record_count": 16,
-      "evidence_topic_count": 12,
-      "source_type_count": 3,
+      "evidence_record_count": 20,
+      "evidence_topic_count": 13,
+      "source_type_count": 4,
       "strong_source_count": 15,
       "fermi_model_count": 1,
       "business_plan_count": 1,

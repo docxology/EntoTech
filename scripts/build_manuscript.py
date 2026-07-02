@@ -172,11 +172,29 @@ def _historical_source_table(raw: dict) -> str:
         "| ---: | --- | --- | --- |"
     )
     rows = []
-    for row in raw["pre1500_source_chronology_rows"]:
+    for row in raw["pre1900_source_chronology_rows"]:
         citation = f"[{_md_cell(row['source_key'])}]({_md_cell(row['source_url'])})"
         rows.append(
             f"| {_md_cell(row['date'])} | {citation} | "
             f"{_md_cell(row['historical_function'])} | {_md_cell(row['entotech_reading'])} |"
+        )
+    return "\n".join([head, *rows])
+
+
+def _historical_source_era_table(raw: dict) -> str:
+    head = (
+        "| Date band | Era | Sources | Citation-date reading |\n"
+        "| ---: | --- | --- | --- |"
+    )
+    rows = []
+    for row in raw["pre1900_source_era_rows"]:
+        citations = ", ".join(
+            f"[{_md_cell(source['source_key'])}]({_md_cell(source['source_url'])})"
+            for source in row["sources"]
+        )
+        rows.append(
+            f"| {_md_cell(row['date_band'])} | {_md_cell(row['era'])} | "
+            f"{citations} | {_md_cell(row['reading'])} |"
         )
     return "\n".join([head, *rows])
 
@@ -186,6 +204,9 @@ def _expand_tables(text: str, raw_nested: dict) -> str:
     text = text.replace("{{table:business_plans}}", _business_plan_table(raw_nested))
     text = text.replace("{{table:sector_depth}}", _sector_depth_table(raw_nested))
     text = text.replace("{{table:historical_sources}}", _historical_source_table(raw_nested))
+    text = text.replace(
+        "{{table:historical_source_eras}}", _historical_source_era_table(raw_nested)
+    )
     return text
 
 

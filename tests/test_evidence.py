@@ -289,7 +289,7 @@ def test_topic_and_sector_helpers():
 def test_real_register_source_keys_exist_in_references():
     records = EntoTechCorpus.load().evidence_records
     ids = {r.id for r in records}
-    assert len(records) == 116
+    assert len(records) == 136
     assert {
         "aristotle_historia_animalium_insects_bees_pre1500",
         "varro_beekeeping_agronomy_pre1500",
@@ -308,6 +308,26 @@ def test_real_register_source_keys_exist_in_references():
         "malpighi_bombyx_anatomy_1669",
         "swammerdam_historia_insectorum_1685",
         "merian_caterpillar_metamorphosis_1679",
+        "southall_treatise_buggs_domestic_pest_control_1730",
+        "reaumur_memoires_insectes_experimental_entomology_1734",
+        "linnaeus_systema_naturae_taxonomic_infrastructure_1758",
+        "huber_leaf_hive_experimental_apiculture_1792",
+        "kirby_spence_introduction_entomology_discipline_1816",
+        "kollar_injurious_insects_practical_pest_manual_1840",
+        "harris_massachusetts_injurious_insects_1841",
+        "langstroth_movable_frame_hive_bee_space_1853",
+        "curtis_farm_insects_field_crop_economic_entomology_1860",
+        "pasteur_silkworm_disease_biosecurity_1870",
+        "manson_filaria_mosquito_nurse_1878",
+        "us_entomological_commission_locust_report_1878",
+        "ormerod_manual_injurious_insects_1881",
+        "finlay_mosquito_yellow_fever_vector_theory_1881",
+        "dzierzon_rational_beekeeping_apiculture_infrastructure_1882",
+        "taschenberg_schaden_nutzen_economic_entomology_1882",
+        "holt_why_not_eat_insects_entomophagy_1885",
+        "riley_koebele_vedalia_biocontrol_1888",
+        "smith_economic_entomology_farmer_fruit_grower_1896",
+        "ross_malaria_mosquito_cells_1897",
     } <= ids
     assert {
         "ipbes_global_pollination_dependence_2016",
@@ -414,7 +434,7 @@ def test_real_register_source_keys_exist_in_references():
 
 def test_real_register_checked_dates_are_valid_and_not_future():
     records = EntoTechCorpus.load().evidence_records
-    as_of = date(2026, 6, 30)
+    as_of = date(2026, 7, 1)
     assert all(record.checked_date <= as_of for record in records)
     assert {record.source_type for record in records} <= ev.VALID_SOURCE_TYPES
 
@@ -939,6 +959,152 @@ def test_real_evidence_register_includes_pre1500_primary_source_chronology():
         assert record.paper_use
     assert years == sorted(years)
     assert all(year < 1500 for year in years)
+
+
+def test_real_evidence_register_includes_pre1900_applied_entomology_chronology():
+    records = {record.id: record for record in EntoTechCorpus.load().evidence_records}
+    expected = {
+        "southall_treatise_buggs_domestic_pest_control_1730": (
+            "SOUTHALL-TREATISE-BUGGS-1730",
+            1730,
+            "primary_source",
+            ("structural_pest_control",),
+        ),
+        "reaumur_memoires_insectes_experimental_entomology_1734": (
+            "REAUMUR-MEMOIRES-INSECTES-1734",
+            1734,
+            "primary_source",
+            ("farming_infrastructure", "biocontrol", "apiculture_tech"),
+        ),
+        "linnaeus_systema_naturae_taxonomic_infrastructure_1758": (
+            "LINNAEUS-SYSTEMA-NATURAE-1758",
+            1758,
+            "primary_source",
+            ("farming_infrastructure", "biocontrol", "vector_control_tech"),
+        ),
+        "huber_leaf_hive_experimental_apiculture_1792": (
+            "HUBER-NOUVELLES-OBSERVATIONS-ABEILLES-1792",
+            1792,
+            "primary_source",
+            ("managed_pollination", "apiculture_tech", "farming_infrastructure"),
+        ),
+        "kirby_spence_introduction_entomology_discipline_1816": (
+            "KIRBY-SPENCE-INTRO-ENTOMOLOGY-1816",
+            1816,
+            "primary_source",
+            ("farming_infrastructure", "biocontrol", "structural_pest_control"),
+        ),
+        "kollar_injurious_insects_practical_pest_manual_1840": (
+            "KOLLAR-INSECTS-INJURIOUS-1840",
+            1840,
+            "primary_source",
+            ("biocontrol", "structural_pest_control", "farming_infrastructure"),
+        ),
+        "harris_massachusetts_injurious_insects_1841": (
+            "HARRIS-MASSACHUSETTS-INSECTS-1841",
+            1841,
+            "primary_source",
+            ("biocontrol", "structural_pest_control", "farming_infrastructure"),
+        ),
+        "langstroth_movable_frame_hive_bee_space_1853": (
+            "LANGSTROTH-HIVE-HONEY-BEE-1853",
+            1853,
+            "primary_source",
+            ("managed_pollination", "apiculture_tech", "farming_infrastructure"),
+        ),
+        "curtis_farm_insects_field_crop_economic_entomology_1860": (
+            "CURTIS-FARM-INSECTS-1860",
+            1860,
+            "primary_source",
+            ("biocontrol", "structural_pest_control", "farming_infrastructure"),
+        ),
+        "pasteur_silkworm_disease_biosecurity_1870": (
+            "PASTEUR-VERS-A-SOIE-1870",
+            1870,
+            "primary_source",
+            ("sericulture_biomaterials", "farming_infrastructure"),
+        ),
+        "manson_filaria_mosquito_nurse_1878": (
+            "MANSON-FILARIA-MOSQUITO-1878",
+            1878,
+            "primary_source",
+            ("vector_control_tech",),
+        ),
+        "us_entomological_commission_locust_report_1878": (
+            "US-ENTOMOLOGICAL-COMMISSION-LOCUST-1878",
+            1878,
+            "primary_source",
+            ("biocontrol", "structural_pest_control", "farming_infrastructure"),
+        ),
+        "ormerod_manual_injurious_insects_1881": (
+            "ORMEROD-MANUAL-INJURIOUS-INSECTS-1881",
+            1881,
+            "primary_source",
+            ("biocontrol", "structural_pest_control", "farming_infrastructure"),
+        ),
+        "finlay_mosquito_yellow_fever_vector_theory_1881": (
+            "FINLAY-MOSQUITO-YELLOW-FEVER-1881",
+            1881,
+            "primary_source",
+            ("vector_control_tech",),
+        ),
+        "dzierzon_rational_beekeeping_apiculture_infrastructure_1882": (
+            "DZIERZON-RATIONAL-BEEKEEPING-1882",
+            1882,
+            "primary_source",
+            ("managed_pollination", "apiculture_tech", "farming_infrastructure"),
+        ),
+        "taschenberg_schaden_nutzen_economic_entomology_1882": (
+            "TASCHENBERG-SCHADEN-NUTZEN-1882",
+            1882,
+            "primary_source",
+            (
+                "biocontrol",
+                "managed_pollination",
+                "structural_pest_control",
+                "sericulture_biomaterials",
+            ),
+        ),
+        "holt_why_not_eat_insects_entomophagy_1885": (
+            "HOLT-WHY-NOT-EAT-INSECTS-1885",
+            1885,
+            "primary_source",
+            ("insect_food",),
+        ),
+        "riley_koebele_vedalia_biocontrol_1888": (
+            "RILEY-KOEBELE-VEDALIA-1888",
+            1888,
+            "official",
+            ("biocontrol", "farming_infrastructure"),
+        ),
+        "smith_economic_entomology_farmer_fruit_grower_1896": (
+            "SMITH-ECONOMIC-ENTOMOLOGY-1896",
+            1896,
+            "primary_source",
+            ("biocontrol", "structural_pest_control", "farming_infrastructure"),
+        ),
+        "ross_malaria_mosquito_cells_1897": (
+            "ROSS-MALARIAL-MOSQUITOES-BMJ-1897",
+            1897,
+            "primary_source",
+            ("vector_control_tech",),
+        ),
+    }
+    years = []
+    for record_id, (source_key, year, source_type, sectors) in expected.items():
+        record = records[record_id]
+        years.append(record.value)
+        assert record.source_key == source_key
+        assert record.source_type == source_type
+        assert record.tag == "FACT"
+        assert record.confidence == "high"
+        assert record.checked_date == date(2026, 7, 1)
+        assert record.value == year
+        assert record.sector_ids == sectors
+        assert record.topic == "premodern_entotech_history"
+        assert record.paper_use
+    assert years == sorted(years)
+    assert all(1500 <= year < 1900 for year in years)
 
 
 def test_recalibration_source_keys_exist_in_references():

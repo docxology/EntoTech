@@ -25,7 +25,8 @@ def test_assemble_includes_all_sections_and_lof():
     assert "# References and Source Ledger" in combined
     assert "# List of Figures" in combined
     assert "Premodern Insect Technologies Before the Market Category" in combined
-    assert "Pre-1500 source chronology" in combined
+    assert "Pre-1900 source date map" in combined
+    assert "Pre-1900 source chronology" in combined
     assert (
         "[VARRO-DE-RUSTICA]"
         "(https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Varro/de_Re_Rustica/3%2A.html)"
@@ -99,12 +100,16 @@ def test_body_document_has_no_duplicate_split_file_h1s_and_preserves_section_anc
     assert "### 7.4 Aggregate Uncertainty (Corpus-Level Monte Carlo)" in body
 
 
-def test_historical_source_table_orders_pre1500_citations_by_date():
+def test_historical_source_tables_order_pre1900_citations_by_date():
     mod = _load_build()
     body = mod._body_document()
     assert "{{table:historical_sources}}" not in body
+    assert "{{table:historical_source_eras}}" not in body
+    assert "| Date band | Era | Sources | Citation-date reading |" in body
     assert "| Date | Citation | Historical function | EntoTech reading |" in body
-    table = body.split("**Pre-1500 source chronology.**", 1)[1].split("## 1.2", 1)[0]
+    assert "Classical and late antique" in body
+    assert "Nineteenth-century applied entomology" in body
+    table = body.split("**Pre-1900 source chronology.**", 1)[1].split("## 1.2", 1)[0]
     ordered = [
         "[ARISTOTLE-HISTORIA-ANIMALIUM]",
         "[VARRO-DE-RUSTICA]",
@@ -116,6 +121,33 @@ def test_historical_source_table_orders_pre1500_citations_by_date():
         "[JIA-QIMIN-YAOSHU-544]",
         "[GEOPONICA-AGRICULTURAL-PURSUITS]",
         "[IBN-AL-AWWAM-KITAB-AL-FILAHA]",
+        "[ALDROVANDI-DE-INSECTIS-1602]",
+        "[SONG-TIANGONG-KAIWU-1637]",
+        "[HOOKE-MICROGRAPHIA-1665]",
+        "[REDI-GENERATION-INSECTS-1668]",
+        "[MALPIGHI-BOMBYCE-1669]",
+        "[MERIAN-RAUPEN-1679]",
+        "[SWAMMERDAM-HISTORIA-INSECTORUM-1685]",
+        "[SOUTHALL-TREATISE-BUGGS-1730]",
+        "[REAUMUR-MEMOIRES-INSECTES-1734]",
+        "[LINNAEUS-SYSTEMA-NATURAE-1758]",
+        "[HUBER-NOUVELLES-OBSERVATIONS-ABEILLES-1792]",
+        "[KIRBY-SPENCE-INTRO-ENTOMOLOGY-1816]",
+        "[KOLLAR-INSECTS-INJURIOUS-1840]",
+        "[HARRIS-MASSACHUSETTS-INSECTS-1841]",
+        "[LANGSTROTH-HIVE-HONEY-BEE-1853]",
+        "[CURTIS-FARM-INSECTS-1860]",
+        "[PASTEUR-VERS-A-SOIE-1870]",
+        "[MANSON-FILARIA-MOSQUITO-1878]",
+        "[US-ENTOMOLOGICAL-COMMISSION-LOCUST-1878]",
+        "[ORMEROD-MANUAL-INJURIOUS-INSECTS-1881]",
+        "[FINLAY-MOSQUITO-YELLOW-FEVER-1881]",
+        "[DZIERZON-RATIONAL-BEEKEEPING-1882]",
+        "[TASCHENBERG-SCHADEN-NUTZEN-1882]",
+        "[HOLT-WHY-NOT-EAT-INSECTS-1885]",
+        "[RILEY-KOEBELE-VEDALIA-1888]",
+        "[SMITH-ECONOMIC-ENTOMOLOGY-1896]",
+        "[ROSS-MALARIAL-MOSQUITOES-BMJ-1897]",
     ]
     positions = [table.index(key) for key in ordered]
     assert positions == sorted(positions)
@@ -124,16 +156,17 @@ def test_historical_source_table_orders_pre1500_citations_by_date():
     assert "| c. 70 | [DIOSCORIDES-DE-MATERIA-MEDICA](" in table
     assert "| c. 400 | [PALLADIUS-OPUS-AGRICULTURAE](" in table
     assert "| c. 1180 | [IBN-AL-AWWAM-KITAB-AL-FILAHA](" in table
-    for later_key in [
-        "[ALDROVANDI-DE-INSECTIS-1602]",
-        "[SONG-TIANGONG-KAIWU-1637]",
-        "[HOOKE-MICROGRAPHIA-1665]",
-        "[REDI-GENERATION-INSECTS-1668]",
-        "[MALPIGHI-BOMBYCE-1669]",
-        "[MERIAN-RAUPEN-1679]",
-        "[SWAMMERDAM-HISTORIA-INSECTORUM-1685]",
-    ]:
-        assert later_key not in table
+    assert "| 1730 | [SOUTHALL-TREATISE-BUGGS-1730](" in table
+    assert "| 1758 | [LINNAEUS-SYSTEMA-NATURAE-1758](" in table
+    assert "| 1816 | [KIRBY-SPENCE-INTRO-ENTOMOLOGY-1816](" in table
+    assert "| 1841 | [HARRIS-MASSACHUSETTS-INSECTS-1841](" in table
+    assert "| 1792 | [HUBER-NOUVELLES-OBSERVATIONS-ABEILLES-1792](" in table
+    assert "| 1881 | [FINLAY-MOSQUITO-YELLOW-FEVER-1881](" in table
+    assert "| 1882 | [DZIERZON-RATIONAL-BEEKEEPING-1882](" in table
+    assert "| 1882 | [TASCHENBERG-SCHADEN-NUTZEN-1882](" in table
+    assert "| 1885 | [HOLT-WHY-NOT-EAT-INSECTS-1885](" in table
+    assert "| 1878 | [MANSON-FILARIA-MOSQUITO-1878](" in table
+    assert "| 1897 | [ROSS-MALARIAL-MOSQUITOES-BMJ-1897](" in table
 
 
 def test_ordered_sections_are_numeric_sorted():

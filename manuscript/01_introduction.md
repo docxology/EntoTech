@@ -15,31 +15,59 @@ insectary.
 ## 1.1 Premodern Insect Technologies Before the Market Category
 
 Modern EntoTech is new as an investment label, but not as a technical pattern. A
-pre-1500 reading shows four durable lines of practice. First, insects had already
-become objects of repeatable observation: Aristotle separates insects, bees, ants,
-wasps, morphology, dwellings, diet, and social behavior into a comparative
-zoological frame. Second, apiculture was already treated as managed productive
-livestock: Virgil, Varro, Columella, Pliny, Palladius, and later Ibn al-Awwam turn
-bees into questions of siting, forage, hive materials, swarming, harvest, colony
-condition, and farm management rather than mere curiosity. Third, insect-derived
-materials were already technical inputs: Dioscorides treats cantharides, beeswax,
-and propolis as medicinal substances with selection and preparation constraints.
-Fourth, sericulture and agronomic compilation were already forms of process
-control: Jia Sixie's *Qimin Yaoshu* connects mulberry culture with silkworm
-rearing, while the *Geoponica* preserves insect-relevant farm practice across
-bees, honey, locusts, and pest remedies.
+pre-1900 reading shows eight durable lines of practice. First, insects had
+already become objects of repeatable observation: Aristotle separates insects,
+bees, ants, wasps, morphology, dwellings, diet, and social behavior into a
+comparative zoological frame, while early-modern authors such as Aldrovandi,
+Hooke, Redi, Malpighi, Merian, and Swammerdam turn insects into printed,
+microscopic, experimental, anatomical, and life-cycle objects. Linnaeus then adds
+an information-infrastructure layer: standardized names make insect knowledge
+portable enough for pest reports, vector studies, biological-control transfers,
+and cross-regional comparison; Kirby and Spence add the public disciplinary frame
+that makes insects legitimate objects of useful and noxious economic reasoning.
+Second, apiculture was already treated as managed productive livestock: Virgil,
+Varro, Columella, Pliny, Palladius, Ibn al-Awwam, Huber, Dzierzon, and Langstroth
+turn bees into questions of siting, forage, hive architecture, movable combs,
+breeding, swarming, inspection, harvest, colony condition, and farm management
+rather than mere curiosity. Third, insect-derived materials were technical inputs
+before they were modern bioactives: Dioscorides treats cantharides, beeswax, and
+propolis as medicinal substances with selection and preparation constraints.
+Fourth, sericulture and agronomic compilation were forms of process control: Jia
+Sixie's *Qimin Yaoshu* connects mulberry culture with silkworm rearing, Song
+Yingxing places sericulture inside a technology encyclopedia, and Pasteur's
+silkworm-disease work makes insect production a biosecurity and diagnostics
+problem. Fifth, structural pest control had a domestic lane as well as an
+agricultural lane: Southall's bedbug treatise makes inspection, infestation
+avoidance, treatment, and extermination a household service problem before modern
+IoT traps or chemical/device markets. Sixth, nineteenth-century economic
+entomology turns pest and beneficial-insect knowledge into operator-facing
+infrastructure through Kollar, Harris, Curtis, Ormerod, Taschenberg, Smith, and
+the United States Entomological Commission; Taschenberg is especially useful
+because it names the harm-benefit axis that still structures biocontrol,
+pollination, pest control, and insect-product markets. Seventh, edible insects
+also have a pre-1900 Western consumer-framing problem: Holt's 1885 argument for
+eating insects shows that disgust, menu design, class framing, and nutritional
+substitution predate today's sustainability and novel-food language. Eighth,
+Manson, Finlay, Riley/Koebele, and Ross push the category toward living-agent
+deployment and vector-control mechanism: insects become something to identify,
+rear, release, suppress, monitor, and regulate.
 
 That history does **not** make the market estimates more certain. None of the
-pre-1500 citations below changes a TAM, CAGR, TRL, or NPV. Their role is
+pre-1900 citations below changes a TAM, CAGR, TRL, or NPV. Their role is
 analytical: they keep the manuscript from implying that insect industrialization
 begins with venture-scale farming, and they sharpen the claim boundary. EntoTech
 is a modern category for an old technical pattern: observing insect life cycles,
 managing them under operational constraints, and converting biological
-regularities into useful production systems. The chronology is generated from
-`data/evidence_register.yaml`, sorted by source date, and makes every pre-1500
-citation added in this pass visible by date.
+regularities into useful production systems. The date map and chronology are
+generated from `data/evidence_register.yaml`, sorted by source date, and make
+all {{pre1900_source_count}} pre-1900 historical citations visible from
+{{pre1900_source_first_date}} through {{pre1900_source_last_date}}.
 
-**Pre-1500 source chronology.**
+**Pre-1900 source date map.**
+
+{{table:historical_source_eras}}
+
+**Pre-1900 source chronology.**
 
 {{table:historical_sources}}
 

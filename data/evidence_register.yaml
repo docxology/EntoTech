@@ -2442,3 +2442,420 @@ evidence:
       Strengthen the ecological claim boundary: useful insect technology depends
       on life stage and host-plant context, not just species labels or market
       category names.
+
+  - id: southall_treatise_buggs_domestic_pest_control_1730
+    topic: premodern_entotech_history
+    sector_ids: [structural_pest_control]
+    capability_ids: [pest_abatement_device_product]
+    statement: >-
+      Southall's 1730 Treatise of Buggs describes bedbug arrival, detection,
+      reproduction, household infestation, and extermination directions in a
+      dedicated domestic pest-control manual.
+    value: 1730
+    unit: source_year
+    source_key: SOUTHALL-TREATISE-BUGGS-1730
+    source_url: https://www.gutenberg.org/ebooks/49564
+    source_type: primary_source
+    confidence: high
+    tag: FACT
+    checked_date: "2026-07-01"
+    paper_use: >-
+      Add the structural-pest lane before modern devices: EntoTech includes
+      inspection, household infestation management, and treatment practice, not
+      only crop pests or laboratory insects.
+
+  - id: reaumur_memoires_insectes_experimental_entomology_1734
+    topic: premodern_entotech_history
+    sector_ids: [farming_infrastructure, biocontrol, apiculture_tech]
+    capability_ids: [mass_rearing, biocontrol_agent_product, colony_health_sensing]
+    statement: >-
+      Reaumur's Memoires pour servir a l'histoire des insectes began in 1734 and
+      organized caterpillars, butterflies, aphids, galls, flies, bees, enemies of
+      insects, and life histories into a multi-volume experimental natural-history
+      program.
+    value: 1734
+    unit: source_year
+    source_key: REAUMUR-MEMOIRES-INSECTES-1734
+    source_url: https://www.biodiversitylibrary.org/bibliography/34174
+    source_type: primary_source
+    confidence: high
+    tag: FACT
+    checked_date: "2026-07-01"
+    paper_use: >-
+      Add the eighteenth-century instrumentation bridge: EntoTech depends on
+      repeatable life-cycle observation before it becomes a market or a factory.
+
+  - id: linnaeus_systema_naturae_taxonomic_infrastructure_1758
+    topic: premodern_entotech_history
+    sector_ids: [farming_infrastructure, biocontrol, vector_control_tech]
+    capability_ids: [cv_monitoring, biocontrol_agent_product]
+    statement: >-
+      Linnaeus' 1758-1759 tenth edition of Systema naturae organized animals by
+      classes, orders, genera, and species and includes the animal kingdom volume
+      that made insect names part of a standardized taxonomic infrastructure.
+    value: 1758
+    unit: source_year
+    source_key: LINNAEUS-SYSTEMA-NATURAE-1758
+    source_url: https://www.biodiversitylibrary.org/bibliography/542
+    source_type: primary_source
+    confidence: high
+    tag: FACT
+    checked_date: "2026-07-01"
+    paper_use: >-
+      Add the naming-infrastructure layer: cross-sector EntoTech comparisons,
+      pest reports, vector studies, and biological-control transfers require
+      insects to be identified in a portable species system before they can be
+      managed as shared technical objects.
+
+  - id: huber_leaf_hive_experimental_apiculture_1792
+    topic: premodern_entotech_history
+    sector_ids: [managed_pollination, apiculture_tech, farming_infrastructure]
+    capability_ids: [mass_rearing, colony_health_sensing]
+    statement: >-
+      Huber's 1792 Nouvelles observations sur les abeilles is a dedicated bee
+      observation work tied to controlled hive observation and experimental
+      apiculture.
+    value: 1792
+    unit: source_year
+    source_key: HUBER-NOUVELLES-OBSERVATIONS-ABEILLES-1792
+    source_url: https://www.biodiversitylibrary.org/bibliography/16104
+    source_type: primary_source
+    confidence: high
+    tag: FACT
+    checked_date: "2026-07-01"
+    paper_use: >-
+      Bridge ancient beekeeping and precision apiculture: managed-pollinator
+      technology improves when the hive becomes an inspectable experimental system.
+
+  - id: kirby_spence_introduction_entomology_discipline_1816
+    topic: premodern_entotech_history
+    sector_ids: [farming_infrastructure, biocontrol, structural_pest_control]
+    capability_ids: [cv_monitoring, biocontrol_agent_product]
+    statement: >-
+      Kirby and Spence's 1816-1826 Introduction to Entomology synthesized useful
+      and noxious insects, metamorphosis, food, habitations, societies, and
+      behavior into a widely read English-language disciplinary frame.
+    value: 1816
+    unit: source_year
+    source_key: KIRBY-SPENCE-INTRO-ENTOMOLOGY-1816
+    source_url: https://www.biodiversitylibrary.org/bibliography/105744
+    source_type: primary_source
+    confidence: high
+    tag: FACT
+    checked_date: "2026-07-01"
+    paper_use: >-
+      Add disciplinary and political-economy context: insects become legitimate
+      objects of public science, practical classification, and economic reasoning
+      before specialized economic-entomology manuals dominate the timeline.
+
+  - id: kollar_injurious_insects_practical_pest_manual_1840
+    topic: premodern_entotech_history
+    sector_ids: [biocontrol, structural_pest_control, farming_infrastructure]
+    capability_ids: [biocontrol_agent_product]
+    statement: >-
+      Kollar's 1840 Treatise on insects injurious to gardeners, foresters, and
+      farmers explicitly targets harmful and beneficial insects for practical
+      plant-protection users.
+    value: 1840
+    unit: source_year
+    source_key: KOLLAR-INSECTS-INJURIOUS-1840
+    source_url: https://catalog.hathitrust.org/Record/006910594
+    source_type: primary_source
+    confidence: high
+    tag: FACT
+    checked_date: "2026-07-01"
+    paper_use: >-
+      Mark the shift from general natural history into field-facing pest and
+      beneficial-insect manuals, without treating the source as a modern market
+      estimate.
+
+  - id: harris_massachusetts_injurious_insects_1841
+    topic: premodern_entotech_history
+    sector_ids: [biocontrol, structural_pest_control, farming_infrastructure]
+    capability_ids: [biocontrol_agent_product]
+    statement: >-
+      Harris' 1841 Report on the insects of Massachusetts, injurious to
+      vegetation, issued through the Massachusetts Zoological and Botanical
+      Survey, treats beneficial insects, insect pests, and regional crop damage as
+      state-level agricultural knowledge.
+    value: 1841
+    unit: source_year
+    source_key: HARRIS-MASSACHUSETTS-INSECTS-1841
+    source_url: https://www.biodiversitylibrary.org/bibliography/6091
+    source_type: primary_source
+    confidence: high
+    tag: FACT
+    checked_date: "2026-07-01"
+    paper_use: >-
+      Sharpen the economic-entomology transition: before the federal locust
+      commission, US state surveys were already turning insect identification and
+      crop injury into extension-style operating knowledge.
+
+  - id: langstroth_movable_frame_hive_bee_space_1853
+    topic: premodern_entotech_history
+    sector_ids: [managed_pollination, apiculture_tech, farming_infrastructure]
+    capability_ids: [mass_rearing, colony_health_sensing]
+    statement: >-
+      Langstroth's 1853 Hive and the Honey-Bee manual codified a movable-frame
+      beekeeping system and helped turn colony inspection into repeatable
+      apicultural infrastructure.
+    value: 1853
+    unit: source_year
+    source_key: LANGSTROTH-HIVE-HONEY-BEE-1853
+    source_url: https://archive.org/details/langstrothonhiv00lang
+    source_type: primary_source
+    confidence: high
+    tag: FACT
+    checked_date: "2026-07-01"
+    paper_use: >-
+      Connect premodern beekeeping to modern apiculture technology through
+      inspectability, modular equipment, and operational control.
+
+  - id: curtis_farm_insects_field_crop_economic_entomology_1860
+    topic: premodern_entotech_history
+    sector_ids: [biocontrol, structural_pest_control, farming_infrastructure]
+    capability_ids: [biocontrol_agent_product]
+    statement: >-
+      Curtis' 1860 Farm insects frames the natural history and economy of insects
+      injurious to field crops in Great Britain and Ireland as agricultural
+      operating knowledge.
+    value: 1860
+    unit: source_year
+    source_key: CURTIS-FARM-INSECTS-1860
+    source_url: https://www.biodiversitylibrary.org/bibliography/34896
+    source_type: primary_source
+    confidence: high
+    tag: FACT
+    checked_date: "2026-07-01"
+    paper_use: >-
+      Add a field-crop economic-entomology bridge: insect knowledge becomes a
+      crop-risk and farm-management discipline before twentieth-century agritech.
+
+  - id: pasteur_silkworm_disease_biosecurity_1870
+    topic: premodern_entotech_history
+    sector_ids: [sericulture_biomaterials, farming_infrastructure]
+    capability_ids: [mass_rearing, silk_processing, bioprocessing]
+    statement: >-
+      Pasteur's 1870 Etudes sur la maladie des vers a soie presents a practical
+      means to combat silkworm disease and prevent its return, linking sericulture
+      to diagnostics and biosecurity.
+    value: 1870
+    unit: source_year
+    source_key: PASTEUR-VERS-A-SOIE-1870
+    source_url: https://archive.org/details/b28124583_0001
+    source_type: primary_source
+    confidence: high
+    tag: FACT
+    checked_date: "2026-07-01"
+    paper_use: >-
+      Tighten the sericulture analysis: industrial insects fail without health
+      diagnostics, disease exclusion, and flock-level quality control.
+
+  - id: manson_filaria_mosquito_nurse_1878
+    topic: premodern_entotech_history
+    sector_ids: [vector_control_tech]
+    capability_ids: [cv_monitoring]
+    statement: >-
+      Manson's 1878 paper on Filaria sanguinis hominis and the mosquito as a
+      nurse made insect-mediated disease transmission a testable biological
+      mechanism.
+    value: 1878
+    unit: source_year
+    source_key: MANSON-FILARIA-MOSQUITO-1878
+    source_url: https://www.biodiversitylibrary.org/part/376953
+    source_type: primary_source
+    confidence: high
+    tag: FACT
+    checked_date: "2026-07-01"
+    paper_use: >-
+      Anchor vector-control technology in mechanism-first evidence: suppressing
+      insects as disease infrastructure requires proof of transmission, not just
+      nuisance abatement.
+
+  - id: us_entomological_commission_locust_report_1878
+    topic: premodern_entotech_history
+    sector_ids: [biocontrol, structural_pest_control, farming_infrastructure]
+    capability_ids: [biocontrol_agent_product]
+    statement: >-
+      The United States Entomological Commission's first annual report for 1877,
+      published in 1878, turned Rocky Mountain locust damage into a federal
+      investigation with maps, life-history evidence, and control-oriented
+      reporting.
+    value: 1878
+    unit: source_year
+    source_key: US-ENTOMOLOGICAL-COMMISSION-LOCUST-1878
+    source_url: https://catalog.hathitrust.org/Record/002003377
+    source_type: primary_source
+    confidence: high
+    tag: FACT
+    checked_date: "2026-07-01"
+    paper_use: >-
+      Add the institutional layer: applied entomology becomes public
+      infrastructure for crop-loss prevention, not only individual naturalists'
+      observations.
+
+  - id: ormerod_manual_injurious_insects_1881
+    topic: premodern_entotech_history
+    sector_ids: [biocontrol, structural_pest_control, farming_infrastructure]
+    capability_ids: [biocontrol_agent_product]
+    statement: >-
+      Ormerod's 1881 Manual of injurious insects gives prevention and remedy
+      methods for attacks on food crops, forest trees, and fruit, with beneficial
+      and injurious insects treated as practical categories.
+    value: 1881
+    unit: source_year
+    source_key: ORMEROD-MANUAL-INJURIOUS-INSECTS-1881
+    source_url: https://www.biodiversitylibrary.org/bibliography/106966
+    source_type: primary_source
+    confidence: high
+    tag: FACT
+    checked_date: "2026-07-01"
+    paper_use: >-
+      Strengthen the operator-facing pest-control lineage: the analysis should
+      read pest and beneficial-insect knowledge as applied practice, not only
+      taxonomy.
+
+  - id: finlay_mosquito_yellow_fever_vector_theory_1881
+    topic: premodern_entotech_history
+    sector_ids: [vector_control_tech]
+    capability_ids: [cv_monitoring]
+    statement: >-
+      Finlay's 1881 paper, The mosquito hypothetically considered as an agent in
+      the transmission of yellow fever poison, proposed the mosquito as a disease
+      transmission agent before later experimental confirmation.
+    value: 1881
+    unit: source_year
+    source_key: FINLAY-MOSQUITO-YELLOW-FEVER-1881
+    source_url: https://archive.org/details/b33448541/page/590/mode/1up
+    source_type: primary_source
+    confidence: high
+    tag: FACT
+    checked_date: "2026-07-01"
+    paper_use: >-
+      Broaden vector-control history beyond malaria: mosquito management begins
+      as a hypothesis-and-infrastructure problem before mechanism is universally
+      accepted or operationalized.
+
+  - id: dzierzon_rational_beekeeping_apiculture_infrastructure_1882
+    topic: premodern_entotech_history
+    sector_ids: [managed_pollination, apiculture_tech, farming_infrastructure]
+    capability_ids: [mass_rearing, colony_health_sensing]
+    statement: >-
+      Dzierzon's Rational Bee-Keeping presents hive architecture, colony
+      management, breeding, and bee biology as a rational apicultural system tied
+      to movable-comb practice and controlled observation.
+    value: 1882
+    unit: source_year
+    source_key: DZIERZON-RATIONAL-BEEKEEPING-1882
+    source_url: https://books.google.com/books?id=l6NbAAAAMAAJ
+    source_type: primary_source
+    confidence: high
+    tag: FACT
+    checked_date: "2026-07-01"
+    paper_use: >-
+      Deepen the apiculture-technology lane: hive design, reproduction theory,
+      and colony inspection are infrastructure for treating bees as managed
+      biological production systems.
+
+  - id: taschenberg_schaden_nutzen_economic_entomology_1882
+    topic: premodern_entotech_history
+    sector_ids: [biocontrol, managed_pollination, structural_pest_control, sericulture_biomaterials]
+    capability_ids: [biocontrol_agent_product, colony_health_sensing, silk_processing]
+    statement: >-
+      Taschenberg's 1882 Die Insekten nach ihrem Schaden und Nutzen organizes
+      insects by their damage and benefit, making harmful and useful insects part
+      of one applied economic-entomology frame.
+    value: 1882
+    unit: source_year
+    source_key: TASCHENBERG-SCHADEN-NUTZEN-1882
+    source_url: https://www.biodiversitylibrary.org/bibliography/1317
+    source_type: primary_source
+    confidence: high
+    tag: FACT
+    checked_date: "2026-07-01"
+    paper_use: >-
+      Correct Anglophone bias and make the harm-benefit axis explicit: modern
+      EntoTech values insects as both risks to suppress and services or products
+      to cultivate.
+
+  - id: holt_why_not_eat_insects_entomophagy_1885
+    topic: premodern_entotech_history
+    sector_ids: [insect_food]
+    capability_ids: [food_ingredient_product]
+    statement: >-
+      Holt's 1885 Why Not Eat Insects? argues directly for human insect
+      consumption in Victorian Britain, including menu-style proposals and a
+      critique of selective disgust toward terrestrial insects.
+    value: 1885
+    unit: source_year
+    source_key: HOLT-WHY-NOT-EAT-INSECTS-1885
+    source_url: https://books.google.com/books/about/Why_Not_Eat_Insects.html?id=awNbAAAAQAAJ
+    source_type: primary_source
+    confidence: high
+    tag: FACT
+    checked_date: "2026-07-01"
+    paper_use: >-
+      Add the edible-insect lane: Western consumer resistance and food-framing
+      problems are historically visible before modern sustainability narratives
+      or novel-food regulation.
+
+  - id: riley_koebele_vedalia_biocontrol_1888
+    topic: premodern_entotech_history
+    sector_ids: [biocontrol, farming_infrastructure]
+    capability_ids: [biocontrol_agent_product]
+    statement: >-
+      USDA's National Agricultural Library records Riley's 1888 decision to send
+      Albert Koebele to Australia for natural enemies of cottony cushion scale and
+      the introduction of Vedalia/Rodolia into California.
+    value: 1888
+    unit: source_year
+    source_key: RILEY-KOEBELE-VEDALIA-1888
+    source_url: https://www.nal.usda.gov/collections/special-collections/charles-valentine-riley-collection
+    source_type: official
+    confidence: high
+    tag: FACT
+    checked_date: "2026-07-01"
+    paper_use: >-
+      Put classical biological control into the pre-1900 timeline and separate
+      living-agent deployment evidence from chemical or device-based pest control.
+
+  - id: smith_economic_entomology_farmer_fruit_grower_1896
+    topic: premodern_entotech_history
+    sector_ids: [biocontrol, structural_pest_control, farming_infrastructure]
+    capability_ids: [biocontrol_agent_product]
+    statement: >-
+      Smith's 1896 Economic entomology for the farmer and fruit-grower codified
+      injurious-insect identification and response as a textbook for farms,
+      orchards, and agricultural schools.
+    value: 1896
+    unit: source_year
+    source_key: SMITH-ECONOMIC-ENTOMOLOGY-1896
+    source_url: https://www.biodiversitylibrary.org/bibliography/51208
+    source_type: primary_source
+    confidence: high
+    tag: FACT
+    checked_date: "2026-07-01"
+    paper_use: >-
+      Close the nineteenth-century pest-management lane with a named economic
+      entomology text: applied insect knowledge had become training
+      infrastructure before modern venture markets.
+
+  - id: ross_malaria_mosquito_cells_1897
+    topic: premodern_entotech_history
+    sector_ids: [vector_control_tech]
+    capability_ids: [cv_monitoring]
+    statement: >-
+      Ross' 1897 British Medical Journal paper reported pigmented cells in
+      mosquitos fed on malarial blood, a key experimental publication in the
+      mosquito-malaria transmission line.
+    value: 1897
+    unit: source_year
+    source_key: ROSS-MALARIAL-MOSQUITOES-BMJ-1897
+    source_url: https://www.bmj.com/content/2/1929/1786
+    source_type: primary_source
+    confidence: high
+    tag: FACT
+    checked_date: "2026-07-01"
+    paper_use: >-
+      Add the vector-control endpoint before 1900: public-health EntoTech rests
+      on experimentally connecting insect bodies, pathogens, and disease risk.

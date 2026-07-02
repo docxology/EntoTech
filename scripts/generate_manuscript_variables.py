@@ -32,6 +32,39 @@ FERMI_MC_SEED = 2024
 FERMI_MC_N = 40000
 HISTORICAL_TOPIC = "premodern_entotech_history"
 PRE1500_SOURCE_CUTOFF_YEAR = 1500
+PRE1900_SOURCE_CUTOFF_YEAR = 1900
+HISTORICAL_SOURCE_ERA_BANDS = (
+    (
+        "Classical and late antique",
+        -350,
+        400,
+        "Observation, apiculture, insect products, and farm-handbook practice.",
+    ),
+    (
+        "Medieval agronomy",
+        401,
+        1499,
+        "Sericulture, apiculture, and pest practice transmitted through agronomic compilations.",
+    ),
+    (
+        "Early modern observability",
+        1500,
+        1699,
+        "Printed insect natural history, microscopy, experiment, anatomy, and metamorphosis.",
+    ),
+    (
+        "Eighteenth-century observation, taxonomy, and pest practice",
+        1700,
+        1799,
+        "Domestic pest practice, life-cycle observation, taxonomy, and apiculture become practical infrastructure.",
+    ),
+    (
+        "Nineteenth-century applied entomology",
+        1800,
+        1899,
+        "Disciplinary synthesis, economic entomology, edible insects, apiculture, biocontrol, sericulture pathology, and vector theory.",
+    ),
+)
 
 
 def _rounded_finite(value: float, digits: int) -> float | None:
@@ -45,6 +78,36 @@ def _payback_label(value: float | None) -> str:
 def _historical_source_date_label(year: int, unit: str | None) -> str:
     prefix = "c. " if unit == "circa_source_year" else ""
     return f"{prefix}{abs(year)} BCE" if year < 0 else f"{prefix}{year}"
+
+
+def _build_historical_source_era_rows(chronology_rows: list[dict]) -> list[dict]:
+    era_rows = []
+    for label, start_year, end_year, reading in HISTORICAL_SOURCE_ERA_BANDS:
+        rows = [
+            row
+            for row in chronology_rows
+            if start_year <= row["source_year"] <= end_year
+        ]
+        if not rows:
+            continue
+        first_date = rows[0]["date"]
+        last_date = rows[-1]["date"]
+        era_rows.append(
+            {
+                "date_band": f"{first_date}-{last_date}"
+                if first_date != last_date
+                else first_date,
+                "era": label,
+                "source_count": len(rows),
+                "source_keys": [row["source_key"] for row in rows],
+                "sources": [
+                    {"source_key": row["source_key"], "source_url": row["source_url"]}
+                    for row in rows
+                ],
+                "reading": reading,
+            }
+        )
+    return era_rows
 
 
 def _build_historical_source_vars(corpus: EntoTechCorpus) -> dict:
@@ -67,6 +130,10 @@ def _build_historical_source_vars(corpus: EntoTechCorpus) -> dict:
     pre1500_rows = [
         row for row in chronology_rows if row["source_year"] < PRE1500_SOURCE_CUTOFF_YEAR
     ]
+    pre1900_rows = [
+        row for row in chronology_rows if row["source_year"] < PRE1900_SOURCE_CUTOFF_YEAR
+    ]
+    era_rows = _build_historical_source_era_rows(pre1900_rows)
     return {
         "historical_source_count": len(chronology_rows),
         "historical_source_first_date": (
@@ -80,6 +147,11 @@ def _build_historical_source_vars(corpus: EntoTechCorpus) -> dict:
         "pre1500_source_first_date": pre1500_rows[0]["date"] if pre1500_rows else "none",
         "pre1500_source_last_date": pre1500_rows[-1]["date"] if pre1500_rows else "none",
         "pre1500_source_chronology_rows": pre1500_rows,
+        "pre1900_source_count": len(pre1900_rows),
+        "pre1900_source_first_date": pre1900_rows[0]["date"] if pre1900_rows else "none",
+        "pre1900_source_last_date": pre1900_rows[-1]["date"] if pre1900_rows else "none",
+        "pre1900_source_chronology_rows": pre1900_rows,
+        "pre1900_source_era_rows": era_rows,
     }
 
 
@@ -418,6 +490,8 @@ def to_markdown(v: dict) -> str:
         "sector_depth_rows",
         "historical_source_chronology_rows",
         "pre1500_source_chronology_rows",
+        "pre1900_source_chronology_rows",
+        "pre1900_source_era_rows",
         "top_attractiveness",
         "top_growth_share",
     }
@@ -465,12 +539,28 @@ def to_markdown(v: dict) -> str:
         )
     lines += [
         "",
-        "## Pre-1500 source chronology (engine-computed)",
+        "## Pre-1900 source date map (engine-computed)",
+        "",
+        "| date band | era | source count | citations | reading |",
+        "| ---: | --- | ---: | --- | --- |",
+    ]
+    for row in v["pre1900_source_era_rows"]:
+        citations = ", ".join(
+            f"[{source['source_key']}]({source['source_url']})"
+            for source in row["sources"]
+        )
+        lines.append(
+            f"| {row['date_band']} | {row['era']} | {row['source_count']} | "
+            f"{citations} | {row['reading']} |"
+        )
+    lines += [
+        "",
+        "## Pre-1900 source chronology (engine-computed)",
         "",
         "| date | source | source year | historical function | EntoTech reading |",
         "| ---: | --- | ---: | --- | --- |",
     ]
-    for row in v["pre1500_source_chronology_rows"]:
+    for row in v["pre1900_source_chronology_rows"]:
         lines.append(
             f"| {row['date']} | [{row['source_key']}]({row['source_url']}) | "
             f"{row['source_year']} | {row['historical_function']} | "

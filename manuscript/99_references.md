@@ -195,6 +195,68 @@ loaded fail-closed against a reference key.
 - **[SWAMMERDAM-HISTORIA-INSECTORUM-1685]** Jan Swammerdam, *Historia insectorum
   generalis*, 1685 illustrated edition.
   https://archive.org/details/CUbiodiversity1125373
+- **[SOUTHALL-TREATISE-BUGGS-1730]** John Southall, *A Treatise of Buggs*,
+  1730. https://www.gutenberg.org/ebooks/49564
+- **[REAUMUR-MEMOIRES-INSECTES-1734]** Rene-Antoine Ferchault de Reaumur,
+  *Memoires pour servir a l'histoire des insectes*, 1734-1742.
+  https://www.biodiversitylibrary.org/bibliography/34174
+- **[LINNAEUS-SYSTEMA-NATURAE-1758]** Carl Linnaeus, *Systema naturae per regna
+  tria naturae*, 10th edition, 1758-1759.
+  https://www.biodiversitylibrary.org/bibliography/542
+- **[HUBER-NOUVELLES-OBSERVATIONS-ABEILLES-1792]** Francois Huber, *Nouvelles
+  observations sur les abeilles*, 1792.
+  https://www.biodiversitylibrary.org/bibliography/16104
+- **[KIRBY-SPENCE-INTRO-ENTOMOLOGY-1816]** William Kirby and William Spence,
+  *An introduction to entomology; or, Elements of the natural history of
+  insects*, second edition volumes, 1816-1826.
+  https://www.biodiversitylibrary.org/bibliography/105744
+- **[KOLLAR-INSECTS-INJURIOUS-1840]** Vincenz Kollar, *A treatise on insects
+  injurious to gardeners, foresters, & farmers*, English edition, 1840.
+  https://catalog.hathitrust.org/Record/006910594
+- **[HARRIS-MASSACHUSETTS-INSECTS-1841]** Thaddeus William Harris, *A report on
+  the insects of Massachusetts, injurious to vegetation*, 1841.
+  https://www.biodiversitylibrary.org/bibliography/6091
+- **[LANGSTROTH-HIVE-HONEY-BEE-1853]** L. L. Langstroth, *Langstroth on the hive
+  and the honey-bee*, 1853. https://archive.org/details/langstrothonhiv00lang
+- **[CURTIS-FARM-INSECTS-1860]** John Curtis, *Farm insects: being the natural
+  history and economy of the insects injurious to the field crops of Great Britain
+  and Ireland*, 1860. https://www.biodiversitylibrary.org/bibliography/34896
+- **[PASTEUR-VERS-A-SOIE-1870]** Louis Pasteur, *Etudes sur la maladie des vers a
+  soie: moyen pratique assure de la combattre et d'en prevenir le retour*, 1870.
+  https://archive.org/details/b28124583_0001
+- **[MANSON-FILARIA-MOSQUITO-1878]** Patrick Manson, "On the Development of
+  *Filaria sanguinis hominis*, and on the Mosquito considered as a Nurse,"
+  *Journal of the Linnean Society of London. Zoology*, 1878.
+  https://www.biodiversitylibrary.org/part/376953
+- **[US-ENTOMOLOGICAL-COMMISSION-LOCUST-1878]** United States Entomological
+  Commission, *First annual report ... for the year 1877*, published 1878.
+  https://catalog.hathitrust.org/Record/002003377
+- **[ORMEROD-MANUAL-INJURIOUS-INSECTS-1881]** Eleanor A. Ormerod, *A manual of
+  injurious insects: with methods of prevention and remedy for their attacks to
+  food crops, forest trees, and fruit*, 1881.
+  https://www.biodiversitylibrary.org/bibliography/106966
+- **[FINLAY-MOSQUITO-YELLOW-FEVER-1881]** Carlos J. Finlay, "The mosquito
+  hypothetically considered as an agent in the transmission of yellow fever
+  poison," read 1881; digitized reprint.
+  https://archive.org/details/b33448541/page/590/mode/1up
+- **[DZIERZON-RATIONAL-BEEKEEPING-1882]** Johann Dzierzon, *Dzierzon's Rational
+  Bee-Keeping: Or, The Theory and Practice of Dr. Dzierzon of Carlsmarkt*, 1882.
+  https://books.google.com/books?id=l6NbAAAAMAAJ
+- **[TASCHENBERG-SCHADEN-NUTZEN-1882]** Ernst Ludwig Taschenberg, *Die Insekten
+  nach ihrem Schaden und Nutzen*, 1882.
+  https://www.biodiversitylibrary.org/bibliography/1317
+- **[HOLT-WHY-NOT-EAT-INSECTS-1885]** Vincent M. Holt, *Why Not Eat Insects?*,
+  1885. https://books.google.com/books/about/Why_Not_Eat_Insects.html?id=awNbAAAAQAAJ
+- **[RILEY-KOEBELE-VEDALIA-1888]** USDA National Agricultural Library, Charles
+  Valentine Riley Collection, biographical note on the 1888 Koebele/Vedalia
+  biological-control effort.
+  https://www.nal.usda.gov/collections/special-collections/charles-valentine-riley-collection
+- **[SMITH-ECONOMIC-ENTOMOLOGY-1896]** John Bernhard Smith, *Economic entomology
+  for the farmer and fruit-grower*, 1896.
+  https://www.biodiversitylibrary.org/bibliography/51208
+- **[ROSS-MALARIAL-MOSQUITOES-BMJ-1897]** Ronald Ross, "On some peculiar
+  pigmented cells found in two mosquitos fed on malarial blood," *British Medical
+  Journal*, 1897. https://www.bmj.com/content/2/1929/1786
 - **[EFSA-INSECT-RISK-2015]** EFSA insect food/feed risk profile. https://www.efsa.europa.eu/en/press/news/151008a
 - **[EFSA-INSECT-ALLERGENICITY-2019]** EFSA allergenicity assessment for insects in food and feed. https://efsa.onlinelibrary.wiley.com/doi/10.2903/j.efsa.2019.e170907
 - **[INSECT-FOOD-SAFETY-FRAUD-2023]** Peer-reviewed analysis of emerging food safety and fraud risks of novel insect-based foods. https://pmc.ncbi.nlm.nih.gov/articles/PMC10799884/

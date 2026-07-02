@@ -190,31 +190,65 @@ insectary.
 ## 1.1 Premodern Insect Technologies Before the Market Category {#sec-01-1}
 
 Modern EntoTech is new as an investment label, but not as a technical pattern. A
-pre-1500 reading shows four durable lines of practice. First, insects had already
-become objects of repeatable observation: Aristotle separates insects, bees, ants,
-wasps, morphology, dwellings, diet, and social behavior into a comparative
-zoological frame. Second, apiculture was already treated as managed productive
-livestock: Virgil, Varro, Columella, Pliny, Palladius, and later Ibn al-Awwam turn
-bees into questions of siting, forage, hive materials, swarming, harvest, colony
-condition, and farm management rather than mere curiosity. Third, insect-derived
-materials were already technical inputs: Dioscorides treats cantharides, beeswax,
-and propolis as medicinal substances with selection and preparation constraints.
-Fourth, sericulture and agronomic compilation were already forms of process
-control: Jia Sixie's *Qimin Yaoshu* connects mulberry culture with silkworm
-rearing, while the *Geoponica* preserves insect-relevant farm practice across
-bees, honey, locusts, and pest remedies.
+pre-1900 reading shows eight durable lines of practice. First, insects had
+already become objects of repeatable observation: Aristotle separates insects,
+bees, ants, wasps, morphology, dwellings, diet, and social behavior into a
+comparative zoological frame, while early-modern authors such as Aldrovandi,
+Hooke, Redi, Malpighi, Merian, and Swammerdam turn insects into printed,
+microscopic, experimental, anatomical, and life-cycle objects. Linnaeus then adds
+an information-infrastructure layer: standardized names make insect knowledge
+portable enough for pest reports, vector studies, biological-control transfers,
+and cross-regional comparison; Kirby and Spence add the public disciplinary frame
+that makes insects legitimate objects of useful and noxious economic reasoning.
+Second, apiculture was already treated as managed productive livestock: Virgil,
+Varro, Columella, Pliny, Palladius, Ibn al-Awwam, Huber, Dzierzon, and Langstroth
+turn bees into questions of siting, forage, hive architecture, movable combs,
+breeding, swarming, inspection, harvest, colony condition, and farm management
+rather than mere curiosity. Third, insect-derived materials were technical inputs
+before they were modern bioactives: Dioscorides treats cantharides, beeswax, and
+propolis as medicinal substances with selection and preparation constraints.
+Fourth, sericulture and agronomic compilation were forms of process control: Jia
+Sixie's *Qimin Yaoshu* connects mulberry culture with silkworm rearing, Song
+Yingxing places sericulture inside a technology encyclopedia, and Pasteur's
+silkworm-disease work makes insect production a biosecurity and diagnostics
+problem. Fifth, structural pest control had a domestic lane as well as an
+agricultural lane: Southall's bedbug treatise makes inspection, infestation
+avoidance, treatment, and extermination a household service problem before modern
+IoT traps or chemical/device markets. Sixth, nineteenth-century economic
+entomology turns pest and beneficial-insect knowledge into operator-facing
+infrastructure through Kollar, Harris, Curtis, Ormerod, Taschenberg, Smith, and
+the United States Entomological Commission; Taschenberg is especially useful
+because it names the harm-benefit axis that still structures biocontrol,
+pollination, pest control, and insect-product markets. Seventh, edible insects
+also have a pre-1900 Western consumer-framing problem: Holt's 1885 argument for
+eating insects shows that disgust, menu design, class framing, and nutritional
+substitution predate today's sustainability and novel-food language. Eighth,
+Manson, Finlay, Riley/Koebele, and Ross push the category toward living-agent
+deployment and vector-control mechanism: insects become something to identify,
+rear, release, suppress, monitor, and regulate.
 
 That history does **not** make the market estimates more certain. None of the
-pre-1500 citations below changes a TAM, CAGR, TRL, or NPV. Their role is
+pre-1900 citations below changes a TAM, CAGR, TRL, or NPV. Their role is
 analytical: they keep the manuscript from implying that insect industrialization
 begins with venture-scale farming, and they sharpen the claim boundary. EntoTech
 is a modern category for an old technical pattern: observing insect life cycles,
 managing them under operational constraints, and converting biological
-regularities into useful production systems. The chronology is generated from
-`data/evidence_register.yaml`, sorted by source date, and makes every pre-1500
-citation added in this pass visible by date.
+regularities into useful production systems. The date map and chronology are
+generated from `data/evidence_register.yaml`, sorted by source date, and make
+all 37 pre-1900 historical citations visible from
+c. 350 BCE through 1897.
 
-**Pre-1500 source chronology.**
+**Pre-1900 source date map.**
+
+| Date band | Era | Sources | Citation-date reading |
+| ---: | --- | --- | --- |
+| c. 350 BCE-c. 400 | Classical and late antique | [ARISTOTLE-HISTORIA-ANIMALIUM](https://topostext.org/work/101), [VARRO-DE-RUSTICA](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Varro/de_Re_Rustica/3%2A.html), [VIRGIL-GEORGICS-IV](https://www.perseus.tufts.edu/hopper/text?doc=Verg.+G.+4), [COLUMELLA-DE-RE-RUSTICA-IX](https://archive.org/details/L407ColumellaOnAgricultureII59), [DIOSCORIDES-DE-MATERIA-MEDICA](https://archive.org/details/dioscorides-de-materia-medica-2000-english), [PLINY-NATURAL-HISTORY-XI](http://attalus.org/pliny/hn11a.html), [PALLADIUS-OPUS-AGRICULTURAE](https://archive.org/details/opusagriculturae00pall) | Observation, apiculture, insect products, and farm-handbook practice. |
+| c. 544-c. 1180 | Medieval agronomy | [JIA-QIMIN-YAOSHU-544](https://ctext.org/wiki.pl?if=en&res=537732), [GEOPONICA-AGRICULTURAL-PURSUITS](https://www.mori.bz.it/gastronomia/Geoponica.pdf), [IBN-AL-AWWAM-KITAB-AL-FILAHA](https://www.filaha.org/author_ibn_al_awwam.html) | Sericulture, apiculture, and pest practice transmitted through agronomic compilations. |
+| 1602-1685 | Early modern observability | [ALDROVANDI-DE-INSECTIS-1602](https://archive.org/details/bp_2892433), [SONG-TIANGONG-KAIWU-1637](https://ctext.org/tiangong-kaiwu), [HOOKE-MICROGRAPHIA-1665](https://www.gutenberg.org/ebooks/15491), [REDI-GENERATION-INSECTS-1668](https://archive.org/details/esperienzeintorn00redi), [MALPIGHI-BOMBYCE-1669](https://archive.org/details/dissertatioepist00malp), [MERIAN-RAUPEN-1679](https://archive.org/details/raupenwunderbar00meri), [SWAMMERDAM-HISTORIA-INSECTORUM-1685](https://archive.org/details/CUbiodiversity1125373) | Printed insect natural history, microscopy, experiment, anatomy, and metamorphosis. |
+| 1730-1792 | Eighteenth-century observation, taxonomy, and pest practice | [SOUTHALL-TREATISE-BUGGS-1730](https://www.gutenberg.org/ebooks/49564), [REAUMUR-MEMOIRES-INSECTES-1734](https://www.biodiversitylibrary.org/bibliography/34174), [LINNAEUS-SYSTEMA-NATURAE-1758](https://www.biodiversitylibrary.org/bibliography/542), [HUBER-NOUVELLES-OBSERVATIONS-ABEILLES-1792](https://www.biodiversitylibrary.org/bibliography/16104) | Domestic pest practice, life-cycle observation, taxonomy, and apiculture become practical infrastructure. |
+| 1816-1897 | Nineteenth-century applied entomology | [KIRBY-SPENCE-INTRO-ENTOMOLOGY-1816](https://www.biodiversitylibrary.org/bibliography/105744), [KOLLAR-INSECTS-INJURIOUS-1840](https://catalog.hathitrust.org/Record/006910594), [HARRIS-MASSACHUSETTS-INSECTS-1841](https://www.biodiversitylibrary.org/bibliography/6091), [LANGSTROTH-HIVE-HONEY-BEE-1853](https://archive.org/details/langstrothonhiv00lang), [CURTIS-FARM-INSECTS-1860](https://www.biodiversitylibrary.org/bibliography/34896), [PASTEUR-VERS-A-SOIE-1870](https://archive.org/details/b28124583_0001), [MANSON-FILARIA-MOSQUITO-1878](https://www.biodiversitylibrary.org/part/376953), [US-ENTOMOLOGICAL-COMMISSION-LOCUST-1878](https://catalog.hathitrust.org/Record/002003377), [ORMEROD-MANUAL-INJURIOUS-INSECTS-1881](https://www.biodiversitylibrary.org/bibliography/106966), [FINLAY-MOSQUITO-YELLOW-FEVER-1881](https://archive.org/details/b33448541/page/590/mode/1up), [DZIERZON-RATIONAL-BEEKEEPING-1882](https://books.google.com/books?id=l6NbAAAAMAAJ), [TASCHENBERG-SCHADEN-NUTZEN-1882](https://www.biodiversitylibrary.org/bibliography/1317), [HOLT-WHY-NOT-EAT-INSECTS-1885](https://books.google.com/books/about/Why_Not_Eat_Insects.html?id=awNbAAAAQAAJ), [RILEY-KOEBELE-VEDALIA-1888](https://www.nal.usda.gov/collections/special-collections/charles-valentine-riley-collection), [SMITH-ECONOMIC-ENTOMOLOGY-1896](https://www.biodiversitylibrary.org/bibliography/51208), [ROSS-MALARIAL-MOSQUITOES-BMJ-1897](https://www.bmj.com/content/2/1929/1786) | Disciplinary synthesis, economic entomology, edible insects, apiculture, biocontrol, sericulture pathology, and vector theory. |
+
+**Pre-1900 source chronology.**
 
 | Date | Citation | Historical function | EntoTech reading |
 | ---: | --- | --- | --- |
@@ -228,6 +262,33 @@ citation added in this pass visible by date.
 | c. 544 | [JIA-QIMIN-YAOSHU-544](https://ctext.org/wiki.pl?if=en&res=537732) | Jia Sixie's Qimin Yaoshu is a Northern/Eastern Wei agricultural text; CText identifies its author and includes a chapter on planting mulberry with silkworm rearing attached. | Anchor sericulture as process control before 1500: mulberry cultivation, silkworm husbandry, and farm technique are integrated. |
 | c. 950 | [GEOPONICA-AGRICULTURAL-PURSUITS](https://www.mori.bz.it/gastronomia/Geoponica.pdf) | The Byzantine Geoponica compiles agricultural material on bees, honey, locusts, and pest-control recipes, preserving earlier agronomic practice in a tenth-century handbook. | Treat medieval compilation as transmission evidence: operational insect knowledge is preserved, mixed, and reused across centuries. |
 | c. 1180 | [IBN-AL-AWWAM-KITAB-AL-FILAHA](https://www.filaha.org/author_ibn_al_awwam.html) | The Filaha Texts Project describes Ibn al-Awwam's Kitab al-Filaha as a late-twelfth-century comprehensive Arabic agricultural treatise whose chapter list includes bee-keeping and broader plant disease and farm-management material. | Add the Arabic agronomic transmission line: premodern EntoTech knowledge was Mediterranean and Islamic as well as Greek, Roman, and Chinese. |
+| 1602 | [ALDROVANDI-DE-INSECTIS-1602](https://archive.org/details/bp_2892433) | Aldrovandi's De animalibus insectis libri septem is a 1602 printed work devoted to insects and other small animals, with descriptions and images that consolidate pre-Linnaean insect natural history. | Mark the transition from scattered agronomic insect practice to a printed insect knowledge corpus that could support later classification, identification, and applied control. |
+| 1637 | [SONG-TIANGONG-KAIWU-1637](https://ctext.org/tiangong-kaiwu) | Song Yingxing's Tiangong Kaiwu documents sericulture inside a broader technology encyclopedia, placing silkworm rearing, cocoon handling, silk reeling, and textile production in an applied process sequence. | Use as the premodern process-engineering counterexample to any claim that insect industrialization begins with modern venture-scale farming. |
+| 1665 | [HOOKE-MICROGRAPHIA-1665](https://www.gutenberg.org/ebooks/15491) | Hooke's Micrographia, published in 1665, made microscopic insect structures visible in a public scientific work and included magnified insects such as fleas and flies. | Connect modern computer-vision and sensor-heavy insect infrastructure to an older instrumentation lineage: EntoTech advances when insects become more observable. |
+| 1668 | [REDI-GENERATION-INSECTS-1668](https://archive.org/details/esperienzeintorn00redi) | Redi's Esperienze intorno alla generazione degli insetti used controlled exposure and exclusion experiments to argue that maggots arise from fly eggs rather than spontaneous generation. | Add an experimental-method anchor: the manuscript's diligence posture is not only market triangulation, but a demand for controlled tests before mechanism or efficacy claims are priced. |
+| 1669 | [MALPIGHI-BOMBYCE-1669](https://archive.org/details/dissertatioepist00malp) | Malpighi's 1669 Dissertatio epistolica de bombyce studies the silkworm as an anatomical and developmental object, linking an industrial insect to early microscopy and dissection. | Show that sericulture is both industrial practice and biological inquiry: optimizing silk requires anatomical and developmental knowledge, not only market demand. |
+| 1679 | [MERIAN-RAUPEN-1679](https://archive.org/details/raupenwunderbar00meri) | Merian's 1679 Der Raupen wunderbare Verwandelung documents caterpillar transformations with host plants, making insect development legible together with the plant context in which it occurs. | Strengthen the ecological claim boundary: useful insect technology depends on life stage and host-plant context, not just species labels or market category names. |
+| 1685 | [SWAMMERDAM-HISTORIA-INSECTORUM-1685](https://archive.org/details/CUbiodiversity1125373) | Swammerdam's Historia insectorum generalis, represented here by the 1685 illustrated edition, treats insect anatomy and metamorphosis as structured life-cycle evidence rather than as simple curiosity. | Ground the modern life-cycle and rearing emphasis in a premodern anatomy and metamorphosis tradition, while keeping later institutional economic entomology separate. |
+| 1730 | [SOUTHALL-TREATISE-BUGGS-1730](https://www.gutenberg.org/ebooks/49564) | Southall's 1730 Treatise of Buggs describes bedbug arrival, detection, reproduction, household infestation, and extermination directions in a dedicated domestic pest-control manual. | Add the structural-pest lane before modern devices: EntoTech includes inspection, household infestation management, and treatment practice, not only crop pests or laboratory insects. |
+| 1734 | [REAUMUR-MEMOIRES-INSECTES-1734](https://www.biodiversitylibrary.org/bibliography/34174) | Reaumur's Memoires pour servir a l'histoire des insectes began in 1734 and organized caterpillars, butterflies, aphids, galls, flies, bees, enemies of insects, and life histories into a multi-volume experimental natural-history program. | Add the eighteenth-century instrumentation bridge: EntoTech depends on repeatable life-cycle observation before it becomes a market or a factory. |
+| 1758 | [LINNAEUS-SYSTEMA-NATURAE-1758](https://www.biodiversitylibrary.org/bibliography/542) | Linnaeus' 1758-1759 tenth edition of Systema naturae organized animals by classes, orders, genera, and species and includes the animal kingdom volume that made insect names part of a standardized taxonomic infrastructure. | Add the naming-infrastructure layer: cross-sector EntoTech comparisons, pest reports, vector studies, and biological-control transfers require insects to be identified in a portable species system before they can be managed as shared technical objects. |
+| 1792 | [HUBER-NOUVELLES-OBSERVATIONS-ABEILLES-1792](https://www.biodiversitylibrary.org/bibliography/16104) | Huber's 1792 Nouvelles observations sur les abeilles is a dedicated bee observation work tied to controlled hive observation and experimental apiculture. | Bridge ancient beekeeping and precision apiculture: managed-pollinator technology improves when the hive becomes an inspectable experimental system. |
+| 1816 | [KIRBY-SPENCE-INTRO-ENTOMOLOGY-1816](https://www.biodiversitylibrary.org/bibliography/105744) | Kirby and Spence's 1816-1826 Introduction to Entomology synthesized useful and noxious insects, metamorphosis, food, habitations, societies, and behavior into a widely read English-language disciplinary frame. | Add disciplinary and political-economy context: insects become legitimate objects of public science, practical classification, and economic reasoning before specialized economic-entomology manuals dominate the timeline. |
+| 1840 | [KOLLAR-INSECTS-INJURIOUS-1840](https://catalog.hathitrust.org/Record/006910594) | Kollar's 1840 Treatise on insects injurious to gardeners, foresters, and farmers explicitly targets harmful and beneficial insects for practical plant-protection users. | Mark the shift from general natural history into field-facing pest and beneficial-insect manuals, without treating the source as a modern market estimate. |
+| 1841 | [HARRIS-MASSACHUSETTS-INSECTS-1841](https://www.biodiversitylibrary.org/bibliography/6091) | Harris' 1841 Report on the insects of Massachusetts, injurious to vegetation, issued through the Massachusetts Zoological and Botanical Survey, treats beneficial insects, insect pests, and regional crop damage as state-level agricultural knowledge. | Sharpen the economic-entomology transition: before the federal locust commission, US state surveys were already turning insect identification and crop injury into extension-style operating knowledge. |
+| 1853 | [LANGSTROTH-HIVE-HONEY-BEE-1853](https://archive.org/details/langstrothonhiv00lang) | Langstroth's 1853 Hive and the Honey-Bee manual codified a movable-frame beekeeping system and helped turn colony inspection into repeatable apicultural infrastructure. | Connect premodern beekeeping to modern apiculture technology through inspectability, modular equipment, and operational control. |
+| 1860 | [CURTIS-FARM-INSECTS-1860](https://www.biodiversitylibrary.org/bibliography/34896) | Curtis' 1860 Farm insects frames the natural history and economy of insects injurious to field crops in Great Britain and Ireland as agricultural operating knowledge. | Add a field-crop economic-entomology bridge: insect knowledge becomes a crop-risk and farm-management discipline before twentieth-century agritech. |
+| 1870 | [PASTEUR-VERS-A-SOIE-1870](https://archive.org/details/b28124583_0001) | Pasteur's 1870 Etudes sur la maladie des vers a soie presents a practical means to combat silkworm disease and prevent its return, linking sericulture to diagnostics and biosecurity. | Tighten the sericulture analysis: industrial insects fail without health diagnostics, disease exclusion, and flock-level quality control. |
+| 1878 | [MANSON-FILARIA-MOSQUITO-1878](https://www.biodiversitylibrary.org/part/376953) | Manson's 1878 paper on Filaria sanguinis hominis and the mosquito as a nurse made insect-mediated disease transmission a testable biological mechanism. | Anchor vector-control technology in mechanism-first evidence: suppressing insects as disease infrastructure requires proof of transmission, not just nuisance abatement. |
+| 1878 | [US-ENTOMOLOGICAL-COMMISSION-LOCUST-1878](https://catalog.hathitrust.org/Record/002003377) | The United States Entomological Commission's first annual report for 1877, published in 1878, turned Rocky Mountain locust damage into a federal investigation with maps, life-history evidence, and control-oriented reporting. | Add the institutional layer: applied entomology becomes public infrastructure for crop-loss prevention, not only individual naturalists' observations. |
+| 1881 | [ORMEROD-MANUAL-INJURIOUS-INSECTS-1881](https://www.biodiversitylibrary.org/bibliography/106966) | Ormerod's 1881 Manual of injurious insects gives prevention and remedy methods for attacks on food crops, forest trees, and fruit, with beneficial and injurious insects treated as practical categories. | Strengthen the operator-facing pest-control lineage: the analysis should read pest and beneficial-insect knowledge as applied practice, not only taxonomy. |
+| 1881 | [FINLAY-MOSQUITO-YELLOW-FEVER-1881](https://archive.org/details/b33448541/page/590/mode/1up) | Finlay's 1881 paper, The mosquito hypothetically considered as an agent in the transmission of yellow fever poison, proposed the mosquito as a disease transmission agent before later experimental confirmation. | Broaden vector-control history beyond malaria: mosquito management begins as a hypothesis-and-infrastructure problem before mechanism is universally accepted or operationalized. |
+| 1882 | [DZIERZON-RATIONAL-BEEKEEPING-1882](https://books.google.com/books?id=l6NbAAAAMAAJ) | Dzierzon's Rational Bee-Keeping presents hive architecture, colony management, breeding, and bee biology as a rational apicultural system tied to movable-comb practice and controlled observation. | Deepen the apiculture-technology lane: hive design, reproduction theory, and colony inspection are infrastructure for treating bees as managed biological production systems. |
+| 1882 | [TASCHENBERG-SCHADEN-NUTZEN-1882](https://www.biodiversitylibrary.org/bibliography/1317) | Taschenberg's 1882 Die Insekten nach ihrem Schaden und Nutzen organizes insects by their damage and benefit, making harmful and useful insects part of one applied economic-entomology frame. | Correct Anglophone bias and make the harm-benefit axis explicit: modern EntoTech values insects as both risks to suppress and services or products to cultivate. |
+| 1885 | [HOLT-WHY-NOT-EAT-INSECTS-1885](https://books.google.com/books/about/Why_Not_Eat_Insects.html?id=awNbAAAAQAAJ) | Holt's 1885 Why Not Eat Insects? argues directly for human insect consumption in Victorian Britain, including menu-style proposals and a critique of selective disgust toward terrestrial insects. | Add the edible-insect lane: Western consumer resistance and food-framing problems are historically visible before modern sustainability narratives or novel-food regulation. |
+| 1888 | [RILEY-KOEBELE-VEDALIA-1888](https://www.nal.usda.gov/collections/special-collections/charles-valentine-riley-collection) | USDA's National Agricultural Library records Riley's 1888 decision to send Albert Koebele to Australia for natural enemies of cottony cushion scale and the introduction of Vedalia/Rodolia into California. | Put classical biological control into the pre-1900 timeline and separate living-agent deployment evidence from chemical or device-based pest control. |
+| 1896 | [SMITH-ECONOMIC-ENTOMOLOGY-1896](https://www.biodiversitylibrary.org/bibliography/51208) | Smith's 1896 Economic entomology for the farmer and fruit-grower codified injurious-insect identification and response as a textbook for farms, orchards, and agricultural schools. | Close the nineteenth-century pest-management lane with a named economic entomology text: applied insect knowledge had become training infrastructure before modern venture markets. |
+| 1897 | [ROSS-MALARIAL-MOSQUITOES-BMJ-1897](https://www.bmj.com/content/2/1929/1786) | Ross' 1897 British Medical Journal paper reported pigmented cells in mosquitos fed on malarial blood, a key experimental publication in the mosquito-malaria transmission line. | Add the vector-control endpoint before 1900: public-health EntoTech rests on experimentally connecting insect bodies, pathogens, and disease risk. |
 
 ## 1.2 Why Insects Form One Industrial Platform, Not Twelve Niches {#sec-01-2}
 
@@ -624,18 +685,18 @@ incomplete under the generated audit. No sector currently has a missing local de
 
 | Sector | Depth score | Lanes | Evidence records | Topics | Source types | Fermi models | Business plans | Next lane |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Apiculture Technology | 100% | 9/9 | 19 | 8 | 3 | 1 | 1 | monitor |
-| Biological Control & Beneficial Insects | 100% | 9/9 | 15 | 8 | 4 | 1 | 1 | monitor |
+| Apiculture Technology | 100% | 9/9 | 23 | 8 | 3 | 1 | 1 | monitor |
+| Biological Control & Beneficial Insects | 100% | 9/9 | 26 | 8 | 4 | 1 | 1 | monitor |
 | Bioluminescent & Novelty Insect Products | 100% | 9/9 | 7 | 5 | 2 | 1 | 1 | monitor |
-| Edible Insects (Human Food) | 100% | 9/9 | 13 | 11 | 2 | 1 | 1 | monitor |
+| Edible Insects (Human Food) | 100% | 9/9 | 14 | 12 | 3 | 1 | 1 | monitor |
 | Insect-Based Animal Feed | 100% | 9/9 | 33 | 21 | 3 | 2 | 1 | monitor |
 | Insect-Derived Biomaterials & Chemicals | 100% | 9/9 | 14 | 12 | 4 | 1 | 1 | monitor |
 | Insect-Derived Pharmaceuticals & Bioactives | 100% | 9/9 | 9 | 8 | 3 | 1 | 1 | monitor |
-| Insect-Farming Infrastructure (Picks & Shovels) | 100% | 9/9 | 36 | 19 | 4 | 1 | 1 | monitor |
-| Managed Pollination Services | 100% | 9/9 | 19 | 8 | 3 | 1 | 1 | monitor |
-| Sericulture & Silk Biomaterials | 100% | 9/9 | 10 | 4 | 3 | 1 | 1 | monitor |
-| Structural & Urban Pest Control Technology (non-agricultural) | 100% | 9/9 | 22 | 10 | 4 | 1 | 1 | monitor |
-| Vector Control Technology | 100% | 9/9 | 16 | 12 | 3 | 1 | 1 | monitor |
+| Insect-Farming Infrastructure (Picks & Shovels) | 100% | 9/9 | 50 | 19 | 4 | 1 | 1 | monitor |
+| Managed Pollination Services | 100% | 9/9 | 23 | 8 | 3 | 1 | 1 | monitor |
+| Sericulture & Silk Biomaterials | 100% | 9/9 | 12 | 4 | 3 | 1 | 1 | monitor |
+| Structural & Urban Pest Control Technology (non-agricultural) | 100% | 9/9 | 31 | 10 | 4 | 1 | 1 | monitor |
+| Vector Control Technology | 100% | 9/9 | 20 | 13 | 4 | 1 | 1 | monitor |
 
 ## 3.3 Growth vs. Maturity (CAGR vs TRL) {#sec-03-3}
 
@@ -2942,6 +3003,68 @@ loaded fail-closed against a reference key.
 - **[SWAMMERDAM-HISTORIA-INSECTORUM-1685]** Jan Swammerdam, *Historia insectorum
   generalis*, 1685 illustrated edition.
   https://archive.org/details/CUbiodiversity1125373
+- **[SOUTHALL-TREATISE-BUGGS-1730]** John Southall, *A Treatise of Buggs*,
+  1730. https://www.gutenberg.org/ebooks/49564
+- **[REAUMUR-MEMOIRES-INSECTES-1734]** Rene-Antoine Ferchault de Reaumur,
+  *Memoires pour servir a l'histoire des insectes*, 1734-1742.
+  https://www.biodiversitylibrary.org/bibliography/34174
+- **[LINNAEUS-SYSTEMA-NATURAE-1758]** Carl Linnaeus, *Systema naturae per regna
+  tria naturae*, 10th edition, 1758-1759.
+  https://www.biodiversitylibrary.org/bibliography/542
+- **[HUBER-NOUVELLES-OBSERVATIONS-ABEILLES-1792]** Francois Huber, *Nouvelles
+  observations sur les abeilles*, 1792.
+  https://www.biodiversitylibrary.org/bibliography/16104
+- **[KIRBY-SPENCE-INTRO-ENTOMOLOGY-1816]** William Kirby and William Spence,
+  *An introduction to entomology; or, Elements of the natural history of
+  insects*, second edition volumes, 1816-1826.
+  https://www.biodiversitylibrary.org/bibliography/105744
+- **[KOLLAR-INSECTS-INJURIOUS-1840]** Vincenz Kollar, *A treatise on insects
+  injurious to gardeners, foresters, & farmers*, English edition, 1840.
+  https://catalog.hathitrust.org/Record/006910594
+- **[HARRIS-MASSACHUSETTS-INSECTS-1841]** Thaddeus William Harris, *A report on
+  the insects of Massachusetts, injurious to vegetation*, 1841.
+  https://www.biodiversitylibrary.org/bibliography/6091
+- **[LANGSTROTH-HIVE-HONEY-BEE-1853]** L. L. Langstroth, *Langstroth on the hive
+  and the honey-bee*, 1853. https://archive.org/details/langstrothonhiv00lang
+- **[CURTIS-FARM-INSECTS-1860]** John Curtis, *Farm insects: being the natural
+  history and economy of the insects injurious to the field crops of Great Britain
+  and Ireland*, 1860. https://www.biodiversitylibrary.org/bibliography/34896
+- **[PASTEUR-VERS-A-SOIE-1870]** Louis Pasteur, *Etudes sur la maladie des vers a
+  soie: moyen pratique assure de la combattre et d'en prevenir le retour*, 1870.
+  https://archive.org/details/b28124583_0001
+- **[MANSON-FILARIA-MOSQUITO-1878]** Patrick Manson, "On the Development of
+  *Filaria sanguinis hominis*, and on the Mosquito considered as a Nurse,"
+  *Journal of the Linnean Society of London. Zoology*, 1878.
+  https://www.biodiversitylibrary.org/part/376953
+- **[US-ENTOMOLOGICAL-COMMISSION-LOCUST-1878]** United States Entomological
+  Commission, *First annual report ... for the year 1877*, published 1878.
+  https://catalog.hathitrust.org/Record/002003377
+- **[ORMEROD-MANUAL-INJURIOUS-INSECTS-1881]** Eleanor A. Ormerod, *A manual of
+  injurious insects: with methods of prevention and remedy for their attacks to
+  food crops, forest trees, and fruit*, 1881.
+  https://www.biodiversitylibrary.org/bibliography/106966
+- **[FINLAY-MOSQUITO-YELLOW-FEVER-1881]** Carlos J. Finlay, "The mosquito
+  hypothetically considered as an agent in the transmission of yellow fever
+  poison," read 1881; digitized reprint.
+  https://archive.org/details/b33448541/page/590/mode/1up
+- **[DZIERZON-RATIONAL-BEEKEEPING-1882]** Johann Dzierzon, *Dzierzon's Rational
+  Bee-Keeping: Or, The Theory and Practice of Dr. Dzierzon of Carlsmarkt*, 1882.
+  https://books.google.com/books?id=l6NbAAAAMAAJ
+- **[TASCHENBERG-SCHADEN-NUTZEN-1882]** Ernst Ludwig Taschenberg, *Die Insekten
+  nach ihrem Schaden und Nutzen*, 1882.
+  https://www.biodiversitylibrary.org/bibliography/1317
+- **[HOLT-WHY-NOT-EAT-INSECTS-1885]** Vincent M. Holt, *Why Not Eat Insects?*,
+  1885. https://books.google.com/books/about/Why_Not_Eat_Insects.html?id=awNbAAAAQAAJ
+- **[RILEY-KOEBELE-VEDALIA-1888]** USDA National Agricultural Library, Charles
+  Valentine Riley Collection, biographical note on the 1888 Koebele/Vedalia
+  biological-control effort.
+  https://www.nal.usda.gov/collections/special-collections/charles-valentine-riley-collection
+- **[SMITH-ECONOMIC-ENTOMOLOGY-1896]** John Bernhard Smith, *Economic entomology
+  for the farmer and fruit-grower*, 1896.
+  https://www.biodiversitylibrary.org/bibliography/51208
+- **[ROSS-MALARIAL-MOSQUITOES-BMJ-1897]** Ronald Ross, "On some peculiar
+  pigmented cells found in two mosquitos fed on malarial blood," *British Medical
+  Journal*, 1897. https://www.bmj.com/content/2/1929/1786
 - **[EFSA-INSECT-RISK-2015]** EFSA insect food/feed risk profile. https://www.efsa.europa.eu/en/press/news/151008a
 - **[EFSA-INSECT-ALLERGENICITY-2019]** EFSA allergenicity assessment for insects in food and feed. https://efsa.onlinelibrary.wiley.com/doi/10.2903/j.efsa.2019.e170907
 - **[INSECT-FOOD-SAFETY-FRAUD-2023]** Peer-reviewed analysis of emerging food safety and fraud risks of novel insect-based foods. https://pmc.ncbi.nlm.nih.gov/articles/PMC10799884/
