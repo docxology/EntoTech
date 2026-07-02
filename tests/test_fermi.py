@@ -28,6 +28,17 @@ def test_product_point_is_product_of_mids():
     assert m.estimate() == pytest.approx(40.0, abs=1e-9)
 
 
+def test_product_estimate_ignores_point_method():
+    # Documented behavior: under combine="product" the point_method is a no-op — a
+    # "geometric" product model produces the identical product-of-mids point as a
+    # "linear" one (there is no separate geometric-product point). This locks the
+    # docstring contract so the two can never silently diverge.
+    factors = [Factor("a", "a", 1.0, 2.0, 4.0), Factor("b", "b", 10.0, 20.0, 40.0)]
+    geometric = FermiModel("g", "g", "", "product", "geometric", "u", list(factors))
+    linear = FermiModel("l", "l", "", "product", "linear", "u", list(factors))
+    assert geometric.estimate() == linear.estimate() == pytest.approx(40.0, abs=1e-9)
+
+
 def test_sum_geometric_point():
     m = FermiModel(
         "s",

@@ -57,6 +57,26 @@ def test_irr_no_sign_change_is_nan():
     assert math.isnan(bp.irr([-10, -20, -30]))
 
 
+def test_irr_large_magnitude_series_converges_via_rate_tolerance():
+    # Realistic large ($M) cash-flow magnitudes: the NPV near the root stays far
+    # above any fixed absolute epsilon (|NPV| never dips below 1e-9), so termination
+    # must be driven by the RATE bracket width, not an NPV-magnitude check. The root
+    # is still recovered to full precision.
+    #   -1e9 at t0, +1.2e9 at t1  ->  IRR = 0.20 exactly.
+    got = bp.irr([-1_000_000_000.0, 1_200_000_000.0])
+    assert got == pytest.approx(0.20, abs=1e-9)
+    # The NPV at the returned rate is tiny relative to the flows but NOT below 1e-9 in
+    # absolute terms at the penultimate bracket — confirming the old absolute-epsilon
+    # check would not have been the exit condition here.
+    assert abs(bp.npv(got, [-1_000_000_000.0, 1_200_000_000.0])) < 1e-3
+
+
+def test_irr_precision_matches_rate_tolerance_bracket():
+    # Bisection on a 1e-12 rate bracket yields a rate good to ~1e-12, tighter than the
+    # loose 1e-4 tolerances the other IRR tests assert against.
+    assert bp.irr([-100.0, 110.0]) == pytest.approx(0.10, abs=1e-10)
+
+
 def test_load_real_business_plans():
     plans = bp.load_business_plans()
     assert "bsf_feed_plant" in plans

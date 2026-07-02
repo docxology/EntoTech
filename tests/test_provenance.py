@@ -18,6 +18,7 @@ from entotech.provenance import (
     Tag,
     parse_metric,
     provenance_breakdown,
+    provenance_fact_share_label,
 )
 
 LOW_INFORMATION_SOURCES = {
@@ -109,6 +110,19 @@ def test_breakdown_fractions():
 
 def test_breakdown_empty():
     assert provenance_breakdown([]) == {"FACT": 0.0, "ESTIMATE": 0.0, "MODEL": 0.0}
+
+
+def test_provenance_fact_share_label_rounds_to_whole_percent():
+    # The README FACT-share label is derived (round to whole percent), never asserted.
+    assert provenance_fact_share_label({"FACT": 0.034, "ESTIMATE": 0.5, "MODEL": 0.466}) == "~3%"
+    assert provenance_fact_share_label({"FACT": 0.0, "ESTIMATE": 1.0, "MODEL": 0.0}) == "~0%"
+    assert provenance_fact_share_label({"FACT": 1.0, "ESTIMATE": 0.0, "MODEL": 0.0}) == "~100%"
+
+
+def test_provenance_fact_share_label_tracks_breakdown():
+    # End-to-end: a single-FACT corpus rounds to ~100%; the label follows the corpus.
+    breakdown = provenance_breakdown([Metric(1, Provenance("a", "high", "FACT"))])
+    assert provenance_fact_share_label(breakdown) == "~100%"
 
 
 def test_tag_enum_values():

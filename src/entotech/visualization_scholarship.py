@@ -128,6 +128,34 @@ def load_visualization_scholarship(
     return rows
 
 
+# Markers delimiting the auto-injected scholarship-grounding-pass date in README.md.
+# The date between them is regenerated from ``meta.as_of`` in the visualization
+# scholarship ledger by ``scripts/sync_readme_provenance.py`` so the public README
+# never hand-types a scholarship-pass date that silently drifts when the ledger is
+# refreshed (the same drift-proofing the FACT-share label already gets).
+README_SCHOLARSHIP_AS_OF_BEGIN = "<!--BEGIN:scholarship_as_of-->"
+README_SCHOLARSHIP_AS_OF_END = "<!--END:scholarship_as_of-->"
+
+
+def scholarship_as_of(path: Path = VISUALIZATION_SCHOLARSHIP_YAML) -> date:
+    """Return the scholarship ledger's ``meta.as_of`` date.
+
+    This is the source of truth for the README "scholarship-grounding pass" date:
+    the date is derived from the ledger, not asserted in prose, so it tracks the
+    live ledger instead of a stale hand-typed value.
+    """
+    data = load_yaml(path, allowed_top_keys={"meta", "sources"})
+    meta = data.get("meta")
+    if not isinstance(meta, dict) or "as_of" not in meta:
+        raise ValueError(f"{path.name}: meta.as_of is required")
+    return _parse_date(meta["as_of"], f"{path.name}: meta.as_of")
+
+
+def scholarship_as_of_label(as_of: date) -> str:
+    """Render the scholarship-pass date as an ISO ``YYYY-MM-DD`` README label."""
+    return as_of.isoformat()
+
+
 def _parse_record(
     raw: dict[str, Any],
     *,

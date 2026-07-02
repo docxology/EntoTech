@@ -137,16 +137,22 @@ def irr(cashflows: list[float]) -> float:
     f_lo, f_hi = npv(lo, cashflows), npv(hi, cashflows)
     if f_lo * f_hi > 0:
         return float("nan")
-    for _ in range(100):  # 100 bisection steps -> interval < 1e-28, ample precision
+    # Terminate on the RATE bracket width, not on the NPV magnitude. An absolute
+    # NPV tolerance (e.g. |NPV| < 1e-9) is scale-dependent: for large cash-flow
+    # magnitudes the NPV can stay well above any fixed epsilon right up to the root,
+    # so that check would essentially never fire and the loop would instead exit at
+    # the iteration cap. Bisecting on the bracket width is scale-invariant — the
+    # width halves every step, so after ~44 steps hi-lo < 1e-12 (the rate is pinned
+    # to full double precision) and the in-loop return always fires first.
+    for _ in range(100):
         mid = (lo + hi) / 2.0
         f_mid = npv(mid, cashflows)
-        if abs(f_mid) < 1e-9:
-            return mid
-        if f_lo * f_mid < 0:
+        if f_lo * f_mid <= 0:
             hi, f_hi = mid, f_mid
         else:
             lo, f_lo = mid, f_mid
-    # 100 bisections converge to <1e-28, so the <1e-9 check above always returns first.
+        if hi - lo < 1e-12:
+            return (lo + hi) / 2.0
     return (lo + hi) / 2.0  # pragma: no cover
 
 

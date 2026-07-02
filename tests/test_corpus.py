@@ -152,6 +152,32 @@ def test_net_total_market_synthetic_hand_pinned():
     assert fresh.net_total_market_2024() == pytest.approx(130.0)
 
 
+def test_net_total_market_clamped_at_zero_when_overlaps_exceed_gross():
+    # Four mutually-overlapping sectors, each market 100, every pair fully overlapping
+    # (fraction 1.0). Pairwise inclusion-exclusion over 6 pairs subtracts
+    # 6 * min(100, 100) = 600, which EXCEEDS the gross total of 400 — the first-order
+    # approximation over-subtracts shared higher-order intersections. The raw figure
+    # would be -200; the non-negativity guard must clamp it to exactly 0.0 rather than
+    # report a negative "market".
+    fresh = EntoTechCorpus.load()
+    fresh.sectors = [_StubSector(sid, 100.0) for sid in ("a", "b", "c", "d")]
+    fresh.sector_overlaps = [
+        ("a", "b", 1.0),
+        ("a", "c", 1.0),
+        ("a", "d", 1.0),
+        ("b", "c", 1.0),
+        ("b", "d", 1.0),
+        ("c", "d", 1.0),
+    ]
+    gross = fresh.total_market_2024()
+    deduction = sum(100.0 for _ in fresh.sector_overlaps)  # 600 > gross (400)
+    assert gross == pytest.approx(400.0)
+    assert deduction > gross  # the scenario that would drive net negative
+    net = fresh.net_total_market_2024()
+    assert net == 0.0  # clamped, never negative
+    assert net >= 0.0
+
+
 # --- corpus.py:178 ledger guard DETECTS drift (not just the agreement direction) -
 
 

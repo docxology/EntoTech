@@ -111,3 +111,21 @@ def provenance_breakdown(metrics: list[Metric]) -> dict[str, float]:
     for m in metrics:
         counts[m.provenance.tag] += 1
     return {t: counts[t] / total for t in VALID_TAGS}
+
+
+# Markers delimiting the auto-injected FACT-share span in README.md. The value
+# between them is regenerated from the live corpus by
+# ``scripts/sync_readme_provenance.py`` so the public README never hand-types a
+# FACT-share number that can silently drift as the corpus is re-graded.
+README_FACT_SHARE_BEGIN = "<!--BEGIN:provenance_fact_share-->"
+README_FACT_SHARE_END = "<!--END:provenance_fact_share-->"
+
+
+def provenance_fact_share_label(breakdown: dict[str, float]) -> str:
+    """Render the whole-percent FACT share as a README-ready label, e.g. ``"~3%"``.
+
+    ``breakdown`` is the mapping returned by :func:`provenance_breakdown`. The value
+    is derived, not asserted, so the README figure tracks the live corpus instead of
+    a stale hand-typed number.
+    """
+    return f"~{round(breakdown['FACT'] * 100)}%"

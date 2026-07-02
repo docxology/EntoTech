@@ -9,7 +9,8 @@ structured for formal due diligence.
 
 > **Honesty posture.** Every quantitative input lives in `data/*.yaml` with explicit
 > provenance (`source`, `confidence`, `tag` ∈ {FACT, ESTIMATE, MODEL}). As of the
-> 2026-05-29 scholarship-grounding pass the corpus is **mixed-provenance**: ~3% of
+> <!--BEGIN:scholarship_as_of-->2026-06-22<!--END:scholarship_as_of--> scholarship-grounding pass the corpus is **mixed-provenance**:
+> <!--BEGIN:provenance_fact_share-->~3%<!--END:provenance_fact_share--> of
 > sector metrics are sourced **FACT** (conservatively scoped to primary/regulatory
 > sources), with further primary anchors (Gallai 2009, IPBES 2016, USDA, Alltech,
 > IFFO, EU Commission, FAO) grounding the Fermi factors and claim ledger — see

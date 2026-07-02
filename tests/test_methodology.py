@@ -68,3 +68,127 @@ def test_methodology_config_rejects_unknown_nested_keys(tmp_path):
     )
     with pytest.raises(ValueError, match="unknown keys"):
         mt.load_methodology_config(path=p)
+
+
+def _valid_methodology_yaml(
+    *, base_year: int = 2024, horizon_year: int = 2035, saturation_horizon_year: int = 2100
+) -> str:
+    """A complete, valid methodology YAML body with tunable year knobs."""
+    return textwrap.dedent(
+        f"""
+        time:
+          base_year: {{value: {base_year}, source: x, confidence: high, tag: MODEL}}
+          horizon_year: {{value: {horizon_year}, source: x, confidence: high, tag: MODEL}}
+        portfolio:
+          confidence_risk:
+            high: {{value: 0.0, source: x, confidence: high, tag: MODEL}}
+          maturity_weight_default: {{value: 0.5, source: x, confidence: high, tag: MODEL}}
+          return_weight_default: {{value: 0.5, source: x, confidence: high, tag: MODEL}}
+          risk_epsilon: {{value: 0.01, source: x, confidence: high, tag: MODEL}}
+          one_percentage_point_shock: {{value: 0.01, source: x, confidence: high, tag: MODEL}}
+          risk_floor_default: {{value: 0.08, source: x, confidence: high, tag: MODEL}}
+          max_weight_default: {{value: 0.4, source: x, confidence: high, tag: MODEL}}
+          return_ceiling_default: {{value: 0.3, source: x, confidence: high, tag: MODEL}}
+        projection:
+          saturation_horizon_year:
+            {{value: {saturation_horizon_year}, source: x, confidence: high, tag: MODEL}}
+        evidence:
+          source_stale_after_days: {{value: 365, source: x, confidence: high, tag: MODEL}}
+          source_type_rank:
+            official: {{value: 3, source: x, confidence: high, tag: MODEL}}
+          confidence_rank:
+            high: {{value: 3, source: x, confidence: high, tag: MODEL}}
+          diligence_gate_topics:
+            values: [regulation]
+            source: x
+            confidence: high
+            tag: MODEL
+          recalibration_decisions:
+            values: [revised]
+            source: x
+            confidence: high
+            tag: MODEL
+          depth_thresholds:
+            min_records_per_sector: {{value: 1, source: x, confidence: high, tag: MODEL}}
+            min_topics_per_sector: {{value: 1, source: x, confidence: high, tag: MODEL}}
+            min_source_types_per_sector: {{value: 1, source: x, confidence: high, tag: MODEL}}
+            min_high_confidence_per_sector: {{value: 1, source: x, confidence: high, tag: MODEL}}
+        """
+    )
+
+
+def _write(tmp_path, body: str):
+    p = tmp_path / "methodology.yaml"
+    p.write_text(body, encoding="utf-8")
+    return p
+
+
+def test_synthetic_valid_yaml_loads(tmp_path):
+    # Guards the negative tests below: the builder must itself be valid.
+    config = mt.load_methodology_config(path=_write(tmp_path, _valid_methodology_yaml()))
+    assert config.horizon_years == 11
+    assert config.saturation_horizon_year == 2100
+
+
+def test_horizon_not_after_base_year_raises(tmp_path):
+    body = _valid_methodology_yaml(base_year=2035, horizon_year=2035)
+    with pytest.raises(ValueError, match="horizon_year must exceed"):
+        mt.load_methodology_config(path=_write(tmp_path, body))
+
+
+def test_saturation_before_horizon_raises(tmp_path):
+    body = _valid_methodology_yaml(horizon_year=2035, saturation_horizon_year=2030)
+    with pytest.raises(ValueError, match="saturation_horizon_year must be >="):
+        mt.load_methodology_config(path=_write(tmp_path, body))
+
+
+def test_mapping_requires_dict():
+    with pytest.raises(ValueError, match="must be a mapping"):
+        mt._mapping({"time": 5}, "time", {"a"})
+
+
+def test_mapping_reports_missing_keys():
+    with pytest.raises(ValueError, match="missing required keys"):
+        mt._mapping({"time": {}}, "time", {"a"})
+
+
+def test_metric_float_requires_mapping():
+    with pytest.raises(ValueError, match="must be a metric mapping"):
+        mt._metric_float(5, "portfolio.risk_epsilon")
+
+
+def test_metric_int_requires_mapping():
+    with pytest.raises(ValueError, match="must be a metric mapping"):
+        mt._metric_int("x", "time.base_year")
+
+
+def test_metric_float_map_rejects_empty():
+    with pytest.raises(ValueError, match="non-empty mapping"):
+        mt._metric_float_map({}, "portfolio.confidence_risk")
+
+
+def test_metric_int_map_rejects_empty():
+    with pytest.raises(ValueError, match="non-empty mapping"):
+        mt._metric_int_map({}, "evidence.source_type_rank")
+
+
+def test_string_values_requires_mapping():
+    with pytest.raises(ValueError, match="must be a mapping"):
+        mt._string_values([], "evidence.diligence_gate_topics")
+
+
+def test_string_values_reports_missing_keys():
+    with pytest.raises(ValueError, match="missing required keys"):
+        mt._string_values({"values": []}, "evidence.diligence_gate_topics")
+
+
+def test_string_values_reports_unknown_keys():
+    raw = {"values": ["a"], "source": "x", "confidence": "high", "tag": "MODEL", "extra": 1}
+    with pytest.raises(ValueError, match="unknown keys"):
+        mt._string_values(raw, "evidence.diligence_gate_topics")
+
+
+def test_string_values_rejects_non_string_values():
+    raw = {"values": "not-a-list", "source": "x", "confidence": "high", "tag": "MODEL"}
+    with pytest.raises(ValueError, match="must be a list of non-empty strings"):
+        mt._string_values(raw, "evidence.diligence_gate_topics")

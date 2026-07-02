@@ -100,6 +100,13 @@ class FermiModel:
         product -> product of mids; sum -> sum of mids. With ``point_method ==
         'geometric'`` and ``combine == 'sum'`` the geometric mean of mids is used.
 
+        ``point_method`` ONLY affects ``combine == 'sum'`` models. Under
+        ``combine == 'product'`` the point estimate is always the product of the mids
+        and ``point_method`` is ignored — including the default ``'geometric'``, which
+        is a no-op here (there is no separate "geometric product" point; the product
+        of mids already is the multiplicative anchor). A ``product``/``geometric``
+        model is therefore accepted and behaves identically to ``product``/``linear``.
+
         NOTE: this is a deterministic central *anchor* — the product of each factor's
         modal (mid) input. It is NOT the mode, median, or mean of the product
         distribution (the mode of a product of triangulars is not the product of the

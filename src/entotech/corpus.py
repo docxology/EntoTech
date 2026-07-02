@@ -95,10 +95,19 @@ class EntoTechCorpus:
         the de-duplication priors in ``sector_overlap.yaml``. Reported alongside the
         gross headline so the no-double-count assumption is auditable, not silent.
         With all-zero overlaps ``net == gross``.
+
+        Pairwise inclusion-exclusion is only a first-order approximation: with three
+        or more mutually-overlapping sectors it double-subtracts shared triple (and
+        higher) intersections, so with aggressive overlap priors the summed deduction
+        can exceed the gross total and drive the raw figure negative. A negative
+        de-double-counted market is not a meaningful quantity, so the result is
+        clamped at 0 rather than reported as-is (the gross headline and per-pair
+        priors remain available for audit).
         """
         by_id = {s.id: s.market_size_2024 for s in self.sectors}
+        gross = self.total_market_2024()
         deduction = sum(frac * min(by_id[a], by_id[b]) for a, b, frac in self.sector_overlaps)
-        return self.total_market_2024() - deduction
+        return max(0.0, gross - deduction)
 
     def total_market_2035_base(self) -> float:
         """Sum of each sector's base-scenario 2035 projection."""

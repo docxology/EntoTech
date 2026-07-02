@@ -153,6 +153,134 @@ def test_load_visualization_scholarship_rejects_future_checked_date(tmp_path):
         vs.load_visualization_scholarship(future_date, references_path=_refs(tmp_path))
 
 
+def test_load_visualization_scholarship_rejects_non_mapping_source(tmp_path):
+    body = """
+        meta:
+          as_of: "2026-06-05"
+        sources:
+          - just-a-string
+    """
+    with pytest.raises(ValueError, match=r"sources\[0\] must be a mapping"):
+        vs.load_visualization_scholarship(_ledger(tmp_path, body), references_path=_refs(tmp_path))
+
+
+def test_load_visualization_scholarship_rejects_empty_sources(tmp_path):
+    body = """
+        meta:
+          as_of: "2026-06-05"
+        sources: []
+    """
+    with pytest.raises(ValueError, match="no visualization scholarship sources defined"):
+        vs.load_visualization_scholarship(_ledger(tmp_path, body), references_path=_refs(tmp_path))
+
+
+def _record_dict(**overrides) -> dict:
+    """A complete, valid raw record mapping for direct ``_parse_record`` tests."""
+    base = {
+        "key": "TEST-VIS-2026",
+        "title": "Test visualization source",
+        "source_url": "https://example.test/visualization",
+        "source_type": "peer_reviewed",
+        "checked_date": "2026-06-05",
+        "standards": ["perceptual_accuracy"],
+        "channels": ["magnitude_context"],
+        "contribution": "Validates a figure-disclosure rule.",
+        "paper_use": "Bind the figure rule to a source.",
+    }
+    base.update(overrides)
+    return base
+
+
+def test_parse_record_reports_missing_required_keys():
+    with pytest.raises(ValueError, match="missing required keys"):
+        vs._parse_record({}, where="sources[0]", known_source_keys=set())
+
+
+def test_parse_record_reports_unknown_keys():
+    with pytest.raises(ValueError, match="unknown keys"):
+        vs._parse_record(
+            _record_dict(bogus_field=1), where="sources[0]", known_source_keys=set()
+        )
+
+
+def test_parse_record_rejects_malformed_reference_key():
+    # Key is present in references yet is not a syntactically valid reference key.
+    with pytest.raises(ValueError, match="is not a valid reference key"):
+        vs._parse_record(
+            _record_dict(key="bad key"),
+            where="sources[0]",
+            known_source_keys={"bad key"},
+        )
+
+
+def test_parse_record_rejects_blank_authors():
+    with pytest.raises(ValueError, match="authors must be a non-empty string"):
+        vs._parse_record(
+            _record_dict(authors="   "),
+            where="sources[0]",
+            known_source_keys={"TEST-VIS-2026"},
+        )
+
+
+def test_parse_record_rejects_blank_doi():
+    with pytest.raises(ValueError, match="doi must be a non-empty string"):
+        vs._parse_record(
+            _record_dict(doi=""),
+            where="sources[0]",
+            known_source_keys={"TEST-VIS-2026"},
+        )
+
+
+def test_parse_record_rejects_out_of_range_year():
+    with pytest.raises(ValueError, match="year must be an integer >= 1900"):
+        vs._parse_record(
+            _record_dict(year=1800),
+            where="sources[0]",
+            known_source_keys={"TEST-VIS-2026"},
+        )
+
+
+def test_source_keys_missing_references_file_raises(tmp_path):
+    with pytest.raises(FileNotFoundError, match="references file not found"):
+        vs._source_keys(tmp_path / "does_not_exist.md")
+
+
+def test_required_str_rejects_blank():
+    with pytest.raises(ValueError, match="must be a non-empty string"):
+        vs._required_str({"title": "   "}, "title", "sources[0]")
+
+
+def test_string_tuple_rejects_non_string_list():
+    with pytest.raises(ValueError, match="must be a list of non-empty strings"):
+        vs._string_tuple(["ok", 3], "sources[0].standards")
+
+
+def test_parse_date_rejects_non_string():
+    with pytest.raises(ValueError, match="must be an ISO date string"):
+        vs._parse_date(20260605, "sources[0].checked_date")
+
+
+def test_scholarship_as_of_reads_meta_as_of(tmp_path):
+    path = _ledger(tmp_path, _valid_yaml())  # meta.as_of == "2026-06-05"
+    assert vs.scholarship_as_of(path) == date(2026, 6, 5)
+
+
+def test_scholarship_as_of_requires_meta_as_of(tmp_path):
+    path = _ledger(tmp_path, "sources: []\n")  # no meta block at all
+    with pytest.raises(ValueError, match="meta.as_of is required"):
+        vs.scholarship_as_of(path)
+
+
+def test_scholarship_as_of_label_is_iso():
+    assert vs.scholarship_as_of_label(date(2026, 6, 22)) == "2026-06-22"
+
+
+def test_real_scholarship_as_of_is_a_past_date():
+    as_of = vs.scholarship_as_of()
+    assert isinstance(as_of, date)
+    assert as_of <= date.today()
+
+
 def test_current_visualization_scholarship_ledger_is_reference_bound_and_current():
     rows = vs.load_visualization_scholarship()
     assert len(rows) == 97
