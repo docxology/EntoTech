@@ -83,20 +83,14 @@ def _historical_source_date_label(year: int, unit: str | None) -> str:
 def _build_historical_source_era_rows(chronology_rows: list[dict]) -> list[dict]:
     era_rows = []
     for label, start_year, end_year, reading in HISTORICAL_SOURCE_ERA_BANDS:
-        rows = [
-            row
-            for row in chronology_rows
-            if start_year <= row["source_year"] <= end_year
-        ]
+        rows = [row for row in chronology_rows if start_year <= row["source_year"] <= end_year]
         if not rows:
             continue
         first_date = rows[0]["date"]
         last_date = rows[-1]["date"]
         era_rows.append(
             {
-                "date_band": f"{first_date}-{last_date}"
-                if first_date != last_date
-                else first_date,
+                "date_band": f"{first_date}-{last_date}" if first_date != last_date else first_date,
                 "era": label,
                 "source_count": len(rows),
                 "source_keys": [row["source_key"] for row in rows],
@@ -136,12 +130,8 @@ def _build_historical_source_vars(corpus: EntoTechCorpus) -> dict:
     era_rows = _build_historical_source_era_rows(pre1900_rows)
     return {
         "historical_source_count": len(chronology_rows),
-        "historical_source_first_date": (
-            chronology_rows[0]["date"] if chronology_rows else "none"
-        ),
-        "historical_source_last_date": (
-            chronology_rows[-1]["date"] if chronology_rows else "none"
-        ),
+        "historical_source_first_date": (chronology_rows[0]["date"] if chronology_rows else "none"),
+        "historical_source_last_date": (chronology_rows[-1]["date"] if chronology_rows else "none"),
         "historical_source_chronology_rows": chronology_rows,
         "pre1500_source_count": len(pre1500_rows),
         "pre1500_source_first_date": pre1500_rows[0]["date"] if pre1500_rows else "none",
@@ -436,9 +426,9 @@ def _build_method_visualization_vars(corpus: EntoTechCorpus) -> dict:
         "statistical_visualization_four_source_floor_standard_count": sum(
             1 for row in visualization_standard_rows if row.source_count == 4
         ),
-        "statistical_visualization_top_standard": visualization_standard_rows[
-            0
-        ].standard.replace("_", " "),
+        "statistical_visualization_top_standard": visualization_standard_rows[0].standard.replace(
+            "_", " "
+        ),
         "statistical_visualization_max_standard_source_count": max(
             row.source_count for row in visualization_standard_rows
         ),
@@ -449,9 +439,7 @@ def _build_method_visualization_vars(corpus: EntoTechCorpus) -> dict:
         "statistical_visualization_min_lane_source_count": min(
             row.source_count for row in visualization_lane_strength_rows
         ),
-        "statistical_visualization_disclosure_channel_depth_count": len(
-            visualization_channel_rows
-        ),
+        "statistical_visualization_disclosure_channel_depth_count": len(visualization_channel_rows),
         "statistical_visualization_max_channel_source_count": max(
             row.source_count for row in visualization_channel_rows
         ),
@@ -546,8 +534,7 @@ def to_markdown(v: dict) -> str:
     ]
     for row in v["pre1900_source_era_rows"]:
         citations = ", ".join(
-            f"[{source['source_key']}]({source['source_url']})"
-            for source in row["sources"]
+            f"[{source['source_key']}]({source['source_url']})" for source in row["sources"]
         )
         lines.append(
             f"| {row['date_band']} | {row['era']} | {row['source_count']} | "

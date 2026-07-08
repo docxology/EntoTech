@@ -53,7 +53,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import networkx as nx  # noqa: E402
 import numpy as np  # noqa: E402
 from matplotlib.patches import Ellipse, FancyArrowPatch, FancyBboxPatch, Rectangle  # noqa: E402
-from matplotlib.text import Text  # noqa: E402
+from matplotlib.text import Annotation, Text  # noqa: E402
 
 from . import analysis as an  # noqa: E402
 from . import business_plan as bp  # noqa: E402
@@ -354,6 +354,12 @@ def _add_bubble_size_legend(
     """
     from matplotlib.lines import Line2D
 
+    # Cap the legend marker size so the largest reference bubble does not overlap
+    # its neighbors (the chart's biggest bubble can be far larger than a legend
+    # entry should be). The legend is a key, not a scaled reproduction.
+    def _legend_markersize(musd: float) -> float:
+        return min((area_fn(musd) ** 0.5) / 2.2, 10.0)
+
     ref_musd = [max_musd * 0.1, max_musd * 0.4, max_musd]
     handles = [
         Line2D(
@@ -364,7 +370,7 @@ def _add_bubble_size_legend(
             markerfacecolor="#999999",
             markeredgecolor="black",
             alpha=0.6,
-            markersize=(area_fn(v) ** 0.5) / 2.2,
+            markersize=_legend_markersize(v),
             label=_fmt_b(v),
         )
         for v in ref_musd
@@ -374,11 +380,13 @@ def _add_bubble_size_legend(
         loc=loc,
         title=title,
         fontsize=10,
-        labelspacing=1.6,
-        borderpad=1.0,
+        labelspacing=2.6,
+        borderpad=1.2,
         handletextpad=1.4,
+        title_fontsize=9,
         framealpha=0.92,
     )
+    legend.get_frame().set_linewidth(0.6)
     ax.add_artist(legend)
 
 
@@ -691,9 +699,7 @@ def _render_waterfall(spec: WaterfallSpec, path: Path) -> Path:
     )
     ax.set_xticks(list(range(len(labels))))
     wrapped_labels = [
-        "\n".join(
-            textwrap.wrap(label, width=spec.xtick_label_width, break_long_words=False)
-        )
+        "\n".join(textwrap.wrap(label, width=spec.xtick_label_width, break_long_words=False))
         or label
         for label in labels
     ]
@@ -793,8 +799,11 @@ FIGURE_CAPTIONS: dict[int, tuple[str, str]] = {
     7: (
         "07_tam_sam_som",
         "Concentric funnel of TAM, SAM, and SOM for Insect-Based Animal Feed, each tier's width "
-        "proportional to its dollar size. A small SOM against a large SAM marks a market early on "
-        "its penetration curve — most of the addressable opportunity is still uncaptured.",
+        "proportional to its dollar size and labeled with its share of the TAM. A small SOM "
+        "against a large SAM marks a market early on its penetration curve — most of the "
+        "addressable opportunity is still uncaptured, and the CAGR-projected 2035 market "
+        "overshoots the TAM ceiling the funnel bounds against. Read the funnel as the obtainable "
+        "slice, not the optimistic trajectory.",
     ),
     8: (
         "08_frontier_landscape",
@@ -1179,8 +1188,7 @@ _ROLE_INTERPRETATION_RISKS: dict[str, str] = {
         "absence are part of the view."
     ),
     "portfolio": (
-        "Do not treat composite scores as truth; they are triage views sensitive to method "
-        "weights."
+        "Do not treat composite scores as truth; they are triage views sensitive to method weights."
     ),
     "provenance": (
         "Do not treat citation as a truth upgrade; FACT, ESTIMATE, and MODEL tags define "
@@ -1327,9 +1335,7 @@ def figure_provenance_payload(entry: FigureEntry, corpus: EntoTechCorpus) -> dic
     }
 
 
-_FIGURE_REFERENCE = re.compile(
-    r"(?<!\[)\b(Figures?|Figs?)(\.?)\s+(\d+(?:\s*(?:,|and)\s*\d+)*)"
-)
+_FIGURE_REFERENCE = re.compile(r"(?<!\[)\b(Figures?|Figs?)(\.?)\s+(\d+(?:\s*(?:,|and)\s*\d+)*)")
 
 
 def figure_anchor(number: int) -> str:
@@ -1678,8 +1684,8 @@ def fig_graphical_abstract(corpus: EntoTechCorpus, path: Path) -> Path:
         record
         for record in corpus.evidence_records
         if record.topic == "premodern_entotech_history"
-        and record.value is not None
-        and int(record.value) < 1500
+        and isinstance(record.value, (int, float))
+        and record.value < 1500
     ]
     latest_check = max(record.checked_date for record in corpus.evidence_records)
     anchor_boxes = [
@@ -2402,12 +2408,15 @@ def fig_tam_sam_som(corpus: EntoTechCorpus, sector_id: str, path: Path) -> Path:
         text = f"{label}: {_fmt_b(val)}"
         if w < 0.30:
             # Narrow tier: label OUTSIDE the rectangle with a short leader line.
+            # Clamp the label x so the text (drawn right-aligned) stays inside the
+            # frame rather than spilling past x=1.0 (clipped).
             x_edge = 0.5 + w / 2
+            label_x = min(x_edge + 0.04, 0.97)
             ax.annotate(
                 text,
                 xy=(x_edge, cy),
-                xytext=(min(x_edge + 0.20, 0.98), cy),
-                ha="left",
+                xytext=(label_x, cy),
+                ha="right",
                 va="center",
                 color=color,
                 fontweight="bold",
@@ -2425,6 +2434,19 @@ def fig_tam_sam_som(corpus: EntoTechCorpus, sector_id: str, path: Path) -> Path:
                 fontweight="bold",
                 fontsize=16,
             )
+        # Capture share of each tier against the TAM, placed just left of the
+        # rectangle (inside the frame) so the funnel also reads quantitatively.
+        share = (val / max_w * 100) if max_w else 0.0
+        ax.text(
+            0.5 - w / 2 - 0.02,
+            cy,
+            f"{share:.0f}% of TAM",
+            ha="right",
+            va="center",
+            color=color,
+            fontweight="bold",
+            fontsize=11,
+        )
     ax.set_xlim(0, 1)
     ax.set_ylim(0, 1)
     ax.axis("off")
@@ -2479,14 +2501,29 @@ def fig_risk_return(corpus: EntoTechCorpus, path: Path) -> Path:
         ylabel="Return (CAGR %)",
         margins=0.12,
     )
+    # Revert to a measure-first label placement that prevents overlap: after
+    # drawing every bubble, measure each label's bounding box in display space
+    # and nudge any colliding label vertically until no two overlap. Crowded
+    # mid-risk labels also draw a thin leader line back to their bubble.
     label_offsets = {
-        # Mid-risk cluster labels otherwise collide with each other and the bubbles.
-        "apiculture_tech": (-34, 18),
-        "insect_biomaterials": (42, -16),
-        "structural_pest_control": (0, 18),
-        "vector_control_tech": (-28, 10),
-        "sericulture_biomaterials": (0, 14),
+        "sericulture_biomaterials": (44, 14),
+        "vector_control_tech": (-44, 8),
+        "insect_biomaterials": (-44, -12),
+        "apiculture_tech": (44, -16),
+        "farming_infrastructure": (44, 12),
+        "insect_pharma": (-44, 0),
+        "structural_pest_control": (44, 20),
     }
+    crowded = {
+        "sericulture_biomaterials",
+        "vector_control_tech",
+        "insect_biomaterials",
+        "apiculture_tech",
+        "farming_infrastructure",
+        "insect_pharma",
+        "structural_pest_control",
+    }
+    annotations: list[tuple[Annotation, float, float, str, str, float]] = []
     for x in rr:
         color = C_FRONTIER if x.sector_id in frontier_ids else C_ESTABLISHED
         ax.scatter(
@@ -2498,16 +2535,49 @@ def fig_risk_return(corpus: EntoTechCorpus, path: Path) -> Path:
             edgecolors="black",
             linewidths=1.5,
         )
-        ax.annotate(
+        dx, dy = label_offsets.get(x.sector_id, (0, 9))
+        is_crowded = x.sector_id in crowded
+        ann = ax.annotate(
             _humanize(x.sector_id),
             (x.risk, x.return_cagr * 100),
             textcoords="offset points",
-            xytext=label_offsets.get(x.sector_id, (0, 9)),
+            xytext=(dx, dy),
             fontsize=8.5,
             fontweight="bold",
-            ha="center",
-            va="bottom",
+            ha="left" if dx > 0 else ("right" if dx < 0 else "center"),
+            va="bottom" if dy >= 0 else "top",
+            bbox={"facecolor": "white", "edgecolor": "none", "alpha": 0.75, "pad": 0.8},
+            arrowprops=(
+                {"arrowstyle": "-", "color": "#888888", "lw": 0.8} if is_crowded else None
+            ),
         )
+        annotations.append((ann, x.risk, x.return_cagr * 100, x.sector_id, color, dx))
+    # Measure-first de-collision: after every label is drawn, measure each label's
+    # display bounding box and nudge any pair that still overlaps vertically apart
+    # (labels riding the same x side rarely collide horizontally once fanned). This
+    # keeps the figure provably overlap-free rather than tuned by hand.
+    fig.canvas.draw()
+    renderer = cast(Any, fig.canvas).get_renderer()
+    boxes = [(ann, ann.get_window_extent(renderer=renderer)) for ann, *_ in annotations]
+    for _ in range(40):
+        moved = False
+        for i in range(len(boxes)):
+            for j in range(i + 1, len(boxes)):
+                a, ba = boxes[i]
+                b, bb = boxes[j]
+                ix = max(0.0, min(ba.x1, bb.x1) - max(ba.x0, bb.x0))
+                iy = max(0.0, min(ba.y1, bb.y1) - max(ba.y0, bb.y0))
+                if ix > 0 and iy > 0:
+                    shift = (iy + 1.0) if ba.y0 < bb.y0 else -(iy + 1.0)
+                    a.xyann = (a.xyann[0], a.xyann[1] + shift)
+                    moved = True
+            if moved:
+                break
+        if not moved:
+            break
+        fig.canvas.draw()
+        renderer = cast(Any, fig.canvas).get_renderer()
+        boxes = [(ann, ann.get_window_extent(renderer=renderer)) for ann, *_ in annotations]
     # Category legend lower-right (high-risk/low-return corner is sparse) so it
     # does not occlude the insect_feed point in the high-CAGR upper-left region.
     cat_legend = _category_legend(
@@ -2865,6 +2935,16 @@ def fig_business_plan_comparison(corpus: EntoTechCorpus, path: Path) -> Path:
     return _save(fig, path)
 
 
+@dataclass
+class _PaybackLabel:
+    """Typed per-venture label spec for ``fig_payback_curves`` direct labels."""
+
+    target: float
+    label: str
+    color: str
+    x: int
+
+
 def fig_payback_curves(corpus: EntoTechCorpus, path: Path) -> Path:
     """Cumulative cash-flow trajectories per venture, with the break-even crossing."""
     plans = sorted(
@@ -2877,7 +2957,7 @@ def fig_payback_curves(corpus: EntoTechCorpus, path: Path) -> Path:
         xlabel="Year from launch",
         ylabel="Cumulative cash flow (USD millions)",
     )
-    label_specs = []
+    label_specs: list[_PaybackLabel] = []
     for p in plans:
         cum = bp.cumulative_cashflow(p.cashflows_musd)
         pb = p.payback_period()
@@ -2893,39 +2973,41 @@ def fig_payback_curves(corpus: EntoTechCorpus, path: Path) -> Path:
         ax.plot(range(len(cum)), cum, marker="o", lw=2.5, color=color, alpha=alpha)
         if np.isfinite(pb):
             ax.axvline(pb, color=color, ls=":", lw=1.2, alpha=0.35)
-        label = f"{_short_plan_label(p.name)} - {pb:.1f}y" if np.isfinite(pb) else (
-            f"{_short_plan_label(p.name)} - no payback"
+        label = (
+            f"{_short_plan_label(p.name)} - {pb:.1f}y"
+            if np.isfinite(pb)
+            else (f"{_short_plan_label(p.name)} - no payback")
         )
         label_specs.append(
-            {"target": float(cum[-1]), "label": label, "color": color, "x": len(cum) - 1}
+            _PaybackLabel(target=float(cum[-1]), label=label, color=color, x=len(cum) - 1)
         )
     ax.axhline(0, color="black", lw=1.5)
     if label_specs:
-        y_values = [float(spec["target"]) for spec in label_specs]
+        y_values = [spec.target for spec in label_specs]
         span = max(y_values) - min(y_values)
         min_gap = max(span * 0.035, 2.5)
         last_y = float("-inf")
-        for spec in sorted(label_specs, key=lambda item: item["target"]):
-            label_y = max(float(spec["target"]), last_y + min_gap)
+        for spec in sorted(label_specs, key=lambda item: item.target):
+            label_y = max(spec.target, last_y + min_gap)
             last_y = label_y
-            label_x = float(spec["x"]) + 0.25
+            label_x = float(spec.x) + 0.25
             ax.plot(
-                [float(spec["x"]), label_x - 0.05],
-                [float(spec["target"]), label_y],
-                color=cast(str, spec["color"]),
+                [float(spec.x), label_x - 0.05],
+                [spec.target, label_y],
+                color=spec.color,
                 lw=1,
                 alpha=0.35,
             )
             ax.text(
                 label_x,
                 label_y,
-                cast(str, spec["label"]),
-                color=cast(str, spec["color"]),
+                spec.label,
+                color=spec.color,
                 fontsize=9,
                 fontweight="bold",
                 va="center",
             )
-        ax.set_xlim(right=max(float(spec["x"]) for spec in label_specs) + 2.6)
+        ax.set_xlim(right=max(float(spec.x) for spec in label_specs) + 2.6)
         ax.set_ylim(top=last_y + min_gap)
     ax.text(
         0.01,

@@ -168,8 +168,7 @@ def _md_cell(value: object) -> str:
 
 def _historical_source_table(raw: dict) -> str:
     head = (
-        "| Date | Citation | Historical function | EntoTech reading |\n"
-        "| ---: | --- | --- | --- |"
+        "| Date | Citation | Historical function | EntoTech reading |\n| ---: | --- | --- | --- |"
     )
     rows = []
     for row in raw["pre1900_source_chronology_rows"]:
@@ -182,10 +181,7 @@ def _historical_source_table(raw: dict) -> str:
 
 
 def _historical_source_era_table(raw: dict) -> str:
-    head = (
-        "| Date band | Era | Sources | Citation-date reading |\n"
-        "| ---: | --- | --- | --- |"
-    )
+    head = "| Date band | Era | Sources | Citation-date reading |\n| ---: | --- | --- | --- |"
     rows = []
     for row in raw["pre1900_source_era_rows"]:
         citations = ", ".join(
@@ -404,7 +400,9 @@ def _orcid_html_line() -> str:
     for author in _author_metadata():
         orcid = str(author.get("orcid", "")).strip()
         if orcid:
-            pairs.append(f"{html_escape(str(author['name']))}: {_html_link(orcid, _orcid_url(orcid))}")
+            pairs.append(
+                f"{html_escape(str(author['name']))}: {_html_link(orcid, _orcid_url(orcid))}"
+            )
     return "; ".join(pairs)
 
 
@@ -413,7 +411,9 @@ def _orcid_tex_line() -> str:
     for author in _author_metadata():
         orcid = str(author.get("orcid", "")).strip()
         if orcid:
-            pairs.append(f"{_latex_escape(str(author['name']))}: {_latex_href(orcid, _orcid_url(orcid))}")
+            pairs.append(
+                f"{_latex_escape(str(author['name']))}: {_latex_href(orcid, _orcid_url(orcid))}"
+            )
     return "; ".join(pairs)
 
 

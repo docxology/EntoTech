@@ -198,9 +198,7 @@ def test_parse_record_reports_missing_required_keys():
 
 def test_parse_record_reports_unknown_keys():
     with pytest.raises(ValueError, match="unknown keys"):
-        vs._parse_record(
-            _record_dict(bogus_field=1), where="sources[0]", known_source_keys=set()
-        )
+        vs._parse_record(_record_dict(bogus_field=1), where="sources[0]", known_source_keys=set())
 
 
 def test_parse_record_rejects_malformed_reference_key():

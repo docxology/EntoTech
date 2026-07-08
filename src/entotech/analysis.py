@@ -858,10 +858,7 @@ def _sector_depth_config(
     missing = sorted(set(_SECTOR_DEPTH_THRESHOLDS) - set(threshold_rows))
     unknown = sorted(set(threshold_rows) - set(_SECTOR_DEPTH_THRESHOLDS))
     if missing or unknown:
-        raise ValueError(
-            "sector_depth thresholds mismatch; "
-            f"missing={missing}, unknown={unknown}"
-        )
+        raise ValueError(f"sector_depth thresholds mismatch; missing={missing}, unknown={unknown}")
     thresholds: dict[str, int] = {}
     for key in _SECTOR_DEPTH_THRESHOLDS:
         metric = parse_metric(threshold_rows[key], where=f"sector_depth.{key}")
@@ -924,14 +921,10 @@ def sector_depth_audit(corpus: EntoTechCorpus) -> list[SectorDepthAuditRow]:
             "min_fermi_models": len(fermi_by_sector[sector.id]),
             "min_business_plans": plan_counts[sector.id],
         }
-        lane_pass = {
-            key: values[key] >= thresholds[key] for key in _SECTOR_DEPTH_THRESHOLDS
-        }
+        lane_pass = {key: values[key] >= thresholds[key] for key in _SECTOR_DEPTH_THRESHOLDS}
         lane_pass["projection_params"] = sector.id in corpus.projection_params
         missing_lanes = tuple(
-            _SECTOR_DEPTH_LANE_LABELS[key]
-            for key, ok in lane_pass.items()
-            if not ok
+            _SECTOR_DEPTH_LANE_LABELS[key] for key, ok in lane_pass.items() if not ok
         )
         passed_lanes = sum(1 for ok in lane_pass.values() if ok)
         total_lanes = len(lane_pass)
@@ -1104,9 +1097,7 @@ def statistical_visualization_audit(
 ) -> list[StatisticalVisualizationAuditRow]:
     """Bind method lanes to source-backed disclosure channels."""
     records = visualization_scholarship_rows()
-    source_count_by_channel = Counter(
-        channel for record in records for channel in record.channels
-    )
+    source_count_by_channel = Counter(channel for record in records for channel in record.channels)
     rows: list[StatisticalVisualizationAuditRow] = []
     for method_row in method_validation_matrix(corpus):
         required_channels = _channels_for_lane(method_row.lane)

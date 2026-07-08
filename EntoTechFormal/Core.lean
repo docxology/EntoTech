@@ -24,6 +24,8 @@ satisfy once loaded.
 
 namespace EntoTechFormal
 
+universe u v
+
 /-- Provenance tags used throughout EntoTech. -/
 inductive ProvenanceTag where
   | fact
@@ -49,17 +51,17 @@ structure Metric (α : Type u) where
 namespace Metric
 
 /-- Replace a metric value while retaining the same provenance record. -/
-def withValue (metric : Metric α) (value : β) : Metric β :=
+def withValue (α : Type u) (metric : Metric α) (β : Type v) (value : β) : Metric β :=
   { value := value, provenance := metric.provenance }
 
 /-- Replacing a metric value cannot silently drop or rewrite provenance. -/
-theorem withValue_preserves_provenance (metric : Metric α) (value : β) :
-    (metric.withValue value).provenance = metric.provenance := by
+theorem withValue_preserves_provenance (α : Type u) (metric : Metric α) (β : Type v) (value : β) :
+    (metric.withValue α β value).provenance = metric.provenance := by
   rfl
 
 /-- Replacing a metric value preserves the fail-closed source non-emptiness proof. -/
-theorem withValue_source_nonempty (metric : Metric α) (value : β) :
-    (metric.withValue value).provenance.source ≠ "" := by
+theorem withValue_source_nonempty (α : Type u) (metric : Metric α) (β : Type v) (value : β) :
+    (metric.withValue α β value).provenance.source ≠ "" := by
   exact metric.provenance.source_nonempty
 
 end Metric
@@ -126,7 +128,8 @@ theorem missing_lanes_eq_zero_of_complete (row : SectorDepthRow) (h : row.Comple
 theorem complete_of_missing_lanes_eq_zero (row : SectorDepthRow) (h : row.missingLanes = 0) :
     row.Complete := by
   unfold missingLanes Complete at *
-  exact Nat.eq_of_sub_eq_zero row.lanes_passed_le_total h
+  have h1 : row.lanesTotal ≤ row.lanesPassed := Nat.sub_eq_zero_iff_le.mp h
+  exact Nat.le_antisymm row.lanes_passed_le_total h1
 
 /-- Completeness is equivalent to having no missing lanes. -/
 theorem complete_iff_no_missing_lanes (row : SectorDepthRow) :

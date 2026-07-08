@@ -143,7 +143,8 @@ def _rubric_for_row(row: dict[str, Any], *, min_width: int, min_height: int) -> 
         "pdf_legibility": _status(row["width"] >= min_width and row["height"] >= min_height),
         "html_legibility": _status(checks["nonblank"] and row["file_size_bytes"] > 1000),
         "editorial_framing": _status(
-            row["decision_question"].endswith("?") and len(row["insight_title"]) >= 40
+            row["decision_question"].endswith("?")
+            and len(row["insight_title"]) >= 40
             and complete_brief
             and row["data_relationship"] == brief["data_relationship"]
             and row["interpretation_risk"] == brief["interpretation_risk"]

@@ -195,9 +195,7 @@ def test_generated_variables_business_plans_match_engine():
     feed_plan = next(plan for plan in plans if plan.id == "bsf_feed_plant")
     assert variables["best_near_term_plan_name"] == best_irr_plan.name
     assert variables["best_near_term_sector_name"] == corpus.sector_by_id(best_irr_plan.sector).name
-    assert variables["best_near_term_irr_pct"] == pytest.approx(
-        round(best_irr_plan.irr() * 100, 1)
-    )
+    assert variables["best_near_term_irr_pct"] == pytest.approx(round(best_irr_plan.irr() * 100, 1))
     assert variables["best_near_term_profitability_index"] == pytest.approx(
         round(best_irr_plan.profitability_index(), 2)
     )

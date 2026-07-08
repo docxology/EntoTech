@@ -20,7 +20,9 @@ def main() -> int:
     for stale in FIGURES_DIR.glob("*.png"):
         if stale.name not in expected:
             stale.unlink()
-    cover = figures.fig_graphical_abstract(corpus, FIGURES_DIR / figures.COVER_FIGURE_ENTRY.filename)
+    cover = figures.fig_graphical_abstract(
+        corpus, FIGURES_DIR / figures.COVER_FIGURE_ENTRY.filename
+    )
     paths = figures.render_all(corpus, FIGURES_DIR)
     print(cover)
     for p in paths:

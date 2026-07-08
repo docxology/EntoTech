@@ -234,9 +234,7 @@ def test_authored_manuscript_uses_registry_figure_tokens():
 def test_assembled_figure_anchors_resolve_once():
     mod = _load_build()
     body = mod._body_document()
-    missing = [
-        number for number in mod.FIGURE_CAPTIONS if f'id="figure-{number:02d}"' not in body
-    ]
+    missing = [number for number in mod.FIGURE_CAPTIONS if f'id="figure-{number:02d}"' not in body]
     duplicated = [
         number for number in mod.FIGURE_CAPTIONS if body.count(f'id="figure-{number:02d}"') > 1
     ]

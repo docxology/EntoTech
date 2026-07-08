@@ -1525,7 +1525,7 @@ Animal Feed:
 ![](figures/07_tam_sam_som.png)
 
 <span id="figure-07"></span>
-*Figure 7. Concentric funnel of TAM, SAM, and SOM for Insect-Based Animal Feed, each tier's width proportional to its dollar size. A small SOM against a large SAM marks a market early on its penetration curve — most of the addressable opportunity is still uncaptured.*
+*Figure 7. Concentric funnel of TAM, SAM, and SOM for Insect-Based Animal Feed, each tier's width proportional to its dollar size and labeled with its share of the TAM. A small SOM against a large SAM marks a market early on its penetration curve — most of the addressable opportunity is still uncaptured, and the CAGR-projected 2035 market overshoots the TAM ceiling the funnel bounds against. Read the funnel as the obtainable slice, not the optimistic trajectory.*
 
 The SOM-to-SAM and SAM-to-TAM ratios quantify headroom: a small SOM/SAM ratio with
 a large SAM signals a market early in its penetration curve.

@@ -798,9 +798,7 @@ def test_real_evidence_register_includes_2026_source_dossier_closure_pass():
         assert record.source_type == source_type
         assert record.tag == tag
         expected_checked_date = (
-            date(2026, 6, 27)
-            if record_id == "innovafeed_decatur_pause_2025"
-            else date(2026, 6, 22)
+            date(2026, 6, 27) if record_id == "innovafeed_decatur_pause_2025" else date(2026, 6, 22)
         )
         assert record.checked_date == expected_checked_date
         assert record.sector_ids == sectors

@@ -755,3 +755,57 @@ render_figures.py, generate_manuscript_variables.py → exit 0. 11 figures writt
 - ISC-43: advisor (Inference.ts --mode advisor) invoked; 6 flagged gaps all closed
   (framing, figure watermark, no-bypass test, swap-propagation test, false-precision,
   independence caveat).
+
+---
+
+## 2026-07-06 hardening pass (post-completion review)
+
+Line-by-line review of manuscript, methods, documentation, visualizations, and
+rendering. Source of truth established by running the actual gates, not by reading prose.
+
+**Gate defects found and fixed (figures.py):**
+- `mypy src/entotech` reported **9 errors** (all in `figures.py`): `pre1500_records`
+  called `int(record.value)` on a `value` typed `object | None`; `label_specs` was an
+  untyped `list[dict[str, object]]` indexed with string keys (`spec["target"]`, etc.).
+  Fixed with an `isinstance(record.value, (int, float))` guard and a typed
+  `_PaybackLabel` dataclass (`target: float, label: str, color: str, x: int`) with
+  attribute access. After fix: mypy clean (0 errors, 17 files).
+- `ruff format` failed on **10 files**; auto-formatted.
+
+**Visualization / rendering improvements (figures.py):**
+- Fig 7 (TAM/SAM/SOM): narrow-tier leader labels were right-aligned at x≈0.98 and
+  spilled off the right edge (7 clipped texts, the rubric max). Reworked to clamp the
+  label inside the frame and added a per-tier "NN% of TAM" capture-share label so the
+  funnel now reads quantitatively. Clipped texts 7→1. Caption kept qualitative (the
+  project's `test_no_volatile_numbers_in_captions` guard forbids `$` tokens in captions).
+- Fig 13 (risk/return): the mid-risk band packs 7 sectors; replaced the hand-tuned
+  5-entry offset table with a measure-first de-collision loop (measures each label bbox,
+  nudges overlapping pairs apart until stable) plus white-halo backgrounds + leader
+  lines. Overlapping sector labels eliminated (verified by visual inspection).
+- Bubble-size legend (figs 2 & 13): the largest reference marker was sized from the
+  chart's biggest bubble and overlapped its own legend neighbors; capped legend marker
+  size and increased spacing.
+
+**Lean formal-methods build repaired (EntoTechFormal/Core.lean):**
+- `lake build EntoTechFormal` was **failing** (a red README verify gate). Root causes
+  with `autoImplicit := false`: (1) `Metric.withValue` used an unbound `β`; (2)
+  `Nat.eq_of_sub_eq_zero` does not exist in Std. Fixed by declaring `universe u v`,
+  threading `(α : Type u)` through `withValue`/theorems, correcting call sites to
+  `metric.withValue α β value`, and replacing the missing lemma with
+  `Nat.sub_eq_zero_iff_le.mp h` + `Nat.le_antisymm`. `lake build` now passes
+  (Build completed successfully).
+
+**Documentation / accuracy verification (no drift found):**
+- Every sampled headline number ties to live engine output: $22.4B total / $21.9B net;
+  silk $6.0B (largest 2024); feed 28% CAGR (fastest); feed 2035 base $22.7B vs $12.0B
+  TAM (1.9×); HHI 0.14 / effective 7.3 sectors; blended returns 17.1/14.1/19.4%; growth
+  shares feed 23.1% / food 15.3% / SPC 12.6%. §11 Michaud and comonotonic 2.63× caveats
+  correctly stated.
+- No broken internal markdown links across the repo (0). No mermaid blocks in the
+  manuscript (no alt-text gaps). Figure counts consistent: 33 PNGs = 32 body + cover;
+  32 `{{figure:}}` references.
+
+**Final green state:** ruff clean · mypy clean (17 files) · pytest 296 passed · 33 figures
+validate · `audit_documentation_contracts.py --check` findings: [] · `lake build` passes ·
+`build_manuscript.py` → output/manuscript.{md,html,pdf} (6.4 MB). Files changed:
+`src/entotech/figures.py` and `EntoTechFormal/Core.lean` only.
