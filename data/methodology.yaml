@@ -68,6 +68,48 @@ projection:
     confidence: medium
     tag: MODEL
 
+simulation:
+  default_seed:
+    value: 2024
+    source: "EntoTech reproducibility convention shared by manuscript and figure simulations"
+    confidence: high
+    tag: MODEL
+  fermi_sample_size:
+    value: 100000
+    source: "EntoTech simulation-precision policy: expanded iid draw count for reported Fermi bands"
+    confidence: medium
+    tag: MODEL
+  aggregate_sample_size:
+    value: 100000
+    source: "EntoTech simulation-precision policy: expanded iid draw count for reported aggregate bands"
+    confidence: medium
+    tag: MODEL
+  diagnostic_batch_count:
+    value: 4
+    source: "EntoTech convergence audit convention: split a completed run into four independent-order batches"
+    confidence: medium
+    tag: MODEL
+  confidence_level:
+    value: 0.95
+    source: "EntoTech Monte Carlo error interval convention for the simulated mean"
+    confidence: high
+    tag: MODEL
+  relative_mcse_target:
+    value: 0.005
+    source: "EntoTech Monte Carlo precision gate: relative standard error target for the simulated mean"
+    confidence: medium
+    tag: MODEL
+  quantile_stability_target:
+    value: 0.02
+    source: "EntoTech convergence audit convention: maximum batch quantile spread relative to pooled quantile"
+    confidence: medium
+    tag: MODEL
+  quantile_method:
+    value: linear
+    source: "Hyndman-Fan quantile convention 7, implemented by NumPy's linear percentile method"
+    confidence: high
+    tag: MODEL
+
 evidence:
   source_stale_after_days:
     value: 365

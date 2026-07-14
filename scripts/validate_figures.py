@@ -138,7 +138,14 @@ def _rubric_for_row(row: dict[str, Any], *, min_width: int, min_height: int) -> 
         "encoding_fit": _status(any(term in caption_lower for term in ENCODING_TERMS)),
         "label_caption_clarity": _status(len(caption) >= 120 and len(alt_text) >= 40),
         "provenance_visibility": _status(
-            bool(figures.PROVENANCE_FOOTER and checks["exists"] and row["source_key_count"])
+            bool(
+                figures.PROVENANCE_FOOTER
+                and checks["exists"]
+                and row["source_key_count"]
+                and row.get("source_key_scope")
+                and row.get("data_files")
+                and row["layout_readability"].get("provenance_footer_rendered", False)
+            )
         ),
         "pdf_legibility": _status(row["width"] >= min_width and row["height"] >= min_height),
         "html_legibility": _status(checks["nonblank"] and row["file_size_bytes"] > 1000),

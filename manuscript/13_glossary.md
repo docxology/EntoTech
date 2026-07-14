@@ -53,16 +53,15 @@ shown in *italics* and are themselves defined in this section.
   produce a reproducible distribution; reported as **P10 / P50 / P90** percentiles.
 - **Tornado / sensitivity** — ranking factors by the output swing each produces when
   varied low→high with others held at mid.
-- **Comonotonic vs independent** — two correlation extremes used to *bracket* an
-  uncertain band rather than guess its width. *Independent* draws assume the factors
-  (or sectors) move unrelatedly, so highs and lows partly cancel — this diversifies
-  and gives the narrowest, lower-bound spread. *Comonotonic* draws assume the factors
-  all move together off one shared quantile (when one is high, all are high) — the
-  widest, upper-bound spread. Reality lies between; their ratio is the
-  **correlation-widening factor** (a computed 2.63× at the corpus level,
-  `aggregate_correlation_widening`). Reporting both is the alternative to inventing a
-  single correlation number ([§2.5](02_methodology.md), [§6.4](06_fermi_estimation.md)).
-- **Scenario fan vs Monte-Carlo band** — both bracket a projection, but differently. A
+- **Comonotonic vs independent** — two dependence scenarios used to expose, rather
+  than guess, the effect of factor correlation. *Independent* draws assume the factors
+  (or sectors) move unrelatedly; *comonotonic* draws move them together off one shared
+  quantile. Comonotonicity is a convex-order stress case for sums with fixed marginals,
+  not a universal upper bound for every quantile-width statistic. Their ratio is a
+  **scenario width ratio** (a computed 2.63× at the corpus level,
+  `aggregate_correlation_widening`), not a correlation coefficient or calibrated
+  interval ([§2.5](02_methodology.md), [§6.4](06_fermi_estimation.md)).
+- **Scenario fan vs Monte-Carlo band** — both contrast projections, but differently. A
   **scenario fan** is a small set of hand-chosen what-if cases (bear/base/bull) built
   by scaling the growth rate; its width measures how much the answer depends on the
   growth assumption, and it is *not* a probability statement. A **Monte-Carlo band** is

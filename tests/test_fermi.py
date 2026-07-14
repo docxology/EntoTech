@@ -4,6 +4,7 @@ import numpy as np
 import pytest
 
 from entotech.fermi import Factor, FermiModel, load_fermi_models
+from entotech.simulation import monte_carlo_diagnostics
 
 
 def _product_model():
@@ -156,9 +157,17 @@ def test_comonotonic_reproducible():
     assert r1.p10 < r1.p50 < r1.p90
 
 
-def test_comonotonic_band_at_least_independent():
-    # Perfectly-correlated factors produce a band at least as wide as independent
-    # ones (no diversification) — for a multi-factor product, strictly wider.
+def test_latin_hypercube_result_cannot_use_iid_mcse():
+    result = _product_model().monte_carlo(seed=9, n=4000, sampling="latin_hypercube")
+    assert result.sampling == "latin_hypercube"
+    assert result.quantile_method == "linear"
+    with pytest.raises(ValueError, match="sampling='random'"):
+        monte_carlo_diagnostics(result.samples, sampling=result.sampling, batch_count=4)
+
+
+def test_comonotonic_band_wider_for_current_model_scenario():
+    # Regression for this multi-factor product: the stress scenario is strictly
+    # wider in the current model; this is not asserted as a universal theorem.
     m = _product_model()
     ind = m.monte_carlo(seed=5, n=20000)
     com = m.monte_carlo_comonotonic(seed=5, n=20000)

@@ -2,33 +2,45 @@
 
 ### 7.4 Aggregate Uncertainty (Corpus-Level Monte Carlo)
 
-The single $114.1B base figure is a point. `aggregate_projection_mc()` instead
-samples *every* sector's CAGR from its scenario band on each of 40,000 draws and
-sums — yielding a distribution for the whole-corpus 2035 market. The base point
+The single base figure is a point. `aggregate_projection_mc()` instead samples
+*every* sector's CAGR from its scenario band on each of
+`{{monte_carlo_sample_size}}` iid draws and sums — yielding a distribution for the
+whole-corpus 2035 market. The base point
 falls inside the P10–P90 band, and the spread quantifies how the aggregate inherits
-each sector's growth uncertainty.
+each sector's growth uncertainty. P10/P50/P90 use the configured
+`{{monte_carlo_quantile_method}}` quantile convention.
 
-**Assumption — cross-sector independence (lower bound on spread).** Sectors are
-sampled independently, so the aggregate band benefits from diversification and is a
-*lower bound* on the true spread. A correlated shock (a shared regulatory or
-feedstock event hitting several sectors at once) would widen the band materially.
-The framework now **computes** that factor rather than asserting it:
+The finite-draw error is audited separately from that model uncertainty. The run is
+split into `{{monte_carlo_diagnostic_batch_count}}` batches: the mean's relative MCSE
+is `{{monte_carlo_relative_mcse_pct}}%`, and the maximum P10/P50/P90 split-batch
+spread is `{{monte_carlo_max_relative_quantile_spread_pct}}%`. The resulting
+`{{monte_carlo_precision_gate}}` precision gate means the displayed distribution is
+numerically stable at the configured resolution; it does not validate the CAGR
+priors, TAM ceilings, or dependence assumptions.
+
+**Assumption — cross-sector independence.** Sectors are sampled independently, so the
+aggregate band benefits from diversification. A correlated shock (a shared regulatory
+or feedstock event hitting several sectors at once) may widen particular tail or
+quantile summaries materially. The framework now **computes** that scenario contrast
+rather than asserting it:
 `aggregate_correlation_widening()` runs a fully-correlated (comonotonic) aggregate
-draw against the independent one and returns a **2.63× P10–P90 widening** (seeded,
-reproducible). This is the same independence caveat the Fermi layer brackets
-([§2.5](02_methodology.md), [§6.4](06_fermi_estimation.md)); read the independent
-band as the honest *lower-spread* companion to the point roll-up, not a calibrated
-interval, and the comonotonic band as the upper bound.
+draw against the independent one and returns a **{{aggregate_correlation_widening}}×
+P10–P90 width ratio** (seeded, reproducible). This is the same independence caveat the
+Fermi layer exposes ([§2.5](02_methodology.md), [§6.4](06_fermi_estimation.md)); read
+both as dependence scenarios, not calibrated intervals or universal quantile bounds.
 
 {{figure:aggregate_mc}}
+
+{{figure:mc_convergence}}
 
 ### 7.5 CAGR vs Logistic Adoption Rails
 
 For any sector, `cagr_vs_logistic()` plots unbounded CAGR compounding against a
 saturating logistic S-curve (rising from the 2024 market toward the adoption
-ceiling). They bracket the plausible path: CAGR is the optimistic upper rail,
-logistic the saturating lower rail. For insect feed the two diverge sharply by
-2035, making the model-choice sensitivity explicit rather than hidden.
+ceiling). They are alternative model paths, not universal lower and upper bounds:
+CAGR is the optimistic unbounded rail, while logistic is a saturating path under a
+specified ceiling. For insect feed the two diverge sharply by 2035, making the
+model-choice sensitivity explicit rather than hidden.
 
 {{figure:cagr_vs_logistic}}
 

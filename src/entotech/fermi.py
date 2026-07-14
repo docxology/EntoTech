@@ -10,12 +10,19 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any, cast
 
 import numpy as np
 
 from .config import load_yaml
+from .methodology import (
+    SIMULATION_DEFAULT_SEED,
+    SIMULATION_FERMI_SAMPLE_SIZE,
+    SIMULATION_QUANTILE_METHOD,
+)
 from .project_paths import FERMI_YAML
 from .provenance import parse_metric
+from .simulation import sample_uniforms
 
 FERMI_TOP_KEYS = {"meta", "models"}
 
@@ -60,6 +67,8 @@ class FermiResult:
     p50: float
     p90: float
     mean: float
+    sampling: str
+    quantile_method: str
 
 
 @dataclass(frozen=True)
@@ -142,35 +151,64 @@ class FermiModel:
             return float(math.exp(np.mean(np.log(mids)))) * self.scale
         return sum((f.low + f.mid + f.high) / 3.0 for f in self.factors) * self.scale
 
-    def monte_carlo(self, seed: int = 12345, n: int = 40000) -> FermiResult:
-        """Reproducible Monte-Carlo propagation via per-factor triangular sampling."""
+    def monte_carlo(
+        self,
+        seed: int | None = None,
+        n: int | None = None,
+        *,
+        sampling: str = "random",
+    ) -> FermiResult:
+        """Propagate triangular factors with reproducible, per-factor sampling.
+
+        The default sample size and seed are provenance-bearing methodology
+        configuration.  ``sampling='latin_hypercube'`` is available for exploratory
+        variance-reduction studies; the default iid ``random`` method is the one for
+        which :func:`entotech.simulation.monte_carlo_diagnostics` reports MCSE.
+        """
+        seed = SIMULATION_DEFAULT_SEED if seed is None else seed
+        n = SIMULATION_FERMI_SAMPLE_SIZE if n is None else n
         rng = np.random.default_rng(seed)
         draws = np.empty((n, len(self.factors)), dtype=float)
         for j, f in enumerate(self.factors):
             if f.low == f.high:
                 draws[:, j] = f.mid
             else:
-                draws[:, j] = rng.triangular(f.low, f.mid, f.high, size=n)
+                u = sample_uniforms(rng, n, method=sampling)
+                draws[:, j] = _triangular_ppf(u, f.low, f.mid, f.high)
         combined = np.asarray(self._combine(draws, axis=1), dtype=float) * self.scale
+        quantiles = np.percentile(
+            combined, [10, 50, 90], method=cast(Any, SIMULATION_QUANTILE_METHOD)
+        )
         return FermiResult(
             samples=combined,
-            p10=float(np.percentile(combined, 10)),
-            p50=float(np.percentile(combined, 50)),
-            p90=float(np.percentile(combined, 90)),
+            p10=float(quantiles[0]),
+            p50=float(quantiles[1]),
+            p90=float(quantiles[2]),
             mean=float(np.mean(combined)),
+            sampling=sampling,
+            quantile_method=SIMULATION_QUANTILE_METHOD,
         )
 
-    def monte_carlo_comonotonic(self, seed: int = 12345, n: int = 40000) -> FermiResult:
+    def monte_carlo_comonotonic(
+        self,
+        seed: int | None = None,
+        n: int | None = None,
+        *,
+        sampling: str = "random",
+    ) -> FermiResult:
         """Perfectly-correlated (comonotonic) Monte-Carlo: a single shared quantile
         drives every factor.
 
         This is the opposite extreme to :meth:`monte_carlo`'s independence
-        assumption. Real factors are partially correlated, so the true band lies
-        *between* the independent and comonotonic results — together they honestly
-        bracket the uncertainty rather than asserting one invented width.
+        assumption. It is a dependence stress scenario, not a theorem that every
+        realized quantile width must fall between the two displayed widths.
+        Reporting both makes the dependence assumption visible rather than
+        asserting one invented width.
         """
+        seed = SIMULATION_DEFAULT_SEED if seed is None else seed
+        n = SIMULATION_FERMI_SAMPLE_SIZE if n is None else n
         rng = np.random.default_rng(seed)
-        u = rng.random(n)  # one shared uniform quantile per draw
+        u = sample_uniforms(rng, n, method=sampling)  # one shared quantile per draw
         draws = np.empty((n, len(self.factors)), dtype=float)
         for j, f in enumerate(self.factors):
             if f.low == f.high:
@@ -178,12 +216,17 @@ class FermiModel:
             else:
                 draws[:, j] = _triangular_ppf(u, f.low, f.mid, f.high)
         combined = np.asarray(self._combine(draws, axis=1), dtype=float) * self.scale
+        quantiles = np.percentile(
+            combined, [10, 50, 90], method=cast(Any, SIMULATION_QUANTILE_METHOD)
+        )
         return FermiResult(
             samples=combined,
-            p10=float(np.percentile(combined, 10)),
-            p50=float(np.percentile(combined, 50)),
-            p90=float(np.percentile(combined, 90)),
+            p10=float(quantiles[0]),
+            p50=float(quantiles[1]),
+            p90=float(quantiles[2]),
             mean=float(np.mean(combined)),
+            sampling=sampling,
+            quantile_method=SIMULATION_QUANTILE_METHOD,
         )
 
     def sensitivity(self) -> list[tuple[str, float]]:

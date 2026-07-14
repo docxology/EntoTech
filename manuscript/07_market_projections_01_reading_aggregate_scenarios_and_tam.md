@@ -33,10 +33,11 @@ picks three anchor cases by hand, a Monte-Carlo run samples the uncertain inputs
 thousands of times at random and reports the resulting spread as percentiles (P10,
 P50, P90). The P10–P90 band is genuinely probabilistic — *but only within the world
 the model assumes*. If the model samples sectors independently (no shared shocks), its
-band is narrower than reality, because real shocks hit several sectors at once. The
-framework handles this honestly by computing both the independent band and its
-correlated upper bound ([§7.4](07_market_projections.md)); read the independent band
-as a *lower bound on the true spread*, never as the last word.
+band can differ materially from a shared-shock scenario. The framework handles this
+honestly by computing both the independent band and a comonotonic dependence stress
+case ([§7.4](07_market_projections.md)). Comonotonicity is an upper bound in convex
+order for sums with fixed marginals, but neither displayed P10–P90 width is a universal
+lower or upper bound on every possible dependence structure.
 
 ### 7.1 Aggregate Market Projection
 

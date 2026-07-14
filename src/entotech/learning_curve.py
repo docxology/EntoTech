@@ -18,6 +18,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .config import load_yaml
+from .methodology import BASE_YEAR, SATURATION_HORIZON_YEAR
 from .project_paths import LEARNING_CURVES_YAML
 from .provenance import parse_metric
 
@@ -66,7 +67,7 @@ class LearningCurve:
     cumulative_2024_kt: float
     annual_2024_kt: float
     volume_cagr: float
-    base_year: int = 2024
+    base_year: int = BASE_YEAR
 
     def cost_in_year(self, year: int) -> float:
         """Modeled unit cost in ``year``, via cumulative production under volume growth."""
@@ -90,7 +91,7 @@ class LearningCurve:
             flow = self.annual_2024_kt * t
         return self.cumulative_2024_kt + flow
 
-    def parity_year(self, max_year: int = 2100) -> int | None:
+    def parity_year(self, max_year: int = SATURATION_HORIZON_YEAR) -> int | None:
         """First year the modeled cost reaches/undercuts the benchmark, or ``None``."""
         if self.initial_cost_usd_per_t <= self.benchmark_price_usd_per_t:
             return self.base_year

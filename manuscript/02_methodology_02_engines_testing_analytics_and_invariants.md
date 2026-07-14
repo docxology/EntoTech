@@ -9,6 +9,8 @@
 - **Fermi** (`fermi.py`) — a `FermiModel` combines factors by product or sum;
   `estimate()` gives a deterministic point, `monte_carlo(seed)` a **reproducible**
   distribution (seeded triangular sampling), `sensitivity()` a tornado ranking.
+  The default draw count is configured in `data/methodology.yaml`; Latin-hypercube
+  sampling is available as an explicit variance-reduction alternative.
 - **Projections** (`projections.py`) — `cagr_project` (exact compounding),
   `logistic_adoption` (numerically stable S-curve), `tam_sam_som` (enforces
   TAM ≥ SAM ≥ SOM), `scenario_band` (ordered bear/base/bull).
@@ -34,7 +36,16 @@
 - **Invariants are tested as failures too** — a Tech-Tree cycle raises, a
   `TAM < SAM` raises, a metric missing provenance raises.
 - **Reproducibility.** Monte-Carlo runs are seeded; the same seed yields identical
-  percentiles.
+  percentiles. The default iid run uses `{{monte_carlo_sample_size}}` draws,
+  split into `{{monte_carlo_diagnostic_batch_count}}` batches for a finite-draw
+  audit; P10/P50/P90 use the declared `{{monte_carlo_quantile_method}}` quantile
+  convention.
+  precision audit. The aggregate mean's relative MCSE is
+  `{{monte_carlo_relative_mcse_pct}}%`, its `{{simulation_confidence_level_pct}}%`
+  MC-error interval is `${{monte_carlo_error_interval_low_busd:.2f}}B`–
+  `${{monte_carlo_error_interval_high_busd:.2f}}B`, and the maximum split-batch
+  quantile spread is `{{monte_carlo_max_relative_quantile_spread_pct}}%`.
+  These are numerical error diagnostics, not narrower claims about the market priors.
 
 Coverage is held above the project's enforced **≥90% gate** for `src/entotech/`.
 Beyond the calculation tests, regression tests **bind the
@@ -56,6 +67,7 @@ combine sectors and quantify uncertainty:
 | Where does the market hit finite ceilings? | CAGR-vs-logistic, aggregate-vs-TAM, time-to-saturation | §7, Figs 15, 23, 30 |
 | Which sectors are attractive under explicit weights? | Risk/return, attractiveness, allocation policies | §11, Figs 13, 16, 21 |
 | Which growth assumptions move the whole corpus? | Growth contribution + aggregate CAGR sensitivity | §11.4, Figs 22 and 32 |
+| Are the displayed Monte Carlo summaries numerically stable? | MCSE + split-batch quantile stability | Fig 33 |
 
 - **Tech-Tree leverage** (`tech_tree.leverage_scores`) — ranks every capability by
   *sectors unlocked* (transitive reach via `sectors_unlocked`), *downstream
@@ -86,16 +98,16 @@ combine sectors and quantify uncertainty:
 - **Aggregate scenario band** (`analysis.aggregate_scenario_band`) — the
   deterministic sum of every sector's bear/base/bull band; the honest *wide*
   companion to the diversification-narrowed Monte-Carlo aggregate.
-- **Uncertainty bracketing** (`fermi.monte_carlo_comonotonic`) — *bounds* (does not
+- **Dependence stress scenarios** (`fermi.monte_carlo_comonotonic`) — contrast (does not
   resolve) the independence caveat: a perfectly-correlated (comonotonic) draw, where
-  one shared quantile drives every factor, brackets the independent band. Because
-  every Fermi factor here enters a product of positive quantities and moves the
-  output the same direction, comonotonicity is the upper-variance bound and
-  independence the lower; the true band lies between, its exact width unknown.
-  Asserting a single width would be false precision.
+  one shared quantile drives every factor, provides a positive-dependence stress case.
+  Comonotonicity is a convex-order upper bound for sums with fixed marginals, but that
+  ordering does not imply that every P10–P90 width is bounded by it. Asserting a single
+  dependence width would be false precision.
 
 ### 2.6 Pinned Units and Invariants
 
-- Market size in **USD millions**; base year **2024**; horizon **2035** (11 years).
+- Market size in **USD millions**; base year **{{base_year}}**; horizon **{{horizon_year}}**
+  ({{horizon_years}} years), all configured in `data/methodology.yaml`.
 - TAM ≥ SAM ≥ SOM, always (enforced at load).
 - The Tech Tree is acyclic, and every capability resolves to a real sector.

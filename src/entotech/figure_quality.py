@@ -11,6 +11,7 @@ MISSING_LAYOUT_READABILITY: dict[str, Any] = {
     "min_body_font_size": 0.0,
     "clipped_text_count": 0,
     "text_overlap_count": 0,
+    "provenance_footer_rendered": False,
 }
 
 

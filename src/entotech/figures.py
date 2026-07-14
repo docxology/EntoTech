@@ -30,7 +30,7 @@ plotted values to the engine output — converting the figure oracle from "rende
 succeeded" to "plotted values equal engine output".
 
 The PUBLIC API is stable: ``FIGURE_CAPTIONS`` (registry), ``list_of_figures_markdown``,
-``render_all`` (32 PNGs, fixed numbers/filenames), and every individually-named
+``render_all`` (33 PNGs, fixed numbers/filenames), and every individually-named
 ``fig_*`` function remain importable with unchanged signatures.
 """
 
@@ -60,6 +60,11 @@ from . import business_plan as bp  # noqa: E402
 from . import learning_curve as lc  # noqa: E402
 from . import tech_tree as tt  # noqa: E402
 from .corpus import EntoTechCorpus  # noqa: E402
+from .methodology import (  # noqa: E402
+    BASE_YEAR,
+    SIMULATION_DEFAULT_SEED,
+    SIMULATION_QUANTILE_METHOD,
+)
 
 # Big, bold defaults. DPI bumped to 150 for print sharpness; tick labels held at
 # >=12 (>=10 minimum a11y bar) and the smallest on-figure annotations at >=9 (a11y pass).
@@ -95,7 +100,6 @@ PALETTE = [
     "#1f78b4",
     "#b2182b",
 ]
-BASE_YEAR = 2024
 
 # Semantic colors shared across figures (single source of truth, no copy-pasted hexes).
 C_FRONTIER = "#b2182b"  # frontier / speculative / "worse" pole
@@ -335,6 +339,9 @@ def _figure_layout_report(fig: plt.Figure) -> dict[str, object]:
         "min_body_font_size": round(min_body_font, 2),
         "clipped_text_count": clipped,
         "text_overlap_count": overlaps,
+        "provenance_footer_rendered": PROVENANCE_FOOTER in {
+            text.get_text().strip() for text in fig.findobj(match=Text) if text.get_visible()
+        },
     }
 
 
@@ -849,8 +856,8 @@ FIGURE_CAPTIONS: dict[int, tuple[str, str]] = {
         "14_aggregate_mc",
         "Corpus-level Monte-Carlo histogram of the 2035 aggregate market (USD billions) with "
         "P10/P50/P90 markers and the deterministic base point overlaid. The base point sits inside "
-        "a wide band; because sectors are sampled independently this band is a diversified LOWER "
-        "bound on spread — a correlated shock widens it (cf. Figs 17, 23).",
+        "a wide band; because sectors are sampled independently this is a diversified scenario, "
+        "not a universal lower bound on every spread statistic (cf. Figs 17, 23).",
     ),
     15: (
         "15_cagr_vs_logistic",
@@ -870,8 +877,10 @@ FIGURE_CAPTIONS: dict[int, tuple[str, str]] = {
         "17_fermi_correlation_bands",
         "Two horizontal P10–P90 bands for the same Fermi estimate, computed under independent "
         "versus perfectly-correlated (comonotonic) factors, with the P50 marked. Independence "
-        "narrows the band, perfect correlation widens it; the truth lies between — reporting both "
-        "is the honest alternative to inventing one width.",
+        "and positive dependence give contrasting scenarios; the comonotonic case is a "
+        "convex-order "
+        "stress case, not a universal P10–P90 bound — reporting both is the honest alternative "
+        "to inventing one dependence width.",
     ),
     18: (
         "18_provenance",
@@ -987,6 +996,13 @@ FIGURE_CAPTIONS: dict[int, tuple[str, str]] = {
         "share from sensitivity: the largest existing markets and the fastest growers are not "
         "always the same assumptions the aggregate forecast rides on most.",
     ),
+    33: (
+        "33_mc_convergence",
+        "Two-panel Monte Carlo precision audit: cumulative P10/P50/P90 paths on the left and "
+        "split-batch means with a finite-draw error interval on the right. The display separates "
+        "numerical simulation error from model uncertainty and makes the configured draw count "
+        "and stability gate inspectable.",
+    ),
 }
 
 _FIGURE_SECTIONS: dict[int, str] = {
@@ -1022,6 +1038,7 @@ _FIGURE_SECTIONS: dict[int, str] = {
     30: "07 Market Projections, TAM Caps, and Scenario Expected Value",
     31: "05 EntoTech Capability Tech Tree",
     32: "11 Portfolio Construction and Capital Allocation",
+    33: "02 Methodology — Configurable Data, Tested Engines, and Analytical Invariants",
 }
 
 _FIGURE_ROLES: dict[int, str] = {
@@ -1057,6 +1074,7 @@ _FIGURE_ROLES: dict[int, str] = {
     30: "projection",
     31: "capability",
     32: "portfolio",
+    33: "uncertainty",
 }
 
 _FIGURE_RENDERERS: dict[int, str] = {
@@ -1092,6 +1110,7 @@ _FIGURE_RENDERERS: dict[int, str] = {
     30: "fig_time_to_tam_saturation",
     31: "fig_capability_reach",
     32: "fig_aggregate_cagr_sensitivity",
+    33: "fig_mc_convergence",
 }
 
 _FIGURE_QUESTIONS: dict[int, str] = {
@@ -1127,6 +1146,10 @@ _FIGURE_QUESTIONS: dict[int, str] = {
     30: "Which sectors hit TAM saturation soonest under the logistic lens?",
     31: "Which capability nodes have the broadest downstream reach?",
     32: "Which sector CAGR assumptions move the aggregate forecast most?",
+    33: (
+        "Are the aggregate Monte Carlo mean and quantiles numerically stable "
+        "at the configured draw count?"
+    ),
 }
 
 _FIGURE_DATA_RELATIONSHIPS: dict[int, str] = {
@@ -1162,6 +1185,10 @@ _FIGURE_DATA_RELATIONSHIPS: dict[int, str] = {
     30: "Logistic saturation timing rank by sector against each sector's TAM ceiling.",
     31: "Tech-tree downstream-reach ranking for the broadest capability bottlenecks.",
     32: "One-percentage-point CAGR sensitivity ranking by aggregate 2035 market impact.",
+    33: (
+        "Cumulative quantile stability and split-batch Monte Carlo error diagnostics "
+        "for the aggregate projection."
+    ),
 }
 
 _ROLE_INTERPRETATION_RISKS: dict[str, str] = {
@@ -1277,7 +1304,7 @@ COVER_FIGURE_ENTRY = FigureEntry(
     ),
     alt_text=(
         "Graphical abstract with corpus scale, 2024 and 2035 market totals, "
-        "FACT/ESTIMATE/MODEL provenance share, and the 32-figure method coverage."
+        "FACT/ESTIMATE/MODEL provenance share, and the 33-figure method coverage."
     ),
     section="Cover",
     role="executive_synthesis",
@@ -1308,17 +1335,17 @@ def corpus_source_keys(corpus: EntoTechCorpus) -> list[str]:
 
 
 def figure_provenance_payload(entry: FigureEntry, corpus: EntoTechCorpus) -> dict[str, object]:
-    """Build the manifest provenance payload for a figure entry."""
+    """Build the manifest provenance payload for a figure entry.
+
+    ``source_keys`` is intentionally corpus-wide: it is the ledger visible through
+    the shared provenance footer, not a claim that every citation feeds every mark.
+    ``data_files`` is figure-lane-specific and records the narrower input surface.
+    """
     keys = corpus_source_keys(corpus)
     if not keys:
         raise ValueError("figure provenance requires at least one corpus source")
-    return {
-        "source_keys": keys,
-        "source_key_count": len(keys),
-        "provenance_tag_share": {
-            key: round(value, 6) for key, value in corpus.provenance_breakdown().items()
-        },
-        "data_files": [
+    if entry.number == 0:
+        data_files = [
             "data/sectors.yaml",
             "data/tech_tree.yaml",
             "data/fermi_models.yaml",
@@ -1329,8 +1356,22 @@ def figure_provenance_payload(entry: FigureEntry, corpus: EntoTechCorpus) -> dic
             "data/evidence_register.yaml",
             "data/recalibration_decisions.yaml",
             "data/sector_depth.yaml",
+            "data/methodology.yaml",
             "data/visualization_scholarship.yaml",
-        ],
+        ]
+    else:
+        method_row = next(
+            row for row in an.method_validation_matrix(corpus) if entry.number in row.figure_numbers
+        )
+        data_files = sorted(set(method_row.data_inputs) | {"data/methodology.yaml"})
+    return {
+        "source_keys": keys,
+        "source_key_count": len(keys),
+        "source_key_scope": "corpus-wide ledger; figure-specific inputs are listed separately",
+        "provenance_tag_share": {
+            key: round(value, 6) for key, value in corpus.provenance_breakdown().items()
+        },
+        "data_files": data_files,
         "provenance_scope": "cover" if entry.number == 0 else "body",
     }
 
@@ -2333,12 +2374,12 @@ def fig_fermi_tornado(corpus: EntoTechCorpus, model_id: str, path: Path) -> Path
 def _build_fermi_distribution_spec(corpus: EntoTechCorpus, model_id: str) -> MCDistributionSpec:
     """Build the MC-distribution spec for figs 5/11 from a Fermi model.
 
-    Plotted samples and P10/P50/P90 markers are the seeded ``monte_carlo(seed=2024,
-    n=40000)`` output converted to billions. Exposed so a test can bind the markers
+    Plotted samples and P10/P50/P90 markers are the configured seeded Monte Carlo
+    output converted to billions. Exposed so a test can bind the markers
     to the engine percentiles, catching a unit slip or a swapped percentile.
     """
     model = corpus.fermi_models[model_id]
-    res = model.monte_carlo(seed=2024, n=40000)
+    res = model.monte_carlo(seed=SIMULATION_DEFAULT_SEED)
     return MCDistributionSpec(
         title=f"Fermi Distribution (seeded, reproducible)\n{model.name}",
         samples_b=res.samples / 1000,
@@ -2593,11 +2634,11 @@ def fig_risk_return(corpus: EntoTechCorpus, path: Path) -> Path:
 def _build_aggregate_mc_spec(corpus: EntoTechCorpus) -> MCDistributionSpec:
     """Build the MC-distribution spec for fig 14 (corpus-level 2035 aggregate).
 
-    Plotted samples/percentiles are ``aggregate_projection_mc(seed=2024, n=40000)``
+    Plotted samples/percentiles use the configured aggregate Monte Carlo convention
     in billions; the overlaid point is ``total_market_2035_base()`` in billions.
     Exposed so a test binds both the band and the deterministic point to the engine.
     """
-    res = an.aggregate_projection_mc(corpus, seed=2024, n=40000)
+    res = an.aggregate_projection_mc(corpus, seed=SIMULATION_DEFAULT_SEED)
     point = corpus.total_market_2035_base()
     return MCDistributionSpec(
         title=(
@@ -2621,6 +2662,77 @@ def _build_aggregate_mc_spec(corpus: EntoTechCorpus) -> MCDistributionSpec:
 def fig_aggregate_mc(corpus: EntoTechCorpus, path: Path) -> Path:
     """Corpus-level 2035 market Monte-Carlo distribution with point + percentiles."""
     return _render_mc_distribution(_build_aggregate_mc_spec(corpus), path)
+
+
+def fig_mc_convergence(corpus: EntoTechCorpus, path: Path) -> Path:
+    """Show aggregate Monte Carlo quantile stability and finite-draw MC error."""
+    result = an.aggregate_projection_mc(corpus, seed=SIMULATION_DEFAULT_SEED)
+    diagnostics = an.aggregate_projection_mc_diagnostics(result)
+    cumulative_n = np.linspace(
+        result.samples.size // diagnostics.batch_count,
+        result.samples.size,
+        diagnostics.batch_count,
+        dtype=int,
+    )
+    running = np.asarray(
+        [
+            np.percentile(
+                result.samples[:n],
+                [10, 50, 90],
+                method=cast(Any, SIMULATION_QUANTILE_METHOD),
+            )
+            for n in cumulative_n
+        ]
+    )
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(16, 7), gridspec_kw={"width_ratios": [1.4, 1]})
+    x = cumulative_n
+    for col, label, color in zip(
+        range(running.shape[1]), ("P10", "P50", "P90"), (C_FRONTIER, "#222222", C_BULL), strict=True
+    ):
+        ax1.plot(x, running[:, col] / 1000, marker="o", lw=2.5, color=color, label=label)
+    ax1.set_title("Quantile stability as draws accumulate", pad=14)
+    ax1.set_xlabel("Cumulative iid draws")
+    ax1.set_ylabel("Aggregate 2035 market (USD billions)")
+    ax1.set_xticks(x, [f"{value:,}" for value in x])
+    ax1.legend(fontsize=11, loc="best")
+    ax1.grid(axis="y", alpha=0.25)
+
+    batch_x = np.arange(1, diagnostics.batch_count + 1)
+    ax2.scatter(batch_x, np.asarray(diagnostics.batch_means) / 1000, color=C_ACCENT, s=90, zorder=3)
+    ax2.axhline(diagnostics.mean / 1000, color="#222222", lw=2, label="pooled mean")
+    ax2.axhspan(
+        diagnostics.interval_low / 1000,
+        diagnostics.interval_high / 1000,
+        color=C_BASE,
+        alpha=0.18,
+        label=f"{diagnostics.confidence_level:.0%} MC-error interval",
+    )
+    ax2.set_title("Split-batch mean check", pad=14)
+    ax2.set_xlabel("Diagnostic batch")
+    ax2.set_ylabel("Mean (USD billions)")
+    ax2.set_xticks(batch_x)
+    ax2.grid(axis="y", alpha=0.25)
+    ax2.legend(fontsize=10, loc="best")
+    ax2.text(
+        0.03,
+        0.03,
+        f"n = {diagnostics.n:,}\n"
+        f"quantile method = {diagnostics.quantile_method}\n"
+        f"relative MCSE = {diagnostics.relative_mcse:.2%}\n"
+        f"max quantile spread = {diagnostics.max_relative_quantile_spread:.2%}\n"
+        f"precision gate: {'PASS' if diagnostics.converged else 'REVIEW'}",
+        transform=ax2.transAxes,
+        fontsize=10,
+        va="bottom",
+        bbox={"facecolor": "white", "edgecolor": "#999999", "alpha": 0.9},
+    )
+    fig.suptitle(
+        "Monte Carlo Precision Audit — Aggregate 2035 Projection\n"
+        "simulation error is separate from model uncertainty",
+        fontsize=18,
+        fontweight="bold",
+    )
+    return _save(fig, path)
 
 
 def fig_cagr_vs_logistic(corpus: EntoTechCorpus, sector_id: str, path: Path) -> Path:
@@ -2746,15 +2858,15 @@ def fig_sector_risk_heatmap(corpus: EntoTechCorpus, path: Path) -> Path:
 
 
 def fig_fermi_correlation_bands(corpus: EntoTechCorpus, model_id: str, path: Path) -> Path:
-    """Independent vs comonotonic Fermi bands — honestly bracketing the uncertainty."""
+    """Independent vs comonotonic Fermi bands as dependence stress scenarios."""
     model = corpus.fermi_models[model_id]
-    ind = model.monte_carlo(seed=2024, n=40000)
-    com = model.monte_carlo_comonotonic(seed=2024, n=40000)
+    ind = model.monte_carlo(seed=SIMULATION_DEFAULT_SEED)
+    com = model.monte_carlo_comonotonic(seed=SIMULATION_DEFAULT_SEED)
     fig, ax = _styled_ax(
         figsize=(13, 6.5),
         title=(
-            "Fermi Uncertainty Bracketing — Independence vs Comonotonicity\n"
-            "the true band lies between these extremes (green ◆ = P50)"
+            "Fermi Dependence Stress Scenarios — Independence vs Comonotonicity\n"
+            "not a universal P10–P90 bound (green ◆ = P50)"
         ),
         xlabel=f"Estimate ({_clean_unit(model.unit)})",
         margins=(0.1, 0.3),
@@ -3622,4 +3734,5 @@ def render_all(corpus: EntoTechCorpus, out_dir: Path) -> list[Path]:
     paths.append(
         fig_aggregate_cagr_sensitivity(corpus, out_dir / "32_aggregate_cagr_sensitivity.png")
     )
+    paths.append(fig_mc_convergence(corpus, out_dir / "33_mc_convergence.png"))
     return paths

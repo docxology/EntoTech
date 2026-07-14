@@ -114,7 +114,8 @@ bear/base/bull band: ~$50B (bear) · $114B (base) · $223B (bull). The
 and sums — its band is *narrower* than the scenario fan because independent sampling
 diversifies away correlated shocks (the within-vs-cross independence caveat, §2.5,
 §9.4). Read the scenario fan as the honest *wide* bracket and the Monte-Carlo P10–P90
-as the *diversified lower bound*; the truth lies between.
+as a *diversification scenario*, not a calibrated lower bound; the unknown dependence
+structure remains unresolved.
 
 {{figure:aggregate_scenario_fan}}
 

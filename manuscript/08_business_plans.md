@@ -63,7 +63,7 @@ six explicit years and assign **zero continuing value** beyond year 5. That is a
 floor, not the truth. The opposite extreme is a Gordon-growth perpetuity on the
 year-5 flow, which is aggressive because many rows are still ramping rather than
 steady-state. The honest move is to report **both bounds** — the same
-independent/comonotonic bracketing the framework applies to Fermi estimates (§6.4)
+explicit scenario contrasts the framework uses for Fermi dependence stress (§6.4)
 — and read the ceiling as "what an exit-multiple optimist might pay," not a
 capacity-anchored derived value.
 

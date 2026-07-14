@@ -11,6 +11,7 @@ from __future__ import annotations
 import math
 from collections import Counter
 from dataclasses import dataclass
+from typing import Any, cast
 
 import networkx as nx
 import numpy as np
@@ -18,12 +19,24 @@ import numpy as np
 from . import projections as pj
 from . import visualization_scholarship as vs
 from .config import load_yaml
-from .corpus import HORIZON_YEARS, EntoTechCorpus
-from .methodology import CONFIDENCE_RISK
+from .corpus import EntoTechCorpus
+from .methodology import (
+    BASE_YEAR,
+    CONFIDENCE_RISK,
+    HORIZON_YEARS,
+    SATURATION_HORIZON_YEAR,
+    SIMULATION_AGGREGATE_SAMPLE_SIZE,
+    SIMULATION_CONFIDENCE_LEVEL,
+    SIMULATION_DEFAULT_SEED,
+    SIMULATION_DIAGNOSTIC_BATCH_COUNT,
+    SIMULATION_QUANTILE_METHOD,
+    SIMULATION_QUANTILE_STABILITY_TARGET,
+    SIMULATION_RELATIVE_MCSE_TARGET,
+)
 from .project_paths import SECTOR_DEPTH_YAML
 from .provenance import parse_metric
+from .simulation import MonteCarloDiagnostics, monte_carlo_diagnostics, sample_uniforms
 
-BASE_YEAR = 2024
 _RISK_EPS = 1e-6  # epsilon floor so risk-free sectors don't divide by zero
 # Default CAGR shock for aggregate sensitivity: one percentage point. Expressed as
 # a ratio (not the bare 0.01 literal) so the no-hardcoded-domain-number guard — which
@@ -46,7 +59,6 @@ _RETURN_CEILING_DEFAULT = 35.0 / 100.0
 # Far-future search ceiling for the logistic-saturation scan. Expressed via BASE_YEAR
 # (not the bare literal 2100) so the no-hardcoded-domain-number guard does not collide
 # with the $2,100M biocontrol subsector in sectors.yaml — a pure coincidence of values.
-_SATURATION_HORIZON_YEAR = BASE_YEAR + 76
 
 
 @dataclass(frozen=True)
@@ -196,10 +208,18 @@ class AggregateMC:
     p50: float
     p90: float
     mean: float
+    sampling: str
+    comonotonic: bool
+    quantile_method: str
 
 
 def aggregate_projection_mc(
-    corpus: EntoTechCorpus, *, seed: int = 2024, n: int = 40000, comonotonic: bool = False
+    corpus: EntoTechCorpus,
+    *,
+    seed: int | None = None,
+    n: int | None = None,
+    comonotonic: bool = False,
+    sampling: str = "random",
 ) -> AggregateMC:
     """Corpus-level 2035 market distribution.
 
@@ -207,47 +227,74 @@ def aggregate_projection_mc(
     scenario multipliers (bear·CAGR, CAGR, bull·CAGR), projects to the horizon, and
     sums. Captures aggregate uncertainty the single-point roll-up hides. Reproducible.
 
-    ``comonotonic=False`` (default): sectors are sampled INDEPENDENTLY, so the
-    aggregate band benefits from diversification and is a *lower bound* on true
-    spread. ``comonotonic=True``: one shared quantile drives every sector (a common
-    regulatory/feedstock shock moving all sectors together), giving the *upper bound*
-    on spread — no diversification. The true band lies between; the ratio of the two
-    band widths is the computed correlation-widening factor (see
-    :func:`aggregate_correlation_widening`), which replaces any hand-asserted number.
+    ``comonotonic=False`` (default): sectors are sampled independently, producing a
+    diversification scenario. ``comonotonic=True``: one shared quantile drives every
+    sector, producing a fully-positive-dependence stress scenario. Comonotonicity is
+    an upper bound in convex order for sums with fixed marginals, but it is not a
+    universal upper bound for every quantile-width statistic. The ratio of the two
+    observed P10–P90 widths is therefore a scenario comparison, not a confidence
+    interval or a theorem that the unknown band lies between them.
     """
     from .fermi import _triangular_ppf
 
+    seed = SIMULATION_DEFAULT_SEED if seed is None else seed
+    n = SIMULATION_AGGREGATE_SAMPLE_SIZE if n is None else n
     rng = np.random.default_rng(seed)
     m = corpus.scenario_multipliers
     totals = np.zeros(n, dtype=float)
-    shared_u = rng.uniform(size=n) if comonotonic else None
+    shared_u = sample_uniforms(rng, n, method=sampling) if comonotonic else None
     for s in corpus.sectors:
         lo, mid, hi = s.cagr * m["bear"], s.cagr * m["base"], s.cagr * m["bull"]
         if lo >= hi:
             rates = np.full(n, mid)
-        elif shared_u is not None:  # comonotonic: one shared quantile drives every sector
-            rates = _triangular_ppf(shared_u, lo, mid, hi)
         else:
-            rates = rng.triangular(lo, mid, hi, size=n)
+            u = shared_u if shared_u is not None else sample_uniforms(rng, n, method=sampling)
+            rates = _triangular_ppf(u, lo, mid, hi)
         totals += s.market_size_2024 * (1.0 + rates) ** HORIZON_YEARS
+    quantiles = np.percentile(
+        totals, [10, 50, 90], method=cast(Any, SIMULATION_QUANTILE_METHOD)
+    )
     return AggregateMC(
         samples=totals,
-        p10=float(np.percentile(totals, 10)),
-        p50=float(np.percentile(totals, 50)),
-        p90=float(np.percentile(totals, 90)),
+        p10=float(quantiles[0]),
+        p50=float(quantiles[1]),
+        p90=float(quantiles[2]),
         mean=float(np.mean(totals)),
+        sampling=sampling,
+        comonotonic=comonotonic,
+        quantile_method=SIMULATION_QUANTILE_METHOD,
+    )
+
+
+def aggregate_projection_mc_diagnostics(
+    result: AggregateMC,
+    *,
+    batch_count: int = SIMULATION_DIAGNOSTIC_BATCH_COUNT,
+    confidence_level: float = SIMULATION_CONFIDENCE_LEVEL,
+    relative_mcse_target: float = SIMULATION_RELATIVE_MCSE_TARGET,
+    quantile_stability_target: float = SIMULATION_QUANTILE_STABILITY_TARGET,
+) -> MonteCarloDiagnostics:
+    """Return finite-draw precision diagnostics for an aggregate MC result."""
+    return monte_carlo_diagnostics(
+        result.samples,
+        sampling=result.sampling,
+        quantile_method=result.quantile_method,
+        batch_count=batch_count,
+        confidence_level=confidence_level,
+        relative_mcse_target=relative_mcse_target,
+        quantile_stability_target=quantile_stability_target,
     )
 
 
 def aggregate_correlation_widening(
-    corpus: EntoTechCorpus, *, seed: int = 2024, n: int = 40000
+    corpus: EntoTechCorpus, *, seed: int | None = None, n: int | None = None
 ) -> dict[str, float]:
-    """Computed factor by which a fully-correlated shock widens the aggregate band.
+    """Compare independent and fully-correlated aggregate scenarios.
 
     Returns the independent and comonotonic P10–P90 widths and their ratio
-    (``widening`` = comonotonic_width / independent_width ≥ 1). This *computes* the
-    "correlated shocks would widen the band ~N×" claim instead of asserting it — the
-    honest companion to the independence caveat. Reproducible (seeded).
+    (``widening`` = comonotonic_width / independent_width). This computes a
+    scenario contrast rather than asserting a universal dependence bound: convex
+    order does not imply that every interquantile width is ordered.
     """
     ind = aggregate_projection_mc(corpus, seed=seed, n=n, comonotonic=False)
     com = aggregate_projection_mc(corpus, seed=seed, n=n, comonotonic=True)
@@ -611,8 +658,8 @@ def aggregate_vs_tam(corpus: EntoTechCorpus) -> AggregateVsTam:
     long-horizon lens. This diagnostic makes the gap explicit and auditable: it returns
     the uncapped aggregate, the TAM-capped aggregate (``Σ min(projⱼ, TAMⱼ)``), the sum
     of all sector TAMs, and the per-sector list of TAM breaches (uncapped 2035 > TAM),
-    sorted by multiple — the same "report the honest bound" pattern the framework
-    applies to gross-vs-net market and independent-vs-comonotonic bands.
+    sorted by multiple — the same "report the honest comparison" pattern the
+    framework applies to gross-vs-net market and independent-vs-comonotonic bands.
     """
     uncapped = capped = sum_tam = 0.0
     breaches: list[TamBreach] = []
@@ -651,7 +698,7 @@ def time_to_tam_saturation(
     corpus: EntoTechCorpus,
     *,
     threshold: float = 0.9,
-    horizon: int = _SATURATION_HORIZON_YEAR,
+    horizon: int = SATURATION_HORIZON_YEAR,
 ) -> list[TamSaturation]:
     """Year each sector's logistic projection first reaches ``threshold`` of its TAM.
 
@@ -976,6 +1023,25 @@ _ROLE_DATA_INPUTS = {
     "venture": ("data/business_plans.yaml", "data/sectors.yaml"),
 }
 
+# Narrow overrides for renderers whose role-level lane is intentionally broader
+# than their actual data surface. Keeping these explicit prevents the manifest from
+# implying that every uncertainty/projection figure consumes every related dataset.
+_FIGURE_DATA_INPUT_OVERRIDES = {
+    "fig_fermi_distribution": ("data/fermi_models.yaml", "data/methodology.yaml"),
+    "fig_fermi_correlation_bands": ("data/fermi_models.yaml", "data/methodology.yaml"),
+    "fig_aggregate_mc": (
+        "data/projections.yaml",
+        "data/sectors.yaml",
+        "data/methodology.yaml",
+    ),
+    "fig_experience_curve": ("data/learning_curves.yaml", "data/methodology.yaml"),
+    "fig_mc_convergence": (
+        "data/projections.yaml",
+        "data/sectors.yaml",
+        "data/methodology.yaml",
+    ),
+}
+
 _ROLE_CHANNELS = {
     "landscape": ("magnitude_context", "source_or_provenance", "method_traceability"),
     "frontier": ("source_or_provenance", "sensitivity_or_comparator", "method_traceability"),
@@ -1020,7 +1086,9 @@ def method_validation_matrix(corpus: EntoTechCorpus) -> list[MethodValidationRow
         builder = _SPEC_BUILDERS.get(entry.renderer_key)
         if builder is not None:
             methods.insert(0, f"figures.{builder}")
-        data_inputs = _ROLE_DATA_INPUTS[entry.role]
+        data_inputs = _FIGURE_DATA_INPUT_OVERRIDES.get(
+            entry.renderer_key, _ROLE_DATA_INPUTS[entry.role]
+        )
         if entry.role == "projection" and "insect_feed" not in sector_ids:
             raise ValueError("projection method rows require the insect_feed sector")
         rows.append(

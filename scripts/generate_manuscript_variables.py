@@ -18,18 +18,26 @@ from entotech import figures
 from entotech import learning_curve as lc
 from entotech import tech_tree as tt
 from entotech.corpus import HORIZON_YEARS, EntoTechCorpus
+from entotech.methodology import (
+    BASE_YEAR,
+    HORIZON_YEAR,
+    SIMULATION_CONFIDENCE_LEVEL,
+    SIMULATION_DEFAULT_SEED,
+    SIMULATION_FERMI_SAMPLE_SIZE,
+    SIMULATION_QUANTILE_METHOD,
+)
 from entotech.project_paths import MANUSCRIPT_DIR
 
 # Canonical Monte-Carlo convention for every §6.1 Fermi band. All band cells in
 # the manuscript are reproduced from these exact parameters; recomputing with a
 # different seed/n produces different percentiles (and spurious staleness flags),
-# so the convention is named here once and reused for all models. seed=2024 is the
-# project's standing convention — the same seed the feed-distribution figure (fig 5),
+# so the convention is named here once and reused for all models. The configured
+# seed is the project's standing convention — the same seed the feed-distribution figure (fig 5),
 # the correlation-band figure (fig 17), and the binding test in
 # tests/test_manuscript_consistency.py all use, so the table, figures, and
 # variables.json can never drift onto different seeds.
-FERMI_MC_SEED = 2024
-FERMI_MC_N = 40000
+FERMI_MC_SEED = SIMULATION_DEFAULT_SEED
+FERMI_MC_N = SIMULATION_FERMI_SAMPLE_SIZE
 HISTORICAL_TOPIC = "premodern_entotech_history"
 PRE1500_SOURCE_CUTOFF_YEAR = 1500
 PRE1900_SOURCE_CUTOFF_YEAR = 1900
@@ -160,6 +168,8 @@ def build_variables(corpus: EntoTechCorpus) -> dict:
     frontier_f = corpus.fermi_models["acoustic_abatement_addressable"]
     frontier_mc = frontier_f.monte_carlo(seed=FERMI_MC_SEED, n=FERMI_MC_N)
     feed_comonotonic = feed.monte_carlo_comonotonic(seed=FERMI_MC_SEED, n=FERMI_MC_N)
+    aggregate_mc = an.aggregate_projection_mc(corpus, seed=SIMULATION_DEFAULT_SEED)
+    aggregate_mc_diagnostics = an.aggregate_projection_mc_diagnostics(aggregate_mc)
     agg_band = an.aggregate_scenario_band(corpus)
     mc = an.market_concentration(corpus)
     frontier = an.corpus_risk_return_frontier(corpus)
@@ -172,6 +182,8 @@ def build_variables(corpus: EntoTechCorpus) -> dict:
     feed_plan = plan_by_id["bsf_feed_plant"]
     return {
         "sector_count": len(corpus.sectors),
+        "base_year": BASE_YEAR,
+        "horizon_year": HORIZON_YEAR,
         "total_market_2024_musd": round(corpus.total_market_2024(), 1),
         "total_market_2024_busd": round(corpus.total_market_2024() / 1000, 2),
         "net_total_market_2024_busd": round(corpus.net_total_market_2024() / 1000, 2),
@@ -182,6 +194,17 @@ def build_variables(corpus: EntoTechCorpus) -> dict:
         "tam_breach_count": len(avt.breaches),
         "tam_breach_pct": round((avt.uncapped_over_sum_tam - 1) * 100, 0),
         "scenario_ev_2035_busd": round(sev.expected_value_musd / 1000, 1),
+        "monte_carlo_sample_size": aggregate_mc_diagnostics.n,
+        "monte_carlo_diagnostic_batch_count": aggregate_mc_diagnostics.batch_count,
+        "monte_carlo_quantile_method": SIMULATION_QUANTILE_METHOD,
+        "simulation_confidence_level_pct": round(SIMULATION_CONFIDENCE_LEVEL * 100, 0),
+        "monte_carlo_relative_mcse_pct": round(aggregate_mc_diagnostics.relative_mcse * 100, 2),
+        "monte_carlo_error_interval_low_busd": round(aggregate_mc_diagnostics.interval_low / 1000, 2),
+        "monte_carlo_error_interval_high_busd": round(aggregate_mc_diagnostics.interval_high / 1000, 2),
+        "monte_carlo_max_relative_quantile_spread_pct": round(
+            aggregate_mc_diagnostics.max_relative_quantile_spread * 100, 2
+        ),
+        "monte_carlo_precision_gate": "PASS" if aggregate_mc_diagnostics.converged else "REVIEW",
         "feed_parity_year": feed_curve.parity_year(),
         "feed_parity_doublings": round(feed_curve.doublings_to_parity(), 1),
         "fastest_growing_sector": fg.name,
@@ -312,7 +335,7 @@ def _build_saturation_reach_vars(corpus: EntoTechCorpus) -> dict:
 
     # Soonest-saturating sector (first in the sorted list, which is already soonest-first)
     first = sat[0]
-    # Count of sectors that do not saturate within the default horizon (2100)
+    # Count of sectors that do not saturate within the configured search horizon.
     none_count = sum(1 for r in sat if r.saturation_year is None)
 
     # Top-reach capability node

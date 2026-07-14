@@ -39,7 +39,7 @@ def _nonzero_png(path) -> bool:
 def test_render_all_writes_all_pngs(tmp_path):
     corpus = EntoTechCorpus.load()
     paths = figures.render_all(corpus, tmp_path)
-    assert len(paths) == 32
+    assert len(paths) == 33
     for p in paths:
         assert _nonzero_png(p), f"{p} missing or too small"
 
@@ -78,6 +78,8 @@ def test_figure_provenance_payload_lists_learning_curve_data():
     entry = next(e for e in figures.RENDERED_FIGURE_ENTRIES if e.slug == "28_experience_curve")
     payload = figures.figure_provenance_payload(entry, corpus)
     assert "data/learning_curves.yaml" in payload["data_files"]
+    assert "data/business_plans.yaml" not in payload["data_files"]
+    assert payload["source_key_scope"].startswith("corpus-wide")
 
 
 def test_methods_depth_figures(tmp_path):
@@ -209,6 +211,7 @@ def test_save_writes_layout_readability_sidecar(tmp_path):
     data = F.json.loads(report.read_text(encoding="utf-8"))
     assert data["text_count"] > 0
     assert data["min_body_font_size"] >= 8
+    assert data["provenance_footer_rendered"] is True
 
 
 def test_layout_readability_helper_handles_missing_and_existing_sidecar(tmp_path):
@@ -591,9 +594,9 @@ def test_time_to_saturation_all_sectors_have_defined_year():
     )
 
 
-def test_figure_captions_keys_32():
-    """FIGURE_CAPTIONS must have exactly 32 entries, keys 1..32."""
-    assert sorted(figures.FIGURE_CAPTIONS) == list(range(1, 33))
+def test_figure_captions_keys_33():
+    """FIGURE_CAPTIONS must have exactly 33 entries, keys 1..33."""
+    assert sorted(figures.FIGURE_CAPTIONS) == list(range(1, 34))
 
 
 # --------------------------------------------------------------------------- #
@@ -694,7 +697,7 @@ def test_fermi_distribution_spec_percentiles_equal_engine():
     corpus = EntoTechCorpus.load()
     model_id = "feed_protein_displaceable"
     spec = figures._build_fermi_distribution_spec(corpus, model_id)
-    res = corpus.fermi_models[model_id].monte_carlo(seed=2024, n=40000)
+    res = corpus.fermi_models[model_id].monte_carlo()
     # Plotted markers are the seeded engine percentiles, in billions.
     assert spec.p10_b == pytest.approx(res.p10 / 1e3)
     assert spec.p50_b == pytest.approx(res.p50 / 1e3)
@@ -706,7 +709,7 @@ def test_fermi_distribution_spec_percentiles_equal_engine():
 def test_aggregate_mc_spec_values_equal_engine():
     corpus = EntoTechCorpus.load()
     spec = figures._build_aggregate_mc_spec(corpus)
-    res = an.aggregate_projection_mc(corpus, seed=2024, n=40000)
+    res = an.aggregate_projection_mc(corpus)
     assert spec.p10_b == pytest.approx(res.p10 / 1e3)
     assert spec.p50_b == pytest.approx(res.p50 / 1e3)
     assert spec.p90_b == pytest.approx(res.p90 / 1e3)

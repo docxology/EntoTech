@@ -17,6 +17,7 @@ from entotech import analysis as an
 from entotech import business_plan as bp
 from entotech.corpus import EntoTechCorpus
 from entotech.fermi import Factor, FermiModel, _triangular_ppf
+from entotech.methodology import SIMULATION_DEFAULT_SEED, SIMULATION_FERMI_SAMPLE_SIZE
 from entotech.project_paths import MANUSCRIPT_DIR
 
 # --- rank 1: the TAM breach is real, quantified, and pinned ----------------------
@@ -149,7 +150,7 @@ def test_headline_prose_bound_to_engine_in_assembled_manuscript():
     md = _assembled()
     c = EntoTechCorpus.load()
     feed = c.fermi_models["feed_protein_displaceable"]
-    mc = feed.monte_carlo(seed=2024, n=40000)
+    mc = feed.monte_carlo(seed=SIMULATION_DEFAULT_SEED, n=SIMULATION_FERMI_SAMPLE_SIZE)
     assert f"${round(feed.estimate() / 1000, 1)}B point" in md
     assert f"P10 ${round(mc.p10 / 1000, 1)}B" in md
     assert f"P90 ${round(mc.p90 / 1000, 1)}B" in md

@@ -115,12 +115,23 @@ def load_visualization_scholarship(
     known_source_keys = _source_keys(references_path)
     rows: list[VisualizationScholarshipRecord] = []
     seen: set[str] = set()
+    seen_urls: set[str] = set()
+    seen_dois: set[str] = set()
     for i, raw in enumerate(data.get("sources", [])):
         if not isinstance(raw, dict):
             raise ValueError(f"sources[{i}] must be a mapping")
         record = _parse_record(raw, where=f"sources[{i}]", known_source_keys=known_source_keys)
         if record.key in seen:
             raise ValueError(f"duplicate visualization scholarship key: {record.key}")
+        source_url = _canonical_url(record.source_url)
+        if source_url in seen_urls:
+            raise ValueError(f"duplicate visualization scholarship source_url: {record.source_url}")
+        seen_urls.add(source_url)
+        if record.doi is not None:
+            doi = _canonical_doi(record.doi)
+            if doi in seen_dois:
+                raise ValueError(f"duplicate visualization scholarship doi: {record.doi}")
+            seen_dois.add(doi)
         seen.add(record.key)
         rows.append(record)
     if not rows:
@@ -254,3 +265,25 @@ def _parse_date(value: object, where: str) -> date:
 def _valid_url(value: str) -> bool:
     parsed = urlparse(value)
     return parsed.scheme in {"http", "https"} and bool(parsed.netloc)
+
+
+def _canonical_url(value: str) -> str:
+    """Normalize a source URL for duplicate-source detection."""
+    parsed = urlparse(value.strip())
+    path = parsed.path.rstrip("/") or "/"
+    return parsed._replace(
+        scheme=parsed.scheme.lower(),
+        netloc=parsed.netloc.lower(),
+        path=path,
+        fragment="",
+    ).geturl()
+
+
+def _canonical_doi(value: str) -> str:
+    """Normalize common DOI presentations for duplicate-source detection."""
+    normalized = value.strip().lower()
+    for prefix in ("https://doi.org/", "http://doi.org/", "https://dx.doi.org/", "doi:"):
+        if normalized.startswith(prefix):
+            normalized = normalized[len(prefix) :]
+            break
+    return normalized

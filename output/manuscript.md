@@ -52,7 +52,7 @@
 > the **Fermi factors and claim ledger** — listed in [§99 References](#sec-99);
 > full triangulation in [`docs/market_research_dossier.md`](../docs/market_research_dossier.md).
 > Vendor market-research figures stay ESTIMATE (cited, triangulated) because they
-> disagree 5–15× across firms. The 2026-06-22 source-dossier pass further tightens
+> disagree 5–15× across firms. The 2026-07-13 research refresh further tightens
 > feed pricing, chitin/lipid, biocontrol, private-capacity, and acoustic/EMF
 > absence boundaries without promoting weak vendor claims to FACT. This is not
 > investment advice.
@@ -92,7 +92,7 @@ test-covered calculations.
 | Largest sector, 2024 | Sericulture & Silk Biomaterials ($6.0B) | MODEL |
 | Tech Tree capabilities / dependencies | 27 / 34 | MODEL |
 | Longest capability chain (critical depth) | 6 | MODEL |
-| Fermi: addressable insect-feed protein revenue (a *different* quantity — global feed-protein revenue insect meal could displace, **not** the sum of 2024 markets; anchored to Alltech tonnage and BSF price, not back-solved, so its nearness to the aggregate is coincidental scale, not a cross-check — do not add the two) | $22.4B point (P10 $13.7B – P90 $44.9B) | MODEL |
+| Fermi: addressable insect-feed protein revenue (a *different* quantity — global feed-protein revenue insect meal could displace, **not** the sum of 2024 markets; anchored to Alltech tonnage and BSF price, not back-solved, so its nearness to the aggregate is coincidental scale, not a cross-check — do not add the two) | $22.4B point (P10 $13.9B – P90 $45.2B) | MODEL |
 | Frontier example — acoustic/EMF termite abatement (Fermi) | $360M point (P10 $0.3B – P90 $1.9B), speculative | MODEL |
 
 ![](figures/01_sector_market_bar.png)
@@ -116,9 +116,10 @@ test-covered calculations.
    plans, and a risk register.
 4. **A portfolio-analysis layer.** Composite risk/return scoring, risk-adjusted
    capital allocation, corpus-level aggregate Monte-Carlo, CAGR-vs-logistic
-   bracketing, computed Tech-Tree leverage, and comonotonic uncertainty bracketing
-   (independence caveat turned into a computed pair of bounds — [§11](#sec-11), [§2.5](#sec-02-5)).
-5. **Big, bold, reproducible visuals** — 32 figures generated deterministically
+   bracketing, computed Tech-Tree leverage, and comonotonic dependence-stress
+   comparison (the independence caveat turned into a computed scenario pair —
+   [§11](#sec-11), [§2.5](#sec-02-5)).
+5. **Big, bold, reproducible visuals** — 33 figures generated deterministically
    from the data (all embedded with numbered captions; see the generated
    List of Figures), including a provenance
    dashboard ([Figure 18](#figure-18)) showing the live FACT/ESTIMATE/MODEL mix and per-sector
@@ -143,17 +144,17 @@ pollination** provide the mature, cash-generative base.
 | [4](#figure-04) | Tornado chart ranking each Fermi factor by the output swing it produces for the insect-feed revenue estimate. Substitution share dominates: the binding uncertainty is regulatory/behavioral adoption, not price — that is where the diligence budget should go. |
 | [5](#figure-05) | Seeded Monte-Carlo histogram of addressable insect-feed protein revenue (USD billions) with P10/P50/P90 markers. The multiplicative Fermi structure produces a long upper tail (mean above median), so a single-point estimate understates the upside. |
 | [6](#figure-06) | Bear/base/bull projection fan for Insect-Based Animal Feed from 2024 to 2035 (market size on y, year on x), the shaded band spanning the scenario range. The spread is scenario-driven — bull and bear scale the base CAGR up and down — so the band width is a growth-rate assumption, not measured uncertainty. |
-| [7](#figure-07) | Concentric funnel of TAM, SAM, and SOM for Insect-Based Animal Feed, each tier's width proportional to its dollar size. A small SOM against a large SAM marks a market early on its penetration curve — most of the addressable opportunity is still uncaptured. |
+| [7](#figure-07) | Concentric funnel of TAM, SAM, and SOM for Insect-Based Animal Feed, each tier's width proportional to its dollar size and labeled with its share of the TAM. A small SOM against a large SAM marks a market early on its penetration curve — most of the addressable opportunity is still uncaptured, and the CAGR-projected 2035 market overshoots the TAM ceiling the funnel bounds against. Read the funnel as the obtainable slice, not the optimistic trajectory. |
 | [8](#figure-08) | Horizontal bars of 2024 market size, each annotated with its TRL and colored by maturity class (blue = established, red = frontier / flagged or TRL ≤ 4). The view separates the mature cash base from the speculative frontier so size and readiness read together rather than market size alone. |
 | [9](#figure-09) | Histogram of tech-tree capability counts by TRL, with the frontier band (TRL ≤ 3) shaded. The foundational layer is mature (TRL 7–9) while pharma and gene-edit nodes cluster low: the near-term ceiling is set by these low-TRL upstream capabilities. |
 | [10](#figure-10) | Pareto bars rank sector share of the 2024 market, with a cumulative-share line and frontier sectors colored red. The portfolio is concentrated, not even: a few mature sectors dominate the footprint while the speculative frontier remains outside today's dominant revenue base. |
 | [11](#figure-11) | Seeded Monte-Carlo histogram of a speculative acoustic/EMF termite-abatement market (USD billions) with P10/P50/P90 markers. The width is the message: an estimate dominated by an unvalidated adoption assumption is a hypothesis, not a forecast. |
 | [12](#figure-12) | Horizontal bars rank tech-tree capabilities by leverage — sectors unlocked (transitive reach) with betweenness centrality annotated. Mass-rearing tops betweenness centrality and ties feedstock_substrate on reach (both unlock all 12 sectors): the computed restatement of the platform thesis. Leverage measures reach across the portfolio, not defensibility. |
 | [13](#figure-13) | Scatter of composite risk (x) versus return CAGR (y), bubble area = 2024 market, frontier sectors red. Insect feed offers the best return-per-risk among the large markets; mature sectors cluster low-risk/moderate-return; frontier sectors sit at maximal risk. |
-| [14](#figure-14) | Corpus-level Monte-Carlo histogram of the 2035 aggregate market (USD billions) with P10/P50/P90 markers and the deterministic base point overlaid. The base point sits inside a wide band; because sectors are sampled independently this band is a diversified LOWER bound on spread — a correlated shock widens it (cf. Figs [17](#figure-17), [23](#figure-23)). |
+| [14](#figure-14) | Corpus-level Monte-Carlo histogram of the 2035 aggregate market (USD billions) with P10/P50/P90 markers and the deterministic base point overlaid. The base point sits inside a wide band; because sectors are sampled independently this is a diversified scenario, not a universal lower bound on every spread statistic (cf. Figs [17](#figure-17), [23](#figure-23)). |
 | [15](#figure-15) | Two projection curves for Insect-Based Animal Feed — unbounded CAGR compounding versus a saturating logistic S-curve — with the divergence between them shaded. They split sharply by 2035: the gap is model-choice risk hidden inside any single projection. |
 | [16](#figure-16) | Twin heatmaps with sectors as rows (sorted by composite risk): a left return column and a right block of maturity-, confidence-, and composite-risk columns. The return column uses its own high-is-good scale while the risk block uses low-is-good scale, so green = better in BOTH panels — high return and low risk both read green — letting the safest, highest-return sectors be spotted at a glance. |
-| [17](#figure-17) | Two horizontal P10–P90 bands for the same Fermi estimate, computed under independent versus perfectly-correlated (comonotonic) factors, with the P50 marked. Independence narrows the band, perfect correlation widens it; the truth lies between — reporting both is the honest alternative to inventing one width. |
+| [17](#figure-17) | Two horizontal P10–P90 bands for the same Fermi estimate, computed under independent versus perfectly-correlated (comonotonic) factors, with the P50 marked. Independence and positive dependence give contrasting scenarios; the comonotonic case is a convex-order stress case, not a universal P10–P90 bound — reporting both is the honest alternative to inventing one dependence width. |
 | [18](#figure-18) | Provenance dashboard: a left panel of the corpus FACT/ESTIMATE/MODEL share and a right panel of each sector's metric-confidence mix (high → speculative). The honesty watermark — a small FACT share, the rest ESTIMATE — shows where the sourced anchors actually exist. |
 | [19](#figure-19) | Three aligned panels compare the archetypal ventures on NPV, IRR spread against a 10% cost-of-capital hurdle, and payback period. The mature biocontrol insectary leads on IRR and payback despite modest growth; capital-heavy plans can return below cost of capital — high gross margin does not rescue a slow, heavy ramp. |
 | [20](#figure-20) | Cumulative cash-flow trajectories per venture (USD millions on y, years from launch on x), with each plan's payback crossing of the zero line marked. The curves show how long each venture stays underwater and how steeply it recovers — the capital-light insectary crosses first, the heavy CPG and robotic-hive plans last. |
@@ -169,6 +170,7 @@ pollination** provide the mature, cash-generative base.
 | [30](#figure-30) | Horizontal bars show the year each sector's saturating logistic projection first reaches 90% of its own TAM ceiling, sorted soonest left. Sectors reaching saturation within the projection decade face near-term market-ceiling risk — their realistic upside is bounded regardless of CAGR assumptions — while late-saturating sectors retain runway beyond 2035. |
 | [31](#figure-31) | Horizontal bars rank the top 15 tech-tree capability nodes by downstream reach (transitive descendant count), with value labels. High-reach nodes are foundational bottlenecks: a delay in feedstock supply or mass rearing propagates across essentially every sector in the portfolio, while leaf-level capabilities affect only their immediate downstream node. |
 | [32](#figure-32) | Horizontal tornado bars rank sectors by how much a one-percentage-point CAGR surprise moves the total 2035 corpus market, all else held constant. The chart separates growth share from sensitivity: the largest existing markets and the fastest growers are not always the same assumptions the aggregate forecast rides on most. |
+| [33](#figure-33) | Two-panel Monte Carlo precision audit: cumulative P10/P50/P90 paths on the left and split-batch means with a finite-draw error interval on the right. The display separates numerical simulation error from model uncertainty and makes the configured draw count and stability gate inspectable. |
 
 
 \newpage
@@ -440,12 +442,13 @@ sleeve (FACT / ESTIMATE / MODEL), and the loader *refuses to run* if any number 
 missing its provenance. A messy-but-honest map of what we know beats a clean map that
 hides its own uncertainty.
 
-**Brackets, not false precision.** Where the honest answer is a range, the framework
+**Contrasts, not false precision.** Where the honest answer is a range, the framework
 reports a range — and where two modeling choices give different answers (compounding
-vs. saturation, independent vs. correlated factors), it computes *both* and lets the
-reader place the truth between them. A single invented number with three decimal
-places would be more precise than the underlying knowledge justifies. Bracketing is
-the discipline of not claiming to know what you don't.
+vs. saturation, independent vs. correlated factors), it computes *both* and labels the
+scenarios. A single invented number with three decimal places would be more precise
+than the underlying knowledge justifies. The comonotonic case is a positive-dependence
+stress scenario and a convex-order upper bound for sums with fixed marginals; that does
+not make it a universal upper bound for every displayed quantile width.
 
 **"Tested" is not "true."** This is the most important caveat in the document. The
 test suite proves the engine *computes what it was told to compute* — that the IRR
@@ -513,6 +516,8 @@ A single validated loader (`config.load_yaml`) rejects unknown top-level keys
 - **Fermi** (`fermi.py`) — a `FermiModel` combines factors by product or sum;
   `estimate()` gives a deterministic point, `monte_carlo(seed)` a **reproducible**
   distribution (seeded triangular sampling), `sensitivity()` a tornado ranking.
+  The default draw count is configured in `data/methodology.yaml`; Latin-hypercube
+  sampling is available as an explicit variance-reduction alternative.
 - **Projections** (`projections.py`) — `cagr_project` (exact compounding),
   `logistic_adoption` (numerically stable S-curve), `tam_sam_som` (enforces
   TAM ≥ SAM ≥ SOM), `scenario_band` (ordered bear/base/bull).
@@ -531,14 +536,23 @@ A single validated loader (`config.load_yaml`) rejects unknown top-level keys
   out by hand (e.g. a product Fermi point equals the product of its mids; an IRR of
   `[-100, 110]` equals exactly 10%).
 - **Method traceability.** The release audit binds
-  32 tested method lanes across
-  32 body figures, with
+  33 tested method lanes across
+  33 body figures, with
   2 regression-test modules and a generated
   figure manifest as the artifact-level check.
 - **Invariants are tested as failures too** — a Tech-Tree cycle raises, a
   `TAM < SAM` raises, a metric missing provenance raises.
 - **Reproducibility.** Monte-Carlo runs are seeded; the same seed yields identical
-  percentiles.
+  percentiles. The default iid run uses `100000` draws,
+  split into `4` batches for a finite-draw
+  audit; P10/P50/P90 use the declared `linear` quantile
+  convention.
+  precision audit. The aggregate mean's relative MCSE is
+  `0.04%`, its `95%`
+  MC-error interval is `$112.99B`–
+  `$113.16B`, and the maximum split-batch
+  quantile spread is `0.21%`.
+  These are numerical error diagnostics, not narrower claims about the market priors.
 
 Coverage is held above the project's enforced **≥90% gate** for `src/entotech/`.
 Beyond the calculation tests, regression tests **bind the
@@ -560,6 +574,7 @@ combine sectors and quantify uncertainty:
 | Where does the market hit finite ceilings? | CAGR-vs-logistic, aggregate-vs-TAM, time-to-saturation | §7, Figs [15](#figure-15), [23](#figure-23), [30](#figure-30) |
 | Which sectors are attractive under explicit weights? | Risk/return, attractiveness, allocation policies | §11, Figs [13](#figure-13), [16](#figure-16), [21](#figure-21) |
 | Which growth assumptions move the whole corpus? | Growth contribution + aggregate CAGR sensitivity | §11.4, Figs [22](#figure-22) and [32](#figure-32) |
+| Are the displayed Monte Carlo summaries numerically stable? | MCSE + split-batch quantile stability | [Fig 33](#figure-33) |
 
 - **Tech-Tree leverage** (`tech_tree.leverage_scores`) — ranks every capability by
   *sectors unlocked* (transitive reach via `sectors_unlocked`), *downstream
@@ -590,17 +605,17 @@ combine sectors and quantify uncertainty:
 - **Aggregate scenario band** (`analysis.aggregate_scenario_band`) — the
   deterministic sum of every sector's bear/base/bull band; the honest *wide*
   companion to the diversification-narrowed Monte-Carlo aggregate.
-- **Uncertainty bracketing** (`fermi.monte_carlo_comonotonic`) — *bounds* (does not
+- **Dependence stress scenarios** (`fermi.monte_carlo_comonotonic`) — contrast (does not
   resolve) the independence caveat: a perfectly-correlated (comonotonic) draw, where
-  one shared quantile drives every factor, brackets the independent band. Because
-  every Fermi factor here enters a product of positive quantities and moves the
-  output the same direction, comonotonicity is the upper-variance bound and
-  independence the lower; the true band lies between, its exact width unknown.
-  Asserting a single width would be false precision.
+  one shared quantile drives every factor, provides a positive-dependence stress case.
+  Comonotonicity is a convex-order upper bound for sums with fixed marginals, but that
+  ordering does not imply that every P10–P90 width is bounded by it. Asserting a single
+  dependence width would be false precision.
 
 ### 2.6 Pinned Units and Invariants {#sec-02-6}
 
-- Market size in **USD millions**; base year **2024**; horizon **2035** (11 years).
+- Market size in **USD millions**; base year **2024**; horizon **2035**
+  (11 years), all configured in `data/methodology.yaml`.
 - TAM ≥ SAM ≥ SOM, always (enforced at load).
 - The Tech Tree is acyclic, and every capability resolves to a real sector.
 
@@ -1290,7 +1305,7 @@ them.
 
 | Model | Decomposition | Point (mid) | P10 – P90 |
 | --- | --- | ---: | --- |
-| **Addressable insect-feed protein revenue** | feed protein (Mt) × substitution share × price (USD/t) | **$22.4B** | $13.7B – $44.9B |
+| **Addressable insect-feed protein revenue** | feed protein (Mt) × substitution share × price (USD/t) | **$22.4B** | $13.9B – $45.2B |
 | Edible-insect addressable market | consumers (M) × adoption × annual spend | $1.8B | $1.2B – $4.9B |
 | Single BSF farm revenue | substrate (kt) × bioconversion (fresh) × dry-matter × protein fraction (dry) × price | $4M | $3M – $8M |
 | Managed-pollination fee-addressable value | dependence value × at-risk deficit × fee-capture rate | $2.4B | $1.2B – $4.3B |
@@ -1373,20 +1388,20 @@ assumptions,"* not as a calibrated confidence interval. A value-level FACT-swap 
 the point inputs does **not** validate the ranges or the independence structure;
 those remain modeling assumptions until separately grounded.
 
-To make this concrete rather than a disclaimer, the engine computes **both
-extremes**: the independent band (`monte_carlo`) and the perfectly-correlated
+To make this concrete rather than a disclaimer, the engine computes **two dependence
+scenarios**: the independent band (`monte_carlo`) and the perfectly-correlated
 **comonotonic** band (`monte_carlo_comonotonic`, where one shared quantile drives
-every factor). The true band — under whatever partial correlation actually holds —
-lies between them. For the feed-protein model the independent P10–P90 is
-~$13.7B–$44.9B while the comonotonic is ~$10.1B–$60.4B (the comonotonic *median* also
-sits ~3% higher — perfect correlation removes the averaging that depresses the
-independent median); reporting the pair is the honest alternative to asserting one
-invented width.
+every factor). Comonotonicity is a convex-order stress case for sums with fixed
+marginals, not a universal upper bound for every quantile-width statistic. For the
+feed-protein model the independent P10–P90 is ~$13.9B–$45.2B while the comonotonic is
+~$10.0B–$60.4B (the comonotonic *median* also sits ~3% higher — perfect correlation
+removes the averaging that depresses the independent median); reporting the pair
+makes the dependence assumption visible without inventing one width.
 
 ![](figures/17_fermi_correlation_bands.png)
 
 <span id="figure-17"></span>
-*Figure 17. Two horizontal P10–P90 bands for the same Fermi estimate, computed under independent versus perfectly-correlated (comonotonic) factors, with the P50 marked. Independence narrows the band, perfect correlation widens it; the truth lies between — reporting both is the honest alternative to inventing one width.*
+*Figure 17. Two horizontal P10–P90 bands for the same Fermi estimate, computed under independent versus perfectly-correlated (comonotonic) factors, with the P50 marked. Independence and positive dependence give contrasting scenarios; the comonotonic case is a convex-order stress case, not a universal P10–P90 bound — reporting both is the honest alternative to inventing one dependence width.*
 
 ## 6.5 How to Tune Fermi Assumptions {#sec-06-5}
 
@@ -1472,10 +1487,11 @@ picks three anchor cases by hand, a Monte-Carlo run samples the uncertain inputs
 thousands of times at random and reports the resulting spread as percentiles (P10,
 P50, P90). The P10–P90 band is genuinely probabilistic — *but only within the world
 the model assumes*. If the model samples sectors independently (no shared shocks), its
-band is narrower than reality, because real shocks hit several sectors at once. The
-framework handles this honestly by computing both the independent band and its
-correlated upper bound ([§7.4](#sec-07-4)); read the independent band
-as a *lower bound on the true spread*, never as the last word.
+band can differ materially from a shared-shock scenario. The framework handles this
+honestly by computing both the independent band and a comonotonic dependence stress
+case ([§7.4](#sec-07-4)). Comonotonicity is an upper bound in convex
+order for sums with fixed marginals, but neither displayed P10–P90 width is a universal
+lower or upper bound on every possible dependence structure.
 
 ### 7.1 Aggregate Market Projection {#sec-07-1}
 
@@ -1536,36 +1552,51 @@ a large SAM signals a market early in its penetration curve.
 
 ### 7.4 Aggregate Uncertainty (Corpus-Level Monte Carlo) {#sec-07-4}
 
-The single $114.1B base figure is a point. `aggregate_projection_mc()` instead
-samples *every* sector's CAGR from its scenario band on each of 40,000 draws and
-sums — yielding a distribution for the whole-corpus 2035 market. The base point
+The single base figure is a point. `aggregate_projection_mc()` instead samples
+*every* sector's CAGR from its scenario band on each of
+`100000` iid draws and sums — yielding a distribution for the
+whole-corpus 2035 market. The base point
 falls inside the P10–P90 band, and the spread quantifies how the aggregate inherits
-each sector's growth uncertainty.
+each sector's growth uncertainty. P10/P50/P90 use the configured
+`linear` quantile convention.
 
-**Assumption — cross-sector independence (lower bound on spread).** Sectors are
-sampled independently, so the aggregate band benefits from diversification and is a
-*lower bound* on the true spread. A correlated shock (a shared regulatory or
-feedstock event hitting several sectors at once) would widen the band materially.
-The framework now **computes** that factor rather than asserting it:
+The finite-draw error is audited separately from that model uncertainty. The run is
+split into `4` batches: the mean's relative MCSE
+is `0.04%`, and the maximum P10/P50/P90 split-batch
+spread is `0.21%`. The resulting
+`PASS` precision gate means the displayed distribution is
+numerically stable at the configured resolution; it does not validate the CAGR
+priors, TAM ceilings, or dependence assumptions.
+
+**Assumption — cross-sector independence.** Sectors are sampled independently, so the
+aggregate band benefits from diversification. A correlated shock (a shared regulatory
+or feedstock event hitting several sectors at once) may widen particular tail or
+quantile summaries materially. The framework now **computes** that scenario contrast
+rather than asserting it:
 `aggregate_correlation_widening()` runs a fully-correlated (comonotonic) aggregate
-draw against the independent one and returns a **2.63× P10–P90 widening** (seeded,
-reproducible). This is the same independence caveat the Fermi layer brackets
-([§2.5](#sec-02-5), [§6.4](#sec-06-4)); read the independent
-band as the honest *lower-spread* companion to the point roll-up, not a calibrated
-interval, and the comonotonic band as the upper bound.
+draw against the independent one and returns a **2.62×
+P10–P90 width ratio** (seeded, reproducible). This is the same independence caveat the
+Fermi layer exposes ([§2.5](#sec-02-5), [§6.4](#sec-06-4)); read
+both as dependence scenarios, not calibrated intervals or universal quantile bounds.
 
 ![](figures/14_aggregate_mc.png)
 
 <span id="figure-14"></span>
-*Figure 14. Corpus-level Monte-Carlo histogram of the 2035 aggregate market (USD billions) with P10/P50/P90 markers and the deterministic base point overlaid. The base point sits inside a wide band; because sectors are sampled independently this band is a diversified LOWER bound on spread — a correlated shock widens it (cf. Figs [17](#figure-17), [23](#figure-23)).*
+*Figure 14. Corpus-level Monte-Carlo histogram of the 2035 aggregate market (USD billions) with P10/P50/P90 markers and the deterministic base point overlaid. The base point sits inside a wide band; because sectors are sampled independently this is a diversified scenario, not a universal lower bound on every spread statistic (cf. Figs [17](#figure-17), [23](#figure-23)).*
+
+![](figures/33_mc_convergence.png)
+
+<span id="figure-33"></span>
+*Figure 33. Two-panel Monte Carlo precision audit: cumulative P10/P50/P90 paths on the left and split-batch means with a finite-draw error interval on the right. The display separates numerical simulation error from model uncertainty and makes the configured draw count and stability gate inspectable.*
 
 ### 7.5 CAGR vs Logistic Adoption Rails {#sec-07-5}
 
 For any sector, `cagr_vs_logistic()` plots unbounded CAGR compounding against a
 saturating logistic S-curve (rising from the 2024 market toward the adoption
-ceiling). They bracket the plausible path: CAGR is the optimistic upper rail,
-logistic the saturating lower rail. For insect feed the two diverge sharply by
-2035, making the model-choice sensitivity explicit rather than hidden.
+ceiling). They are alternative model paths, not universal lower and upper bounds:
+CAGR is the optimistic unbounded rail, while logistic is a saturating path under a
+specified ceiling. For insect feed the two diverge sharply by 2035, making the
+model-choice sensitivity explicit rather than hidden.
 
 ![](figures/15_cagr_vs_logistic.png)
 
@@ -1699,7 +1730,7 @@ six explicit years and assign **zero continuing value** beyond year 5. That is a
 floor, not the truth. The opposite extreme is a Gordon-growth perpetuity on the
 year-5 flow, which is aggressive because many rows are still ramping rather than
 steady-state. The honest move is to report **both bounds** — the same
-independent/comonotonic bracketing the framework applies to Fermi estimates (§6.4)
+explicit scenario contrasts the framework uses for Fermi dependence stress (§6.4)
 — and read the ceiling as "what an exit-multiple optimist might pay," not a
 capacity-anchored derived value.
 
@@ -1802,7 +1833,7 @@ failed on execution, not on demand.
 > funding compression, at least one major rearing-scale-up stumble) has been an
 > *execution* story, not a market-demand story.
 
-The 2026-06-22 source-dossier pass sharpens two of those risks. First, the feed
+The 2026-07-13 source-dossier pass sharpens two of those risks. First, the feed
 price anchor is a diet-economics and modeled-cost band, not a public defatted-meal
 spot index; a plant that clears margin at $3,500/t still has to prove it can move
 toward the roughly $1,500-1,600/t fishmeal-parity neighborhood. Second, planned
@@ -1810,7 +1841,7 @@ capacity is not operating capacity: Decatur's 60 kt protein plan has to be read
 alongside its reported 18-month pause, and Ÿnsect's liquidation coverage is a
 hard check on capex optimism.
 
-The 2026-06-29 Perplexity scholarship refresh did not change any market value; it
+The 2026-07-13 Perplexity scholarship refresh did not change any market value; it
 changed the timing lens. Novel food has a measurable authorization clock — a 2025
 analysis of EU applications reports a mean 2.56 years from submission to
 publication — so edible-insect ventures need dossier-quality and runway diligence,
@@ -1949,13 +1980,15 @@ the inputs:
   precision, and sweep the weight to check ranking stability.
 - **Risk-adjusted allocation overfits noisy inputs** (Michaud). It is one lens;
   equal-weight is the honest anchor (§11.2).
-- **Comonotonic bounds, not resolves, dependence uncertainty** — it is the
-  upper-variance bound only because the Fermi factors are positive and co-directional
-  (§2.5); estimating real factor correlations would narrow the band.
-- **The aggregate Monte-Carlo samples sectors independently** (§7.4), so its band is
-  a *lower bound* on spread — a fully-correlated cross-sector shock widens the
-  P10–P90 band by a **computed 2.63×** (`aggregate_correlation_widening()`), not an
-  asserted figure. The same independence honesty applied within Fermi models applies here.
+- **Comonotonic stress, not a resolved dependence model** — it is a convex-order upper
+  bound for sums with fixed marginals, but not a universal upper bound for every
+  quantile-width statistic (§2.5); estimating real factor correlations remains a
+  diligence need.
+- **The aggregate Monte-Carlo samples sectors independently** (§7.4), so its result is
+  one diversification scenario. A fully-correlated cross-sector shock produces a
+  **computed 2.63× P10–P90 width ratio** in the current run
+  (`aggregate_correlation_widening()`), not an asserted universal widening. The same
+  independence honesty applied within Fermi models applies here.
 - **Logistic projections hinge on the saturation ceiling K** (= sector TAM in
   `projections.yaml`), an authored assumption — vary it to test sensitivity.
 - **Tech-Tree leverage is only as good as the graph edges**, which are authored
@@ -2370,7 +2403,8 @@ bear/base/bull band: ~$50B (bear) · $114B (base) · $223B (bull). The
 and sums — its band is *narrower* than the scenario fan because independent sampling
 diversifies away correlated shocks (the within-vs-cross independence caveat, §2.5,
 §9.4). Read the scenario fan as the honest *wide* bracket and the Monte-Carlo P10–P90
-as the *diversified lower bound*; the truth lies between.
+as a *diversification scenario*, not a calibrated lower bound; the unknown dependence
+structure remains unresolved.
 
 ![](figures/23_aggregate_scenario_fan.png)
 
@@ -2378,7 +2412,7 @@ as the *diversified lower bound*; the truth lies between.
 
 ![](figures/14_aggregate_mc.png)
 
-*Figure 14. Corpus-level Monte-Carlo histogram of the 2035 aggregate market (USD billions) with P10/P50/P90 markers and the deterministic base point overlaid. The base point sits inside a wide band; because sectors are sampled independently this band is a diversified LOWER bound on spread — a correlated shock widens it (cf. Figs [17](#figure-17), [23](#figure-23)).*
+*Figure 14. Corpus-level Monte-Carlo histogram of the 2035 aggregate market (USD billions) with P10/P50/P90 markers and the deterministic base point overlaid. The base point sits inside a wide band; because sectors are sampled independently this is a diversified scenario, not a universal lower bound on every spread statistic (cf. Figs [17](#figure-17), [23](#figure-23)).*
 
 ## 11.6 How to Use the Portfolio Outputs {#sec-11-6}
 
@@ -2487,9 +2521,9 @@ The quantitative picture (mixed-provenance — ~3% of sector metrics FACT plus p
 But the deeper deliverable is the **framework itself**. Beyond the per-object
 engines it now carries a **portfolio-analysis layer** — composite risk scoring,
 risk-adjusted capital allocation, corpus-level aggregate Monte-Carlo, CAGR-vs-
-logistic bracketing, Tech-Tree leverage metrics, and comonotonic uncertainty
-bracketing that turns the independence caveat into a computed pair of bounds. Every
-method is tested against hand-checked properties; 32 figures render deterministically
+logistic bracketing, Tech-Tree leverage metrics, and comonotonic dependence-stress
+comparison that turns the independence caveat into a computed scenario pair. Every
+method is tested against hand-checked properties; 33 figures render deterministically
 from the data (including a provenance dashboard of the live FACT/ESTIMATE/MODEL mix).
 
 Because every number lives in provenance-tagged YAML and every calculation is
@@ -2589,7 +2623,8 @@ than the growth curve alone implies.
    reimbursement gates.
 8. **Test the frontier binding uncertainties** — design cheap experiments against
    acoustic-abatement adoption and EMF-pollination physical viability (§10.5).
-9. **Estimate factor correlations** to narrow the independent↔comonotonic band.
+9. **Estimate factor dependence** and replace the independent/comonotonic stress pair
+   with a calibrated dependence model when evidence supports one.
 10. **Render to PDF** for distribution as a diligence pack.
 
 \newpage
@@ -2649,16 +2684,15 @@ shown in *italics* and are themselves defined in this section.
   produce a reproducible distribution; reported as **P10 / P50 / P90** percentiles.
 - **Tornado / sensitivity** — ranking factors by the output swing each produces when
   varied low→high with others held at mid.
-- **Comonotonic vs independent** — two correlation extremes used to *bracket* an
-  uncertain band rather than guess its width. *Independent* draws assume the factors
-  (or sectors) move unrelatedly, so highs and lows partly cancel — this diversifies
-  and gives the narrowest, lower-bound spread. *Comonotonic* draws assume the factors
-  all move together off one shared quantile (when one is high, all are high) — the
-  widest, upper-bound spread. Reality lies between; their ratio is the
-  **correlation-widening factor** (a computed 2.63× at the corpus level,
-  `aggregate_correlation_widening`). Reporting both is the alternative to inventing a
-  single correlation number ([§2.5](#sec-02-5), [§6.4](#sec-06-4)).
-- **Scenario fan vs Monte-Carlo band** — both bracket a projection, but differently. A
+- **Comonotonic vs independent** — two dependence scenarios used to expose, rather
+  than guess, the effect of factor correlation. *Independent* draws assume the factors
+  (or sectors) move unrelatedly; *comonotonic* draws move them together off one shared
+  quantile. Comonotonicity is a convex-order stress case for sums with fixed marginals,
+  not a universal upper bound for every quantile-width statistic. Their ratio is a
+  **scenario width ratio** (a computed 2.63× at the corpus level,
+  `aggregate_correlation_widening`), not a correlation coefficient or calibrated
+  interval ([§2.5](#sec-02-5), [§6.4](#sec-06-4)).
+- **Scenario fan vs Monte-Carlo band** — both contrast projections, but differently. A
   **scenario fan** is a small set of hand-chosen what-if cases (bear/base/bull) built
   by scaling the growth rate; its width measures how much the answer depends on the
   growth assumption, and it is *not* a probability statement. A **Monte-Carlo band** is
@@ -3159,6 +3193,35 @@ These sources back `data/visualization_scholarship.yaml` and the visualization
 audit helpers. They govern disclosure standards only; they do not change market
 values, CAGRs, TRLs, or sector-priority data.
 
+## Simulation and Uncertainty-Propagation Scholarship
+
+These sources govern the finite-draw simulation audit. They support reporting MCSE,
+coverage intervals for the simulated mean, and explicit sampling-method disclosure;
+they do not upgrade a market estimate to a FACT.
+
+- **[OWEN-QMC-ERROR-2025]** Owen, *Error estimation for quasi-Monte Carlo*.
+  https://arxiv.org/abs/2501.00150 — plain-Monte-Carlo error estimates cannot be
+  silently transferred to quasi-Monte-Carlo designs.
+- **[KAPLAN-RQMC-QUANTILE-2019]** Kaplan, Li, Nakayama & Tuffin, *Randomized
+  Quasi-Monte Carlo for Quantile Estimation*. https://web.njit.edu/~marvin/papers/wsc19-rqmc.pdf —
+  quantile error estimation for randomized QMC requires independent randomizations
+  and is distinct from iid Monte Carlo quantile error.
+- **[HE-WANG-QMC-QUANTILES-2017]** He & Wang, *Convergence analysis of quasi-Monte
+  Carlo sampling for quantile and expected shortfall*. https://arxiv.org/abs/1706.00540 —
+  QMC quantile convergence and randomized-QMC error require a method-specific
+  analysis rather than the iid MCSE formula.
+- **[YIN-ZHU-CONVEX-BOUNDS-2016]** Yin & Zhu, *Sharp convex bounds on the aggregate
+  sums—An alternative proof*. https://arxiv.org/abs/1603.05373 — comonotonicity is
+  an upper bound in convex order for sums with fixed marginals; this does not order
+  every quantile-width statistic.
+- **[BOOTH-MC-ERROR-2012]** Booth & Hobert, *On the Assessment of Monte Carlo Error
+  in Simulation-Based Statistical Analyses*. https://pmc.ncbi.nlm.nih.gov/articles/PMC3337209/ —
+  Monte Carlo error is tied to hypothetical independent repetitions and a target
+  accuracy, not to the truth of the substantive simulation inputs.
+- **[ISO-GUM-S1-2008]** ISO/IEC Guide 98-3 Supplement 1: Propagation of distributions using a Monte Carlo method. https://www.iso.org/standard/50462.html
+- **[MORRIS-SIMULATION-STUDIES-2019]** Morris et al., *Using simulation studies to evaluate statistical methods*. https://doi.org/10.1002/sim.8086
+- **[MCKAY-LATIN-HYPERCUBE-1979]** McKay, Beckman & Conover, *Comparison of Three Methods for Selecting Values of Input Variables in the Analysis of Output from a Computer Code*. https://doi.org/10.1080/00401706.1979.10489755
+
 - **[CLEVELAND-MCGILL-1984]** Graphical Perception: Theory, Experimentation, and Application to the Development of Graphical Methods. https://doi.org/10.1080/01621459.1984.10478080
 - **[HEER-BOSTOCK-2010]** Crowdsourcing Graphical Perception: Using Mechanical Turk to Assess Visualization Design. https://idl.cs.washington.edu/files/2010-MTurk-CHI.pdf
 - **[WICKHAM-GOG-2010]** A Layered Grammar of Graphics. https://doi.org/10.1198/jcgs.2009.07098
@@ -3254,7 +3317,10 @@ values, CAGRs, TRLs, or sector-priority data.
 - **[LI-LINEUP-RESIDUALS-2024]** A Plot Is Worth a Thousand Tests: Assessing Residual Diagnostics with the Lineup Protocol. https://doi.org/10.1080/10618600.2024.2344612
 - **[SATYANARAYAN-REACTIVE-VEGA-2016]** Reactive Vega: A Streaming Dataflow Architecture for Declarative Interactive Visualization. https://doi.org/10.1109/TVCG.2015.2467091
 - **[BUJACK-COLORMAPS-2018]** The Good, the Bad, and the Ugly: A Theoretical Framework for the Assessment of Continuous Colormaps. https://doi.org/10.1109/TVCG.2017.2743978
-- **[HYNDMAN-FAN-QUANTILES-1996]** Sample Quantiles in Statistical Packages. https://doi.org/10.1080/00031305.1996.10473566
+- **[HYNDMAN-FAN-QUANTILES-1996]** Hyndman & Fan, *Sample Quantiles in Statistical
+  Packages*. https://doi.org/10.1080/00031305.1996.10473566 — quantile bands require
+  an explicit computational convention; this project declares NumPy's `linear`
+  (Hyndman–Fan type 7) method in `data/methodology.yaml`.
 - **[KIRSCHENBAUM-UNCERTAINTY-2014]** Visualizing Uncertainty: The Impact on Performance. https://doi.org/10.1177/0018720813498093
 
 ## Framework Provenance
@@ -3262,5 +3328,5 @@ values, CAGRs, TRLs, or sector-priority data.
 The analysis machinery (sectors, Tech Tree, Fermi, projections, business plans,
 portfolio analysis) is implemented in `src/entotech/` and tested in `tests/`.
 Methods are standard: CAGR compounding, logistic (Bass-style) adoption,
-TAM/SAM/SOM funnels, triangular-Monte-Carlo Fermi estimation with comonotonic
-bracketing, and discounted-cash-flow NPV/IRR.
+TAM/SAM/SOM funnels, triangular-Monte-Carlo Fermi estimation with a comonotonic
+dependence-stress comparison, and discounted-cash-flow NPV/IRR.

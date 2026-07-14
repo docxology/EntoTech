@@ -91,6 +91,70 @@ def test_load_visualization_scholarship_rejects_duplicate_key(tmp_path):
         vs.load_visualization_scholarship(_ledger(tmp_path, body), references_path=_refs(tmp_path))
 
 
+def test_load_visualization_scholarship_rejects_duplicate_url(tmp_path):
+    body = """
+        meta:
+          as_of: "2026-06-05"
+        sources:
+          - key: TEST-VIS-2026
+            title: First source
+            source_url: https://example.test/visualization
+            source_type: peer_reviewed
+            checked_date: "2026-06-05"
+            standards: [perceptual_accuracy]
+            channels: [magnitude_context]
+            contribution: "First source."
+            paper_use: "First use."
+          - key: TEST-VIS-2027
+            title: Same source with a trailing slash
+            source_url: https://example.test/visualization/
+            source_type: official
+            checked_date: "2026-06-05"
+            standards: [effect_context]
+            channels: [source_or_provenance]
+            contribution: "Second source."
+            paper_use: "Second use."
+    """
+    with pytest.raises(ValueError, match="duplicate visualization scholarship source_url"):
+        vs.load_visualization_scholarship(
+            _ledger(tmp_path, body),
+            references_path=_refs(tmp_path, ("TEST-VIS-2026", "TEST-VIS-2027")),
+        )
+
+
+def test_load_visualization_scholarship_rejects_duplicate_doi(tmp_path):
+    body = """
+        meta:
+          as_of: "2026-06-05"
+        sources:
+          - key: TEST-VIS-2026
+            title: First source
+            doi: 10.0000/test
+            source_url: https://example.test/visualization
+            source_type: peer_reviewed
+            checked_date: "2026-06-05"
+            standards: [perceptual_accuracy]
+            channels: [magnitude_context]
+            contribution: "First source."
+            paper_use: "First use."
+          - key: TEST-VIS-2027
+            title: Same DOI with a URL presentation
+            doi: https://doi.org/10.0000/test
+            source_url: https://example.test/duplicate
+            source_type: official
+            checked_date: "2026-06-05"
+            standards: [effect_context]
+            channels: [source_or_provenance]
+            contribution: "Second source."
+            paper_use: "Second use."
+    """
+    with pytest.raises(ValueError, match="duplicate visualization scholarship doi"):
+        vs.load_visualization_scholarship(
+            _ledger(tmp_path, body),
+            references_path=_refs(tmp_path, ("TEST-VIS-2026", "TEST-VIS-2027")),
+        )
+
+
 def test_load_visualization_scholarship_rejects_unknown_channel(tmp_path):
     path = _ledger(
         tmp_path,
@@ -281,8 +345,16 @@ def test_real_scholarship_as_of_is_a_past_date():
 
 def test_current_visualization_scholarship_ledger_is_reference_bound_and_current():
     rows = vs.load_visualization_scholarship()
-    assert len(rows) == 97
+    assert len(rows) == 105
     assert {row.key for row in rows} == {
+        "OWEN-QMC-ERROR-2025",
+        "KAPLAN-RQMC-QUANTILE-2019",
+        "HE-WANG-QMC-QUANTILES-2017",
+        "YIN-ZHU-CONVEX-BOUNDS-2016",
+        "BOOTH-MC-ERROR-2012",
+        "ISO-GUM-S1-2008",
+        "MORRIS-SIMULATION-STUDIES-2019",
+        "MCKAY-LATIN-HYPERCUBE-1979",
         "CLEVELAND-MCGILL-1984",
         "HEER-BOSTOCK-2010",
         "WICKHAM-GOG-2010",
@@ -381,9 +453,13 @@ def test_current_visualization_scholarship_ledger_is_reference_bound_and_current
         "HYNDMAN-FAN-QUANTILES-1996",
         "KIRSCHENBAUM-UNCERTAINTY-2014",
     }
-    assert all(row.checked_date <= date(2026, 6, 6) for row in rows)
+    assert all(row.checked_date <= date(2026, 7, 13) for row in rows)
     assert {channel for row in rows for channel in row.channels} == vs.VALID_DISCLOSURE_CHANNELS
-    assert {row.source_type for row in rows} == {"official", "peer_reviewed"}
+    assert {row.source_type for row in rows} == {
+        "official",
+        "peer_reviewed",
+        "primary_source",
+    }
     assert {
         "summary_statistic_skepticism",
         "exploratory_graphics",

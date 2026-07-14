@@ -70,9 +70,9 @@ The quantitative picture (mixed-provenance — ~3% of sector metrics FACT plus p
 But the deeper deliverable is the **framework itself**. Beyond the per-object
 engines it now carries a **portfolio-analysis layer** — composite risk scoring,
 risk-adjusted capital allocation, corpus-level aggregate Monte-Carlo, CAGR-vs-
-logistic bracketing, Tech-Tree leverage metrics, and comonotonic uncertainty
-bracketing that turns the independence caveat into a computed pair of bounds. Every
-method is tested against hand-checked properties; 32 figures render deterministically
+logistic bracketing, Tech-Tree leverage metrics, and comonotonic dependence-stress
+comparison that turns the independence caveat into a computed scenario pair. Every
+method is tested against hand-checked properties; 33 figures render deterministically
 from the data (including a provenance dashboard of the live FACT/ESTIMATE/MODEL mix).
 
 Because every number lives in provenance-tagged YAML and every calculation is
@@ -172,5 +172,6 @@ than the growth curve alone implies.
    reimbursement gates.
 8. **Test the frontier binding uncertainties** — design cheap experiments against
    acoustic-abatement adoption and EMF-pollination physical viability (§10.5).
-9. **Estimate factor correlations** to narrow the independent↔comonotonic band.
+9. **Estimate factor dependence** and replace the independent/comonotonic stress pair
+   with a calibrated dependence model when evidence supports one.
 10. **Render to PDF** for distribution as a diligence pack.

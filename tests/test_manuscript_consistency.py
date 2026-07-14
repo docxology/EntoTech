@@ -18,6 +18,7 @@ import pytest
 from entotech import business_plan as bp
 from entotech.corpus import HORIZON_YEARS, EntoTechCorpus
 from entotech.fermi import load_fermi_models
+from entotech.methodology import SIMULATION_DEFAULT_SEED, SIMULATION_FERMI_SAMPLE_SIZE
 from entotech.project_paths import MANUSCRIPT_DIR
 
 BP_MD = MANUSCRIPT_DIR / "08_business_plans.md"
@@ -116,7 +117,9 @@ def test_manuscript_fermi_band_cells_match_engine():
     )
     for model_id, row in zip(_FERMI_ROW_MODEL_IDS, band_rows, strict=True):
         # Canonical convention (matches generate_manuscript_variables + figs 5/17).
-        result = models[model_id].monte_carlo(seed=2024, n=40000)
+        result = models[model_id].monte_carlo(
+            seed=SIMULATION_DEFAULT_SEED, n=SIMULATION_FERMI_SAMPLE_SIZE
+        )
         low, high, unit = _band_cell(row[3])
         divisor, ndigits = (1000.0, 1) if unit == "B" else (1.0, 0)
         assert low == pytest.approx(round(result.p10 / divisor, ndigits), abs=0.05), (
@@ -210,7 +213,8 @@ def test_generated_fermi_variables_match_engine():
     """variables.json fermi_* values come from the canonical Monte-Carlo convention.
 
     Closes the loop manuscript -> engine -> variables.json. The canonical convention
-    is seed=2024, n=40000 — the SAME parameters used by the §6.1 band-cell test, the
+    is the configured seed and sample size — the SAME parameters used by the §6.1
+    band-cell test, the
     feed-distribution figure (fig 5), and the correlation-band figure (fig 17). Pinning
     the generator constants here, and binding the generated values to the engine at
     those constants, ensures the §6.1 table, the figures, and variables.json can never
@@ -218,7 +222,10 @@ def test_generated_fermi_variables_match_engine():
     produced spurious staleness flags.
     """
     mod = _load_gen_module()
-    assert (mod.FERMI_MC_SEED, mod.FERMI_MC_N) == (2024, 40000), "canonical Fermi MC convention"
+    assert (mod.FERMI_MC_SEED, mod.FERMI_MC_N) == (
+        SIMULATION_DEFAULT_SEED,
+        SIMULATION_FERMI_SAMPLE_SIZE,
+    ), "canonical Fermi MC convention"
 
     corpus = EntoTechCorpus.load()
     v = mod.build_variables(corpus)

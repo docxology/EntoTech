@@ -212,9 +212,10 @@ class BusinessPlan:
     perpetuity on the (still-ramping, not steady-state) year-5 flow overstates it.
     So the headline metrics (``npv``/``irr``/``payback``/``pi``) use the
     **conservative truncated** series — the defensible floor — and the
-    ``*_with_terminal`` companions expose the continuing-value **ceiling**. The truth
-    lies between; reporting the pair mirrors the Fermi independent-vs-comonotonic
-    bracket used elsewhere in the framework, rather than asserting one number.
+    ``*_with_terminal`` companions expose the continuing-value **ceiling**. The
+    continuing-value range is a business-plan scenario pair; it is not a statistical
+    confidence interval and is conceptually separate from the Fermi dependence-stress
+    comparison used elsewhere in the framework.
 
     ``terminal_method`` is ``"gordon"`` (Gordon-growth continuing value) or
     ``"none"`` (ceiling == floor).

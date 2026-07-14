@@ -23,7 +23,7 @@ follows five rules.
    auto-generated `{{table:…}}` includes and the headline numbers are `{{variable}}`
    placeholders, the consistency tests parse the *assembled* manuscript (and the
    build fails loud on any unresolved placeholder). `tests/test_figures.py` binds the
-   figure registry to `render_all()` so the 32 body figures and captions stay in
+   figure registry to `render_all()` so the 33 body figures and captions stay in
    lockstep, and `tests/test_build.py` exercises the assembly/templating pipeline
    end to end.
 
@@ -34,7 +34,11 @@ follows five rules.
    compares the manifest, generated variables, rendered prose, and public docs
    against the live analysis contract.
 
-6. **Vague provenance is a failure.** `Provenance` rejects low-information source
+6. **Simulation precision is explicit.** Tests distinguish model uncertainty from
+   finite-draw error: seeded reproducibility, Latin-hypercube strata, hand-computed
+   MCSE, split-batch checks, and invalid-batch failures are exercised without mocks.
+
+7. **Vague provenance is a failure.** `Provenance` rejects low-information source
    strings such as "domain estimate", "not sourced", and "[see dossier]". Tests
    assert both the parser behavior and the real YAML corpus, so source strings
    must name explicit source keys or a methodology-policy assumption surface.

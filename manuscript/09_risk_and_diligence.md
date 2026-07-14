@@ -39,7 +39,7 @@ failed on execution, not on demand.
 > funding compression, at least one major rearing-scale-up stumble) has been an
 > *execution* story, not a market-demand story.
 
-The 2026-06-22 source-dossier pass sharpens two of those risks. First, the feed
+The 2026-07-13 source-dossier pass sharpens two of those risks. First, the feed
 price anchor is a diet-economics and modeled-cost band, not a public defatted-meal
 spot index; a plant that clears margin at $3,500/t still has to prove it can move
 toward the roughly $1,500-1,600/t fishmeal-parity neighborhood. Second, planned
@@ -47,7 +47,7 @@ capacity is not operating capacity: Decatur's 60 kt protein plan has to be read
 alongside its reported 18-month pause, and Ÿnsect's liquidation coverage is a
 hard check on capex optimism.
 
-The 2026-06-29 Perplexity scholarship refresh did not change any market value; it
+The 2026-07-13 Perplexity scholarship refresh did not change any market value; it
 changed the timing lens. Novel food has a measurable authorization clock — a 2025
 analysis of EU applications reports a mean 2.56 years from submission to
 publication — so edible-insect ventures need dossier-quality and runway diligence,
@@ -186,13 +186,15 @@ the inputs:
   precision, and sweep the weight to check ranking stability.
 - **Risk-adjusted allocation overfits noisy inputs** (Michaud). It is one lens;
   equal-weight is the honest anchor (§11.2).
-- **Comonotonic bounds, not resolves, dependence uncertainty** — it is the
-  upper-variance bound only because the Fermi factors are positive and co-directional
-  (§2.5); estimating real factor correlations would narrow the band.
-- **The aggregate Monte-Carlo samples sectors independently** (§7.4), so its band is
-  a *lower bound* on spread — a fully-correlated cross-sector shock widens the
-  P10–P90 band by a **computed 2.63×** (`aggregate_correlation_widening()`), not an
-  asserted figure. The same independence honesty applied within Fermi models applies here.
+- **Comonotonic stress, not a resolved dependence model** — it is a convex-order upper
+  bound for sums with fixed marginals, but not a universal upper bound for every
+  quantile-width statistic (§2.5); estimating real factor correlations remains a
+  diligence need.
+- **The aggregate Monte-Carlo samples sectors independently** (§7.4), so its result is
+  one diversification scenario. A fully-correlated cross-sector shock produces a
+  **computed 2.63× P10–P90 width ratio** in the current run
+  (`aggregate_correlation_widening()`), not an asserted universal widening. The same
+  independence honesty applied within Fermi models applies here.
 - **Logistic projections hinge on the saturation ceiling K** (= sector TAM in
   `projections.yaml`), an authored assumption — vary it to test sensitivity.
 - **Tech-Tree leverage is only as good as the graph edges**, which are authored

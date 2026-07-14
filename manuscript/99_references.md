@@ -351,6 +351,35 @@ These sources back `data/visualization_scholarship.yaml` and the visualization
 audit helpers. They govern disclosure standards only; they do not change market
 values, CAGRs, TRLs, or sector-priority data.
 
+## Simulation and Uncertainty-Propagation Scholarship
+
+These sources govern the finite-draw simulation audit. They support reporting MCSE,
+coverage intervals for the simulated mean, and explicit sampling-method disclosure;
+they do not upgrade a market estimate to a FACT.
+
+- **[OWEN-QMC-ERROR-2025]** Owen, *Error estimation for quasi-Monte Carlo*.
+  https://arxiv.org/abs/2501.00150 — plain-Monte-Carlo error estimates cannot be
+  silently transferred to quasi-Monte-Carlo designs.
+- **[KAPLAN-RQMC-QUANTILE-2019]** Kaplan, Li, Nakayama & Tuffin, *Randomized
+  Quasi-Monte Carlo for Quantile Estimation*. https://web.njit.edu/~marvin/papers/wsc19-rqmc.pdf —
+  quantile error estimation for randomized QMC requires independent randomizations
+  and is distinct from iid Monte Carlo quantile error.
+- **[HE-WANG-QMC-QUANTILES-2017]** He & Wang, *Convergence analysis of quasi-Monte
+  Carlo sampling for quantile and expected shortfall*. https://arxiv.org/abs/1706.00540 —
+  QMC quantile convergence and randomized-QMC error require a method-specific
+  analysis rather than the iid MCSE formula.
+- **[YIN-ZHU-CONVEX-BOUNDS-2016]** Yin & Zhu, *Sharp convex bounds on the aggregate
+  sums—An alternative proof*. https://arxiv.org/abs/1603.05373 — comonotonicity is
+  an upper bound in convex order for sums with fixed marginals; this does not order
+  every quantile-width statistic.
+- **[BOOTH-MC-ERROR-2012]** Booth & Hobert, *On the Assessment of Monte Carlo Error
+  in Simulation-Based Statistical Analyses*. https://pmc.ncbi.nlm.nih.gov/articles/PMC3337209/ —
+  Monte Carlo error is tied to hypothetical independent repetitions and a target
+  accuracy, not to the truth of the substantive simulation inputs.
+- **[ISO-GUM-S1-2008]** ISO/IEC Guide 98-3 Supplement 1: Propagation of distributions using a Monte Carlo method. https://www.iso.org/standard/50462.html
+- **[MORRIS-SIMULATION-STUDIES-2019]** Morris et al., *Using simulation studies to evaluate statistical methods*. https://doi.org/10.1002/sim.8086
+- **[MCKAY-LATIN-HYPERCUBE-1979]** McKay, Beckman & Conover, *Comparison of Three Methods for Selecting Values of Input Variables in the Analysis of Output from a Computer Code*. https://doi.org/10.1080/00401706.1979.10489755
+
 - **[CLEVELAND-MCGILL-1984]** Graphical Perception: Theory, Experimentation, and Application to the Development of Graphical Methods. https://doi.org/10.1080/01621459.1984.10478080
 - **[HEER-BOSTOCK-2010]** Crowdsourcing Graphical Perception: Using Mechanical Turk to Assess Visualization Design. https://idl.cs.washington.edu/files/2010-MTurk-CHI.pdf
 - **[WICKHAM-GOG-2010]** A Layered Grammar of Graphics. https://doi.org/10.1198/jcgs.2009.07098
@@ -446,7 +475,10 @@ values, CAGRs, TRLs, or sector-priority data.
 - **[LI-LINEUP-RESIDUALS-2024]** A Plot Is Worth a Thousand Tests: Assessing Residual Diagnostics with the Lineup Protocol. https://doi.org/10.1080/10618600.2024.2344612
 - **[SATYANARAYAN-REACTIVE-VEGA-2016]** Reactive Vega: A Streaming Dataflow Architecture for Declarative Interactive Visualization. https://doi.org/10.1109/TVCG.2015.2467091
 - **[BUJACK-COLORMAPS-2018]** The Good, the Bad, and the Ugly: A Theoretical Framework for the Assessment of Continuous Colormaps. https://doi.org/10.1109/TVCG.2017.2743978
-- **[HYNDMAN-FAN-QUANTILES-1996]** Sample Quantiles in Statistical Packages. https://doi.org/10.1080/00031305.1996.10473566
+- **[HYNDMAN-FAN-QUANTILES-1996]** Hyndman & Fan, *Sample Quantiles in Statistical
+  Packages*. https://doi.org/10.1080/00031305.1996.10473566 — quantile bands require
+  an explicit computational convention; this project declares NumPy's `linear`
+  (Hyndman–Fan type 7) method in `data/methodology.yaml`.
 - **[KIRSCHENBAUM-UNCERTAINTY-2014]** Visualizing Uncertainty: The Impact on Performance. https://doi.org/10.1177/0018720813498093
 
 ## Framework Provenance
@@ -454,5 +486,5 @@ values, CAGRs, TRLs, or sector-priority data.
 The analysis machinery (sectors, Tech Tree, Fermi, projections, business plans,
 portfolio analysis) is implemented in `src/entotech/` and tested in `tests/`.
 Methods are standard: CAGR compounding, logistic (Bass-style) adoption,
-TAM/SAM/SOM funnels, triangular-Monte-Carlo Fermi estimation with comonotonic
-bracketing, and discounted-cash-flow NPV/IRR.
+TAM/SAM/SOM funnels, triangular-Monte-Carlo Fermi estimation with a comonotonic
+dependence-stress comparison, and discounted-cash-flow NPV/IRR.

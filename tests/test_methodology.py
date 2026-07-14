@@ -16,6 +16,10 @@ def test_real_methodology_config_loads_horizon_and_thresholds():
     assert config.horizon_years == 11
     assert config.source_stale_after_days == 365
     assert config.risk_floor_default == pytest.approx(0.08)
+    assert config.simulation_fermi_sample_size == 100000
+    assert config.simulation_aggregate_sample_size == 100000
+    assert config.simulation_diagnostic_batch_count == 4
+    assert config.simulation_quantile_method == "linear"
     assert "regulation" in config.diligence_gate_topics
 
 
@@ -40,6 +44,19 @@ def test_methodology_config_rejects_unknown_nested_keys(tmp_path):
               return_ceiling_default: {metric}
             projection:
               saturation_horizon_year: {{value: 2100, source: x, confidence: high, tag: MODEL}}
+            simulation:
+              default_seed: {metric}
+              fermi_sample_size: {metric}
+              aggregate_sample_size: {metric}
+              diagnostic_batch_count: {metric}
+              confidence_level: {metric}
+              relative_mcse_target: {metric}
+              quantile_stability_target: {metric}
+              quantile_method:
+                value: linear
+                source: x
+                confidence: high
+                tag: MODEL
             evidence:
               source_stale_after_days: {metric}
               source_type_rank:
@@ -92,6 +109,15 @@ def _valid_methodology_yaml(
         projection:
           saturation_horizon_year:
             {{value: {saturation_horizon_year}, source: x, confidence: high, tag: MODEL}}
+        simulation:
+          default_seed: {{value: 2024, source: x, confidence: high, tag: MODEL}}
+          fermi_sample_size: {{value: 100, source: x, confidence: high, tag: MODEL}}
+          aggregate_sample_size: {{value: 100, source: x, confidence: high, tag: MODEL}}
+          diagnostic_batch_count: {{value: 4, source: x, confidence: high, tag: MODEL}}
+          confidence_level: {{value: 0.95, source: x, confidence: high, tag: MODEL}}
+          relative_mcse_target: {{value: 0.01, source: x, confidence: high, tag: MODEL}}
+          quantile_stability_target: {{value: 0.05, source: x, confidence: high, tag: MODEL}}
+          quantile_method: {{value: linear, source: x, confidence: high, tag: MODEL}}
         evidence:
           source_stale_after_days: {{value: 365, source: x, confidence: high, tag: MODEL}}
           source_type_rank:
@@ -130,6 +156,15 @@ def test_synthetic_valid_yaml_loads(tmp_path):
     assert config.saturation_horizon_year == 2100
 
 
+def test_quantile_method_rejects_unknown_numpy_method(tmp_path):
+    body = _valid_methodology_yaml().replace(
+        "quantile_method: {value: linear, source: x, confidence: high, tag: MODEL}",
+        "quantile_method: {value: invented_method, source: x, confidence: high, tag: MODEL}",
+    )
+    with pytest.raises(ValueError, match="quantile_method"):
+        mt.load_methodology_config(path=_write(tmp_path, body))
+
+
 def test_horizon_not_after_base_year_raises(tmp_path):
     body = _valid_methodology_yaml(base_year=2035, horizon_year=2035)
     with pytest.raises(ValueError, match="horizon_year must exceed"):
@@ -160,6 +195,18 @@ def test_metric_float_requires_mapping():
 def test_metric_int_requires_mapping():
     with pytest.raises(ValueError, match="must be a metric mapping"):
         mt._metric_int("x", "time.base_year")
+
+
+def test_metric_int_rejects_fractional_value():
+    raw = {"value": 2024.5, "source": "x", "confidence": "high", "tag": "MODEL"}
+    with pytest.raises(ValueError, match="finite integer"):
+        mt._metric_int(raw, "time.base_year")
+
+
+def test_metric_float_rejects_nonfinite_value():
+    raw = {"value": float("nan"), "source": "x", "confidence": "high", "tag": "MODEL"}
+    with pytest.raises(ValueError, match="finite"):
+        mt._metric_float(raw, "simulation.confidence_level")
 
 
 def test_metric_float_map_rejects_empty():

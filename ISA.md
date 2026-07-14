@@ -809,3 +809,34 @@ rendering. Source of truth established by running the actual gates, not by readi
 validate · `audit_documentation_contracts.py --check` findings: [] · `lake build` passes ·
 `build_manuscript.py` → output/manuscript.{md,html,pdf} (6.4 MB). Files changed:
 `src/entotech/figures.py` and `EntoTechFormal/Core.lean` only.
+
+## 2026-07-13 precision, scholarship, and evidence refresh
+
+- Simulation uncertainty was separated from model uncertainty. Seed, draw counts,
+  batch count, confidence level, relative-MCSE target, and quantile-stability target
+  now live in `data/methodology.yaml`; the engine reports finite-draw mean error and
+  split-batch quantile stability, with optional Latin-hypercube sampling for sensitivity
+  work.
+- The default Fermi and aggregate simulations now use 100,000 draws, with a four-way
+  diagnostic split. The aggregate precision audit reports a 0.04% relative MCSE and
+  a 0.21% maximum relative quantile spread, and passes its configured gate.
+- Figure 33 adds a two-panel convergence and finite-draw-error audit; the corpus now
+  renders 34 PNGs total (33 body figures plus the cover) and 33 figure references.
+- Visualization scholarship grew to 105 traceable rows, adding ISO/IEC Monte Carlo
+  guidance, Morris et al. simulation-study guidance, McKay et al. Latin-hypercube
+  methodology, Owen's QMC error-estimation warning, Kaplan et al. randomized-QMC
+  quantile inference, He and Wang's QMC quantile-convergence analysis, Yin and Zhu's
+  convex-order result, and Booth's Monte Carlo error assessment. The July 13 research refresh preserved mixed provenance: no
+  vendor market estimate was promoted to FACT, and no unsupported market-size figure
+  was added.
+- The RedTeam pass rejected iid MCSE diagnostics for Latin-hypercube samples, bound
+  sampling metadata into Fermi results, removed executable year/seed/sample-size
+  drift, and replaced the unsupported claim that independent/comonotonic P10–P90
+  widths universally bracket the truth with a documented dependence-stress reading.
+- Quantile reporting is now explicit: the provenance-bearing methodology config
+  declares NumPy's linear/Hyndman–Fan type-7 convention, every engine and figure
+  uses it explicitly, and the assembled manuscript/precision audit names the method.
+
+**Current green state:** Ruff clean · mypy clean · pytest passes at 97.75% coverage ·
+34 rendered figures validate (33 body + cover) · rendered-output and documentation audits report zero findings ·
+`lake build` passes · manuscript `{md,html,pdf}` rebuilt.

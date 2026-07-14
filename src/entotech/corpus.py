@@ -19,10 +19,9 @@ from . import projections as pj
 from . import sectors as sc
 from . import tech_tree as tt
 from .config import load_yaml
+from .methodology import HORIZON_YEARS
 from .project_paths import CLAIM_LEDGER_YAML, SECTOR_OVERLAP_YAML
 from .provenance import Metric, parse_metric, provenance_breakdown
-
-HORIZON_YEARS = 11  # 2024 -> 2035
 
 
 @dataclass

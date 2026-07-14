@@ -10,8 +10,8 @@ carry provenance, and survive both HTML and PDF rendering.
   registry, and the cover-only `COVER_FIGURE_ENTRY`. Each registry row carries a
   decision question, insight title, data relationship, interpretation risk, and
   review focus in addition to caption, section, role, and renderer key.
-- The numbered body contract is 32 figures. `scripts/render_figures.py` writes
-  `00_graphical_abstract.png` plus those 32 body PNGs and removes stale top-level
+- The numbered body contract is 33 figures. `scripts/render_figures.py` writes
+  `00_graphical_abstract.png` plus those 33 body PNGs and removes stale top-level
   PNGs not listed by `expected_figure_filenames()`.
 - `scripts/validate_figures.py` writes `output/figures/figure_manifest.json`,
   `output/figures/figure_audit.md`, and contact sheets. A passing manifest
@@ -60,6 +60,27 @@ from that ledger are:
 These helpers do not recalibrate market values. They only audit whether visual
 claims expose magnitude context, distributions or ranges, sensitivity/comparator
 context, provenance, and method traceability.
+
+Figure manifests distinguish the corpus-wide provenance ledger shown by the footer
+from the figure-lane-specific `data_files` that feed each renderer. A passing footer
+therefore documents the corpus posture without pretending that every citation is a
+direct source for every plotted mark.
+
+Figure 33 extends that contract to numerical simulation error. It reports the
+configured iid draw count, split-batch mean stability, a Monte Carlo standard error
+for the simulated mean, and quantile stability. The displayed MC-error interval is
+not a market confidence interval: it measures finite-draw precision around a model
+whose inputs remain uncertain and mixed-provenance. The policy is informed by
+ISO/IEC Guide 98-3 Supplement 1, Morris et al. (2019), McKay et al. (1979),
+Owen (2025), Kaplan et al. (2019), and He & Wang (2017). Latin-hypercube sampling is exposed as an
+opt-in method and is not silently mixed with iid MCSE claims; randomized
+quasi-Monte-Carlo quantile inference requires independent randomizations rather
+than the iid batch formula. The dependence comparison in Figures 14, 17, and 23
+is a scenario contrast: comonotonicity is a convex-order stress case for sums with
+fixed marginals, not a universal bound on every displayed quantile width.
+All P10/P50/P90 values use the explicitly configured NumPy/Hyndman–Fan quantile
+method recorded in `data/methodology.yaml`; this prevents software-default changes
+from silently changing the reported bands.
 
 ## Adding Or Redesigning A Figure
 

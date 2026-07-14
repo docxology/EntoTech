@@ -17,12 +17,13 @@ sleeve (FACT / ESTIMATE / MODEL), and the loader *refuses to run* if any number 
 missing its provenance. A messy-but-honest map of what we know beats a clean map that
 hides its own uncertainty.
 
-**Brackets, not false precision.** Where the honest answer is a range, the framework
+**Contrasts, not false precision.** Where the honest answer is a range, the framework
 reports a range — and where two modeling choices give different answers (compounding
-vs. saturation, independent vs. correlated factors), it computes *both* and lets the
-reader place the truth between them. A single invented number with three decimal
-places would be more precise than the underlying knowledge justifies. Bracketing is
-the discipline of not claiming to know what you don't.
+vs. saturation, independent vs. correlated factors), it computes *both* and labels the
+scenarios. A single invented number with three decimal places would be more precise
+than the underlying knowledge justifies. The comonotonic case is a positive-dependence
+stress scenario and a convex-order upper bound for sums with fixed marginals; that does
+not make it a universal upper bound for every displayed quantile width.
 
 **"Tested" is not "true."** This is the most important caveat in the document. The
 test suite proves the engine *computes what it was told to compute* — that the IRR

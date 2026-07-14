@@ -67,6 +67,14 @@ def test_aggregate_mc_reproducible_and_ordered(corpus):
     b = an.aggregate_projection_mc(corpus, seed=11, n=4000)
     assert a.p50 == b.p50 and np.array_equal(a.samples, b.samples)
     assert a.p10 < a.p50 < a.p90
+    assert a.quantile_method == "linear"
+
+
+def test_aggregate_latin_hypercube_result_cannot_use_iid_diagnostics(corpus):
+    result = an.aggregate_projection_mc(corpus, seed=11, n=4000, sampling="latin_hypercube")
+    assert result.sampling == "latin_hypercube"
+    with pytest.raises(ValueError, match="sampling='random'"):
+        an.aggregate_projection_mc_diagnostics(result, batch_count=4)
 
 
 def test_aggregate_mc_brackets_point(corpus):
@@ -287,7 +295,7 @@ def test_portfolio_concentration_alias_matches_market_concentration(corpus):
     assert a == b
 
 
-def test_aggregate_comonotonic_wider_than_independent(corpus):
+def test_aggregate_comonotonic_wider_for_current_corpus_scenario(corpus):
     ind = an.aggregate_projection_mc(corpus, seed=2024, n=8000, comonotonic=False)
     com = an.aggregate_projection_mc(corpus, seed=2024, n=8000, comonotonic=True)
     # A fully-correlated shock removes diversification -> strictly wider band.
@@ -300,7 +308,9 @@ def test_aggregate_comonotonic_wider_than_independent(corpus):
 def test_aggregate_correlation_widening_factor(corpus):
     w = an.aggregate_correlation_widening(corpus, seed=2024, n=8000)
     assert w["comonotonic_width_musd"] > w["independent_width_musd"]
-    assert w["widening"] > 1.0  # correlation always widens (never diversifies further)
+    # Regression for the current corpus: this stress scenario is wider here;
+    # the engine/docs do not treat that as a universal dependence theorem.
+    assert w["widening"] > 1.0
     assert w["widening"] == pytest.approx(w["comonotonic_width_musd"] / w["independent_width_musd"])
 
 

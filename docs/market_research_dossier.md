@@ -381,6 +381,36 @@ studies, or a general "insects are food" claim do not clear that US pathway.
 - Human clinical and manufacturing evidence for recombinant silk, insect chitosan,
   and insect-derived bioactives beyond the mature maggot-debridement niche.
 
+## 2026-07-13 Perplexity and methods refresh
+
+The July refresh did not justify promoting a syndicated market-size figure to
+FACT. The current evidence boundary is more useful than a forced update:
+
+- WHO's 11 June 2026 Wolbachia update says the evidence has moved into a formal
+  guideline-development process, with a systematic review, operational manual,
+  and recommendations anticipated in late 2027. Keep deployed efficacy and
+  program scale as FACT evidence, but keep private revenue capture as a
+  procurement/implementation ESTIMATE rather than a product TAM.
+- The current review found no public defatted-BSF-meal spot-price index, no
+  realized-throughput time series for the named industrial plants, and no new
+  primary evidence that would turn nameplate capacity into bankable revenue.
+  Capacity, financing, and pause/rescue records remain diligence evidence, not
+  output facts.
+- Regulatory and safety gates remain binding: authorized insect food is
+  species/form/use-specific; substrate legality, allergenicity, microbiology,
+  contaminants, kill steps, frass treatment, and worker exposure remain separate
+  diligence surfaces. A category authorization is not a commodity-quality or
+  unit-economics proof.
+- The quantitative-methods literature reinforces a separate simulation audit:
+  report finite-draw Monte Carlo error and convergence, while keeping model-prior
+  uncertainty visibly wider. EntoTech therefore adds a 100,000-draw iid default,
+  split-batch stability checks, and Figure 33; this improves numerical precision
+  but does not make market assumptions more accurate.
+
+The Perplexity research pass was independently checked against the linked WHO,
+ISO, peer-reviewed, and regulatory sources in manuscript/99_references.md.
+No unsupported future market number was added to the corpus.
+
 ## Sources fetched directly this session (HIGH confidence)
 
 - Mordor Intelligence — insect feed, biological control, maggot debridement, termite control reports
@@ -413,3 +443,10 @@ studies, or a general "insects are food" claim do not clear that US pathway.
   human-food ingredient regulatory-status page; peer-reviewed North America
   edible-insect regulatory review; rejected lower-authority blogs, slide decks,
   and social-media licensing claims.
+- 2026-07-13 Perplexity current-evidence and methods refresh: WHO Wolbachia
+  guideline-process update; ISO GUM Monte Carlo propagation guidance; Morris
+  simulation-study reporting guidance; McKay Latin-hypercube sampling; Booth
+  Monte Carlo error assessment; Owen's quasi-Monte-Carlo error-estimation warning;
+  Kaplan et al. and He–Wang randomized/QMC quantile inference; Yin and Zhu's convex-order
+  result for comonotonic sums; Hyndman–Fan quantile-definition guidance; and adversarial validation of the repository's
+  independence/comonotonic scenario language. No market-size promotion was made.

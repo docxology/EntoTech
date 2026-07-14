@@ -9,7 +9,7 @@ structured for formal due diligence.
 
 > **Honesty posture.** Every quantitative input lives in `data/*.yaml` with explicit
 > provenance (`source`, `confidence`, `tag` ∈ {FACT, ESTIMATE, MODEL}). As of the
-> <!--BEGIN:scholarship_as_of-->2026-06-22<!--END:scholarship_as_of--> scholarship-grounding pass the corpus is **mixed-provenance**:
+> <!--BEGIN:scholarship_as_of-->2026-07-13<!--END:scholarship_as_of--> scholarship-grounding pass the corpus is **mixed-provenance**:
 > <!--BEGIN:provenance_fact_share-->~3%<!--END:provenance_fact_share--> of
 > sector metrics are sourced **FACT** (conservatively scoped to primary/regulatory
 > sources), with further primary anchors (Gallai 2009, IPBES 2016, USDA, Alltech,
@@ -24,7 +24,7 @@ structured for formal due diligence.
 uv sync
 uv run pytest --cov=src/entotech              # no-mocks suite, ≥90% coverage gate
 uv run python scripts/build_corpus.py         # load + summarize the corpus
-uv run python scripts/render_figures.py       # write cover + 32 body figures to output/figures/
+uv run python scripts/render_figures.py       # write cover + 33 body figures to output/figures/
 uv run python scripts/validate_figures.py     # write figure_manifest.json + contact sheets
 uv run python scripts/generate_manuscript_variables.py  # derive manuscript numbers + List of Figures
 uv run python scripts/build_manuscript.py     # assemble output/manuscript.{md,html,pdf} (needs pandoc)
@@ -54,14 +54,15 @@ src/entotech/          Calculations only (no hardcoded numbers)
   fermi.py             Point estimate (mode) + mean estimate, seeded + comonotonic Monte-Carlo, sensitivity (tornado), scale
   projections.py       CAGR, logistic adoption, TAM/SAM/SOM, scenario bands + probability weights
   learning_curve.py    Wright's-law experience curve: cost-down trajectory + price-parity-year solver
+  simulation.py        Seeded random/LHS sampling + MCSE, split-batch convergence, and declared quantile method
   business_plan.py     Gross margin, break-even, NPV/IRR/payback/PI, terminal value + NPV/IRR/PI-with-terminal, MIRR, NPV profile
   corpus.py            Integrates everything + cross-reference validation; gross + net (de-duplicated) total market
   analysis.py          Portfolio: risk/return scoring, risk-floor + max-weight allocation, aggregate MC (independent + comonotonic) + correlation widening, market-HHI vs portfolio concentration, composite-risk frontier, fixed-reference attractiveness, CAGR-vs-logistic, TAM-breach diagnostic, scenario expected value, time-to-TAM-saturation
-  figures.py           Big/bold/clear matplotlib figures (32, structured-spec generators, registry-numbered + captioned)
+  figures.py           Big/bold/clear matplotlib figures (33, structured-spec generators, registry-numbered + captioned)
 scripts/               Thin orchestrators: build_corpus, generate_manuscript_variables, render_figures, build_manuscript (+ _bootstrap path setup)
 manuscript/            Modular due-diligence + business-plan markdown (00..13, 99; incl. glossary)
   _generated/          variables.{json,md} + list_of_figures.md derived from the corpus
-output/figures/        Generated PNGs (32, captioned)
+output/figures/        Generated PNGs (33, captioned)
 output/manuscript.*    Assembled manuscript (markdown + self-contained HTML + PDF)
 docs/                  quickstart, architecture, testing_philosophy, market_research_dossier
 tests/                 No-mocks tests against hand-computed values (manuscript tables bound to engine)

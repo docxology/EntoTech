@@ -14,6 +14,9 @@ contracts such as seeds or horizon constants.
   data through the existing loaders.
 - Keep figure registry, caption, and layout metadata synchronized with the figure
   validators and manuscript generation.
+- Keep simulation defaults, precision thresholds, and the quantile convention in
+  data/methodology.yaml; simulation.py reports Monte Carlo error separately from
+  model uncertainty.
 - Add tests for parser failures, validation contracts, and figure/manuscript
   boundaries when behavior changes.
 

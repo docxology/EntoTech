@@ -8,7 +8,14 @@ from __future__ import annotations
 
 import _bootstrap  # noqa: F401  (sys.path setup)
 from entotech import tech_tree as tt
-from entotech.corpus import HORIZON_YEARS, EntoTechCorpus
+from entotech.corpus import EntoTechCorpus
+from entotech.methodology import (
+    BASE_YEAR,
+    HORIZON_YEAR,
+    HORIZON_YEARS,
+    SIMULATION_DEFAULT_SEED,
+    SIMULATION_FERMI_SAMPLE_SIZE,
+)
 
 
 def _fmt_m(musd: float) -> str:
@@ -22,17 +29,17 @@ def main() -> int:
     print("EntoTech corpus loaded")
     print("=" * 70)
     print(f"sectors:               {len(corpus.sectors)}")
-    print(f"total market 2024:     ${corpus.total_market_2024() / 1000:.1f}B (USD)")
-    print(f"total market 2035base: ${corpus.total_market_2035_base() / 1000:.1f}B (USD)")
+    print(f"total market {BASE_YEAR}:     ${corpus.total_market_2024() / 1000:.1f}B (USD)")
+    print(f"total market {HORIZON_YEAR} base: ${corpus.total_market_2035_base() / 1000:.1f}B (USD)")
     fg = corpus.fastest_growing_sector()
     lg = corpus.largest_sector_2024()
     print(f"fastest growing:       {fg.name} ({fg.cagr * 100:.0f}% CAGR)")
-    print(f"largest 2024:          {lg.name} (${lg.market_size_2024 / 1000:.1f}B)")
+    print(f"largest {BASE_YEAR}:          {lg.name} (${lg.market_size_2024 / 1000:.1f}B)")
     print(
         f"tech-tree nodes/edges: {corpus.tech_tree.number_of_nodes()}/{corpus.tech_tree.number_of_edges()}"
     )
     print(f"critical depth:        {tt.longest_chain_length(corpus.tech_tree)}")
-    print(f"horizon:               {HORIZON_YEARS} years (2024->2035)")
+    print(f"horizon:               {HORIZON_YEARS} years ({BASE_YEAR}->{HORIZON_YEAR})")
     bd = corpus.provenance_breakdown()
     print(
         f"provenance:            FACT={bd['FACT']:.0%} ESTIMATE={bd['ESTIMATE']:.0%} MODEL={bd['MODEL']:.0%}"
@@ -41,7 +48,7 @@ def main() -> int:
     print(corpus.summary_table().to_string(index=False))
     print("-" * 70)
     for mid, model in corpus.fermi_models.items():
-        mc = model.monte_carlo(seed=2024, n=20000)
+        mc = model.monte_carlo(seed=SIMULATION_DEFAULT_SEED, n=SIMULATION_FERMI_SAMPLE_SIZE)
         print(
             f"FERMI {mid}: point={model.estimate():,.0f} P10={mc.p10:,.0f} P50={mc.p50:,.0f} P90={mc.p90:,.0f} {model.unit}"
         )

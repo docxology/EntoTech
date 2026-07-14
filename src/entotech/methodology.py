@@ -7,6 +7,7 @@ projection horizon, risk defaults, evidence freshness, and audit thresholds.
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -15,7 +16,7 @@ from .config import load_yaml
 from .project_paths import METHODOLOGY_YAML
 from .provenance import Provenance, parse_metric
 
-METHODOLOGY_TOP_KEYS = {"meta", "time", "portfolio", "projection", "evidence"}
+METHODOLOGY_TOP_KEYS = {"meta", "time", "portfolio", "projection", "simulation", "evidence"}
 TIME_KEYS = {"base_year", "horizon_year"}
 PORTFOLIO_KEYS = {
     "confidence_risk",
@@ -28,6 +29,16 @@ PORTFOLIO_KEYS = {
     "return_ceiling_default",
 }
 PROJECTION_KEYS = {"saturation_horizon_year"}
+SIMULATION_KEYS = {
+    "default_seed",
+    "fermi_sample_size",
+    "aggregate_sample_size",
+    "diagnostic_batch_count",
+    "confidence_level",
+    "relative_mcse_target",
+    "quantile_stability_target",
+    "quantile_method",
+}
 EVIDENCE_KEYS = {
     "source_stale_after_days",
     "source_type_rank",
@@ -59,6 +70,14 @@ class MethodologyConfig:
     max_weight_default: float
     return_ceiling_default: float
     saturation_horizon_year: int
+    simulation_default_seed: int
+    simulation_fermi_sample_size: int
+    simulation_aggregate_sample_size: int
+    simulation_diagnostic_batch_count: int
+    simulation_confidence_level: float
+    simulation_relative_mcse_target: float
+    simulation_quantile_stability_target: float
+    simulation_quantile_method: str
     source_stale_after_days: int
     source_type_rank: dict[str, int]
     confidence_rank: dict[str, int]
@@ -81,6 +100,7 @@ def load_methodology_config(path: Path = METHODOLOGY_YAML) -> MethodologyConfig:
     time = _mapping(data, "time", TIME_KEYS)
     portfolio = _mapping(data, "portfolio", PORTFOLIO_KEYS)
     projection = _mapping(data, "projection", PROJECTION_KEYS)
+    simulation = _mapping(data, "simulation", SIMULATION_KEYS)
     evidence = _mapping(data, "evidence", EVIDENCE_KEYS)
     depth = _mapping(evidence, "depth_thresholds", DEPTH_THRESHOLD_KEYS)
 
@@ -112,6 +132,30 @@ def load_methodology_config(path: Path = METHODOLOGY_YAML) -> MethodologyConfig:
         saturation_horizon_year=_metric_int(
             projection["saturation_horizon_year"], "projection.saturation_horizon_year"
         ),
+        simulation_default_seed=_metric_int(
+            simulation["default_seed"], "simulation.default_seed"
+        ),
+        simulation_fermi_sample_size=_metric_int(
+            simulation["fermi_sample_size"], "simulation.fermi_sample_size"
+        ),
+        simulation_aggregate_sample_size=_metric_int(
+            simulation["aggregate_sample_size"], "simulation.aggregate_sample_size"
+        ),
+        simulation_diagnostic_batch_count=_metric_int(
+            simulation["diagnostic_batch_count"], "simulation.diagnostic_batch_count"
+        ),
+        simulation_confidence_level=_metric_float(
+            simulation["confidence_level"], "simulation.confidence_level"
+        ),
+        simulation_relative_mcse_target=_metric_float(
+            simulation["relative_mcse_target"], "simulation.relative_mcse_target"
+        ),
+        simulation_quantile_stability_target=_metric_float(
+            simulation["quantile_stability_target"], "simulation.quantile_stability_target"
+        ),
+        simulation_quantile_method=_provenance_string(
+            simulation["quantile_method"], "simulation.quantile_method"
+        ),
         source_stale_after_days=_metric_int(
             evidence["source_stale_after_days"], "evidence.source_stale_after_days"
         ),
@@ -142,6 +186,42 @@ def load_methodology_config(path: Path = METHODOLOGY_YAML) -> MethodologyConfig:
         raise ValueError("time.horizon_year must exceed time.base_year")
     if config.saturation_horizon_year < config.horizon_year:
         raise ValueError("projection.saturation_horizon_year must be >= time.horizon_year")
+    if config.simulation_default_seed < 0:
+        raise ValueError("simulation.default_seed must be non-negative")
+    if config.simulation_fermi_sample_size < 2 or config.simulation_aggregate_sample_size < 2:
+        raise ValueError("simulation sample sizes must be >= 2")
+    if config.simulation_diagnostic_batch_count < 2:
+        raise ValueError("simulation.diagnostic_batch_count must be >= 2")
+    if not 0.0 < config.simulation_confidence_level < 1.0:
+        raise ValueError("simulation.confidence_level must be in (0, 1)")
+    if config.simulation_fermi_sample_size % config.simulation_diagnostic_batch_count:
+        raise ValueError("simulation.fermi_sample_size must divide evenly into diagnostic batches")
+    if config.simulation_aggregate_sample_size % config.simulation_diagnostic_batch_count:
+        raise ValueError(
+            "simulation.aggregate_sample_size must divide evenly into diagnostic batches"
+        )
+    if config.simulation_relative_mcse_target <= 0.0:
+        raise ValueError("simulation.relative_mcse_target must be > 0")
+    if config.simulation_quantile_stability_target <= 0.0:
+        raise ValueError("simulation.quantile_stability_target must be > 0")
+    if config.simulation_quantile_method not in {
+        "inverted_cdf",
+        "averaged_inverted_cdf",
+        "closest_observation",
+        "interpolated_inverted_cdf",
+        "hazen",
+        "weibull",
+        "linear",
+        "median_unbiased",
+        "normal_unbiased",
+        "lower",
+        "higher",
+        "midpoint",
+        "nearest",
+    }:
+        raise ValueError(
+            "simulation.quantile_method must be a supported NumPy percentile method"
+        )
     return config
 
 
@@ -161,13 +241,19 @@ def _mapping(raw: dict[str, Any], key: str, allowed: set[str]) -> dict[str, Any]
 def _metric_float(raw: object, where: str) -> float:
     if not isinstance(raw, dict):
         raise ValueError(f"{where} must be a metric mapping")
-    return float(parse_metric(raw, where=where))
+    value = float(parse_metric(raw, where=where))
+    if not math.isfinite(value):
+        raise ValueError(f"{where} must be finite")
+    return value
 
 
 def _metric_int(raw: object, where: str) -> int:
     if not isinstance(raw, dict):
         raise ValueError(f"{where} must be a metric mapping")
-    return int(float(parse_metric(raw, where=where)))
+    value = float(parse_metric(raw, where=where))
+    if not math.isfinite(value) or not value.is_integer():
+        raise ValueError(f"{where} must be a finite integer")
+    return int(value)
 
 
 def _metric_float_map(raw: object, where: str) -> dict[str, float]:
@@ -200,6 +286,23 @@ def _string_values(raw: object, where: str) -> frozenset[str]:
     return frozenset(values)
 
 
+def _provenance_string(raw: object, where: str) -> str:
+    """Read a single string methodology value with the standard provenance shape."""
+    if not isinstance(raw, dict):
+        raise ValueError(f"{where} must be a metric mapping")
+    missing = [key for key in ("value", "source", "confidence", "tag") if key not in raw]
+    if missing:
+        raise ValueError(f"{where} missing required keys: {missing}")
+    unknown = sorted(set(raw) - {"value", "source", "confidence", "tag"})
+    if unknown:
+        raise ValueError(f"{where} unknown keys: {unknown}")
+    Provenance(source=raw["source"], confidence=raw["confidence"], tag=raw["tag"])
+    value = raw["value"]
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(f"{where}.value must be a non-empty string")
+    return value
+
+
 METHODOLOGY = load_methodology_config()
 BASE_YEAR = METHODOLOGY.base_year
 HORIZON_YEAR = METHODOLOGY.horizon_year
@@ -213,6 +316,14 @@ RISK_FLOOR_DEFAULT = METHODOLOGY.risk_floor_default
 MAX_WEIGHT_DEFAULT = METHODOLOGY.max_weight_default
 RETURN_CEILING_DEFAULT = METHODOLOGY.return_ceiling_default
 SATURATION_HORIZON_YEAR = METHODOLOGY.saturation_horizon_year
+SIMULATION_DEFAULT_SEED = METHODOLOGY.simulation_default_seed
+SIMULATION_FERMI_SAMPLE_SIZE = METHODOLOGY.simulation_fermi_sample_size
+SIMULATION_AGGREGATE_SAMPLE_SIZE = METHODOLOGY.simulation_aggregate_sample_size
+SIMULATION_DIAGNOSTIC_BATCH_COUNT = METHODOLOGY.simulation_diagnostic_batch_count
+SIMULATION_CONFIDENCE_LEVEL = METHODOLOGY.simulation_confidence_level
+SIMULATION_RELATIVE_MCSE_TARGET = METHODOLOGY.simulation_relative_mcse_target
+SIMULATION_QUANTILE_STABILITY_TARGET = METHODOLOGY.simulation_quantile_stability_target
+SIMULATION_QUANTILE_METHOD = METHODOLOGY.simulation_quantile_method
 SOURCE_STALE_AFTER_DAYS = METHODOLOGY.source_stale_after_days
 SOURCE_TYPE_RANK = METHODOLOGY.source_type_rank
 CONFIDENCE_RANK = METHODOLOGY.confidence_rank

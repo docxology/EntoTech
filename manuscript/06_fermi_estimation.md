@@ -18,7 +18,7 @@ them.
 
 | Model | Decomposition | Point (mid) | P10 – P90 |
 | --- | --- | ---: | --- |
-| **Addressable insect-feed protein revenue** | feed protein (Mt) × substitution share × price (USD/t) | **$22.4B** | $13.7B – $44.9B |
+| **Addressable insect-feed protein revenue** | feed protein (Mt) × substitution share × price (USD/t) | **$22.4B** | $13.9B – $45.2B |
 | Edible-insect addressable market | consumers (M) × adoption × annual spend | $1.8B | $1.2B – $4.9B |
 | Single BSF farm revenue | substrate (kt) × bioconversion (fresh) × dry-matter × protein fraction (dry) × price | $4M | $3M – $8M |
 | Managed-pollination fee-addressable value | dependence value × at-risk deficit × fee-capture rate | $2.4B | $1.2B – $4.3B |
@@ -95,15 +95,15 @@ assumptions,"* not as a calibrated confidence interval. A value-level FACT-swap 
 the point inputs does **not** validate the ranges or the independence structure;
 those remain modeling assumptions until separately grounded.
 
-To make this concrete rather than a disclaimer, the engine computes **both
-extremes**: the independent band (`monte_carlo`) and the perfectly-correlated
+To make this concrete rather than a disclaimer, the engine computes **two dependence
+scenarios**: the independent band (`monte_carlo`) and the perfectly-correlated
 **comonotonic** band (`monte_carlo_comonotonic`, where one shared quantile drives
-every factor). The true band — under whatever partial correlation actually holds —
-lies between them. For the feed-protein model the independent P10–P90 is
-~$13.7B–$44.9B while the comonotonic is ~$10.1B–$60.4B (the comonotonic *median* also
-sits ~3% higher — perfect correlation removes the averaging that depresses the
-independent median); reporting the pair is the honest alternative to asserting one
-invented width.
+every factor). Comonotonicity is a convex-order stress case for sums with fixed
+marginals, not a universal upper bound for every quantile-width statistic. For the
+feed-protein model the independent P10–P90 is ~$13.9B–$45.2B while the comonotonic is
+~$10.0B–$60.4B (the comonotonic *median* also sits ~3% higher — perfect correlation
+removes the averaging that depresses the independent median); reporting the pair
+makes the dependence assumption visible without inventing one width.
 
 {{figure:fermi_correlation_bands}}
 
