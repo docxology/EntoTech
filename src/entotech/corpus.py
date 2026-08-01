@@ -351,6 +351,11 @@ def _load_sector_overlaps(valid_sector_ids: set[str]) -> list[tuple[str, str, fl
     Returns ``[(sector_a, sector_b, fraction), ...]``. Validates that both sectors
     exist and the fraction is in [0, 1]; an overlap referencing an unknown sector
     raises (fail-closed, like the other cross-reference checks).
+
+    NOTE: this is an intentional test seam — production goes through
+    ``_load_sector_overlap_config`` (which also reads higher-order rows and the
+    dependence-stress scenarios); this narrow wrapper is exercised directly by
+    ``tests/test_corpus.py`` to cover the pairwise path in isolation.
     """
     return _load_sector_overlap_config(valid_sector_ids)[0]
 

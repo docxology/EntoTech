@@ -44,9 +44,11 @@ and 34+1 figures. Summary of resolutions:
 - **MINOR 6 — docs.** `docs/quickstart.md` documents the render-figures →
   validate-figures ordering dependency.
 
-Reviewed, intentionally left unchanged (rationale in the decision log below):
+Reviewed, intentionally left unchanged (rationale below), except MIN-1 which was
+closed by documenting the seam in-source:
 - **MINOR 1** — `corpus._load_sector_overlaps` is a live test seam (tests exercise
-  it), not dead code; removing it would break its tests, so it stays.
+  it), not dead code; a docstring now records that it is an intentional test seam,
+  so it is no longer ambiguous dead-looking code.
 - **MINOR 2** — `scripts/z_generate_manuscript_variables.py` copies a `preamble.md`
   that does not exist; it is the sibling template-render hook and its `.is_file()`
   guard already makes it a no-op. Left intact to avoid disturbing the template
