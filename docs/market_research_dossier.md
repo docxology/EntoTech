@@ -411,6 +411,15 @@ The Perplexity research pass was independently checked against the linked WHO,
 ISO, peer-reviewed, and regulatory sources in manuscript/99_references.md.
 No unsupported future market number was added to the corpus.
 
+## 2026-07-17 evidence freshness closure
+
+Figure 34 was rerun against the configured freshness threshold on 2026-07-17.
+All twelve sectors had zero stale evidence records, so there was no stale source
+requiring replacement and no defensible basis for changing a quantitative input.
+The configured source-type and confidence ranks remain review conventions used to
+organize diligence effort; they are not truth probabilities and do not promote a
+citation-backed estimate to FACT.
+
 ## Sources fetched directly this session (HIGH confidence)
 
 - Mordor Intelligence — insect feed, biological control, maggot debridement, termite control reports

@@ -162,6 +162,34 @@ def _sector_depth_table(raw: dict) -> str:
     return "\n".join([head, *rows])
 
 
+def _overlap_scenario_table(raw: dict) -> str:
+    head = (
+        "| Scenario | Gross ($B) | Pairwise deduction ($B) | Higher-order addback ($B) | "
+        "Raw net ($B) | Clamped net ($B) | Clamp | Dependence |\n"
+        "| --- | ---: | ---: | ---: | ---: | ---: | --- | ---: |"
+    )
+    rows = [
+        f"| {row['scenario_id']} | {row['gross_busd']} | {row['pairwise_deduction_busd']} | "
+        f"{row['higher_order_addback_busd']} | {row['raw_net_busd']} | "
+        f"{row['clamped_net_busd']} | {row['clamp_activated']} | {row['dependence']} |"
+        for row in raw["overlap_scenario_rows"]
+    ]
+    return "\n".join([head, *rows])
+
+
+def _portfolio_sensitivity_table(raw: dict) -> str:
+    head = (
+        "| Parameter | Value | Top sector | Top weight (%) | Ranking (top three) |\n"
+        "| --- | ---: | --- | ---: | --- |"
+    )
+    rows = [
+        f"| {row['parameter']} | {row['value']} | {row['top_sector_id']} | "
+        f"{row['top_weight_pct']} | {' > '.join(row['ranking'][:3])} |"
+        for row in raw["portfolio_sensitivity_rows"]
+    ]
+    return "\n".join([head, *rows])
+
+
 def _md_cell(value: object) -> str:
     return str(value).replace("\n", " ").replace("|", "\\|")
 
@@ -199,6 +227,8 @@ def _expand_tables(text: str, raw_nested: dict) -> str:
     text = text.replace("{{table:sectors}}", _sector_table(raw_nested))
     text = text.replace("{{table:business_plans}}", _business_plan_table(raw_nested))
     text = text.replace("{{table:sector_depth}}", _sector_depth_table(raw_nested))
+    text = text.replace("{{table:overlap_scenarios}}", _overlap_scenario_table(raw_nested))
+    text = text.replace("{{table:portfolio_sensitivity}}", _portfolio_sensitivity_table(raw_nested))
     text = text.replace("{{table:historical_sources}}", _historical_source_table(raw_nested))
     text = text.replace(
         "{{table:historical_source_eras}}", _historical_source_era_table(raw_nested)

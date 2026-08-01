@@ -7,6 +7,7 @@ without provenance is a defect; :func:`parse_metric` is fail-closed.
 
 from __future__ import annotations
 
+import math
 import re
 from dataclasses import dataclass
 from enum import Enum
@@ -17,6 +18,7 @@ VALID_TAGS = {"FACT", "ESTIMATE", "MODEL"}
 # claim is that the mechanism *might* work and *might* form a market, not that a
 # market exists at an uncertain size.
 VALID_CONFIDENCE = {"high", "medium", "low", "speculative"}
+METRIC_KEYS = {"value", "source", "confidence", "tag"}
 LOW_INFORMATION_SOURCE_PATTERNS = (
     re.compile(r"\bdomain estimate\b", re.IGNORECASE),
     re.compile(r"\bnot\s+(?:a\s+)?sourced\b", re.IGNORECASE),
@@ -95,11 +97,43 @@ def parse_metric(raw: dict[str, Any], *, where: str = "") -> Metric:
     """
     if not isinstance(raw, dict):
         raise ValueError(f"metric at {where!r} must be a mapping, got {type(raw).__name__}")
-    missing = [k for k in ("value", "source", "confidence", "tag") if k not in raw]
+    missing = sorted(METRIC_KEYS - set(raw))
     if missing:
         raise ValueError(f"metric at {where!r} missing required keys: {missing}")
+    unknown = sorted(set(raw) - METRIC_KEYS)
+    if unknown:
+        raise ValueError(f"metric at {where!r} unknown keys: {unknown}")
+    _validate_metric_value(raw["value"], where)
     prov = Provenance(source=raw["source"], confidence=raw["confidence"], tag=raw["tag"])
     return Metric(value=raw["value"], provenance=prov)
+
+
+def _validate_metric_value(value: object, where: str) -> None:
+    """Reject booleans, non-finite numbers, and empty/non-numeric series.
+
+    YAML silently accepts several values that later become surprising Python
+    values (for example ``true`` is an ``int`` subclass and ``.nan`` is a float).
+    The provenance boundary is the right place to reject them before a model or
+    figure can accidentally consume them.
+    """
+    if isinstance(value, bool):
+        raise ValueError(f"metric at {where!r} value must be numeric, not bool")
+    if isinstance(value, (int, float)):
+        if not math.isfinite(float(value)):
+            raise ValueError(f"metric at {where!r} value must be finite")
+        return
+    if isinstance(value, (list, tuple)):
+        if not value:
+            raise ValueError(f"metric at {where!r} value series must be non-empty")
+        for index, item in enumerate(value):
+            if isinstance(item, bool) or not isinstance(item, (int, float)):
+                raise ValueError(f"metric at {where!r} value[{index}] must be numeric")
+            if not math.isfinite(float(item)):
+                raise ValueError(f"metric at {where!r} value[{index}] must be finite")
+        return
+    raise ValueError(
+        f"metric at {where!r} value must be a finite number or non-empty numeric series"
+    )
 
 
 def provenance_breakdown(metrics: list[Metric]) -> dict[str, float]:

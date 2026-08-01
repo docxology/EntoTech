@@ -22,14 +22,15 @@ structured for formal due diligence.
 
 ```bash
 uv sync
-uv run pytest --cov=src/entotech              # no-mocks suite, ≥90% coverage gate
+uv run pytest --cov=src/entotech              # real-input suite, ≥90% coverage gate
 uv run python scripts/build_corpus.py         # load + summarize the corpus
-uv run python scripts/render_figures.py       # write cover + 33 body figures to output/figures/
+uv run python scripts/render_figures.py       # write cover + 34 body figures to output/figures/
 uv run python scripts/validate_figures.py     # write figure_manifest.json + contact sheets
 uv run python scripts/generate_manuscript_variables.py  # derive manuscript numbers + List of Figures
 uv run python scripts/build_manuscript.py     # assemble output/manuscript.{md,html,pdf} (needs pandoc)
 uv run python scripts/audit_rendered_outputs.py --check
 uv run python scripts/audit_documentation_contracts.py --check
+lake build                                             # prove Lean structural-invariant core
 ```
 
 ## Layout
@@ -42,30 +43,33 @@ data/                  All numbers + provenance (the configurable heart)
   projections.yaml     Per-sector TAM/SAM/SOM, logistic knobs, scenario multipliers
   business_plans.yaml  Archetypal unit economics + cash-flow series (+ terminal-growth)
   claim_ledger.yaml    Every headline number bound to a source + tag
-  sector_overlap.yaml  Pairwise sector market-overlap priors (drives net_total_market dedup)
+  recalibration_decisions.yaml  Reviewed prior→current assumption decisions
+  sector_overlap.yaml  Pairwise/higher-order overlap scenarios (drives net-total-market dedup)
   learning_curves.yaml Wright's-law experience curves (cost-down → price-parity year)
   visualization_scholarship.yaml Statistical-visualization source ledger (`data/visualization_scholarship.yaml`)
 src/entotech/          Calculations only (no hardcoded numbers)
   project_paths.py     Canonical filesystem paths (single source of truth)
   provenance.py        Metric/Provenance, fail-closed parser
   config.py            Single validated YAML loader (rejects typo'd keys)
+  claims.py            Fail-closed claim-ledger provenance/schema loader
   sectors.py           Sector/Subsector model + aggregates
   tech_tree.py         DAG build/validate, depth, prerequisites, readiness frontier, leverage
   fermi.py             Point estimate (mode) + mean estimate, seeded + comonotonic Monte-Carlo, sensitivity (tornado), scale
   projections.py       CAGR, logistic adoption, TAM/SAM/SOM, scenario bands + probability weights
+  recalibration.py     Source-keyed decisions bound to live sector values
   learning_curve.py    Wright's-law experience curve: cost-down trajectory + price-parity-year solver
   simulation.py        Seeded random/LHS sampling + MCSE, split-batch convergence, and declared quantile method
   business_plan.py     Gross margin, break-even, NPV/IRR/payback/PI, terminal value + NPV/IRR/PI-with-terminal, MIRR, NPV profile
   corpus.py            Integrates everything + cross-reference validation; gross + net (de-duplicated) total market
   analysis.py          Portfolio: risk/return scoring, risk-floor + max-weight allocation, aggregate MC (independent + comonotonic) + correlation widening, market-HHI vs portfolio concentration, composite-risk frontier, fixed-reference attractiveness, CAGR-vs-logistic, TAM-breach diagnostic, scenario expected value, time-to-TAM-saturation
-  figures.py           Big/bold/clear matplotlib figures (33, structured-spec generators, registry-numbered + captioned)
+  figures.py           Big/bold/clear matplotlib figures (34, structured-spec generators, registry-numbered + captioned)
 scripts/               Thin orchestrators: build_corpus, generate_manuscript_variables, render_figures, build_manuscript (+ _bootstrap path setup)
 manuscript/            Modular due-diligence + business-plan markdown (00..13, 99; incl. glossary)
   _generated/          variables.{json,md} + list_of_figures.md derived from the corpus
-output/figures/        Generated PNGs (33, captioned)
+output/figures/        Generated PNGs (34, captioned)
 output/manuscript.*    Assembled manuscript (markdown + self-contained HTML + PDF)
 docs/                  quickstart, architecture, testing_philosophy, market_research_dossier
-tests/                 No-mocks tests against hand-computed values (manuscript tables bound to engine)
+tests/                 Real-input tests against hand-computed values (manuscript tables bound to engine)
 ```
 
 ## The drop-in contract — ingesting sourced figures
@@ -97,8 +101,13 @@ enforce that all quantitative inputs come from YAML.
 2. **Provenance over assertion** — every number is tagged; a number without
    provenance fails to load.
 3. **Uncertainty is first-class** — Fermi and projections return distributions/bands.
-4. **Tested calculations** — no mocks; hand-computed expected values; seeded RNG.
+4. **Tested calculations** — real-input tests; hand-computed expected values; seeded RNG.
 5. **Thin orchestrator** — scripts coordinate; `src/entotech/` computes.
+
+Configuration files are parsed with duplicate-key detection. Scenario multipliers
+and probabilities use the same `{value, source, confidence, tag}` metric shape as
+the other quantitative inputs, and reviewed recalibration rows fail the corpus load
+if their revised value drifts from the live sector data.
 
 ## License
 

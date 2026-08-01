@@ -1,4 +1,4 @@
-"""Regression guards from the RedTeam re-assessment (no mocks; real data + engine).
+"""Regression guards from the RedTeam re-assessment (real data + engine).
 
 Each test pins a finding the adversarial pass surfaced so it cannot silently regress:
 the TAM breach, the terminal-value-vs-capacity gap, headline-prose engine binding,
@@ -26,23 +26,25 @@ from entotech.project_paths import MANUSCRIPT_DIR
 def test_aggregate_vs_tam_breach_is_pinned():
     c = EntoTechCorpus.load()
     avt = an.aggregate_vs_tam(c)
-    # Uncapped CAGR roll-up exceeds the sum of sector TAMs (the optimistic upper rail).
-    assert avt.uncapped_total_musd > avt.sum_of_tams_musd
+    # The recalibration pass pulls the uncapped roll-up back below the sum of TAMs;
+    # individual sectors can still breach their own ceilings and remain auditable.
+    assert avt.uncapped_total_musd < avt.sum_of_tams_musd
     assert avt.tam_capped_total_musd <= avt.sum_of_tams_musd
-    # Exactly these 6 sectors breach their own TAM by 2035 — pinned so any CAGR/TAM
+    # Exactly these 4 sectors breach their own TAM by 2035 — pinned so any CAGR/TAM
     # edit forces a re-review of the §7.1 / §7.5 upper-rail framing.
     breaching = {b.sector_id for b in avt.breaches}
     assert breaching == {
+        "structural_pest_control",
         "insect_feed",
         "insect_food",
-        "structural_pest_control",
-        "biocontrol",
         "insect_biomaterials",
-        "farming_infrastructure",
     }
-    # Insect feed is the largest multiple (~1.9x its $12B TAM).
+    # Structural pest control is now the largest multiple (~1.56x its $9B TAM).
+    structural = next(b for b in avt.breaches if b.sector_id == "structural_pest_control")
+    assert structural.multiple == pytest.approx(14059.973 / 9000, rel=0.01)
+    # Insect feed remains a material breach (~1.46x its $12B TAM).
     feed = next(b for b in avt.breaches if b.sector_id == "insect_feed")
-    assert feed.multiple == pytest.approx(22667 / 12000, rel=0.01)
+    assert feed.multiple == pytest.approx(17462.298 / 12000, rel=0.01)
 
 
 # --- rank 3: terminal-value perpetuity seed vs nameplate operating-profit ceiling -

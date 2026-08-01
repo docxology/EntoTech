@@ -40,6 +40,11 @@ def main() -> int:
     )
     print(f"critical depth:        {tt.longest_chain_length(corpus.tech_tree)}")
     print(f"horizon:               {HORIZON_YEARS} years ({BASE_YEAR}->{HORIZON_YEAR})")
+    revised = sum(row.decision == "revised" for row in corpus.recalibration_decisions)
+    print(
+        f"recalibrations:        {revised} revised / "
+        f"{len(corpus.recalibration_decisions)} validated decisions"
+    )
     bd = corpus.provenance_breakdown()
     print(
         f"provenance:            FACT={bd['FACT']:.0%} ESTIMATE={bd['ESTIMATE']:.0%} MODEL={bd['MODEL']:.0%}"

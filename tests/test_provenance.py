@@ -1,4 +1,4 @@
-"""Tests for provenance — fail-closed parsing and tag accounting (no mocks)."""
+"""Tests for provenance — fail-closed parsing and tag accounting."""
 
 from pathlib import Path
 
@@ -60,6 +60,20 @@ def test_non_mapping_raises():
         parse_metric([1, 2, 3], where="t")  # type: ignore[arg-type]
 
 
+def test_unknown_metric_key_raises():
+    with pytest.raises(ValueError, match="unknown keys"):
+        parse_metric(
+            {"value": 1, "source": "x", "confidence": "high", "tag": "FACT", "typo": 2},
+            where="t",
+        )
+
+
+@pytest.mark.parametrize("value", [True, float("nan"), float("inf"), [], [1, "bad"]])
+def test_invalid_metric_values_raise(value):
+    with pytest.raises(ValueError, match="value"):
+        parse_metric({"value": value, "source": "x", "confidence": "high", "tag": "FACT"})
+
+
 def test_bad_tag_raises():
     with pytest.raises(ValueError, match="tag"):
         Provenance(source="x", confidence="high", tag="BOGUS")
@@ -81,7 +95,7 @@ def test_empty_source_raises():
         "domain estimate; vendor anchor follows",
         "EntoTech prior; not a sourced market CAGR [TEST]",
         "EntoTech prior; not sourced market adoption [TEST]",
-        "pre-commercial placeholder [see dossier]",
+        "pre-commercial scope [see dossier]",
     ],
 )
 def test_low_information_source_language_raises(source):
@@ -149,7 +163,7 @@ def _metric_sources(value: object, path: str = "") -> list[tuple[str, str]]:
     return []
 
 
-def test_core_yaml_sources_are_not_bare_placeholders():
+def test_core_yaml_sources_are_not_bare_unsupported_labels():
     bad: list[str] = []
     for path in (SECTORS_YAML, PROJECTIONS_YAML, FERMI_YAML, LEARNING_CURVES_YAML):
         data = load_yaml(path)

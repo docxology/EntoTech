@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import textwrap
+from datetime import date
 
 import pytest
 
@@ -23,6 +24,40 @@ def test_real_methodology_config_loads_horizon_and_thresholds():
     assert "regulation" in config.diligence_gate_topics
 
 
+def test_methodology_config_reads_optional_as_of(tmp_path):
+    body = _valid_methodology_yaml().replace(
+        "time:\n",
+        'as_of: {value: "2026-07-31", source: x, confidence: high, tag: MODEL}\ntime:\n',
+        1,
+    )
+    config = mt.load_methodology_config(path=_write(tmp_path, body))
+    assert config.as_of == date(2026, 7, 31)
+
+
+def test_methodology_config_as_of_none_when_absent(tmp_path):
+    # The synthetic valid builder omits as_of: it must load with as_of=None so the
+    # existing suite of loader tests is unaffected and behaviour falls back to the
+    # runtime date in the generator.
+    config = mt.load_methodology_config(path=_write(tmp_path, _valid_methodology_yaml()))
+    assert config.as_of is None
+
+
+def test_methodology_config_rejects_bad_as_of(tmp_path):
+    body = _valid_methodology_yaml().replace(
+        "time:\n",
+        'as_of: {value: "not-a-date", source: x, confidence: high, tag: MODEL}\ntime:\n',
+        1,
+    )
+    with pytest.raises(ValueError, match="ISO date"):
+        mt.load_methodology_config(path=_write(tmp_path, body))
+
+
+def test_methodology_config_rejects_unknown_top_level_key(tmp_path):
+    body = "as_of_typo: 1\n" + _valid_methodology_yaml()
+    with pytest.raises(ValueError, match="unknown top-level keys"):
+        mt.load_methodology_config(path=_write(tmp_path, body))
+
+
 def test_methodology_config_rejects_unknown_nested_keys(tmp_path):
     p = tmp_path / "methodology.yaml"
     metric = "{value: 1, source: x, confidence: high, tag: MODEL}"
@@ -38,12 +73,40 @@ def test_methodology_config_rejects_unknown_nested_keys(tmp_path):
               maturity_weight_default: {{value: 0.5, source: x, confidence: high, tag: MODEL}}
               return_weight_default: {{value: 0.5, source: x, confidence: high, tag: MODEL}}
               risk_epsilon: {metric}
+              numerical_tolerance: {metric}
               one_percentage_point_shock: {metric}
               risk_floor_default: {metric}
               max_weight_default: {metric}
               return_ceiling_default: {metric}
+            sensitivity:
+              confidence_weights: {{values: [0.0, 0.5, 1.0], source: x,
+                confidence: high, tag: MODEL}}
+              risk_floors: {{values: [0.05, 0.1], source: x, confidence: high,
+                tag: MODEL}}
+              concentration_caps: {{values: [0.25, 0.5], source: x,
+                confidence: high, tag: MODEL}}
+              scenario_dependence: {{values: [0.0, 1.0], source: x,
+                confidence: high, tag: MODEL}}
             projection:
               saturation_horizon_year: {{value: 2100, source: x, confidence: high, tag: MODEL}}
+            valuation:
+              irr_lower_bound: {{value: -0.9999, source: x, confidence: high, tag: MODEL}}
+              irr_upper_bound: {{value: 10.0, source: x, confidence: high, tag: MODEL}}
+              irr_max_iterations: {{value: 100, source: x, confidence: high, tag: MODEL}}
+              irr_rate_tolerance: {{value: 0.000000000001, source: x, confidence: high, tag: MODEL}}
+              business_plan_hurdle_rate: {{value: 0.10, source: x, confidence: high, tag: MODEL}}
+              npv_sensitivity_min_rate: {{value: 0.0, source: x, confidence: high, tag: MODEL}}
+              npv_sensitivity_max_rate: {{value: 0.40, source: x, confidence: high, tag: MODEL}}
+              npv_sensitivity_step: {{value: 0.01, source: x, confidence: high, tag: MODEL}}
+            historical:
+              pre1500_source_cutoff_year: {{value: 1500, source: x, confidence: high, tag: MODEL}}
+              pre1900_source_cutoff_year: {{value: 1900, source: x, confidence: high, tag: MODEL}}
+              source_era_bands:
+                - id: era
+                  label: era
+                  start_year: {{value: -350, source: x, confidence: high, tag: MODEL}}
+                  end_year: {{value: 400, source: x, confidence: high, tag: MODEL}}
+                  reading: reading
             simulation:
               default_seed: {metric}
               fermi_sample_size: {metric}
@@ -102,13 +165,37 @@ def _valid_methodology_yaml(
           maturity_weight_default: {{value: 0.5, source: x, confidence: high, tag: MODEL}}
           return_weight_default: {{value: 0.5, source: x, confidence: high, tag: MODEL}}
           risk_epsilon: {{value: 0.01, source: x, confidence: high, tag: MODEL}}
+          numerical_tolerance: {{value: 0.000000000001, source: x, confidence: high, tag: MODEL}}
           one_percentage_point_shock: {{value: 0.01, source: x, confidence: high, tag: MODEL}}
           risk_floor_default: {{value: 0.08, source: x, confidence: high, tag: MODEL}}
           max_weight_default: {{value: 0.4, source: x, confidence: high, tag: MODEL}}
           return_ceiling_default: {{value: 0.3, source: x, confidence: high, tag: MODEL}}
+        sensitivity:
+          confidence_weights: {{values: [0.0, 0.5, 1.0], source: x, confidence: high, tag: MODEL}}
+          risk_floors: {{values: [0.05, 0.1], source: x, confidence: high, tag: MODEL}}
+          concentration_caps: {{values: [0.25, 0.5], source: x, confidence: high, tag: MODEL}}
+          scenario_dependence: {{values: [0.0, 1.0], source: x, confidence: high, tag: MODEL}}
         projection:
           saturation_horizon_year:
             {{value: {saturation_horizon_year}, source: x, confidence: high, tag: MODEL}}
+        valuation:
+          irr_lower_bound: {{value: -0.9999, source: x, confidence: high, tag: MODEL}}
+          irr_upper_bound: {{value: 10.0, source: x, confidence: high, tag: MODEL}}
+          irr_max_iterations: {{value: 100, source: x, confidence: high, tag: MODEL}}
+          irr_rate_tolerance: {{value: 0.000000000001, source: x, confidence: high, tag: MODEL}}
+          business_plan_hurdle_rate: {{value: 0.10, source: x, confidence: high, tag: MODEL}}
+          npv_sensitivity_min_rate: {{value: 0.0, source: x, confidence: high, tag: MODEL}}
+          npv_sensitivity_max_rate: {{value: 0.40, source: x, confidence: high, tag: MODEL}}
+          npv_sensitivity_step: {{value: 0.01, source: x, confidence: high, tag: MODEL}}
+        historical:
+          pre1500_source_cutoff_year: {{value: 1500, source: x, confidence: high, tag: MODEL}}
+          pre1900_source_cutoff_year: {{value: 1900, source: x, confidence: high, tag: MODEL}}
+          source_era_bands:
+            - id: era
+              label: era
+              start_year: {{value: -350, source: x, confidence: high, tag: MODEL}}
+              end_year: {{value: 400, source: x, confidence: high, tag: MODEL}}
+              reading: reading
         simulation:
           default_seed: {{value: 2024, source: x, confidence: high, tag: MODEL}}
           fermi_sample_size: {{value: 100, source: x, confidence: high, tag: MODEL}}

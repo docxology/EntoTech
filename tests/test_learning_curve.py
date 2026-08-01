@@ -1,4 +1,4 @@
-"""Tests for the experience-curve (Wright's law) parity model (no mocks; hand calc)."""
+"""Tests for the experience-curve (Wright's law) parity model (hand calc)."""
 
 import pytest
 
@@ -57,6 +57,34 @@ def test_loader_empty_raises(tmp_path):
     p.write_text("meta:\n  note: x\ncurves: []\n", encoding="utf-8")
     with pytest.raises(ValueError, match="no learning curves"):
         lc.load_learning_curves(path=p)
+
+
+def test_loader_rejects_unknown_meta_key(tmp_path):
+    p = tmp_path / "learning_curves.yaml"
+    p.write_text("meta:\n  typo: x\ncurves: []\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="meta unknown keys"):
+        lc.load_learning_curves(path=p)
+
+
+def test_loader_rejects_non_list_curves(tmp_path):
+    p = tmp_path / "learning_curves.yaml"
+    p.write_text("curves: {}\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="no learning curves"):
+        lc.load_learning_curves(path=p)
+
+
+def test_learning_curve_rejects_invalid_learning_rate():
+    with pytest.raises(ValueError, match="learning_rate"):
+        lc.LearningCurve(
+            id="x",
+            name="x",
+            initial_cost_usd_per_t=100.0,
+            benchmark_price_usd_per_t=50.0,
+            learning_rate=1.0,
+            cumulative_2024_kt=10.0,
+            annual_2024_kt=1.0,
+            volume_cagr=0.1,
+        )
 
 
 def test_already_at_parity_returns_base_year():

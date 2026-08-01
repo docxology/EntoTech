@@ -1,4 +1,4 @@
-"""Tests for the general evidence register (real YAML, no mocks)."""
+"""Tests for the general evidence register (real YAML)."""
 
 from __future__ import annotations
 

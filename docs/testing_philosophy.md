@@ -3,9 +3,9 @@
 The suite is expected to hold above the project's **≥90% coverage gate** and
 follows five rules.
 
-1. **No mocks.** Every test uses real numerical examples and real temp files. A
-   `grep` guard (in `tests/test_provenance_integrity.py`) fails the build if the
-   string `mock` appears anywhere in `tests/`.
+1. **Real-input tests.** Every test uses real numerical examples, real YAML, real
+   temporary files, and real objects. A repository-text guard keeps replacement
+   framework terminology and imports out of the implementation and test contract.
 
 2. **Hand-computed expectations.** Calculation tests assert against values worked out
    by hand, not against the code's own output. Examples: a product Fermi point equals
@@ -23,7 +23,7 @@ follows five rules.
    auto-generated `{{table:…}}` includes and the headline numbers are `{{variable}}`
    placeholders, the consistency tests parse the *assembled* manuscript (and the
    build fails loud on any unresolved placeholder). `tests/test_figures.py` binds the
-   figure registry to `render_all()` so the 33 body figures and captions stay in
+   figure registry to `render_all()` so the 34 body figures and captions stay in
    lockstep, and `tests/test_build.py` exercises the assembly/templating pipeline
    end to end.
 
@@ -36,12 +36,24 @@ follows five rules.
 
 6. **Simulation precision is explicit.** Tests distinguish model uncertainty from
    finite-draw error: seeded reproducibility, Latin-hypercube strata, hand-computed
-   MCSE, split-batch checks, and invalid-batch failures are exercised without mocks.
+   MCSE, split-batch checks, and invalid-batch failures are exercised against the
+   actual simulation implementation.
 
 7. **Vague provenance is a failure.** `Provenance` rejects low-information source
    strings such as "domain estimate", "not sourced", and "[see dossier]". Tests
    assert both the parser behavior and the real YAML corpus, so source strings
    must name explicit source keys or a methodology-policy assumption surface.
+
+8. **Configuration drift is a failure.** The YAML loader rejects duplicate keys;
+   the claim ledger validates every row's provenance and MODEL derivation; and the
+   recalibration register is checked against live sector values so a review decision
+   cannot become a stale narrative artifact.
+
+9. **Sensitivity and formal contracts are executable.** Portfolio ranking sensitivity
+   rows are checked for complete sector coverage, conserved allocation, and cap
+   enforcement; overlap tests bind every scenario component to the engine. The Lean
+   core separately proves generic ordering, bounded netting, and conservation
+   invariants without asserting that any market assumption is true.
 
 ## Why coverage % is not the headline
 

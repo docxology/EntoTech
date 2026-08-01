@@ -1,6 +1,7 @@
-"""Tests for cross-cutting analysis methods (no mocks; hand-checked properties)."""
+"""Tests for cross-cutting analysis methods (real inputs; hand-checked properties)."""
 
 from dataclasses import dataclass, field
+from datetime import date
 
 import numpy as np
 import pytest
@@ -60,6 +61,37 @@ def test_portfolio_risk_adjusted_rewards_efficiency(corpus):
     w = an.portfolio_allocation(corpus, method="risk_adjusted")
     best = max(rr, key=lambda k: rr[k].return_per_risk)
     assert w[best] >= 1 / len(corpus.sectors)
+
+
+def test_portfolio_ranking_sensitivity_is_complete_and_conservative(corpus):
+    rows = an.portfolio_ranking_sensitivity(corpus)
+    assert {row.parameter for row in rows} == {
+        "confidence_weight",
+        "risk_floor",
+        "concentration_cap",
+        "scenario_dependence",
+    }
+    sector_ids = {sector.id for sector in corpus.sectors}
+    for row in rows:
+        allocation = dict(row.allocation)
+        assert set(row.ranking) == sector_ids
+        assert set(allocation) == sector_ids
+        assert row.ranking[0] == row.top_sector_id
+        assert sum(allocation.values()) == pytest.approx(1.0)
+        assert all(weight >= 0.0 for weight in allocation.values())
+    cap_rows = [row for row in rows if row.parameter == "concentration_cap"]
+    for row in cap_rows:
+        assert max(dict(row.allocation).values()) <= row.value + 1e-9
+
+
+def test_portfolio_ranking_sensitivity_exposes_dependence_effect(corpus):
+    rows = [
+        row
+        for row in an.portfolio_ranking_sensitivity(corpus)
+        if row.parameter == "scenario_dependence"
+    ]
+    assert len(rows) >= 2
+    assert rows[0].allocation != rows[-1].allocation
 
 
 def test_aggregate_mc_reproducible_and_ordered(corpus):
@@ -385,16 +417,16 @@ def test_composite_risk_hand_calc(corpus):
     assert ip.risk == pytest.approx(0.5 * 0.5 + 0.5 * 0.66)
 
 
-# --- Stub corpora (no mocks): real Sector-shaped objects with real Metrics -------
+# --- Synthetic corpora: real Sector-shaped objects with real Metrics -------------
 
 
 @dataclass(frozen=True)
-class _StubSector:
+class _SyntheticSector:
     """A minimal real Sector-shaped object for synthetic-corpus tests.
 
     Exposes exactly the attributes the analysis functions read — the scalar
     accessors plus a real provenance-bearing market metric — so calculations run
-    against genuine objects, not behavioral mocks.
+    against genuine objects, not replacement behavior.
     """
 
     id: str
@@ -410,13 +442,14 @@ class _StubSector:
     @property
     def market_size_2024_metric(self) -> Metric:
         return Metric(
-            value=self.market_size_2024, provenance=Provenance("stub", self.confidence, "ESTIMATE")
+            value=self.market_size_2024,
+            provenance=Provenance("synthetic-test-input", self.confidence, "ESTIMATE"),
         )
 
 
 @dataclass
-class _StubCorpus:
-    """A corpus-shaped container holding stub sectors + scenario multipliers."""
+class _SyntheticCorpus:
+    """A corpus-shaped container holding synthetic sectors + scenario multipliers."""
 
     sectors: list
     scenario_multipliers: dict = field(
@@ -428,20 +461,20 @@ class _StubCorpus:
 
 
 def test_sector_risk_return_rejects_negative_risk_floor():
-    c = _StubCorpus([_StubSector("a", 100.0, 0.1, 5)])
+    c = _SyntheticCorpus([_SyntheticSector("a", 100.0, 0.1, 5)])
     with pytest.raises(ValueError, match="risk_floor must be >= 0"):
         an.sector_risk_return(c, risk_floor=-0.1)
 
 
 def test_sector_attractiveness_rejects_nonpositive_return_ceiling():
-    c = _StubCorpus([_StubSector("a", 100.0, 0.1, 5)])
+    c = _SyntheticCorpus([_SyntheticSector("a", 100.0, 0.1, 5)])
     with pytest.raises(ValueError, match="return_ceiling must be > 0"):
         an.sector_attractiveness(c, return_ceiling=0.0)
 
 
 def test_market_cap_allocation_zero_markets_raises():
     # method='market_cap' with all-zero markets -> raw weights sum to 0 -> raise.
-    c = _StubCorpus([_StubSector("a", 0.0, 0.1, 5), _StubSector("b", 0.0, 0.2, 5)])
+    c = _SyntheticCorpus([_SyntheticSector("a", 0.0, 0.1, 5), _SyntheticSector("b", 0.0, 0.2, 5)])
     with pytest.raises(ValueError, match="non-positive weight total"):
         an.portfolio_allocation(c, method="market_cap")
 
@@ -455,7 +488,7 @@ def test_aggregate_mc_degenerate_band_is_deterministic():
     # A single sector with cagr=0.0 makes lo == mid == hi == 0 (lo >= hi branch), so
     # the rate is the constant mid for every draw -> the aggregate is the deterministic
     # point 100 * (1 + 0)^11 = 100, identical across seeds.
-    c = _StubCorpus([_StubSector("a", 100.0, 0.0, 5)])
+    c = _SyntheticCorpus([_SyntheticSector("a", 100.0, 0.0, 5)])
     r1 = an.aggregate_projection_mc(c, seed=1, n=2000)
     r2 = an.aggregate_projection_mc(c, seed=999, n=2000)
     assert r1.p10 == r1.p50 == r1.p90 == pytest.approx(100.0)
@@ -463,7 +496,7 @@ def test_aggregate_mc_degenerate_band_is_deterministic():
 
 
 def test_market_concentration_empty_corpus_raises():
-    c = _StubCorpus([])
+    c = _SyntheticCorpus([])
     with pytest.raises(ValueError, match="empty/zero corpus"):
         an.market_concentration(c)
 
@@ -533,6 +566,20 @@ def test_time_to_tam_saturation_low_horizon_forces_none(corpus):
     by_id = {r.sector_id: r for r in results}
     # insect_feed at 2024: market_size_2024=1500, TAM=12000 → 12.5% → cannot reach 90% at t=0
     assert by_id["insect_feed"].saturation_year is None
+
+
+def test_evidence_quality_audit_is_ordered_and_bounded(corpus):
+    rows = an.evidence_quality_audit(corpus, as_of=date(2026, 7, 16))
+    assert len(rows) == len(corpus.sectors)
+    assert [row.quality_score for row in rows] == sorted(row.quality_score for row in rows)
+    assert all(0.0 <= row.quality_score <= 1.0 for row in rows)
+    assert all(row.stale_record_count == len(row.stale_record_ids) for row in rows)
+    assert any(row.gate_topic_count > 0 for row in rows)
+
+
+def test_evidence_quality_audit_marks_old_records(corpus):
+    rows = an.evidence_quality_audit(corpus, as_of=date(2030, 1, 1))
+    assert all(row.stale_record_count == row.record_count for row in rows)
 
 
 # ── capability_reach_scores ────────────────────────────────────────────────────

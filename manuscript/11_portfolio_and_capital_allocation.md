@@ -26,8 +26,9 @@ insect feed offers the best **return-per-risk** of the large markets.
 `portfolio_allocation()` produces weights (summing to 1) under three policies:
 
 - **risk-adjusted** (weight ∝ return / risk) — a Sharpe-like lens; rewards growth
-  per unit of risk. Insect feed (~21%), edible insects (~16%), and biocontrol
-  (~14%) receive the largest weights, but **all twelve sectors are funded** (min
+  per unit of risk. Insect feed (~{{risk_adjusted_feed_weight_pct:.0f}}%), edible insects
+  (~{{risk_adjusted_food_weight_pct:.0f}}%), and biocontrol
+  (~{{risk_adjusted_biocontrol_weight_pct:.0f}}%) receive the largest weights, but **all twelve sectors are funded** (min
   ~3%). Two guards keep this honest: an **additive risk floor** (irreducible
   execution+market risk no venture escapes) stops the two TRL-9, high-confidence
   sectors whose composite risk is *exactly* zero from absorbing ~100% of the
@@ -42,14 +43,15 @@ insect feed offers the best **return-per-risk** of the large markets.
   Note: for pre-revenue frontier sectors a "market cap" is only loosely defined.
 
 `portfolio_expected_returns()` makes the three policies comparable on one axis —
-blended expected CAGR of **17.1% (equal)**, **14.1% (market-cap)**, and **19.4%
-(risk-adjusted)**. The risk-adjusted lens buys ~2.3 points of blended growth over the
-equal-weight anchor by tilting into high-return/low-risk sectors — but on noisy
+blended expected CAGR of **{{portfolio_equal_return_pct:.1f}}% (equal)**,
+**{{portfolio_market_cap_return_pct:.1f}}% (market-cap)**, and
+**{{portfolio_risk_adjusted_return_pct:.1f}}% (risk-adjusted)**. The risk-adjusted lens
+buys ~{{portfolio_risk_adjusted_uplift_pct:.1f}} points of blended growth over the equal-weight anchor by tilting into high-return/low-risk sectors — but on noisy
 ESTIMATE inputs (the Michaud caveat) that edge is exactly what overfits, which is why
 **equal-weight remains the honest baseline**.
 
 `corpus_risk_return_frontier()` reports the risk-adjusted portfolio's blended return
-(19.4%) against its **capital-weighted composite-risk score of 0.36**. Note what this
+({{portfolio_risk_adjusted_return_pct:.1f}}%) against its **capital-weighted composite-risk score of {{portfolio_composite_risk:.2f}}**. Note what this
 is and is *not*: the composite risk is a **deterministic quality score** (a blend of
 maturity (9−TRL)/8 and provenance confidence), **not a return volatility**. It has no
 variance, so the Markowitz diversification formula does **not** apply — splitting
@@ -61,8 +63,8 @@ where there is real CAGR variance to diversify — is the Monte-Carlo vs scenari
 band in §11.5, which is statistically sound.
 
 **Concentration.** `market_concentration()` reports a Herfindahl index of **0.14**
-(normalized 0.06) — an **effective ~7.3 equal-size sectors** out of 12, with the
-largest (sericulture) at a **27% share**. The 2024 landscape is *diversified*, not
+(normalized 0.06) — an **effective ~{{market_effective_sectors:.1f}} equal-size sectors** out of 12, with the
+largest (sericulture) at a **{{market_largest_share_pct:.0f}}% share**. The 2024 landscape is *diversified*, not
 dominated; the concentration the analysis flags is in *growth* (§11.4), not in
 *current market size*.
 
@@ -73,13 +75,15 @@ dominated; the concentration the analysis flags is in *growth* (§11.4), not in
 **fixed reference band** `[0, 35%]`, not the live sample min/max — so a sector's
 score is a stable property, not an artifact of which other sectors happen to be in
 the set (adding a frontier sector no longer rescales everyone). It ranks **Insect
-Feed (0.79)** and **Edible Insects (0.73)** at the top — high growth at
-still-moderate risk — followed by **Biocontrol (0.60)**, **Infrastructure (0.56)**,
-and **Managed Pollination (0.55)**. The lowest scorers are **Sericulture (0.39)** and
-**Insect Pharma (0.38)** — not because growth is absent but because low TRL or low
-provenance-confidence drives risk up (Bioluminescent Novelty scores 0.42 on 25% CAGR
-precisely because its risk is high). The weight `w` is the dial: set it high to chase
-growth, low to favour proven markets.
+Feed ({{top_attractiveness_score:.2f}})** and **Edible Insects
+({{second_attractiveness_score:.2f}})** at the top — high growth at still-moderate
+risk — followed by **Biocontrol (0.60)**, **Infrastructure (0.53)**, and **Managed
+Pollination (0.50)**. The lowest scorers are **Sericulture (0.39)** and **Insect
+Pharma (0.38)** — not because growth is absent but because low TRL or low
+provenance-confidence drives risk up (Bioluminescent Novelty scores
+{{bioluminescent_attractiveness_score:.2f}} on 25% CAGR precisely because its risk is
+high). The weight `w` is the dial: set it high to chase growth, low to favour proven
+markets.
 
 > **This score is a judgment, not an objective ranking.** It encodes two explicit
 > choices — `return_weight` (default 0.5, return vs safety) and `maturity_weight`
@@ -88,17 +92,31 @@ growth, low to favour proven markets.
 > transparent, tunable heuristic for *triage*, not a derived truth; the weights are
 > arguments to the function precisely so the reader can substitute their own.
 
+## 11.4a Ranking Sensitivity Surface
+
+`portfolio_ranking_sensitivity()` varies one configured policy dimension at a time:
+the confidence-versus-maturity weighting, the irreducible risk floor, the
+concentration cap, and shared-overlap dependence. The rows expose both ranking and
+allocation so a changed top sector cannot be mistaken for a large capital shift.
+These are deterministic stress points over policy assumptions, not probabilities or
+confidence intervals; the values are configured in `data/methodology.yaml`.
+
+{{table:portfolio_sensitivity}}
+
 {{figure:sector_attractiveness}}
 
 ## 11.4 Where the Growth Actually Comes From
 
 `growth_contribution()` decomposes the 2024→2035 aggregate expansion into per-sector
-dollar growth. It is concentrated: **Insect Feed alone supplies ~23%** of total
-corpus growth, with Edible Insects (~15%) and tech-enabled Structural Pest Control
-(~13%) next — together **over half** the expansion. `aggregate_cagr_sensitivity()`
-corroborates this from the other side: a +1-percentage-point CAGR surprise in Insect
-Feed adds ~$2.0B to the 2035 aggregate — the largest single-sector lever, ahead of
-Sericulture (~$1.5B) and Edible Insects (~$1.4B). Growth share and sensitivity
+dollar growth. It is concentrated: **Insect Feed alone supplies
+~{{feed_growth_share_pct:.0f}}%** of total corpus growth, with Structural Pest
+Control (~{{structural_growth_share_pct:.0f}}%) and Edible Insects
+(~{{insect_food_growth_share_pct:.0f}}%) next — together **~{{top_three_growth_share_pct:.0f}}%**
+of the expansion. `aggregate_cagr_sensitivity()` corroborates this from the other
+side: a +1-percentage-point CAGR surprise in Insect Feed adds
+~${{feed_cagr_sensitivity_busd:.1f}}B to the 2035 aggregate — the largest
+single-sector lever, ahead of Sericulture (~${{sericulture_cagr_sensitivity_busd:.1f}}B)
+and Structural Pest Control (~${{structural_cagr_sensitivity_busd:.1f}}B). Growth share and sensitivity
 together tell you which assumptions the whole-portfolio result actually rides on.
 
 {{figure:growth_waterfall}}
@@ -109,7 +127,9 @@ together tell you which assumptions the whole-portfolio result actually rides on
 
 Two complementary corpus-level views bracket the 2035 outcome. The
 **scenario fan** (`aggregate_scenario_band()`) sums every sector's deterministic
-bear/base/bull band: ~$50B (bear) · $114B (base) · $223B (bull). The
+bear/base/bull band: **~${{scenario_bear_2035_busd:.1f}}B** (bear) ·
+**~${{scenario_base_2035_busd:.1f}}B** (base) · **~${{scenario_bull_2035_busd:.1f}}B**
+(bull). The
 **Monte-Carlo aggregate** (`aggregate_projection_mc()`) samples every sector's CAGR
 and sums — its band is *narrower* than the scenario fan because independent sampling
 diversifies away correlated shocks (the within-vs-cross independence caveat, §2.5,

@@ -1,6 +1,6 @@
 ## Feed, Food, Biocontrol, and Pollination Sectors {#sec-04-sector-feed-food-biocontrol-pollination}
 
-### 4.1 Insect-Based Animal Feed — $1.5B · 28% CAGR · TRL 8
+### 4.1 Insect-Based Animal Feed — $1.5B · 25% CAGR · TRL 8
 
 The nearest-term high-volume market: mass-reared BSF and mealworm processed into
 protein meal and oils.
@@ -93,7 +93,7 @@ product-yield variance, mortality, batch rejection, automation downtime, real
 substrate/energy LCA, and offtake as minimum KPI disclosures before converting a
 plant announcement into revenue confidence.
 
-### 4.2 Edible Insects (Human Food) — $1.2B · 26% CAGR · TRL 7
+### 4.2 Edible Insects (Human Food) — $1.2B · 22% CAGR · TRL 7
 
 Insect ingredients for human consumption.
 
@@ -135,14 +135,14 @@ wild collection [NORTH-AMERICA-EDIBLE-INSECT-REGULATION-2023]. Underwrite cricke
 flour, mealworm powder, and insect isolates by intended-use dossier, not by
 category enthusiasm.
 
-### 4.3 Biological Control & Beneficial Insects — $3.0B · 13% CAGR · TRL 9
+### 4.3 Biological Control & Beneficial Insects — $1.8B · 13% CAGR · TRL 9
 
 Mass-reared predators, parasitoids, and sterile insects for crop protection.
 
 **Scope note (sourced):** the *macrobials* (living beneficial insects) market is
 ~$0.9–1.0B (MarketsandMarkets beneficial insects $0.877B 2023, 13.2% CAGR
 [BIOCONTROL]); the *broad* biological-control market including microbials is ~$4.0B
-(Mordor). The $3.0B figure sits between these scopes (macrobials + SIT + services)
+(Mordor). The $1.8B figure sits between these scopes (macrobials + SIT + services)
 and should not be averaged across them.
 
 | | |
@@ -160,7 +160,7 @@ pollinator protection plans [EPA-POLLINATOR-BMP-2026]; commercial biocontrol
 therefore monetizes agronomy, scouting, release timing, compatibility, and
 compliance as much as the live agent itself.
 
-### 4.4 Managed Pollination Services — $2.5B · 9% CAGR · TRL 9
+### 4.4 Managed Pollination Services — $2.5B · 6% CAGR · TRL 9
 
 Commercial deployment of managed pollinators.
 

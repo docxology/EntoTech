@@ -162,6 +162,17 @@ honest consequences:
   now ground a growing share of the inputs, and the remaining evidence layer is the
   reader's to supply.
 
+## 9.2.1 Evidence freshness and source-quality audit
+
+The evidence register is not a decorative bibliography. Its records carry a checked
+date, source type, confidence, sector links, and diligence topic. Figure 34 turns
+those fields into a review queue: the score is a normalized configured signal, while
+the stale and gate annotations identify where a decision needs refreshed or
+domain-specific evidence. This does not upgrade an ESTIMATE to a FACT; it tells the
+reader where the current evidence is least sufficient for underwriting.
+
+{{figure:evidence_quality}}
+
 ## 9.3 Diligence Checklist by Sector
 
 1. **Replace ESTIMATE with FACT** — drop sourced market size, CAGR, and TRL into
@@ -257,7 +268,7 @@ the inputs:
   rearing can create escape and invasion risk when non-native or high-volume
   species are moved without facility containment, quarantine, post-entry
   monitoring, and incident response.
-- **Test coverage proves computation, not model validity.** A green no-mocks suite
+- **Test coverage proves computation, not model validity.** A green real-input suite
   above the ≥90% coverage gate shows the code computes what was specified — not that
   the specification (the seed assumptions) is correct. Likewise a *sourced* figure
   (FACT tag) means the citation supports the number, not that the number is the

@@ -65,7 +65,8 @@ def test_manuscript_business_plan_table_matches_engine():
     plans = list(bp.load_business_plans().values())
     # Find the 5 data rows that correspond to the plans: rows whose first cell is a
     # venture name (header row 'Venture' excluded by content).
-    plan_rows = [r for r in rows if len(r) == 8 and r[0] not in ("Venture",)]
+    plan_names = {plan.name for plan in plans}
+    plan_rows = [r for r in rows if len(r) == 8 and r[0] in plan_names]
     assert len(plan_rows) >= len(plans), "could not locate the §8.1 plan rows"
     plan_rows = plan_rows[: len(plans)]
     for plan, row in zip(plans, plan_rows, strict=True):
@@ -305,6 +306,16 @@ def test_generated_sector_depth_variables_match_engine():
         assert generated["depth_score_pct"] == pytest.approx(round(row.depth_score * 100, 0))
         assert generated["passed_lanes"] == row.passed_lanes
         assert generated["business_plan_count"] == row.business_plan_count
+
+
+def test_generated_evidence_quality_as_of_matches_snapshot():
+    """The generated evidence_quality_as_of label is anchored to methodology.as_of."""
+    from entotech.methodology import EVIDENCE_AS_OF
+
+    assert EVIDENCE_AS_OF is not None
+    mod = _load_gen_module()
+    v = mod.build_variables(EntoTechCorpus.load())
+    assert v["evidence_quality_as_of"] == EVIDENCE_AS_OF.isoformat()
 
 
 def test_assembled_manuscript_uses_sector_depth_audit():

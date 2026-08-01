@@ -29,8 +29,8 @@ values that will be plotted) WITHOUT touching matplotlib, so a test can bind the
 plotted values to the engine output — converting the figure oracle from "rendering
 succeeded" to "plotted values equal engine output".
 
-The PUBLIC API is stable: ``FIGURE_CAPTIONS`` (registry), ``list_of_figures_markdown``,
-``render_all`` (33 PNGs, fixed numbers/filenames), and every individually-named
+The PUBLIC API is stable: ``FIGURE_CAPTIONS`` (caption registry), ``list_of_figures_markdown``,
+``render_all`` (34 PNGs, fixed numbers/filenames), and every individually-named
 ``fig_*`` function remain importable with unchanged signatures.
 """
 
@@ -62,6 +62,12 @@ from . import tech_tree as tt  # noqa: E402
 from .corpus import EntoTechCorpus  # noqa: E402
 from .methodology import (  # noqa: E402
     BASE_YEAR,
+    BUSINESS_PLAN_HURDLE_RATE,
+    HORIZON_YEAR,
+    NPV_SENSITIVITY_MAX_RATE,
+    NPV_SENSITIVITY_MIN_RATE,
+    NPV_SENSITIVITY_STEP,
+    SATURATION_HORIZON_YEAR,
     SIMULATION_DEFAULT_SEED,
     SIMULATION_QUANTILE_METHOD,
 )
@@ -339,9 +345,8 @@ def _figure_layout_report(fig: plt.Figure) -> dict[str, object]:
         "min_body_font_size": round(min_body_font, 2),
         "clipped_text_count": clipped,
         "text_overlap_count": overlaps,
-        "provenance_footer_rendered": PROVENANCE_FOOTER in {
-            text.get_text().strip() for text in fig.findobj(match=Text) if text.get_visible()
-        },
+        "provenance_footer_rendered": PROVENANCE_FOOTER
+        in {text.get_text().strip() for text in fig.findobj(match=Text) if text.get_visible()},
     }
 
 
@@ -351,6 +356,7 @@ def _add_bubble_size_legend(
     area_fn: Callable[[float], float],
     *,
     loc: str = "lower right",
+    bbox_to_anchor: tuple[float, float] | None = None,
     title: str = "2024 market",
 ) -> None:
     """Add a reference-bubble size key so the bubble-area channel is quantitative.
@@ -385,6 +391,7 @@ def _add_bubble_size_legend(
     legend = ax.legend(
         handles=handles,
         loc=loc,
+        bbox_to_anchor=bbox_to_anchor,
         title=title,
         fontsize=10,
         labelspacing=2.6,
@@ -721,8 +728,8 @@ def _render_waterfall(spec: WaterfallSpec, path: Path) -> Path:
     return _save(fig, path)
 
 
-# Rich registry rows used by the figure validator. The legacy ``FIGURE_CAPTIONS``
-# dict remains the manuscript-caption compatibility surface.
+# Rich registry rows used by the figure validator. The public ``FIGURE_CAPTIONS``
+# dict remains the manuscript-caption surface.
 @dataclass(frozen=True)
 class FigureEntry:
     """Metadata for one rendered figure artifact."""
@@ -944,8 +951,9 @@ FIGURE_CAPTIONS: dict[int, tuple[str, str]] = {
     ),
     26: (
         "26_tam_overlap_waterfall",
-        "Waterfall stepping from the gross 2024 market headline down through each pairwise "
-        "sector-overlap deduction to the de-double-counted net market (USD billions). Removing the "
+        "Waterfall stepping from the gross 2024 market headline through each pairwise "
+        "sector-overlap deduction and configured higher-order addback to the clamped net market "
+        "(USD billions). Removing the "
         "bee-economy, vector-control, and infrastructure-vs-feed overlaps trims the headline only "
         "slightly, but reporting gross and net together makes the no-double-count assumption "
         "auditable rather than silent.",
@@ -1003,6 +1011,13 @@ FIGURE_CAPTIONS: dict[int, tuple[str, str]] = {
         "numerical simulation error from model uncertainty and makes the configured draw count "
         "and stability gate inspectable.",
     ),
+    34: (
+        "34_evidence_quality",
+        "Horizontal bars audit sector evidence quality as a normalized source-strength "
+        "and confidence signal, with stale-record and diligence-gate counts annotated. "
+        "The ranking identifies where review effort is most urgent; it does not turn "
+        "a recent or official record into a true market forecast.",
+    ),
 }
 
 _FIGURE_SECTIONS: dict[int, str] = {
@@ -1039,6 +1054,7 @@ _FIGURE_SECTIONS: dict[int, str] = {
     31: "05 EntoTech Capability Tech Tree",
     32: "11 Portfolio Construction and Capital Allocation",
     33: "02 Methodology — Configurable Data, Tested Engines, and Analytical Invariants",
+    34: "09 Risk, Diligence Gates, and Evidence Limits",
 }
 
 _FIGURE_ROLES: dict[int, str] = {
@@ -1075,6 +1091,7 @@ _FIGURE_ROLES: dict[int, str] = {
     31: "capability",
     32: "portfolio",
     33: "uncertainty",
+    34: "provenance",
 }
 
 _FIGURE_RENDERERS: dict[int, str] = {
@@ -1111,6 +1128,7 @@ _FIGURE_RENDERERS: dict[int, str] = {
     31: "fig_capability_reach",
     32: "fig_aggregate_cagr_sensitivity",
     33: "fig_mc_convergence",
+    34: "fig_evidence_quality",
 }
 
 _FIGURE_QUESTIONS: dict[int, str] = {
@@ -1150,6 +1168,7 @@ _FIGURE_QUESTIONS: dict[int, str] = {
         "Are the aggregate Monte Carlo mean and quantiles numerically stable "
         "at the configured draw count?"
     ),
+    34: "Where is evidence stale, sparse, or weak enough to change diligence priority?",
 }
 
 _FIGURE_DATA_RELATIONSHIPS: dict[int, str] = {
@@ -1188,6 +1207,10 @@ _FIGURE_DATA_RELATIONSHIPS: dict[int, str] = {
     33: (
         "Cumulative quantile stability and split-batch Monte Carlo error diagnostics "
         "for the aggregate projection."
+    ),
+    34: (
+        "Sector evidence audit linking source-type rank, confidence rank, "
+        "freshness, and gate-topic coverage."
     ),
 }
 
@@ -1271,7 +1294,7 @@ def _insight_from_caption(caption: str) -> str:
 
 
 def _make_figure_entries() -> tuple[FigureEntry, ...]:
-    """Build the validator registry from the legacy caption registry."""
+    """Build the validator registry from the public caption registry."""
     rows: list[FigureEntry] = []
     for number in sorted(FIGURE_CAPTIONS):
         slug, caption = FIGURE_CAPTIONS[number]
@@ -1304,7 +1327,7 @@ COVER_FIGURE_ENTRY = FigureEntry(
     ),
     alt_text=(
         "Graphical abstract with corpus scale, 2024 and 2035 market totals, "
-        "FACT/ESTIMATE/MODEL provenance share, and the 33-figure method coverage."
+        "FACT/ESTIMATE/MODEL provenance share, and the 34-figure method coverage."
     ),
     section="Cover",
     role="executive_synthesis",
@@ -2051,7 +2074,11 @@ def fig_market_cagr_bubble(corpus: EntoTechCorpus, path: Path) -> Path:
     for k, (_idx, r) in enumerate(rows):
         groups[(int(round(r["trl"])), int(round(r["cagr"] * 100 / 4)))].append(k)
     # Directions to fan a crowded group's labels (above-left, above-right, below).
-    fan = [(-1, 1), (1, 1), (0, 1), (-1, -1), (1, -1)]
+    fan = [(-1, 1), (1, -1), (0, 1), (-1, -1), (1, 1)]
+    # The structural-pest and apiculture bubbles sit close enough that their
+    # otherwise sensible default labels can still meet after the recalibration
+    # moves the mean lines. Give those labels a deliberate vertical lane.
+    manual_dirs = {"apiculture_tech": (1, -2), "structural_pest_control": (1, 2)}
     for (_idx, r), k in zip(rows, range(len(rows)), strict=True):
         area = _area(r["market_2024_musd"])
         radius_pt = (area**0.5) / 2.0  # scatter marker radius in points
@@ -2061,6 +2088,8 @@ def fig_market_cagr_bubble(corpus: EntoTechCorpus, path: Path) -> Path:
             dx, dy = fan[members.index(k) % len(fan)]
         else:
             dx, dy = 0, 1
+        if r["id"] in manual_dirs:
+            dx, dy = manual_dirs[r["id"]]
         pad = radius_pt + 8
         xoff, yoff = dx * pad, dy * pad
         ax.annotate(
@@ -2094,7 +2123,7 @@ def fig_market_cagr_bubble(corpus: EntoTechCorpus, path: Path) -> Path:
         bbox=_halo,
     )
     ax.set_ylim(0, 10)
-    _add_bubble_size_legend(ax, mx, _area, loc="lower right")
+    _add_bubble_size_legend(ax, mx, _area, loc="lower center", bbox_to_anchor=(0.66, 0.03))
     return _save(fig, path)
 
 
@@ -2588,9 +2617,7 @@ def fig_risk_return(corpus: EntoTechCorpus, path: Path) -> Path:
             ha="left" if dx > 0 else ("right" if dx < 0 else "center"),
             va="bottom" if dy >= 0 else "top",
             bbox={"facecolor": "white", "edgecolor": "none", "alpha": 0.75, "pad": 0.8},
-            arrowprops=(
-                {"arrowstyle": "-", "color": "#888888", "lw": 0.8} if is_crowded else None
-            ),
+            arrowprops=({"arrowstyle": "-", "color": "#888888", "lw": 0.8} if is_crowded else None),
         )
         annotations.append((ann, x.risk, x.return_cagr * 100, x.sector_id, color, dx))
     # Measure-first de-collision: after every label is drawn, measure each label's
@@ -2627,7 +2654,7 @@ def fig_risk_return(corpus: EntoTechCorpus, path: Path) -> Path:
     ax.add_artist(cat_legend)
     # Size key in the empty high-risk/high-return upper-center band (no points
     # there) so it occludes none of the sector bubbles.
-    _add_bubble_size_legend(ax, mx, _area, loc="upper center")
+    _add_bubble_size_legend(ax, mx, _area, loc="center left", bbox_to_anchor=(0.02, 0.55))
     return _save(fig, path)
 
 
@@ -2731,6 +2758,48 @@ def fig_mc_convergence(corpus: EntoTechCorpus, path: Path) -> Path:
         "simulation error is separate from model uncertainty",
         fontsize=18,
         fontweight="bold",
+    )
+    return _save(fig, path)
+
+
+def fig_evidence_quality(corpus: EntoTechCorpus, path: Path) -> Path:
+    """Render the evidence freshness/source-quality diligence audit."""
+    rows = an.evidence_quality_audit(corpus)
+    labels = [row.name for row in rows]
+    scores = [row.quality_score for row in rows]
+    fig, ax = _styled_ax(
+        figsize=(15, 10),
+        title=(
+            "Evidence Quality and Freshness Audit\n"
+            "(normalized source strength × confidence; review signal, not truth)"
+        ),
+        xlabel="Configured evidence-quality score (0–1)",
+        margins=(0.2, 0.08),
+    )
+    bars = ax.barh(labels, scores, color=C_NEUTRAL_GREEN, edgecolor="black")
+    for bar, row in zip(bars, rows, strict=True):
+        ax.text(
+            bar.get_width() + 0.01,
+            bar.get_y() + bar.get_height() / 2,
+            (
+                f"{row.quality_score:.2f}  ·  stale {row.stale_record_count}  · "
+                f"gates {row.gate_topic_count}"
+            ),
+            va="center",
+            fontsize=9.5,
+            fontweight="bold",
+        )
+    ax.set_xlim(0, 1.28)
+    ax.invert_yaxis()
+    ax.text(
+        0.01,
+        -0.11,
+        "Annotations: stale records beyond the configured freshness window · gate topics "
+        "cover regulation, safety, vector control, and structural pest control.",
+        transform=ax.transAxes,
+        fontsize=9.5,
+        style="italic",
+        color=C_NEUTRAL_DARK,
     )
     return _save(fig, path)
 
@@ -2979,7 +3048,7 @@ def fig_business_plan_comparison(corpus: EntoTechCorpus, path: Path) -> Path:
     names = [_short_plan_label(p.name) for p in plans]
     npvs = [p.npv() for p in plans]
     irrs = [p.irr() * 100 for p in plans]
-    hurdle_pct = 10.0
+    hurdle_pct = BUSINESS_PLAN_HURDLE_RATE * 100
     irr_spreads = [v - hurdle_pct for v in irrs]
     paybacks_raw = [p.payback_period() for p in plans]
     payback_cap = max(len(p.cashflows_musd) - 1 for p in plans)
@@ -2995,7 +3064,7 @@ def fig_business_plan_comparison(corpus: EntoTechCorpus, path: Path) -> Path:
             [C_POSITIVE if v >= 0 else C_NEGATIVE for v in npvs],
         ),
         (
-            "Hurdle spread\nIRR minus 10% (pp)",
+            f"Hurdle spread\nIRR minus {hurdle_pct:.0f}% (pp)",
             irr_spreads,
             [_fmt_pct(v) for v in irrs],
             [C_POSITIVE if v >= 0 else C_NEGATIVE for v in irr_spreads],
@@ -3272,7 +3341,10 @@ def fig_npv_discount_sensitivity(corpus: EntoTechCorpus, path: Path) -> Path:
     NPV. The x where a curve crosses zero is that venture's IRR.
     """
     plans = list(bp.load_business_plans().values())
-    rates = [round(0.01 * i, 2) for i in range(0, 41)]  # 0.00 -> 0.40 step 0.01
+    rate_steps = int(
+        round((NPV_SENSITIVITY_MAX_RATE - NPV_SENSITIVITY_MIN_RATE) / NPV_SENSITIVITY_STEP)
+    )
+    rates = [NPV_SENSITIVITY_MIN_RATE + NPV_SENSITIVITY_STEP * i for i in range(rate_steps + 1)]
     rates_pct = [r * 100 for r in rates]
     colors = _colors(len(plans))
     fig, ax = _styled_ax(
@@ -3309,7 +3381,7 @@ def fig_npv_discount_sensitivity(corpus: EntoTechCorpus, path: Path) -> Path:
             edgecolors="black",
             linewidths=1.2,
         )
-    ax.set_xlim(0, 40)
+    ax.set_xlim(NPV_SENSITIVITY_MIN_RATE * 100, NPV_SENSITIVITY_MAX_RATE * 100)
     ax.legend(fontsize=8.5, loc="upper right", ncol=2, framealpha=0.92)
     return _save(fig, path)
 
@@ -3397,11 +3469,11 @@ def fig_terminal_value_bracket(corpus: EntoTechCorpus, path: Path) -> Path:
 
 
 def fig_tam_overlap_waterfall(corpus: EntoTechCorpus, path: Path) -> Path:
-    """Waterfall from gross 2024 market down through pairwise overlaps to net.
+    """Waterfall from gross 2024 market through configured overlap components to net.
 
     Starts at gross ``total_market_2024()``, subtracts each pairwise overlap
-    deduction (``fraction · min(mᵢ, mⱼ)`` from ``corpus.sector_overlaps``) with the
-    sector pair labelled on the step, and lands at ``net_total_market_2024()``.
+    deduction, adds the configured higher-order intersection, and lands at the
+    clamped base scenario returned by ``net_total_market_2024()``.
     """
     return _render_waterfall(_build_tam_overlap_waterfall_spec(corpus), path)
 
@@ -3409,15 +3481,18 @@ def fig_tam_overlap_waterfall(corpus: EntoTechCorpus, path: Path) -> Path:
 def _build_tam_overlap_waterfall_spec(corpus: EntoTechCorpus) -> WaterfallSpec:
     """Build the waterfall spec for fig 26 (gross→net de-double-counting).
 
-    The opening bar is ``total_market_2024()`` (billions); each step deducts a
-    pairwise overlap ``frac · min(mᵢ, mⱼ)`` (billions); the close is
-    ``net_total_market_2024()`` (billions). Exposed so a test binds the gross
-    opening, the per-overlap deductions, and the net close to the engine.
+    The opening bar is ``total_market_2024()`` (billions); each pairwise step
+    deducts ``frac · min(mᵢ, mⱼ)``; a final higher-order step adds its configured
+    intersection; the close is ``net_total_market_2024()``. Exposed so a test binds
+    every component and the net close to the engine.
     """
     names_by_id = {s.id: s.name for s in corpus.sectors}
     by_id = {s.id: s.market_size_2024 for s in corpus.sectors}
     gross_b = corpus.total_market_2024() / 1000
-    net_b = corpus.net_total_market_2024() / 1000
+    base = corpus.overlap_scenario_surface().get("base_overlap")
+    net_b = (
+        base.clamped_net_musd / 1000 if base is not None else corpus.net_total_market_2024() / 1000
+    )
 
     def _short(sector_id: str) -> str:
         return names_by_id[sector_id].split(" (")[0].split(" & ")[0]
@@ -3430,11 +3505,19 @@ def _build_tam_overlap_waterfall_spec(corpus: EntoTechCorpus) -> WaterfallSpec:
         )
         for a, b, frac in corpus.sector_overlaps
     ]
+    if base is not None and base.higher_order_addback_musd:
+        steps.append(
+            WaterfallStep(
+                label="higher-order\naddback",
+                delta_b=base.higher_order_addback_musd / 1000,
+                color=C_ESTABLISHED,
+            )
+        )
     trim_pct = (gross_b - net_b) / gross_b * 100
     return WaterfallSpec(
         title=(
             "Gross vs Net 2024 Market — De-Double-Counting Waterfall\n"
-            f"(pairwise sector-overlap deductions trim the headline ~{trim_pct:.1f}%)"
+            f"(pairwise deductions + higher-order addback trim ~{trim_pct:.1f}%)"
         ),
         ylabel="Aggregate 2024 market (USD billions)",
         open_label="gross 2024",
@@ -3509,7 +3592,7 @@ def fig_experience_curve(corpus: EntoTechCorpus, curve_id: str, path: Path) -> P
     the stated learning rate, not whether it is assumed.
     """
     curve = lc.load_learning_curves()[curve_id]
-    years = list(range(curve.base_year, 2036))
+    years = list(range(curve.base_year, HORIZON_YEAR + 1))
     costs = [curve.cost_in_year(y) for y in years]
     py = curve.parity_year()
     fig, ax = _styled_ax(
@@ -3630,7 +3713,7 @@ def fig_time_to_tam_saturation(corpus: EntoTechCorpus, path: Path) -> Path:
         ax.text(
             0.01,
             -0.09,
-            f"No saturation by 2100: {', '.join(undefined)}",
+            f"No saturation by {SATURATION_HORIZON_YEAR}: {', '.join(undefined)}",
             transform=ax.transAxes,
             fontsize=9,
             style="italic",
@@ -3735,4 +3818,5 @@ def render_all(corpus: EntoTechCorpus, out_dir: Path) -> list[Path]:
         fig_aggregate_cagr_sensitivity(corpus, out_dir / "32_aggregate_cagr_sensitivity.png")
     )
     paths.append(fig_mc_convergence(corpus, out_dir / "33_mc_convergence.png"))
+    paths.append(fig_evidence_quality(corpus, out_dir / "34_evidence_quality.png"))
     return paths

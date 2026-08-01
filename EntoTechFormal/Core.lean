@@ -19,6 +19,10 @@ satisfy once loaded.
 - `Metric.withValue_preserves_provenance`: changing a metric value keeps provenance.
 - `MarketFunnel.som_le_tam`: TAM/SAM/SOM ordering is transitive.
 - `FactorBand.low_le_high`: low/mid/high bands are ordered end to end.
+- `ScenarioBand.bear_le_bull`: ordered bear/base/bull endpoints remain ordered.
+- `OverlapDeduction.net_nonnegative`: a bounded overlap deduction cannot produce a
+  negative net value.
+- `PortfolioWeights.weight_conservation`: an allocation preserves its declared total.
 - `SectorDepthRow.complete_iff_no_missing_lanes`: complete rows have no missing lanes.
 -/
 
@@ -99,6 +103,61 @@ theorem low_le_high (band : FactorBand) : band.low ≤ band.high := by
   exact Nat.le_trans band.low_le_mid band.mid_le_high
 
 end FactorBand
+
+/-- Ordered bear/base/bull scenario endpoints. -/
+structure ScenarioBand where
+  bear : Nat
+  base : Nat
+  bull : Nat
+  bear_le_base : bear ≤ base
+  base_le_bull : base ≤ bull
+  deriving Repr
+
+namespace ScenarioBand
+
+/-- The bear endpoint is bounded by the bull endpoint. -/
+theorem bear_le_bull (band : ScenarioBand) : band.bear ≤ band.bull := by
+  exact Nat.le_trans band.bear_le_base band.base_le_bull
+
+end ScenarioBand
+
+/-- A non-negative overlap deduction bounded by the gross value. -/
+structure OverlapDeduction where
+  gross : Nat
+  deduction : Nat
+  deduction_le_gross : deduction ≤ gross
+  deriving Repr
+
+namespace OverlapDeduction
+
+/-- Net value after a bounded deduction is non-negative. -/
+def net (row : OverlapDeduction) : Nat := row.gross - row.deduction
+
+theorem net_nonnegative (row : OverlapDeduction) : 0 ≤ row.net := by
+  exact Nat.zero_le row.net
+
+/-- A bounded deduction cannot increase the net above gross. -/
+theorem net_le_gross (row : OverlapDeduction) : row.net ≤ row.gross := by
+  unfold net
+  exact Nat.sub_le row.gross row.deduction
+
+end OverlapDeduction
+
+/-- Portfolio weights with an explicit conservation equation. -/
+structure PortfolioWeights where
+  weights : List Nat
+  total : Nat
+  weights_sum_eq_total : weights.sum = total
+  deriving Repr
+
+namespace PortfolioWeights
+
+/-- The declared allocation total equals the sum of all component weights. -/
+theorem weight_conservation (portfolio : PortfolioWeights) :
+    portfolio.weights.sum = portfolio.total := by
+  exact portfolio.weights_sum_eq_total
+
+end PortfolioWeights
 
 /-- Local sector-depth audit row as a count of lanes passed out of lanes total. -/
 structure SectorDepthRow where

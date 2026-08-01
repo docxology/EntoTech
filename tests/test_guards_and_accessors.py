@@ -1,4 +1,4 @@
-"""Edge-case guard + accessor coverage (no mocks; real temp YAML + real objects).
+"""Edge-case guard + accessor coverage (real temp YAML + real objects).
 
 Closes the last uncovered branches: loader fail-closed guards, the sum-combine and
 degenerate-factor Monte-Carlo paths, the logistic-floor solver, small accessors, and
@@ -93,9 +93,12 @@ def test_load_scenario_multipliers_bad_order_raises(tmp_path):
             """
             defaults:
               scenarios:
-                bear: {cagr_multiplier: 1.5}
-                base: {cagr_multiplier: 1.0}
-                bull: {cagr_multiplier: 0.5}
+                bear:
+                  cagr_multiplier: {value: 1.5, source: x, confidence: low, tag: MODEL}
+                base:
+                  cagr_multiplier: {value: 1.0, source: x, confidence: low, tag: MODEL}
+                bull:
+                  cagr_multiplier: {value: 0.5, source: x, confidence: low, tag: MODEL}
             """
         ),
         encoding="utf-8",

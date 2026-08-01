@@ -64,7 +64,7 @@ test-covered calculations.
    updates consistently.
 2. **Tested calculations.** Every calculation — CAGR compounding, logistic
    adoption, TAM/SAM/SOM, Fermi Monte-Carlo, NPV/IRR/payback — is covered by
-   no-mocks tests against hand-computed expected values, held above the project's
+   real-input tests against hand-computed expected values, held above the project's
    **≥90% coverage gate**, with the manuscript's headline tables
    bound to the engine by regression tests so they cannot silently drift.
 3. **Formal-diligence structure.** Sector deep-dives, a capability Tech Tree,
@@ -75,7 +75,7 @@ test-covered calculations.
    bracketing, computed Tech-Tree leverage, and comonotonic dependence-stress
    comparison (the independence caveat turned into a computed scenario pair —
    [§11](11_portfolio_and_capital_allocation.md), [§2.5](02_methodology.md)).
-5. **Big, bold, reproducible visuals** — 33 figures generated deterministically
+5. **Big, bold, reproducible visuals** — 34 figures generated deterministically
    from the data (all embedded with numbered captions; see the generated
    List of Figures), including a provenance
    dashboard (Figure 18) showing the live FACT/ESTIMATE/MODEL mix and per-sector

@@ -7,6 +7,12 @@ meta:
     analysis conventions; they are config so the manuscript horizon, portfolio
     policy, and evidence thresholds do not live as hidden Python literals.
 
+as_of:
+  value: "2026-07-31"
+  source: "EntoTech reproducibility snapshot date: anchors the evidence-quality audit and generated evidence_quality_as_of label so a dated bundle is reproducible"
+  confidence: high
+  tag: MODEL
+
 time:
   base_year:
     value: 2024
@@ -40,6 +46,11 @@ portfolio:
     source: "epsilon floor for risk-normalized algebra"
     confidence: high
     tag: MODEL
+  numerical_tolerance:
+    value: 0.000000000001
+    source: "small numerical stopping tolerance for invariant-preserving floating-point comparisons"
+    confidence: high
+    tag: MODEL
   one_percentage_point_shock:
     value: 0.01
     source: "aggregate CAGR sensitivity shock convention"
@@ -61,12 +72,154 @@ portfolio:
     confidence: medium
     tag: MODEL
 
+sensitivity:
+  confidence_weights:
+    values: [0.0, 0.25, 0.5, 0.75, 1.0]
+    source: "portfolio sensitivity grid for confidence-versus-maturity weighting"
+    confidence: medium
+    tag: MODEL
+  risk_floors:
+    values: [0.04, 0.08, 0.12]
+    source: "portfolio sensitivity grid for irreducible risk-floor policy"
+    confidence: medium
+    tag: MODEL
+  concentration_caps:
+    values: [0.25, 0.35, 0.5]
+    source: "portfolio sensitivity grid for single-sector concentration caps"
+    confidence: medium
+    tag: MODEL
+  scenario_dependence:
+    values: [0.0, 0.5, 1.0]
+    source: "portfolio sensitivity grid for shared-overlap dependence stress"
+    confidence: medium
+    tag: MODEL
+
 projection:
   saturation_horizon_year:
     value: 2100
     source: "far-future cap for logistic saturation scans"
     confidence: medium
     tag: MODEL
+
+valuation:
+  irr_lower_bound:
+    value: -0.9999
+    source: "IRR bisection lower bracket convention above the -100% singularity"
+    confidence: high
+    tag: MODEL
+  irr_upper_bound:
+    value: 10.0
+    source: "IRR bisection upper bracket convention for venture-return screening"
+    confidence: medium
+    tag: MODEL
+  irr_max_iterations:
+    value: 100
+    source: "IRR bisection iteration cap"
+    confidence: high
+    tag: MODEL
+  irr_rate_tolerance:
+    value: 0.000000000001
+    source: "IRR bisection rate-bracket stopping tolerance"
+    confidence: high
+    tag: MODEL
+  business_plan_hurdle_rate:
+    value: 0.10
+    source: "business-plan figure hurdle-rate display convention"
+    confidence: medium
+    tag: MODEL
+  npv_sensitivity_min_rate:
+    value: 0.0
+    source: "NPV sensitivity display lower-bound convention"
+    confidence: high
+    tag: MODEL
+  npv_sensitivity_max_rate:
+    value: 0.40
+    source: "NPV sensitivity display upper-bound convention"
+    confidence: medium
+    tag: MODEL
+  npv_sensitivity_step:
+    value: 0.01
+    source: "NPV sensitivity display step convention"
+    confidence: high
+    tag: MODEL
+
+historical:
+  pre1500_source_cutoff_year:
+    value: 1500
+    source: "historical evidence chronology cutoff for premodern-source aggregation"
+    confidence: high
+    tag: MODEL
+  pre1900_source_cutoff_year:
+    value: 1900
+    source: "historical evidence chronology cutoff for premodern-source aggregation"
+    confidence: high
+    tag: MODEL
+  source_era_bands:
+    - id: classical_late_antique
+      label: "Classical and late antique"
+      start_year:
+        value: -350
+        source: "historical evidence era-band convention"
+        confidence: medium
+        tag: MODEL
+      end_year:
+        value: 400
+        source: "historical evidence era-band convention"
+        confidence: medium
+        tag: MODEL
+      reading: "Observation, apiculture, insect products, and farm-handbook practice."
+    - id: medieval_agronomy
+      label: "Medieval agronomy"
+      start_year:
+        value: 401
+        source: "historical evidence era-band convention"
+        confidence: medium
+        tag: MODEL
+      end_year:
+        value: 1499
+        source: "historical evidence era-band convention"
+        confidence: medium
+        tag: MODEL
+      reading: "Sericulture, apiculture, and pest practice transmitted through agronomic compilations."
+    - id: early_modern_observability
+      label: "Early modern observability"
+      start_year:
+        value: 1500
+        source: "historical evidence era-band convention"
+        confidence: medium
+        tag: MODEL
+      end_year:
+        value: 1699
+        source: "historical evidence era-band convention"
+        confidence: medium
+        tag: MODEL
+      reading: "Printed insect natural history, microscopy, experiment, anatomy, and metamorphosis."
+    - id: eighteenth_century
+      label: "Eighteenth-century observation, taxonomy, and pest practice"
+      start_year:
+        value: 1700
+        source: "historical evidence era-band convention"
+        confidence: medium
+        tag: MODEL
+      end_year:
+        value: 1799
+        source: "historical evidence era-band convention"
+        confidence: medium
+        tag: MODEL
+      reading: "Domestic pest practice, life-cycle observation, taxonomy, and apiculture become practical infrastructure."
+    - id: nineteenth_century
+      label: "Nineteenth-century applied entomology"
+      start_year:
+        value: 1800
+        source: "historical evidence era-band convention"
+        confidence: medium
+        tag: MODEL
+      end_year:
+        value: 1899
+        source: "historical evidence era-band convention"
+        confidence: medium
+        tag: MODEL
+      reading: "Disciplinary synthesis, economic entomology, edible insects, apiculture, biocontrol, sericulture pathology, and vector theory."
 
 simulation:
   default_seed:
@@ -122,6 +275,7 @@ evidence:
     filing: {value: 4, source: "source-strength ordering convention", confidence: medium, tag: MODEL}
     program_report: {value: 3, source: "source-strength ordering convention", confidence: medium, tag: MODEL}
     trade_report: {value: 2, source: "source-strength ordering convention", confidence: medium, tag: MODEL}
+    primary_source: {value: 3, source: "source-strength ordering convention", confidence: medium, tag: MODEL}
   confidence_rank:
     high: {value: 4, source: "confidence-strength ordering convention", confidence: high, tag: MODEL}
     medium: {value: 3, source: "confidence-strength ordering convention", confidence: high, tag: MODEL}

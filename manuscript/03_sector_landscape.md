@@ -1,6 +1,6 @@
 # 3. Cross-Sector Market Landscape and Evidence Depth
 
-**Bottom line:** a ~$22.4B market in 2024 where the biggest sector (silk) is not the
+**Bottom line:** a **~${{total_market_2024_busd:.1f}}B** market in 2024 where the biggest sector (silk) is not the
 fastest grower (feed) — so today's size and tomorrow's winners are different lists.
 
 This section presents the whole EntoTech landscape on commensurable axes. All
@@ -11,14 +11,19 @@ figures are generated from `sectors.yaml`; see
 
 {{table:sectors}}
 
-> **Gross vs. net.** The $22.4B total is a **gross sum** of per-sector figures. Some
+> **Gross vs. net.** The **~${{total_market_2024_busd:.1f}}B** total is a **gross sum** of per-sector figures. Some
 > sectors monetize the same underlying activity — managed pollination and apiculture
 > tech both sell into the bee economy; farming infrastructure sells *into* feed
 > plants; biocontrol and vector control share Sterile Insect Technique programs — so
-> a naive sum double-counts. Applying explicit pairwise overlap fractions
-> (`sector_overlap.yaml`, de-duplication ESTIMATEs) gives a **net 2024 market of
-> ~$21.9B** (`net_total_market_2024()`). The haircut is modest (~2.5%), but reporting
-> gross *and* net makes the no-double-count assumption auditable rather than silent.
+> a naive sum double-counts. Applying explicit pairwise and configured higher-order
+> overlaps (`sector_overlap.yaml`, de-duplication ESTIMATEs) gives a **net 2024 market
+> of **~${{net_total_market_2024_busd:.1f}}B** (`net_total_market_2024()`). The base
+> scenario's raw value is **~${{overlap_base_raw_net_market_2024_busd:.1f}}B** and its
+> clamped value is **~${{overlap_base_clamped_net_market_2024_busd:.1f}}B**; clamp
+> activated: **{{overlap_base_clamp_activated}}**. Reporting the component surface
+> makes the no-double-count assumption auditable rather than silent.
+
+{{table:overlap_scenarios}}
 
 {{figure:tam_overlap_waterfall}}
 
@@ -59,7 +64,7 @@ The bubble chart maps each sector by **CAGR (x)**, **TRL (y)**, and **2024 marke
 emerge:
 
 - **High-growth, high-maturity (top-right) — the sweet spot:** Insect-Based Animal
-  Feed (28% CAGR, TRL 8) and Farming Infrastructure sit here — fast growth on
+  Feed ({{fastest_growing_cagr_pct:.0f}}% CAGR, TRL 8) and Farming Infrastructure sit here — fast growth on
   already-commercial technology.
 - **High-growth, low-maturity (bottom-right) — the optionality plays:** Edible
   Insects, Vector Control, and the frontier sectors — steep slope but real execution
@@ -76,8 +81,9 @@ emerge:
 ## 3.4 How to Read the Landscape
 
 The largest 2024 market (Sericulture & Silk Biomaterials, $6.0B) is **not** the
-fastest grower; the fastest grower (Insect-Based Animal Feed, 28%) is mid-sized
-today but the **largest projected 2035 market** ($22.7B base) — a classic
+fastest grower; the fastest grower (Insect-Based Animal Feed,
+{{fastest_growing_cagr_pct:.0f}}%) is mid-sized today but the **largest projected
+2035 market** (~${{fastest_growing_2035_busd:.1f}}B base) — a classic
 crossover, where a smaller market growing fast overtakes a larger one growing slowly.
 This single fact is why a snapshot of today's sizes is a poor guide to where capital
 should go: an operator allocating across the portfolio has to weigh the near-term

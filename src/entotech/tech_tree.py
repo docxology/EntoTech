@@ -16,6 +16,8 @@ from .project_paths import TECH_TREE_YAML
 from .provenance import parse_metric
 
 TECH_TREE_TOP_KEYS = {"meta", "nodes"}
+NODE_KEYS = {"id", "name", "layer", "trl", "depends_on", "enables"}
+META_KEYS = {"note"}
 
 
 def build_tech_tree(
@@ -31,17 +33,54 @@ def build_tech_tree(
         ValueError: on cycle, dangling dependency, or unknown enabled sector.
     """
     data = load_yaml(path, allowed_top_keys=TECH_TREE_TOP_KEYS)
+    _validate_meta(data.get("meta"), path)
     nodes = data.get("nodes", [])
-    if not nodes:
+    if not isinstance(nodes, list) or not nodes:
         raise ValueError(f"{path.name}: no nodes defined")
 
     graph: nx.DiGraph = nx.DiGraph()
-    node_ids = {n["id"] for n in nodes}
+    node_ids: set[str] = set()
 
     for n in nodes:
+        if not isinstance(n, dict):
+            raise ValueError("Tech Tree node entries must be mappings")
+        missing = sorted(NODE_KEYS - set(n))
+        unknown_keys = sorted(set(n) - NODE_KEYS)
+        if missing:
+            raise ValueError(f"Tech Tree node missing required keys: {missing}")
+        if unknown_keys:
+            raise ValueError(f"Tech Tree node unknown keys: {unknown_keys}")
         nid = n["id"]
+        if (
+            not isinstance(nid, str)
+            or not nid.strip()
+            or not isinstance(n["name"], str)
+            or not n["name"].strip()
+        ):
+            raise ValueError("Tech Tree node id and name must be non-empty strings")
+        if not isinstance(n["layer"], str) or not n["layer"].strip():
+            raise ValueError(f"node {nid}.layer must be a non-empty string")
+        if nid in node_ids:
+            raise ValueError(f"duplicate Tech Tree node id: {nid}")
+        node_ids.add(nid)
         trl = parse_metric(n["trl"], where=f"node {nid}.trl")
-        enables = list(n.get("enables", []))
+        enables = n["enables"]
+        depends_on = n["depends_on"]
+        if not isinstance(enables, list) or not all(isinstance(x, str) and x for x in enables):
+            raise ValueError(f"node {nid}.enables must be a list of non-empty strings")
+        if not isinstance(depends_on, list) or not all(
+            isinstance(x, str) and x for x in depends_on
+        ):
+            raise ValueError(f"node {nid}.depends_on must be a list of non-empty strings")
+        if len(enables) != len(set(enables)):
+            raise ValueError(f"node {nid}.enables must not contain duplicates")
+        if len(depends_on) != len(set(depends_on)):
+            raise ValueError(f"node {nid}.depends_on must not contain duplicates")
+        if nid in depends_on:
+            raise ValueError(f"node {nid} cannot depend on itself")
+        trl_value = float(trl)
+        if not trl_value.is_integer() or not 1 <= trl_value <= 9:
+            raise ValueError(f"node {nid}.trl must be an integer in [1, 9]")
         if valid_sector_ids is not None:
             unknown = set(enables) - valid_sector_ids
             if unknown:
@@ -64,6 +103,18 @@ def build_tech_tree(
 
     validate_dag(graph)
     return graph
+
+
+def _validate_meta(raw: object, path: Path) -> None:
+    if raw is None:
+        return
+    if not isinstance(raw, dict):
+        raise ValueError(f"{path.name}.meta must be a mapping")
+    unknown = sorted(set(raw) - META_KEYS)
+    if unknown:
+        raise ValueError(f"{path.name}.meta unknown keys: {unknown}")
+    if "note" in raw and (not isinstance(raw["note"], str) or not raw["note"].strip()):
+        raise ValueError(f"{path.name}.meta.note must be a non-empty string")
 
 
 def validate_dag(graph: nx.DiGraph) -> None:

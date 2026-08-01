@@ -32,7 +32,7 @@ REQUIRED_DOCS = (
 
 REQUIRED_TERMS: dict[Path, tuple[str, ...]] = {
     PROJECT_ROOT / "AGENTS.md": (
-        "33 body figures plus cover",
+        "34 body figures plus cover",
         "audit_rendered_outputs.py",
         "audit_documentation_contracts.py",
         "data/methodology.yaml",
@@ -62,7 +62,7 @@ REQUIRED_TERMS: dict[Path, tuple[str, ...]] = {
         "analysis.method_validation_matrix()",
         "analysis.method_lane_coverage_summary()",
         "figure_manifest.json",
-        "33 body figures",
+        "34 body figures",
     ),
     DOCS_DIR / "visualization_guide.md": (
         "audit_documentation_contracts.py",
@@ -477,6 +477,7 @@ def audit_method_traceability(corpus: EntoTechCorpus) -> list[DocumentationFindi
             "Figure 18. Provenance dashboard",
             "Figure 32. Horizontal tornado bars",
             "Figure 33. Two-panel Monte Carlo precision audit",
+            "Figure 34. Horizontal bars audit sector evidence quality",
             "List of Figures",
         )
         for term in required_rendered:

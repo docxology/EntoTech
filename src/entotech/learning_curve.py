@@ -23,6 +23,17 @@ from .project_paths import LEARNING_CURVES_YAML
 from .provenance import parse_metric
 
 LEARNING_TOP_KEYS = {"meta", "curves"}
+LEARNING_META_KEYS = {"note"}
+CURVE_KEYS = {
+    "id",
+    "name",
+    "initial_cost_usd_per_t",
+    "benchmark_price_usd_per_t",
+    "learning_rate",
+    "cumulative_2024_kt",
+    "annual_2024_kt",
+    "volume_cagr",
+}
 
 
 def wright_exponent(learning_rate: float) -> float:
@@ -69,6 +80,22 @@ class LearningCurve:
     volume_cagr: float
     base_year: int = BASE_YEAR
 
+    def __post_init__(self) -> None:
+        positive = (
+            self.initial_cost_usd_per_t,
+            self.benchmark_price_usd_per_t,
+            self.cumulative_2024_kt,
+            self.annual_2024_kt,
+        )
+        if not all(math.isfinite(value) and value > 0 for value in positive):
+            raise ValueError("learning-curve costs and volumes must be finite and positive")
+        if not math.isfinite(self.learning_rate) or not 0.0 < self.learning_rate < 1.0:
+            raise ValueError("learning-curve learning_rate must be finite and in (0,1)")
+        if not math.isfinite(self.volume_cagr) or self.volume_cagr < 0:
+            raise ValueError("learning-curve volume_cagr must be finite and non-negative")
+        if not isinstance(self.base_year, int):
+            raise ValueError("learning-curve base_year must be an integer")
+
     def cost_in_year(self, year: int) -> float:
         """Modeled unit cost in ``year``, via cumulative production under volume growth."""
         return wright_cost(
@@ -107,7 +134,19 @@ class LearningCurve:
 
 
 def _parse(raw: dict) -> LearningCurve:
+    if not isinstance(raw, dict):
+        raise ValueError("learning-curve entries must be mappings")
+    missing = sorted(CURVE_KEYS - set(raw))
+    unknown = sorted(set(raw) - CURVE_KEYS)
+    if missing:
+        raise ValueError(f"learning curve missing required keys: {missing}")
+    if unknown:
+        raise ValueError(f"learning curve unknown keys: {unknown}")
     cid = raw["id"]
+    if not isinstance(cid, str) or not cid.strip():
+        raise ValueError("learning curve id must be a non-empty string")
+    if not isinstance(raw["name"], str) or not raw["name"].strip():
+        raise ValueError(f"{cid}.name must be a non-empty string")
 
     def num(key: str) -> float:
         return float(parse_metric(raw[key], where=f"{cid}.{key}"))
@@ -127,7 +166,26 @@ def _parse(raw: dict) -> LearningCurve:
 def load_learning_curves(path: Path = LEARNING_CURVES_YAML) -> dict[str, LearningCurve]:
     """Load all experience curves keyed by id."""
     data = load_yaml(path, allowed_top_keys=LEARNING_TOP_KEYS)
-    curves = {raw["id"]: _parse(raw) for raw in data.get("curves", [])}
-    if not curves:
+    _validate_meta(data.get("meta"), path)
+    raw_curves = data.get("curves")
+    if not isinstance(raw_curves, list) or not raw_curves:
         raise ValueError(f"{path.name}: no learning curves defined")
+    curves: dict[str, LearningCurve] = {}
+    for raw in raw_curves:
+        curve = _parse(raw)
+        if curve.id in curves:
+            raise ValueError(f"duplicate learning curve id: {curve.id}")
+        curves[curve.id] = curve
     return curves
+
+
+def _validate_meta(raw: object, path: Path) -> None:
+    if raw is None:
+        return
+    if not isinstance(raw, dict):
+        raise ValueError(f"{path.name}.meta must be a mapping")
+    unknown = sorted(set(raw) - LEARNING_META_KEYS)
+    if unknown:
+        raise ValueError(f"{path.name}.meta unknown keys: {unknown}")
+    if "note" in raw and (not isinstance(raw["note"], str) or not raw["note"].strip()):
+        raise ValueError(f"{path.name}.meta.note must be a non-empty string")

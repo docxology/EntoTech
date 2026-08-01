@@ -1,6 +1,6 @@
 ## Apiculture, Infrastructure, Pest Control, and Frontier Product Sectors {#sec-04-sector-apiculture-infrastructure-pest-frontier}
 
-### 4.9 Apiculture Technology — $0.7B · 16% CAGR · TRL 6
+### 4.9 Apiculture Technology — $0.7B · 14% CAGR · TRL 6
 
 Precision-beekeeping hardware/software.
 
@@ -12,7 +12,7 @@ Precision-beekeeping hardware/software.
 | **Key risks** | hardware capex/durability · beekeeper adoption · rural connectivity |
 | **Players** | Beewise, BeeHero, Pollenity, ApisProtect |
 
-### 4.10 Insect-Farming Infrastructure (Picks & Shovels) — $0.9B · 22% CAGR · TRL 6
+### 4.10 Insect-Farming Infrastructure (Picks & Shovels) — $0.9B · 20% CAGR · TRL 6
 
 Enabling technology sold to insect producers.
 

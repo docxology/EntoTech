@@ -1,4 +1,4 @@
-"""Tests for figure generation (no mocks; renders real PNGs to tmp_path)."""
+"""Tests for figure generation (real inputs; renders real PNGs to tmp_path)."""
 
 import importlib.util
 import re
@@ -39,7 +39,7 @@ def _nonzero_png(path) -> bool:
 def test_render_all_writes_all_pngs(tmp_path):
     corpus = EntoTechCorpus.load()
     paths = figures.render_all(corpus, tmp_path)
-    assert len(paths) == 33
+    assert len(paths) == 34
     for p in paths:
         assert _nonzero_png(p), f"{p} missing or too small"
 
@@ -338,7 +338,7 @@ def test_list_of_figures_markdown():
 # Caption-completeness contract (Part 2 of the figures refactor).
 # Every caption must be COMPLETE: a one-clause description of what the figure
 # shows (axes / encoding) followed by the takeaway. We enforce this structurally
-# so a future stub caption (axis-only, or a bare phrase) fails CI.
+# so an incomplete caption (axis-only, or a bare phrase) fails CI.
 # --------------------------------------------------------------------------- #
 def test_every_caption_is_complete():
     from entotech import figures as F
@@ -378,7 +378,7 @@ def test_every_caption_is_complete():
         "ranks",
     )
     for num, (slug, caption) in F.FIGURE_CAPTIONS.items():
-        # Substantial: not a one-line stub.
+        # Substantial: not a one-line caption.
         assert len(caption) >= 120, f"Fig {num} caption too short to be complete: {caption!r}"
         # Two clauses: description AND takeaway. We use sentence/clause separators
         # (period or em-dash) as a proxy for "more than a single bare phrase".
@@ -594,9 +594,9 @@ def test_time_to_saturation_all_sectors_have_defined_year():
     )
 
 
-def test_figure_captions_keys_33():
-    """FIGURE_CAPTIONS must have exactly 33 entries, keys 1..33."""
-    assert sorted(figures.FIGURE_CAPTIONS) == list(range(1, 34))
+def test_figure_captions_keys_34():
+    """FIGURE_CAPTIONS must have exactly 34 entries, keys 1..34."""
+    assert sorted(figures.FIGURE_CAPTIONS) == list(range(1, 35))
 
 
 # --------------------------------------------------------------------------- #
@@ -612,7 +612,7 @@ def test_figure_captions_keys_33():
 # the analysis/* functions) is the independent oracle: we re-derive it here and
 # assert the spec's plotted values equal it after the documented unit transform.
 # This binds "what is drawn" to "what the engine computed" — a wrong column,
-# a stray /1000, or a swapped bear/base/bull series now fails the suite. No mocks.
+# a stray /1000, or a swapped bear/base/bull series now fails the suite.
 # --------------------------------------------------------------------------- #
 
 
@@ -765,11 +765,14 @@ def test_tam_overlap_waterfall_spec_steps_equal_engine():
     expected_deltas = [
         -frac * min(by_id[a], by_id[b]) / 1e3 for a, b, frac in corpus.sector_overlaps
     ]
+    base = corpus.overlap_scenario_surface()["base_overlap"]
+    expected_deltas.append(base.higher_order_addback_musd / 1e3)
     assert [s.delta_b for s in spec.steps] == pytest.approx(expected_deltas)
-    # Opening = gross 2024 (billions); close = net 2024 (billions); all deductions.
+    # Opening = gross 2024 (billions); close = clamped base net; addback is explicit.
     assert spec.open_b == pytest.approx(corpus.total_market_2024() / 1e3)
     assert spec.close_b == pytest.approx(corpus.net_total_market_2024() / 1e3)
-    assert all(s.delta_b <= 0 for s in spec.steps)
+    assert all(s.delta_b <= 0 for s in spec.steps[:-1])
+    assert spec.steps[-1].delta_b >= 0
 
 
 def test_intelligent_additions_figures(tmp_path):

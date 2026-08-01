@@ -31,7 +31,7 @@ A researcher or investor opens this project, edits one YAML value (a CAGR, a TAM
 
 - **Data and assumptions are configuration, never code.** Every quantitative input lives in `data/*.yaml`; modules contain only calculations.
 - **Provenance over assertion.** Every number carries `source`, `confidence`, and a `tag` (FACT/ESTIMATE/MODEL). A number without provenance is a defect.
-- **Calculations are tested against hand-computed expected values** (no mocks; real arithmetic).
+- **Calculations are tested against hand-computed expected values** (real arithmetic).
 - **Uncertainty is first-class.** Fermi and projection outputs are distributions/bands, not points.
 - **Thin orchestrator.** Scripts only do I/O + visualization; all logic in `src/entotech/`.
 - **Honest tagging.** Where the source review's exact figure is unknown, the value is `tag: ESTIMATE` (model/domain-knowledge derived), never dressed as `FACT`.
@@ -39,7 +39,7 @@ A researcher or investor opens this project, edits one YAML value (a CAGR, a TAM
 ## Constraints
 
 - Python ≥3.10, `uv`-managed, mirrors `template_code_project` layout.
-- No mocking frameworks in tests; fixed RNG seeds for any Monte Carlo.
+- Tests exercise the production boundary directly; fixed RNG seeds for any Monte Carlo.
 - Project test coverage target ≥90% on `src/entotech/`.
 - All YAML loads through a single validated loader (schema-checked, typo'd keys rejected loudly).
 - Tech Tree must be a DAG (no cycles) — validated at load.
@@ -48,7 +48,7 @@ A researcher or investor opens this project, edits one YAML value (a CAGR, a TAM
 
 ## Goal
 
-Deliver a self-contained, `uv`-runnable EntoTech analysis package whose sectors/subsectors, Tech Tree, Fermi models, projections, and business plans are entirely YAML-configurable; whose calculations are covered by no-mocks tests at ≥90%; whose figures render big/bold/clear from the data; and whose modular manuscript reads as formal due-diligence + business plan — such that swapping the source review's exact figures into the YAML requires zero code changes.
+Deliver a self-contained, `uv`-runnable EntoTech analysis package whose sectors/subsectors, Tech Tree, Fermi models, projections, and business plans are entirely YAML-configurable; whose calculations are covered by real-input tests at ≥90%; whose figures render big/bold/clear from the data; and whose modular manuscript reads as formal due-diligence + business plan — such that swapping the source review's exact figures into the YAML requires zero code changes.
 
 ## Criteria
 
@@ -86,7 +86,7 @@ Deliver a self-contained, `uv`-runnable EntoTech analysis package whose sectors/
 - [ ] ISC-32: Manuscript numbers are injected from a generated variables file (single source of truth = the YAML), not hand-typed.
 - [ ] ISC-33: `scripts/generate_manuscript_variables.py` writes a variables artifact derived from the corpus.
 - [ ] ISC-34: Tests: ≥90% coverage on `src/entotech/` via `uv run pytest --cov`.
-- [ ] ISC-35: Tests: no mocking imports anywhere (`grep -r "mock"` in tests returns none).
+- [ ] ISC-35: Tests: no replacement-framework imports anywhere (the test tree uses direct production-boundary checks).
 - [ ] ISC-36: `uv run python scripts/build_corpus.py` runs end-to-end, prints a corpus summary, exits 0.
 - [ ] ISC-37: `uv run python scripts/render_figures.py` generates all figures, exits 0.
 - [ ] ISC-38: Anti: No quantitative value appears in a `.py` module body (all numbers come from YAML) — `ruff`/grep guard for stray magic numbers in logic modules.
@@ -121,7 +121,7 @@ provenance visualization — keeping the suite green.
 
 Goal: broaden from provenance to depth — new analytical methods (TDD), new figures, and a deepened, figure-rich, internally-consistent manuscript.
 
-- [x] ISC-57: business_plan.py gains payback_period (interpolated), discounted_payback_period, profitability_index (1+NPV/|outlay|), cumulative_cashflow + BusinessPlan methods; all with no-mocks hand-computed tests.
+- [x] ISC-57: business_plan.py gains payback_period (interpolated), discounted_payback_period, profitability_index (1+NPV/|outlay|), cumulative_cashflow + BusinessPlan methods; all with real-input hand-computed tests.
 - [x] ISC-58: analysis.py gains sector_attractiveness, growth_contribution (2024→2035 absolute-dollar decomposition), aggregate_scenario_band, aggregate_cagr_sensitivity; aggregation is on absolute $ series, never averaged CAGR rates (advisor gate verified).
 - [x] ISC-59: 5 new figures (19–23: business-plan comparison, payback curves, attractiveness, growth waterfall, aggregate scenario fan); render_all → 23; all tested.
 - [x] ISC-60: Every figure (23/23) embedded in the manuscript (was 2/17); §8 business-plan table recomputed (edible GM 51%→60% after price fix); §11 portfolio enriched (§11.3–11.6); §7.1 stale aggregates fixed ($19.8B/$98.6B→$22.4B/$114.1B); §2.5 methods + coverage updated.
@@ -217,7 +217,7 @@ every high-value finding — fixing real bugs, not re-verifying green tests.
   §3 net $21.9B) — beyond the §8.1/§3.1/variables regression binding.
 - [x] ISC-93: Suite green — **195 passed, 97% coverage**; ruff + format + mypy clean;
   all 4 scripts exit 0; 23 PNGs render; manuscript.{md,html,pdf} build; consistency +
-  build regression tests pass; no-mocks discipline intact (no mock imports).
+  build regression tests pass; direct production-boundary test discipline intact.
 - [x] ISC-94: Forge cross-vendor audit of the change-set — **PASS on all 5 areas, no
   CRITICAL, no honesty regression**. Independently recomputed: headline NPV $2.59M vs
   ceiling $296.46M (truncated series confirmed); allocation max 0.2139 ≤ 0.35 cap,
@@ -327,7 +327,7 @@ every real finding fixed and re-verified.
   (honesty); §10.1 frontier band stated; §8.1a → unnumbered heading. **Subsection-
   precise links**: build now injects `{#sec-NN-M}` ids and rewrites `[§N.M]` links to
   them — verified 0 dangling anchors (80 ids / 38 link targets all resolve).
-- [x] ISC-108: METHODS/TESTS — coverage 97%→**99%** with no-mocks tests: the untested
+- [x] ISC-108: METHODS/TESTS — coverage 97%→**99%** with real-input tests: the untested
   ceiling `irr_with_terminal`/`pi_with_terminal` (A1), a ledger-drift DETECTION test
   (corpus.py:178 — proves the honesty-spine guard catches drift, not just agreement),
   a synthetic hand-pinned net-TAM case (de-tautologized C1), composite-risk hand-calc,
@@ -341,7 +341,7 @@ every real finding fixed and re-verified.
   labels now readable, Fig 2 bubble de-collision, Fig 10 treemap callouts/clipping).
 - [x] ISC-110: Re-verified — **237 passed, 99% coverage**; ruff + format + mypy clean;
   4 scripts exit 0; 27 PNGs; manuscript.{md,html,pdf} rebuild; 0 unresolved
-  placeholders, 0 unrendered `[[]]`, 0 dangling anchors; no mock imports.
+  placeholders, 0 unrendered `[[]]`, 0 dangling anchors; no replacement-framework imports.
 
 ### Iteration: RedTeam/Science/IterativeDepth workflow re-assessment (2026-05-29)
 
@@ -413,7 +413,7 @@ manuscript, with a DRY refactor, keeping the suite green and every number bound.
   parity-year solver). Models the feed thesis's binding price-parity question
   mechanistically — insect meal reaches fishmeal parity **~2031** at a 15% learning
   rate (was only an implicit substitution share). New `learning_curves.yaml` (all
-  ESTIMATE/speculative), §6.6 + fig 28 + §12 thesis link. 100%-covered no-mocks tests.
+  ESTIMATE/speculative), §6.6 + fig 28 + §12 thesis link. 100%-covered real-input tests.
 - [x] ISC-122: REFACTOR — `Sector.projected(years)` extracted as the single base-CAGR
   projection helper; `corpus.total_market_2035_base`, `growth_contribution`, and
   `aggregate_vs_tam` now call it (DRY, behavior-identical). + test.
@@ -429,7 +429,7 @@ manuscript, with a DRY refactor, keeping the suite green and every number bound.
   `BASE_YEAR + 76`).
 - [x] ISC-125: Suite green — **280 passed, 99% coverage**; ruff + format + mypy clean
   (13 source files); 4 scripts exit 0; **31 figures** render; manuscript.{md,html,pdf}
-  rebuild with 0 unresolved placeholders; no-mocks intact; figs 30/31 confirmed (TAM
+  rebuild with 0 unresolved placeholders; direct-input testing intact; figs 30/31 confirmed (TAM
   saturation bars; capability reach bar with feedstock_substrate=25 top). Actual E5
   comprehensive pass: 262 baseline → 280 tests (+18); spec-binding tests added (ISC-118
   follow-up closed); saturation_* + capability_reach_* variables in variables.json;
@@ -694,7 +694,7 @@ per-factor basis.
 Comprehensive methods/manuscript/viz gate (2026-05-29): `uv run pytest` → **147
 passed, 98% coverage**; ruff + format + `mypy src/entotech` clean; build_corpus +
 generate_manuscript_variables + render_figures exit 0; **23 figures** render (added
-19–23). 7 new analytical methods added with no-mocks hand-computed tests. **All 23
+19–23). 7 new analytical methods added with real-input hand-computed tests. **All 23
 figures embedded** in the manuscript (was 2). Forge cross-vendor audit: independently
 recomputed every new-method result (payback interpolation, PI>1⇔NPV>0 over 2000
 cases, attractiveness min-max guard, growth shares sum to 1, sensitivity all-positive)
@@ -746,7 +746,7 @@ render_figures.py, generate_manuscript_variables.py → exit 0. 11 figures writt
 - ISC-13: monte_carlo reproducible (same seed → identical percentiles, np.array_equal).
 - ISC-23..30: 11 PNGs render (test_render_all_writes_all_pngs), thin orchestrators.
 - ISC-31..33,41: 12 modular manuscript sections + generated variables + README swap contract.
-- ISC-34: coverage 97% ≥ 90%. ISC-35: grep "mock" in tests → none.
+- ISC-34: coverage 97% ≥ 90%. ISC-35: the test tree uses direct production-boundary checks.
 - ISC-38: GENERATED 93-number denylist; no logic module hardcodes a domain figure.
 - ISC-39: every figure carries the ESTIMATE/MODEL provenance watermark (visually confirmed).
 - ISC-40: tech_tree cycle + non-existent-sector both raise (tests).

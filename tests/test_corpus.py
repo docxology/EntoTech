@@ -1,4 +1,4 @@
-"""Tests for the integrated corpus + cross-reference validation (no mocks)."""
+"""Tests for the integrated corpus + cross-reference validation (real inputs)."""
 
 from dataclasses import dataclass
 
@@ -119,16 +119,21 @@ def test_net_total_market_below_gross(corpus):
     net = corpus.net_total_market_2024()
     # Overlapping sectors are de-double-counted, so net < gross but stays positive.
     assert 0 < net < gross
-    # net == gross − Σ fractionᵢⱼ·min(mᵢ,mⱼ), recomputed independently from the loaded overlaps.
+    # Base net includes pairwise subtraction plus the configured higher-order addback.
     by_id = {s.id: s.market_size_2024 for s in corpus.sectors}
     deduction = sum(frac * min(by_id[a], by_id[b]) for a, b, frac in corpus.sector_overlaps)
-    assert net == pytest.approx(gross - deduction)
+    addback = sum(
+        0.5 * frac * min(by_id[sid] for sid in sector_ids)
+        for sector_ids, frac in corpus.higher_order_overlaps
+    )
+    assert net == pytest.approx(gross - deduction + addback)
 
 
 def test_net_total_market_equals_gross_with_no_overlaps():
     # Zeroing the overlaps makes net == gross (the assumption is explicit, not silent).
     fresh = EntoTechCorpus.load()
     fresh.sector_overlaps = []
+    fresh.higher_order_overlaps = []
     assert fresh.net_total_market_2024() == pytest.approx(fresh.total_market_2024())
 
 
@@ -136,7 +141,7 @@ def test_net_total_market_equals_gross_with_no_overlaps():
 
 
 @dataclass(frozen=True)
-class _StubSector:
+class _SyntheticSector:
     id: str
     market_size_2024: float
 
@@ -146,8 +151,9 @@ def test_net_total_market_synthetic_hand_pinned():
     # gross = 100 + 60 = 160. deduction = 0.5 * min(100, 60) = 0.5 * 60 = 30.
     # net = 160 - 30 = 130  (the literal is hand-computed, NOT re-derived via min()).
     fresh = EntoTechCorpus.load()
-    fresh.sectors = [_StubSector("a", 100.0), _StubSector("b", 60.0)]
+    fresh.sectors = [_SyntheticSector("a", 100.0), _SyntheticSector("b", 60.0)]
     fresh.sector_overlaps = [("a", "b", 0.5)]
+    fresh.higher_order_overlaps = []
     assert fresh.total_market_2024() == pytest.approx(160.0)
     assert fresh.net_total_market_2024() == pytest.approx(130.0)
 
@@ -160,7 +166,7 @@ def test_net_total_market_clamped_at_zero_when_overlaps_exceed_gross():
     # would be -200; the non-negativity guard must clamp it to exactly 0.0 rather than
     # report a negative "market".
     fresh = EntoTechCorpus.load()
-    fresh.sectors = [_StubSector(sid, 100.0) for sid in ("a", "b", "c", "d")]
+    fresh.sectors = [_SyntheticSector(sid, 100.0) for sid in ("a", "b", "c", "d")]
     fresh.sector_overlaps = [
         ("a", "b", 1.0),
         ("a", "c", 1.0),
@@ -169,6 +175,7 @@ def test_net_total_market_clamped_at_zero_when_overlaps_exceed_gross():
         ("b", "d", 1.0),
         ("c", "d", 1.0),
     ]
+    fresh.higher_order_overlaps = []
     gross = fresh.total_market_2024()
     deduction = sum(100.0 for _ in fresh.sector_overlaps)  # 600 > gross (400)
     assert gross == pytest.approx(400.0)
@@ -199,13 +206,43 @@ def test_ledger_value_mismatch_detected_on_mutation():
     assert live_value == len(fresh.sectors)
 
 
-# --- corpus cross-reference validation (real temp YAML, no mocks) ----------------
+def test_ledger_rejects_unbound_model_value():
+    fresh = EntoTechCorpus.load()
+    fresh.claims.append(
+        {
+            "id": "unbound_model_claim",
+            "value": 123,
+            "source": "test",
+            "confidence": "high",
+            "tag": "MODEL",
+        }
+    )
+    assert fresh.ledger_value_mismatches() == [("unbound_model_claim", 123, "<unbound>")]
+
+
+def test_every_numeric_model_claim_mutation_is_detected():
+    fresh = EntoTechCorpus.load()
+    numeric_claims = [
+        claim
+        for claim in fresh.claims
+        if claim.get("tag") == "MODEL" and isinstance(claim.get("value"), (int, float))
+    ]
+    assert numeric_claims
+    for claim in numeric_claims:
+        claim_id = claim["id"]
+        original = claim["value"]
+        claim["value"] = original + 1.0
+        assert any(row[0] == claim_id for row in fresh.ledger_value_mismatches())
+        claim["value"] = original
+
+
+# --- corpus cross-reference validation (real temp YAML) --------------------------
 
 
 def _patch_default(monkeypatch, func, path):
     # Repoint a loader's def-time path default to a real temp YAML file. This loads
-    # genuine YAML through the real parser/validator — it redirects to real data, it
-    # does not fake any behavior.
+    # genuine YAML through the real parser/validator — it redirects to real data and
+    # does not replace any behavior.
     monkeypatch.setattr(func, "__defaults__", (path,))
 
 
@@ -220,9 +257,15 @@ def test_load_rejects_projection_for_unknown_sector(tmp_path, monkeypatch):
             """
             defaults:
               scenarios:
-                bear: {cagr_multiplier: 0.5, source: x, confidence: low, tag: MODEL}
-                base: {cagr_multiplier: 1.0, source: x, confidence: low, tag: MODEL}
-                bull: {cagr_multiplier: 1.4, source: x, confidence: low, tag: MODEL}
+                bear:
+                  cagr_multiplier: {value: 0.5, source: x, confidence: low, tag: MODEL}
+                  probability: {value: 0.3, source: x, confidence: low, tag: MODEL}
+                base:
+                  cagr_multiplier: {value: 1.0, source: x, confidence: low, tag: MODEL}
+                  probability: {value: 0.5, source: x, confidence: low, tag: MODEL}
+                bull:
+                  cagr_multiplier: {value: 1.4, source: x, confidence: low, tag: MODEL}
+                  probability: {value: 0.2, source: x, confidence: low, tag: MODEL}
             sectors:
               ghost_sector:
                 tam: {value: 100, source: x, confidence: low, tag: ESTIMATE}
@@ -287,7 +330,7 @@ def test_load_sector_overlaps_rejects_unknown_sector(tmp_path, monkeypatch):
         encoding="utf-8",
     )
     # _load_sector_overlaps reads the module-global path at call time; repoint it to
-    # the real temp YAML (real parser, no behavioral mock).
+    # the real temp YAML (real parser, no replacement behavior).
     monkeypatch.setattr(cmod, "SECTOR_OVERLAP_YAML", p)
     with pytest.raises(ValueError, match="sector_overlap references unknown sectors"):
         cmod._load_sector_overlaps({"insect_feed"})

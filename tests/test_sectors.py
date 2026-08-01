@@ -1,4 +1,4 @@
-"""Tests for the sector model against the real data/sectors.yaml (no mocks)."""
+"""Tests for the sector model against the real data/sectors.yaml."""
 
 import textwrap
 
@@ -66,6 +66,26 @@ def test_empty_sectors_raise(tmp_path):
     p = tmp_path / "empty.yaml"
     p.write_text("sectors: []\n", encoding="utf-8")
     with pytest.raises(ValueError, match="no sectors"):
+        load_sectors(p)
+
+
+def test_sector_rejects_non_boolean_frontier(tmp_path):
+    p = tmp_path / "bad_frontier.yaml"
+    p.write_text(
+        textwrap.dedent(
+            """
+            sectors:
+              - id: a
+                name: A
+                market_size_2024: {value: 1, source: x, confidence: low, tag: ESTIMATE}
+                cagr: {value: 0.1, source: x, confidence: low, tag: ESTIMATE}
+                trl: {value: 5, source: x, confidence: low, tag: ESTIMATE}
+                frontier: "false"
+            """
+        ),
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="frontier must be boolean"):
         load_sectors(p)
 
 

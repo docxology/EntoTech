@@ -2,6 +2,7 @@
 # Managed by the projects/taskboard server (live read-write) and seed_tasks.py.
 # status: todo | in_progress | blocked | done. dates: YYYY-MM-DD. progress: 0-100.
 project:
+  lifeArea: research
   name: EntoTech
   title: EntoTech — cross-sector entomology-tech analysis
   status: active
@@ -300,7 +301,7 @@ tasks:
     decision question, insight title, data relationship, interpretation risk, and
     contact-sheet review focus. The figure validator and documentation-contract
     audit fail on weak or stale editorial briefs. Core sector, projection, and
-    Fermi source strings no longer use bare placeholders like "domain estimate"
+    Fermi source strings no longer use bare unsupported labels like "domain estimate"
     or "midpoint"; low-confidence sector, projection, Fermi, and learning-curve
     values now state their source anchor, allocation logic, or public-data absence
     without changing the underlying numbers.
@@ -309,13 +310,13 @@ tasks:
   status: in_progress
   start: '2026-06-23'
   end: '2026-06-24'
-  progress: 80
+  progress: 90
   milestone: false
   deps:
   - ento-5h
   tags:
   - release
-  notes: 'Unblocked by ento-5h. Local release gates passed on 2026-06-22 after the visualization-strategy/source-string hardening pass; remaining work is external Cross-Forge/Advisor sign-off, if that lane is still required. Historical ISA ISC-42/43 audits are complete in the ISA ledger.'
+  notes: 'Local release gates and the 2026-07-17 hardening closure are complete; remaining work is external Cross-Forge/Advisor sign-off, if that lane is still required. Historical ISA ISC-42/43 audits are complete in the ISA ledger.'
 - id: ento-m1
   title: EntoTech report v1
   status: todo
@@ -326,4 +327,85 @@ tasks:
   deps:
   - ento-6
   tags: []
-  notes: ''
+  notes: 'Release milestone is gated by the actionable backlog in TODO.md; external sign-off remains a separate dependency.'
+- id: ento-7
+  title: Complete strict schema and type validation across every YAML loader
+  status: done
+  start: '2026-07-17'
+  end: '2026-07-17'
+  progress: 100
+  milestone: false
+  deps:
+  - ento-6
+  tags:
+  - verifier
+  - provenance
+  notes: 'Completed 2026-07-17. Strict schemas now cover all listed loaders and mutation-style tests cover unknown keys, bad types, duplicate IDs, non-finite values, invalid ranges, and cross-reference failures.'
+- id: ento-8
+  title: Evidence freshness and diligence-gate review cycle
+  status: done
+  start: '2026-07-17'
+  end: '2026-07-17'
+  progress: 100
+  milestone: false
+  deps:
+  - ento-7
+  tags:
+  - evidence
+  - diligence
+  notes: 'Completed 2026-07-17. Figure 34 found zero stale records at the configured threshold; no source update was justified. Rank conventions and the absence finding are documented.'
+- id: ento-9
+  title: Close complete claim-ledger live-binding coverage
+  status: done
+  start: '2026-07-17'
+  end: '2026-07-17'
+  progress: 100
+  milestone: false
+  deps:
+  - ento-7
+  tags:
+  - claims
+  - oracle
+  notes: 'Completed 2026-07-17. The live derivation registry covers every MODEL claim, corpus load fails closed on unsupported or mismatched claims, and every numeric MODEL claim has a mutation test.'
+- id: ento-10
+  title: Model overlap and dependence uncertainty beyond pairwise clamp
+  status: done
+  start: '2026-07-17'
+  end: '2026-07-17'
+  progress: 100
+  milestone: false
+  deps:
+  - ento-8
+  tags:
+  - analysis
+  - uncertainty
+  notes: 'Completed 2026-07-17. Higher-order overlap and dependence scenarios report gross, pairwise deduction, addback, raw net, clamped net, and clamp activation; portfolio ranking sensitivity covers four configured policy axes.'
+- id: ento-11
+  title: Expand formal structural invariants and Lean evidence
+  status: done
+  start: '2026-07-17'
+  end: '2026-07-17'
+  progress: 100
+  milestone: false
+  deps:
+  - ento-7
+  tags:
+  - formal-methods
+  - verifier
+  notes: 'Completed 2026-07-17. Lean proves ordered scenario bands, TAM/SAM/SOM ordering, bounded non-negative overlap netting, and portfolio weight conservation; lake build passes.'
+- id: ento-12
+  title: Publication refresh and external sign-off package
+  status: in_progress
+  start: '2026-07-17'
+  end: '2026-07-17'
+  progress: 90
+  milestone: true
+  deps:
+  - ento-8
+  - ento-9
+  - ento-10
+  - ento-11
+  tags:
+  - release
+  - manuscript
+  notes: 'Local publication bundle, generated variables, 34 figures, rendered manuscript, audits, and Lean verification are complete as of 2026-07-17. External Cross-Forge/Advisor sign-off and final archive/publication remain outside this workspace.'

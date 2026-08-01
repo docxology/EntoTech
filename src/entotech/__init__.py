@@ -17,12 +17,14 @@ __version__ = "0.1.0"
 __all__ = [
     "analysis",
     "business_plan",
+    "claims",
     "config",
     "corpus",
     "fermi",
     "figures",
     "projections",
     "provenance",
+    "recalibration",
     "sectors",
     "tech_tree",
 ]

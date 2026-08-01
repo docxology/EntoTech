@@ -8,8 +8,9 @@ difference between reading a projection and being misled by one.
 **CAGR is compounding, and it never stops.** A compound annual growth rate applies
 the same percentage gain every year — `market × (1 + CAGR)^years`. It is the right
 model for a market still early in its run, where each year's base is bigger than the
-last. Its flaw is that it never saturates: a 28% CAGR taken to 2050 implies a market
-larger than the planet's feed budget, which is obviously wrong. CAGR is the
+last. Its flaw is that it never saturates: a high CAGR taken far enough into the
+future implies a market larger than the planet's feed budget, which is obviously
+wrong. CAGR is the
 *optimistic upper rail* — useful near-term, dangerous if extrapolated forever.
 
 **Logistic is the S-curve, and it does stop.** A logistic (or Bass-style) adoption
@@ -41,25 +42,24 @@ lower or upper bound on every possible dependence structure.
 
 ### 7.1 Aggregate Market Projection
 
-Summed across sectors, the base scenario takes EntoTech from **$22.4B (2024)** to
-**$114.1B (2035)** — a ~5× expansion driven disproportionately by the high-CAGR
-feed, food, and infrastructure sectors. (Aggregating per-sector CAGRs is a
-deliberately simple roll-up; the logistic-adoption knobs in `projections.yaml`
-support an S-curve alternative where a sector saturates toward its TAM rather than
-compounding indefinitely.) The deterministic **scenario fan** brackets that base
-path between bear (~$50B) and bull (~$223B) aggregates; the growth is concentrated —
-Insect Feed alone supplies ~23% of the expansion (decomposed in
-[§11.4](11_portfolio_and_capital_allocation.md)).
+Summed across sectors, the base scenario takes EntoTech from
+**~${{total_market_2024_busd:.1f}}B (2024)** to
+**~${{total_market_2035_base_busd:.1f}}B (2035)** on the uncapped-CAGR upper rail,
+driven disproportionately by the high-CAGR feed, food, and infrastructure sectors.
+(Aggregating per-sector CAGRs is a deliberately simple roll-up; the
+logistic-adoption knobs in `projections.yaml` support an S-curve alternative where
+a sector saturates toward its TAM rather than compounding indefinitely.) The
+deterministic **scenario fan** brackets that base path between bear, base, and bull
+aggregate paths; the generated endpoints and probability-weighted expected value
+are shown in the figure and bound to the live corpus.
 
-> **This base case is the optimistic upper rail — and it breaches the corpus's own
-> TAMs.** The unbounded-CAGR roll-up ($114.1B) **exceeds the sum of all twelve sector
-> TAMs ($99.5B) by ~15%**, and **6 of 12 sectors compound past their own adoption
-> ceilings by 2035** — notably Insect Feed ($22.7B vs a $12.0B TAM, 1.9×), Edible
-> Insects (1.7×), and Structural Pest Control (1.6×). Read $114.1B as the CAGR upper
-> rail, **not** a TAM-respecting estimate; the TAM-capped (logistic-saturated)
-> aggregate is **~$88.3B**, and the saturating logistic of §7.5/§7.6 (Fig 15) is the
-> defensible 2030+ lens. `analysis.aggregate_vs_tam()` computes this gap; the figures
-> below now draw the TAM ceiling so the overshoot is visible, not buried.
+> **This base case is the optimistic upper rail, with sector-level TAM checks kept
+> explicit.** The live corpus sums to **~${{sum_of_tams_busd:.1f}}B** of sector TAMs;
+> the sector-capped roll-up is **~${{tam_capped_2035_busd:.1f}}B**, while
+> **{{tam_breach_count}} of 12 sectors** compound past their own ceilings by 2035.
+> Read the uncapped aggregate as a CAGR upper rail, **not** a TAM-respecting
+> estimate. `analysis.aggregate_vs_tam()` computes the gap and the breached sectors;
+> the figures below draw each TAM ceiling so the overshoot is visible, not buried.
 
 {{figure:aggregate_scenario_fan}}
 

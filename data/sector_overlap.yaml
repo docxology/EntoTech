@@ -1,11 +1,12 @@
-# Pairwise sector overlaps for net (de-double-counted) aggregate TAM.
+# Pairwise and higher-order sector overlaps for net (de-double-counted) aggregate TAM.
 # The headline aggregate market is a GROSS sum of per-sector figures; some sectors
 # monetize the same underlying activity, so a naive sum double-counts. Each entry is
 # the fraction of the SMALLER sector's market that is already counted inside the
 # larger — a judgment ESTIMATE (these are overlap-control assumptions, not
 # de-duplication priors). net = Σ mᵢ − Σ_{pairs} fraction · min(mᵢ, mⱼ).
 # Edit a fraction to 0 to remove an overlap; the net total recomputes. Sectors not
-# listed here are treated as disjoint (overlap 0).
+# listed here are treated as disjoint (overlap 0). Higher-order rows and scenarios
+# expose dependence stress, raw net, clamp behavior, and the configured addback.
 meta:
   note: >-
     Overlap fractions are de-duplication ESTIMATEs, not market sizes. They make the
@@ -25,3 +26,21 @@ overlaps:
   - a: insect_biomaterials
     b: insect_feed
     fraction: {value: 0.10, source: "insect lipids/chitin are co-products of feed-plant biomass", confidence: low, tag: ESTIMATE}
+
+higher_order:
+  - sectors: [managed_pollination, apiculture_tech, farming_infrastructure]
+    fraction: {value: 0.03, source: "shared agricultural-service infrastructure is counted across all three pairwise surfaces", confidence: speculative, tag: ESTIMATE}
+
+scenarios:
+  - id: low_overlap
+    pairwise_multiplier: {value: 0.75, source: "lower-bound overlap sensitivity convention", confidence: low, tag: MODEL}
+    higher_order_multiplier: {value: 0.50, source: "lower-bound higher-order intersection sensitivity convention", confidence: low, tag: MODEL}
+    dependence: {value: 0.0, source: "independence endpoint for overlap sensitivity", confidence: low, tag: MODEL}
+  - id: base_overlap
+    pairwise_multiplier: {value: 1.0, source: "central overlap assumptions from pairwise rows", confidence: low, tag: MODEL}
+    higher_order_multiplier: {value: 1.0, source: "central higher-order intersection assumption", confidence: low, tag: MODEL}
+    dependence: {value: 0.5, source: "central shared-exposure dependence convention", confidence: low, tag: MODEL}
+  - id: high_overlap
+    pairwise_multiplier: {value: 1.25, source: "upper-bound overlap sensitivity convention", confidence: low, tag: MODEL}
+    higher_order_multiplier: {value: 1.50, source: "upper-bound higher-order intersection sensitivity convention", confidence: low, tag: MODEL}
+    dependence: {value: 1.0, source: "full shared-exposure dependence endpoint", confidence: low, tag: MODEL}

@@ -1,7 +1,9 @@
 # 7. Market Projections, TAM Caps, and Scenario Expected Value
 
-**Bottom line:** the base case takes EntoTech from ~$22.4B to ~$114.1B by 2035, but
-that single number is the *middle* of a wide fan — read the band, not the point.
+**Bottom line:** the base case takes EntoTech from
+**~${{total_market_2024_busd:.1f}}B** to **~${{total_market_2035_base_busd:.1f}}B** by
+2035, but that single number is the *middle* of a wide fan — read the band, not the
+point.
 
 Each sector is projected from its 2024 base to **2035** (11 years) under three
 scenarios that scale the base CAGR by configurable multipliers (bear ×0.5,

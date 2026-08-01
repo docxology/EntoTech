@@ -14,9 +14,15 @@ defaults:
   # probability-WEIGHTED expected value, not just the modal base case. Loader enforces
   # both the multiplier ordering and that the probabilities sum to 1.
   scenarios:
-    bear: {cagr_multiplier: 0.5, probability: 0.30, source: "EntoTech downside scenario convention: half-sector CAGR with heavier execution/regulatory tail", confidence: low, tag: MODEL}
-    base: {cagr_multiplier: 1.0, probability: 0.50, source: "EntoTech central scenario convention: sector CAGR from sectors.yaml is the modal path", confidence: low, tag: MODEL}
-    bull: {cagr_multiplier: 1.4, probability: 0.20, source: "EntoTech upside scenario convention: faster sector CAGR with lower subjective probability", confidence: low, tag: MODEL}
+    bear:
+      cagr_multiplier: {value: 0.5, source: "EntoTech downside scenario convention: half-sector CAGR with heavier execution/regulatory tail", confidence: low, tag: MODEL}
+      probability: {value: 0.30, source: "EntoTech downside scenario probability convention", confidence: low, tag: MODEL}
+    base:
+      cagr_multiplier: {value: 1.0, source: "EntoTech central scenario convention: sector CAGR from sectors.yaml is the modal path", confidence: low, tag: MODEL}
+      probability: {value: 0.50, source: "EntoTech central scenario probability convention", confidence: low, tag: MODEL}
+    bull:
+      cagr_multiplier: {value: 1.4, source: "EntoTech upside scenario convention: faster sector CAGR with lower subjective probability", confidence: low, tag: MODEL}
+      probability: {value: 0.20, source: "EntoTech upside scenario probability convention", confidence: low, tag: MODEL}
 
 sectors:
   insect_feed:
@@ -36,7 +42,7 @@ sectors:
   biocontrol:
     tam: {value: 9000, source: "EntoTech funnel prior spanning macrobial and broader biological-control scopes [BIOCONTROL][FBI-BENEFICIAL-INSECTS-2025]", confidence: low, tag: ESTIMATE}
     sam: {value: 5000, source: "EntoTech funnel prior for reachable beneficial-insect service/product scope [BIOCONTROL][MORDOR-BENEFICIAL-INSECTS-2025]", confidence: low, tag: ESTIMATE}
-    som: {value: 3000, source: "= 2024 market", confidence: low, tag: ESTIMATE}
+    som: {value: 1800, source: "= 2024 market", confidence: low, tag: ESTIMATE}
     adoption_ceiling: {value: 9000, source: "= TAM", confidence: low, tag: MODEL}
     t50_year: {value: 2029, source: "EntoTech logistic midpoint prior for mature commercial biocontrol deployment [BIOCONTROL]", confidence: low, tag: ESTIMATE}
     steepness: {value: 0.35, source: "EntoTech logistic steepness prior for a mature but still expanding biocontrol market", confidence: low, tag: ESTIMATE}

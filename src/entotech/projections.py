@@ -13,10 +13,14 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .config import load_yaml
+from .methodology import NUMERICAL_TOLERANCE
 from .project_paths import PROJECTIONS_YAML
 from .provenance import parse_metric
 
 PROJECTIONS_TOP_KEYS = {"meta", "defaults", "sectors"}
+PROJECTIONS_META_KEYS = {"base_year", "horizon_year", "note"}
+PROJECTION_SECTOR_KEYS = {"tam", "sam", "som", "adoption_ceiling", "t50_year", "steepness"}
+SCENARIO_KEYS = {"cagr_multiplier", "probability"}
 
 
 def cagr_project(base: float, rate: float, years: int) -> float:
@@ -80,7 +84,7 @@ def solve_logistic_floor(
     """
     sigma = _sigmoid(steepness * (t - t50))
     denom = 1.0 - sigma
-    if abs(denom) < 1e-12:
+    if abs(denom) < NUMERICAL_TOLERANCE:
         raise ValueError("cannot solve floor: sigmoid at t is ~1 (t far above t50)")
     return (target_at_t - ceiling * sigma) / denom
 
@@ -94,6 +98,8 @@ class TamSamSom:
     som: float
 
     def __post_init__(self) -> None:
+        if not all(math.isfinite(value) for value in (self.tam, self.sam, self.som)):
+            raise ValueError("TAM/SAM/SOM values must be finite")
         if not (self.tam >= self.sam >= self.som >= 0):
             raise ValueError(
                 f"require TAM>=SAM>=SOM>=0, got TAM={self.tam}, SAM={self.sam}, SOM={self.som}"
@@ -123,6 +129,20 @@ class ScenarioBand:
     bull: list[float]
 
     def __post_init__(self) -> None:
+        lengths = {len(self.years), len(self.bear), len(self.base), len(self.bull)}
+        if len(lengths) != 1 or not self.years:
+            raise ValueError("scenario trajectories must be non-empty and have equal lengths")
+        if not all(isinstance(year, int) and not isinstance(year, bool) for year in self.years):
+            raise ValueError("scenario years must be integers")
+        if not all(math.isfinite(value) for value in [*self.bear, *self.base, *self.bull]):
+            raise ValueError("scenario trajectories must be finite")
+        if any(year < 0 for year in self.years):
+            raise ValueError("scenario years must be non-negative")
+        if not all(
+            bear <= base <= bull
+            for bear, base, bull in zip(self.bear, self.base, self.bull, strict=True)
+        ):
+            raise ValueError("scenario trajectories must satisfy bear<=base<=bull pointwise")
         if not (self.bear[-1] <= self.base[-1] <= self.bull[-1]):
             raise ValueError("scenario end values must satisfy bear<=base<=bull")
 
@@ -162,21 +182,46 @@ class SectorProjectionParams:
 def load_projection_params(path: Path = PROJECTIONS_YAML) -> dict[str, SectorProjectionParams]:
     """Load per-sector projection params (validates TAM/SAM/SOM)."""
     data = load_yaml(path, allowed_top_keys=PROJECTIONS_TOP_KEYS)
+    _validate_meta(data.get("meta"), path)
+    raw_sectors = data.get("sectors")
+    if not isinstance(raw_sectors, dict):
+        raise ValueError(f"{path.name}.sectors must be a mapping")
     out: dict[str, SectorProjectionParams] = {}
-    for sid, raw in data.get("sectors", {}).items():
+    for sid, raw in raw_sectors.items():
+        if not isinstance(sid, str) or not sid.strip():
+            raise ValueError("projection sector ids must be non-empty strings")
+        if not isinstance(raw, dict):
+            raise ValueError(f"{sid}: projection parameters must be a mapping")
+        missing = sorted(PROJECTION_SECTOR_KEYS - set(raw))
+        unknown = sorted(set(raw) - PROJECTION_SECTOR_KEYS)
+        if missing:
+            raise ValueError(f"{sid} missing required projection keys: {missing}")
+        if unknown:
+            raise ValueError(f"{sid} unknown projection keys: {unknown}")
+        if sid in out:
+            raise ValueError(f"duplicate projection sector id: {sid}")
         funnel = tam_sam_som(
             tam=float(parse_metric(raw["tam"], where=f"{sid}.tam")),
             sam=float(parse_metric(raw["sam"], where=f"{sid}.sam")),
             som=float(parse_metric(raw["som"], where=f"{sid}.som")),
         )
+        adoption_ceiling = float(
+            parse_metric(raw["adoption_ceiling"], where=f"{sid}.adoption_ceiling")
+        )
+        t50_metric = parse_metric(raw["t50_year"], where=f"{sid}.t50_year")
+        t50_value = float(t50_metric)
+        steepness = float(parse_metric(raw["steepness"], where=f"{sid}.steepness"))
+        if adoption_ceiling <= 0.0 or t50_value != int(t50_value) or steepness <= 0.0:
+            raise ValueError(
+                f"{sid}: adoption_ceiling must be positive, t50_year integral, "
+                "and steepness positive"
+            )
         out[sid] = SectorProjectionParams(
             sector_id=sid,
             funnel=funnel,
-            adoption_ceiling=float(
-                parse_metric(raw["adoption_ceiling"], where=f"{sid}.adoption_ceiling")
-            ),
-            t50_year=int(float(parse_metric(raw["t50_year"], where=f"{sid}.t50_year"))),
-            steepness=float(parse_metric(raw["steepness"], where=f"{sid}.steepness")),
+            adoption_ceiling=adoption_ceiling,
+            t50_year=int(t50_value),
+            steepness=steepness,
         )
     if not out:
         raise ValueError(f"{path.name}: no sector projection params defined")
@@ -186,8 +231,14 @@ def load_projection_params(path: Path = PROJECTIONS_YAML) -> dict[str, SectorPro
 def load_scenario_multipliers(path: Path = PROJECTIONS_YAML) -> dict[str, float]:
     """Load the default bear/base/bull CAGR multipliers."""
     data = load_yaml(path, allowed_top_keys=PROJECTIONS_TOP_KEYS)
-    scen = data.get("defaults", {}).get("scenarios", {})
-    mults = {name: float(scen[name]["cagr_multiplier"]) for name in ("bear", "base", "bull")}
+    _validate_meta(data.get("meta"), path)
+    scen = _scenario_rows(data, required_keys={"cagr_multiplier"})
+    mults = {
+        name: float(parse_metric(scen[name]["cagr_multiplier"], where=f"{name}.cagr_multiplier"))
+        for name in ("bear", "base", "bull")
+    }
+    if any(value < 0 for value in mults.values()):
+        raise ValueError(f"scenario multipliers must be non-negative, got {mults}")
     if not (mults["bear"] <= mults["base"] <= mults["bull"]):
         raise ValueError(f"scenario multipliers must be ordered bear<=base<=bull, got {mults}")
     return mults
@@ -201,9 +252,61 @@ def load_scenario_probabilities(path: Path = PROJECTIONS_YAML) -> dict[str, floa
     base case. Raises if they do not sum to 1 (fail-closed).
     """
     data = load_yaml(path, allowed_top_keys=PROJECTIONS_TOP_KEYS)
-    scen = data.get("defaults", {}).get("scenarios", {})
-    probs = {name: float(scen[name]["probability"]) for name in ("bear", "base", "bull")}
+    _validate_meta(data.get("meta"), path)
+    scen = _scenario_rows(data, required_keys=SCENARIO_KEYS)
+    probs = {
+        name: float(parse_metric(scen[name]["probability"], where=f"{name}.probability"))
+        for name in ("bear", "base", "bull")
+    }
+    if any(not 0.0 <= value <= 1.0 for value in probs.values()):
+        raise ValueError(f"scenario probabilities must be in [0,1], got {probs}")
     total = sum(probs.values())
     if abs(total - 1.0) > 1e-9:
         raise ValueError(f"scenario probabilities must sum to 1, got {total} ({probs})")
     return probs
+
+
+def _scenario_rows(data: dict, *, required_keys: set[str]) -> dict[str, dict]:
+    """Return the three scenario mappings with a clear schema error."""
+    defaults = data.get("defaults")
+    if not isinstance(defaults, dict) or not isinstance(defaults.get("scenarios"), dict):
+        raise ValueError("projections.yaml defaults.scenarios must be a mapping")
+    scenarios = defaults["scenarios"]
+    unknown_defaults = sorted(set(defaults) - {"scenarios"})
+    if unknown_defaults:
+        raise ValueError(f"projections.yaml defaults unknown keys: {unknown_defaults}")
+    expected = {"bear", "base", "bull"}
+    missing = expected - set(scenarios)
+    if missing:
+        raise ValueError(f"scenario definitions missing: {sorted(missing)}")
+    unknown = set(scenarios) - expected
+    if unknown:
+        raise ValueError(f"scenario definitions unknown: {sorted(unknown)}")
+    out: dict[str, dict] = {}
+    for name in expected:
+        row = scenarios[name]
+        if not isinstance(row, dict):
+            raise ValueError(f"scenario {name} must be a mapping")
+        missing_row = sorted(required_keys - set(row))
+        unknown_row = sorted(set(row) - SCENARIO_KEYS)
+        if missing_row:
+            raise ValueError(f"scenario {name} missing keys: {missing_row}")
+        if unknown_row:
+            raise ValueError(f"scenario {name} unknown keys: {unknown_row}")
+        out[name] = row
+    return out
+
+
+def _validate_meta(raw: object, path: Path) -> None:
+    if raw is None:
+        return
+    if not isinstance(raw, dict):
+        raise ValueError(f"{path.name}.meta must be a mapping")
+    unknown = sorted(set(raw) - PROJECTIONS_META_KEYS)
+    if unknown:
+        raise ValueError(f"{path.name}.meta unknown keys: {unknown}")
+    if "note" in raw and (not isinstance(raw["note"], str) or not raw["note"].strip()):
+        raise ValueError(f"{path.name}.meta.note must be a non-empty string")
+    for key in ("base_year", "horizon_year"):
+        if key in raw and (isinstance(raw[key], bool) or not isinstance(raw[key], int)):
+            raise ValueError(f"{path.name}.meta.{key} must be an integer")

@@ -49,7 +49,7 @@ Therapeutics from insects.
 
 | | |
 | --- | --- |
-| **Subsectors** | antimicrobial peptides ($0.3B, 18% — *pre-commercial R&D placeholder; no standalone insect-AMP market exists yet*) · maggot debridement therapy ($0.015B = $15M, 9% — Mordor $15.5M / Grand View $14.3M [MDT]; *corrected down from a $0.25B seed that was ~16× too high*) — *the two listed slices total ~$0.315B; the $0.8B headline includes unlisted enzyme/reagent and venom-derived bioactive scope not separately sized* |
+| **Subsectors** | antimicrobial peptides ($0.3B, 18% — *pre-commercial R&D scope; no standalone insect-AMP market exists yet*) · maggot debridement therapy ($0.015B = $15M, 9% — Mordor $15.5M / Grand View $14.3M [MDT]; *corrected down from a $0.25B seed that was ~16× too high*) — *the two listed slices total ~$0.315B; the $0.8B headline includes unlisted enzyme/reagent and venom-derived bioactive scope not separately sized* |
 | **Business models** | medical device (MDT, EU-dominated by BioMonde) · AMP drug-discovery licensing · enzyme/reagent supply |
 | **Drivers** | antibiotic-resistance crisis · wound-care demand · natural-bioactive interest |
 | **Key risks** | long clinical timelines · manufacturing/purification · reimbursement |
@@ -70,7 +70,7 @@ route fit: toxicity window, serum stability, delivery, manufacturing cost,
 resistance emergence, and whether the candidate targets a priority pathogen in a
 clinically plausible indication.
 
-### 4.8 Vector Control Technology — $1.2B · 14% CAGR · TRL 7
+### 4.8 Vector Control Technology — $1.2B · 11% CAGR · TRL 7
 
 Engineered/biological suppression of disease vectors.
 

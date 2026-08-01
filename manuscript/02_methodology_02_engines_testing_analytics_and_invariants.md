@@ -24,7 +24,7 @@
 
 ### 2.4 Testing Posture
 
-- **No mocks.** Every test uses real numerical examples and real temp files.
+- **Real-input tests.** Every test uses real numerical examples, real YAML, and real temp files.
 - **Hand-computed expectations.** Calculation tests assert against values worked
   out by hand (e.g. a product Fermi point equals the product of its mids; an IRR of
   `[-100, 110]` equals exactly 10%).
@@ -68,6 +68,7 @@ combine sectors and quantify uncertainty:
 | Which sectors are attractive under explicit weights? | Risk/return, attractiveness, allocation policies | §11, Figs 13, 16, 21 |
 | Which growth assumptions move the whole corpus? | Growth contribution + aggregate CAGR sensitivity | §11.4, Figs 22 and 32 |
 | Are the displayed Monte Carlo summaries numerically stable? | MCSE + split-batch quantile stability | Fig 33 |
+| Where is evidence stale or weak enough to change diligence priority? | Evidence freshness, source-rank, confidence-rank, and gate-topic audit | Fig 34 |
 
 - **Tech-Tree leverage** (`tech_tree.leverage_scores`) — ranks every capability by
   *sectors unlocked* (transitive reach via `sectors_unlocked`), *downstream

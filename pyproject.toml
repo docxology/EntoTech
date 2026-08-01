@@ -27,6 +27,9 @@ dev = [
 pythonpath = ["src"]
 testpaths = ["tests"]
 addopts = "-q"
+markers = [
+    "formal: Lean formal-methods verification that requires the Lean toolchain (lake build)",
+]
 
 [tool.coverage.run]
 source = ["src/entotech"]
@@ -42,6 +45,9 @@ select = ["E", "F", "I", "W", "UP", "B"]
 [tool.ruff.lint.per-file-ignores]
 # Console-summary scripts use long, readable f-string print lines.
 "scripts/*.py" = ["E501"]
+# Test fixtures embed long YAML flow-mapping lines (projection scenarios, overlap
+# scenarios) inside triple-quoted strings where line-breaking would alter the YAML.
+"tests/*.py" = ["E501"]
 
 [tool.mypy]
 python_version = "3.10"

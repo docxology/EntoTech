@@ -1,4 +1,4 @@
-"""Tests for the projection engine (no mocks; hand-computed values)."""
+"""Tests for the projection engine (hand-computed values)."""
 
 import pytest
 
@@ -134,12 +134,32 @@ def test_load_scenario_probabilities_bad_sum_raises(tmp_path):
             """
             defaults:
               scenarios:
-                bear: {cagr_multiplier: 0.5, probability: 0.5}
-                base: {cagr_multiplier: 1.0, probability: 0.5}
-                bull: {cagr_multiplier: 1.4, probability: 0.5}
+                bear:
+                  cagr_multiplier: {value: 0.5, source: x, confidence: low, tag: MODEL}
+                  probability: {value: 0.5, source: x, confidence: low, tag: MODEL}
+                base:
+                  cagr_multiplier: {value: 1.0, source: x, confidence: low, tag: MODEL}
+                  probability: {value: 0.5, source: x, confidence: low, tag: MODEL}
+                bull:
+                  cagr_multiplier: {value: 1.4, source: x, confidence: low, tag: MODEL}
+                  probability: {value: 0.5, source: x, confidence: low, tag: MODEL}
             """
         ),
         encoding="utf-8",
     )
     with pytest.raises(ValueError, match="sum to 1"):
         pj.load_scenario_probabilities(path=p)
+
+
+def test_projection_loader_rejects_non_mapping_sectors(tmp_path):
+    p = tmp_path / "projections.yaml"
+    p.write_text("sectors: []\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="sectors must be a mapping"):
+        pj.load_projection_params(path=p)
+
+
+def test_projection_meta_rejects_unknown_key(tmp_path):
+    p = tmp_path / "projections.yaml"
+    p.write_text("meta:\n  typo: x\nsectors: {}\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="meta unknown keys"):
+        pj.load_projection_params(path=p)

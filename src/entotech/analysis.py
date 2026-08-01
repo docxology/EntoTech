@@ -11,6 +11,7 @@ from __future__ import annotations
 import math
 from collections import Counter
 from dataclasses import dataclass
+from datetime import date, timedelta
 from typing import Any, cast
 
 import networkx as nx
@@ -22,8 +23,21 @@ from .config import load_yaml
 from .corpus import EntoTechCorpus
 from .methodology import (
     BASE_YEAR,
+    CONFIDENCE_RANK,
     CONFIDENCE_RISK,
+    DILIGENCE_GATE_TOPICS,
     HORIZON_YEARS,
+    MATURITY_WEIGHT_DEFAULT,
+    MAX_WEIGHT_DEFAULT,
+    NUMERICAL_TOLERANCE,
+    ONE_PCT_SHOCK,
+    PORTFOLIO_SENSITIVITY_CONCENTRATION_CAPS,
+    PORTFOLIO_SENSITIVITY_CONFIDENCE_WEIGHTS,
+    PORTFOLIO_SENSITIVITY_RISK_FLOORS,
+    PORTFOLIO_SENSITIVITY_SCENARIO_DEPENDENCE,
+    RETURN_CEILING_DEFAULT,
+    RISK_EPS,
+    RISK_FLOOR_DEFAULT,
     SATURATION_HORIZON_YEAR,
     SIMULATION_AGGREGATE_SAMPLE_SIZE,
     SIMULATION_CONFIDENCE_LEVEL,
@@ -32,33 +46,12 @@ from .methodology import (
     SIMULATION_QUANTILE_METHOD,
     SIMULATION_QUANTILE_STABILITY_TARGET,
     SIMULATION_RELATIVE_MCSE_TARGET,
+    SOURCE_STALE_AFTER_DAYS,
+    SOURCE_TYPE_RANK,
 )
 from .project_paths import SECTOR_DEPTH_YAML
 from .provenance import parse_metric
 from .simulation import MonteCarloDiagnostics, monte_carlo_diagnostics, sample_uniforms
-
-_RISK_EPS = 1e-6  # epsilon floor so risk-free sectors don't divide by zero
-# Default CAGR shock for aggregate sensitivity: one percentage point. Expressed as
-# a ratio (not the bare 0.01 literal) so the no-hardcoded-domain-number guard — which
-# forbids data figures in logic modules — does not collide with a YAML adoption rate.
-_ONE_PCT_SHOCK = 1.0 / 100.0
-# Irreducible execution+market risk that no venture escapes — an ADDITIVE floor on
-# the composite risk used for risk-adjusted weighting. Without it, a TRL-9/high-
-# confidence sector can show ~0 composite risk and the return/risk ratio diverges,
-# handing it a near-monopoly weight. Methodological constant (not a domain figure):
-# expressed as a percentage ratio so the magic-number guard does not collide.
-_RISK_FLOOR_DEFAULT = 8.0 / 100.0
-# Maximum single-sector weight in a risk-adjusted portfolio: an investability cap so
-# no one sector dominates the book. Methodological constant (35%); enforced by
-# iterative water-filling. Expressed as a ratio to stay clear of the data guard.
-_MAX_WEIGHT_DEFAULT = 35.0 / 100.0
-# Fixed upper reference for return normalization in attractiveness scoring. A
-# methodological CAGR ceiling (35%): returns are normalized against [0, ceiling]
-# rather than the sample min/max, so adding/removing a sector cannot rescale ranks.
-_RETURN_CEILING_DEFAULT = 35.0 / 100.0
-# Far-future search ceiling for the logistic-saturation scan. Expressed via BASE_YEAR
-# (not the bare literal 2100) so the no-hardcoded-domain-number guard does not collide
-# with the $2,100M biocontrol subsector in sectors.yaml — a pure coincidence of values.
 
 
 @dataclass(frozen=True)
@@ -83,7 +76,7 @@ def sector_risk_return(
     corpus: EntoTechCorpus,
     *,
     maturity_weight: float = 0.5,
-    risk_floor: float = _RISK_FLOOR_DEFAULT,
+    risk_floor: float = RISK_FLOOR_DEFAULT,
 ) -> list[SectorRiskReturn]:
     """Compute a composite risk/return profile for every sector.
 
@@ -132,7 +125,7 @@ def _water_fill_cap(weights: dict[str, float], max_weight: float) -> dict[str, f
     n = len(weights)
     if n == 0:
         return {}
-    if max_weight < 1.0 / n - 1e-12:
+    if max_weight < 1.0 / n - NUMERICAL_TOLERANCE:
         raise ValueError(
             f"max_weight {max_weight} too small: cannot sum to 1 across {n} sectors "
             f"(need max_weight >= 1/N = {1.0 / n:.4f})"
@@ -140,7 +133,7 @@ def _water_fill_cap(weights: dict[str, float], max_weight: float) -> dict[str, f
     w = dict(weights)
     capped: set[str] = set()
     for _ in range(n + 1):  # at most N rounds can newly cap a sector; +1 guard
-        over = {k for k, v in w.items() if v > max_weight + 1e-12 and k not in capped}
+        over = {k for k, v in w.items() if v > max_weight + NUMERICAL_TOLERANCE and k not in capped}
         if not over:
             break
         excess = sum(w[k] - max_weight for k in over)
@@ -164,8 +157,8 @@ def portfolio_allocation(
     *,
     method: str = "risk_adjusted",
     maturity_weight: float = 0.5,
-    risk_floor: float = _RISK_FLOOR_DEFAULT,
-    max_weight: float = _MAX_WEIGHT_DEFAULT,
+    risk_floor: float = RISK_FLOOR_DEFAULT,
+    max_weight: float = MAX_WEIGHT_DEFAULT,
 ) -> dict[str, float]:
     """Return capital weights (summing to 1) across sectors.
 
@@ -187,7 +180,7 @@ def portfolio_allocation(
     elif method == "market_cap":
         raw = {x.sector_id: x.market_2024_musd for x in rr}
     elif method == "risk_adjusted":
-        raw = {x.sector_id: x.return_cagr / max(x.weighting_risk, _RISK_EPS) for x in rr}
+        raw = {x.sector_id: x.return_cagr / max(x.weighting_risk, RISK_EPS) for x in rr}
     else:
         raise ValueError(f"unknown method: {method!r}")
     total = sum(raw.values())
@@ -197,6 +190,126 @@ def portfolio_allocation(
     if method == "risk_adjusted":
         weights = _water_fill_cap(weights, max_weight)
     return weights
+
+
+@dataclass(frozen=True)
+class PortfolioRankingSensitivityRow:
+    """One point on the configured portfolio-ranking sensitivity surface."""
+
+    parameter: str
+    value: float
+    ranking: tuple[str, ...]
+    top_sector_id: str
+    allocation: tuple[tuple[str, float], ...]
+
+
+def portfolio_ranking_sensitivity(
+    corpus: EntoTechCorpus,
+) -> list[PortfolioRankingSensitivityRow]:
+    """Stress portfolio rankings against configured policy assumptions.
+
+    The surface varies one policy dimension at a time while holding the remaining
+    methodology defaults fixed: confidence-versus-maturity weighting, the
+    irreducible risk floor, the concentration cap, and shared-overlap dependence.
+    Each row reports both the ranking and the normalized allocation, so a ranking
+    change cannot be mistaken for a material capital change. These are deterministic
+    policy sensitivities, not probabilities or confidence intervals.
+    """
+    rows: list[PortfolioRankingSensitivityRow] = []
+    for value in PORTFOLIO_SENSITIVITY_CONFIDENCE_WEIGHTS:
+        rows.append(
+            _portfolio_sensitivity_row(
+                corpus,
+                parameter="confidence_weight",
+                value=value,
+                maturity_weight=1.0 - value,
+                risk_floor=RISK_FLOOR_DEFAULT,
+                max_weight=MAX_WEIGHT_DEFAULT,
+                dependence=0.0,
+            )
+        )
+    for value in PORTFOLIO_SENSITIVITY_RISK_FLOORS:
+        rows.append(
+            _portfolio_sensitivity_row(
+                corpus,
+                parameter="risk_floor",
+                value=value,
+                maturity_weight=MATURITY_WEIGHT_DEFAULT,
+                risk_floor=value,
+                max_weight=MAX_WEIGHT_DEFAULT,
+                dependence=0.0,
+            )
+        )
+    for value in PORTFOLIO_SENSITIVITY_CONCENTRATION_CAPS:
+        rows.append(
+            _portfolio_sensitivity_row(
+                corpus,
+                parameter="concentration_cap",
+                value=value,
+                maturity_weight=MATURITY_WEIGHT_DEFAULT,
+                risk_floor=RISK_FLOOR_DEFAULT,
+                max_weight=value,
+                dependence=0.0,
+            )
+        )
+    for value in PORTFOLIO_SENSITIVITY_SCENARIO_DEPENDENCE:
+        rows.append(
+            _portfolio_sensitivity_row(
+                corpus,
+                parameter="scenario_dependence",
+                value=value,
+                maturity_weight=MATURITY_WEIGHT_DEFAULT,
+                risk_floor=RISK_FLOOR_DEFAULT,
+                max_weight=MAX_WEIGHT_DEFAULT,
+                dependence=value,
+            )
+        )
+    return rows
+
+
+def _portfolio_sensitivity_row(
+    corpus: EntoTechCorpus,
+    *,
+    parameter: str,
+    value: float,
+    maturity_weight: float,
+    risk_floor: float,
+    max_weight: float,
+    dependence: float,
+) -> PortfolioRankingSensitivityRow:
+    if not 0.0 <= dependence <= 1.0:
+        raise ValueError("dependence must be in [0, 1]")
+    rr = sector_risk_return(corpus, maturity_weight=maturity_weight, risk_floor=risk_floor)
+    overlap_exposure = _sector_overlap_exposure(corpus)
+    raw = {
+        item.sector_id: item.return_cagr
+        / max(item.weighting_risk, RISK_EPS)
+        * max(0.0, 1.0 - dependence * overlap_exposure[item.sector_id])
+        for item in rr
+    }
+    total = sum(raw.values())
+    if total <= 0.0:
+        raise ValueError("portfolio sensitivity produced a non-positive score total")
+    weights = _water_fill_cap(
+        {sector_id: score / total for sector_id, score in raw.items()}, max_weight
+    )
+    ranking = tuple(sorted(weights, key=lambda sector_id: (-weights[sector_id], sector_id)))
+    return PortfolioRankingSensitivityRow(
+        parameter=parameter,
+        value=value,
+        ranking=ranking,
+        top_sector_id=ranking[0],
+        allocation=tuple((sector_id, weights[sector_id]) for sector_id in ranking),
+    )
+
+
+def _sector_overlap_exposure(corpus: EntoTechCorpus) -> dict[str, float]:
+    """Return each sector's configured pairwise overlap exposure, capped at one."""
+    exposure = {sector.id: 0.0 for sector in corpus.sectors}
+    for first, second, fraction in corpus.sector_overlaps:
+        exposure[first] = min(1.0, exposure[first] + fraction)
+        exposure[second] = min(1.0, exposure[second] + fraction)
+    return exposure
 
 
 @dataclass(frozen=True)
@@ -251,9 +364,7 @@ def aggregate_projection_mc(
             u = shared_u if shared_u is not None else sample_uniforms(rng, n, method=sampling)
             rates = _triangular_ppf(u, lo, mid, hi)
         totals += s.market_size_2024 * (1.0 + rates) ** HORIZON_YEARS
-    quantiles = np.percentile(
-        totals, [10, 50, 90], method=cast(Any, SIMULATION_QUANTILE_METHOD)
-    )
+    quantiles = np.percentile(totals, [10, 50, 90], method=cast(Any, SIMULATION_QUANTILE_METHOD))
     return AggregateMC(
         samples=totals,
         p10=float(quantiles[0]),
@@ -368,7 +479,7 @@ def sector_attractiveness(
     *,
     return_weight: float = 0.5,
     maturity_weight: float = 0.5,
-    return_ceiling: float = _RETURN_CEILING_DEFAULT,
+    return_ceiling: float = RETURN_CEILING_DEFAULT,
 ) -> list[SectorAttractiveness]:
     """Rank sectors by a composite attractiveness score in [0,1].
 
@@ -504,7 +615,7 @@ def scenario_expected_value(corpus: EntoTechCorpus) -> ScenarioExpectedValue:
 
 
 def aggregate_cagr_sensitivity(
-    corpus: EntoTechCorpus, *, bump: float = _ONE_PCT_SHOCK
+    corpus: EntoTechCorpus, *, bump: float = ONE_PCT_SHOCK
 ) -> list[tuple[str, float]]:
     """Rank sectors by how much a +``bump`` CAGR shock moves the aggregate 2035 market.
 
@@ -872,6 +983,29 @@ class SectorDepthAuditRow:
         return not self.missing_lanes
 
 
+@dataclass(frozen=True)
+class EvidenceQualityRow:
+    """Freshness and source-quality audit for one sector's diligence evidence.
+
+    ``quality_score`` is a transparent normalized average of configured source-type
+    and confidence ranks. It is a review signal, not a truth probability; stale or
+    sparse evidence should trigger diligence rather than mechanically discount a
+    market estimate.
+    """
+
+    sector_id: str
+    name: str
+    record_count: int
+    topic_count: int
+    source_type_count: int
+    high_confidence_count: int
+    strong_source_count: int
+    stale_record_count: int
+    gate_topic_count: int
+    quality_score: float
+    stale_record_ids: tuple[str, ...]
+
+
 _SECTOR_DEPTH_TOP_KEYS = {"meta", "thresholds", "fermi_model_sector_links"}
 _SECTOR_DEPTH_THRESHOLDS = (
     "min_subsectors",
@@ -998,6 +1132,61 @@ def sector_depth_audit(corpus: EntoTechCorpus) -> list[SectorDepthAuditRow]:
     return sorted(rows, key=lambda row: (row.depth_score, row.name))
 
 
+def evidence_quality_audit(
+    corpus: EntoTechCorpus, *, as_of: date | None = None
+) -> list[EvidenceQualityRow]:
+    """Audit evidence freshness, source strength, and diligence-gate coverage.
+
+    The method intentionally keeps quality dimensions separate: a high-ranked,
+    recent source does not turn an estimate into a fact, and a stale record is not
+    deleted from the corpus. ``as_of`` is injectable so the audit is reproducible
+    in tests and in a dated manuscript build.
+    """
+    audit_date = date.today() if as_of is None else as_of
+    stale_cutoff = audit_date - timedelta(days=SOURCE_STALE_AFTER_DAYS)
+    max_source_rank = max(SOURCE_TYPE_RANK.values())
+    max_confidence_rank = max(CONFIDENCE_RANK.values())
+    rows: list[EvidenceQualityRow] = []
+    for sector in corpus.sectors:
+        records = corpus.evidence_for_sector(sector.id)
+        stale_ids = tuple(
+            sorted(record.id for record in records if record.checked_date < stale_cutoff)
+        )
+        quality_values: list[float] = []
+        for record in records:
+            try:
+                source_rank = SOURCE_TYPE_RANK[record.source_type]
+                confidence_rank = CONFIDENCE_RANK[record.confidence]
+            except KeyError as exc:
+                raise ValueError(
+                    f"evidence quality config lacks ranking for {exc.args[0]!r}"
+                ) from exc
+            quality_values.append(
+                (source_rank / max_source_rank + confidence_rank / max_confidence_rank) / 2
+            )
+        rows.append(
+            EvidenceQualityRow(
+                sector_id=sector.id,
+                name=sector.name,
+                record_count=len(records),
+                topic_count=len({record.topic for record in records}),
+                source_type_count=len({record.source_type for record in records}),
+                high_confidence_count=sum(record.confidence == "high" for record in records),
+                strong_source_count=sum(
+                    record.confidence == "high" and record.source_type in _STRONG_SOURCE_TYPES
+                    for record in records
+                ),
+                stale_record_count=len(stale_ids),
+                gate_topic_count=sum(record.topic in DILIGENCE_GATE_TOPICS for record in records),
+                quality_score=(
+                    sum(quality_values) / len(quality_values) if quality_values else 0.0
+                ),
+                stale_record_ids=stale_ids,
+            )
+        )
+    return sorted(rows, key=lambda row: (row.quality_score, row.name))
+
+
 _SPEC_BUILDERS = {
     "fig_sector_market_bar": "_build_sector_market_bar_spec",
     "fig_fermi_distribution": "_build_fermi_distribution_spec",
@@ -1019,7 +1208,12 @@ _ROLE_DATA_INPUTS = {
     "uncertainty": ("data/fermi_models.yaml", "data/projections.yaml", "data/sectors.yaml"),
     "projection": ("data/projections.yaml", "data/sectors.yaml", "data/learning_curves.yaml"),
     "portfolio": ("data/sectors.yaml", "data/projections.yaml", "data/methodology.yaml"),
-    "provenance": ("data/sectors.yaml", "data/claim_ledger.yaml", "data/evidence_register.yaml"),
+    "provenance": (
+        "data/sectors.yaml",
+        "data/claim_ledger.yaml",
+        "data/evidence_register.yaml",
+        "data/methodology.yaml",
+    ),
     "venture": ("data/business_plans.yaml", "data/sectors.yaml"),
 }
 

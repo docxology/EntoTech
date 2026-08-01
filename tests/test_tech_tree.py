@@ -1,4 +1,4 @@
-"""Tests for the Tech Tree DAG (no mocks; real data + synthetic graphs)."""
+"""Tests for the Tech Tree DAG (real data + synthetic graphs)."""
 
 import networkx as nx
 import pytest
@@ -115,6 +115,7 @@ def test_unknown_dependency_raises(tmp_path):
         "nodes:\n"
         "  - id: x\n"
         "    name: X\n"
+        "    layer: foundation\n"
         "    trl: {value: 5, source: s, confidence: low, tag: ESTIMATE}\n"
         "    depends_on: [ghost]\n"
         "    enables: []\n",
@@ -130,6 +131,7 @@ def test_unknown_enabled_sector_raises(tmp_path):
         "nodes:\n"
         "  - id: x\n"
         "    name: X\n"
+        "    layer: foundation\n"
         "    trl: {value: 5, source: s, confidence: low, tag: ESTIMATE}\n"
         "    depends_on: []\n"
         "    enables: [not_a_sector]\n",
@@ -143,4 +145,27 @@ def test_empty_nodes_raise(tmp_path):
     p = tmp_path / "tree.yaml"
     p.write_text("nodes: []\n", encoding="utf-8")
     with pytest.raises(ValueError, match="no nodes"):
+        tt.build_tech_tree(p)
+
+
+def test_unknown_meta_key_raises(tmp_path):
+    p = tmp_path / "tree.yaml"
+    p.write_text("meta:\n  typo: x\nnodes: []\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="meta unknown keys"):
+        tt.build_tech_tree(p)
+
+
+def test_duplicate_dependency_reference_raises(tmp_path):
+    p = tmp_path / "tree.yaml"
+    p.write_text(
+        "nodes:\n"
+        "  - id: x\n"
+        "    name: X\n"
+        "    layer: foundation\n"
+        "    trl: {value: 5, source: s, confidence: low, tag: ESTIMATE}\n"
+        "    depends_on: [x, x]\n"
+        "    enables: []\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="must not contain duplicates"):
         tt.build_tech_tree(p)

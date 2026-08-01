@@ -87,7 +87,7 @@ def test_hierarchical_agent_guidance_contracts_are_present():
             "generated",
         ),
         "tests/AGENTS.md": (
-            "no-mocks",
+            "real-input",
             "hand-computed",
             "real YAML",
             "coverage",

@@ -7,14 +7,36 @@ illustrative MODEL/ESTIMATE inputs, not investment advice.
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 from pathlib import Path
 
 from .config import load_yaml
+from .methodology import (
+    IRR_LOWER_BOUND,
+    IRR_MAX_ITERATIONS,
+    IRR_RATE_TOLERANCE,
+    IRR_UPPER_BOUND,
+)
 from .project_paths import BUSINESS_PLANS_YAML
 from .provenance import parse_metric
 
 BUSINESS_PLANS_TOP_KEYS = {"meta", "plans"}
+PLAN_META_KEYS = {"currency", "note"}
+PLAN_KEYS = {
+    "id",
+    "name",
+    "sector",
+    "unit",
+    "price_per_unit",
+    "variable_cost_per_unit",
+    "fixed_cost_annual",
+    "annual_units",
+    "discount_rate",
+    "cashflows_musd",
+    "terminal_growth",
+    "terminal_method",
+}
 
 
 @dataclass(frozen=True)
@@ -25,6 +47,16 @@ class UnitEconomics:
     variable_cost_per_unit: float
     fixed_cost_annual: float
     annual_units: float
+
+    def __post_init__(self) -> None:
+        values = (
+            self.price_per_unit,
+            self.variable_cost_per_unit,
+            self.fixed_cost_annual,
+            self.annual_units,
+        )
+        if not all(math.isfinite(value) and value >= 0.0 for value in values):
+            raise ValueError("unit economics values must be finite and non-negative")
 
     @property
     def contribution_per_unit(self) -> float:
@@ -133,7 +165,7 @@ def irr(cashflows: list[float]) -> float:
     """
     if all(cf >= 0 for cf in cashflows) or all(cf <= 0 for cf in cashflows):
         return float("nan")
-    lo, hi = -0.9999, 10.0
+    lo, hi = IRR_LOWER_BOUND, IRR_UPPER_BOUND
     f_lo, f_hi = npv(lo, cashflows), npv(hi, cashflows)
     if f_lo * f_hi > 0:
         return float("nan")
@@ -144,14 +176,14 @@ def irr(cashflows: list[float]) -> float:
     # the iteration cap. Bisecting on the bracket width is scale-invariant — the
     # width halves every step, so after ~44 steps hi-lo < 1e-12 (the rate is pinned
     # to full double precision) and the in-loop return always fires first.
-    for _ in range(100):
+    for _ in range(IRR_MAX_ITERATIONS):
         mid = (lo + hi) / 2.0
         f_mid = npv(mid, cashflows)
         if f_lo * f_mid <= 0:
             hi, f_hi = mid, f_mid
         else:
             lo, f_lo = mid, f_mid
-        if hi - lo < 1e-12:
+        if hi - lo < IRR_RATE_TOLERANCE:
             return (lo + hi) / 2.0
     return (lo + hi) / 2.0  # pragma: no cover
 
@@ -231,6 +263,18 @@ class BusinessPlan:
     terminal_growth: float = 0.0
     terminal_method: str = "none"
 
+    def __post_init__(self) -> None:
+        if not math.isfinite(self.discount_rate) or self.discount_rate <= -1.0:
+            raise ValueError("discount_rate must be finite and greater than -1")
+        if not math.isfinite(self.terminal_growth):
+            raise ValueError("terminal_growth must be finite")
+        if not self.cashflows_musd or not all(
+            math.isfinite(value) for value in self.cashflows_musd
+        ):
+            raise ValueError("cashflows_musd must be a non-empty finite series")
+        if self.terminal_method not in {"gordon", "none"}:
+            raise ValueError("terminal_method must be gordon|none")
+
     def cashflows_with_terminal(self) -> list[float]:
         """Cash-flow series with the Gordon terminal value folded into the last flow.
 
@@ -299,9 +343,41 @@ class BusinessPlan:
 def load_business_plans(path: Path = BUSINESS_PLANS_YAML) -> dict[str, BusinessPlan]:
     """Load all business-plan archetypes keyed by id."""
     data = load_yaml(path, allowed_top_keys=BUSINESS_PLANS_TOP_KEYS)
+    _validate_meta(data.get("meta"), path)
+    raw_plans = data.get("plans")
+    if not isinstance(raw_plans, list) or not raw_plans:
+        raise ValueError(f"{path.name}: no business plans defined")
     plans: dict[str, BusinessPlan] = {}
-    for raw in data.get("plans", []):
+    for raw in raw_plans:
+        if not isinstance(raw, dict):
+            raise ValueError("business-plan entries must be mappings")
+        missing = sorted(
+            {
+                "id",
+                "name",
+                "sector",
+                "unit",
+                "price_per_unit",
+                "variable_cost_per_unit",
+                "fixed_cost_annual",
+                "annual_units",
+                "discount_rate",
+                "cashflows_musd",
+            }
+            - set(raw)
+        )
+        unknown = sorted(set(raw) - PLAN_KEYS)
+        if missing:
+            raise ValueError(f"business plan missing required keys: {missing}")
+        if unknown:
+            raise ValueError(f"business plan unknown keys: {unknown}")
         pid = raw["id"]
+        if pid in plans:
+            raise ValueError(f"duplicate business plan id: {pid}")
+        if not all(
+            isinstance(raw[key], str) and raw[key].strip() for key in ("id", "name", "sector")
+        ):
+            raise ValueError(f"{pid}: id, name, and sector must be non-empty strings")
         econ = unit_economics(
             price_per_unit=float(parse_metric(raw["price_per_unit"], where=f"{pid}.price")),
             variable_cost_per_unit=float(
@@ -311,7 +387,13 @@ def load_business_plans(path: Path = BUSINESS_PLANS_YAML) -> dict[str, BusinessP
             annual_units=float(parse_metric(raw["annual_units"], where=f"{pid}.units")),
         )
         cashflows = list(parse_metric(raw["cashflows_musd"], where=f"{pid}.cashflows").value)
-        terminal_method = str(raw.get("terminal_method", "none"))
+        if len(cashflows) < 2:
+            raise ValueError(f"{pid}.cashflows_musd must contain at least two periods")
+        if not isinstance(raw["unit"], str) or not raw["unit"].strip():
+            raise ValueError(f"{pid}.unit must be a non-empty string")
+        terminal_method = raw.get("terminal_method", "none")
+        if not isinstance(terminal_method, str):
+            raise ValueError(f"{pid}.terminal_method must be a string")
         if terminal_method not in {"gordon", "none"}:
             raise ValueError(f"{pid}: terminal_method must be gordon|none, got {terminal_method!r}")
         terminal_growth = (
@@ -319,13 +401,16 @@ def load_business_plans(path: Path = BUSINESS_PLANS_YAML) -> dict[str, BusinessP
             if "terminal_growth" in raw
             else 0.0
         )
+        discount_rate = float(parse_metric(raw["discount_rate"], where=f"{pid}.discount"))
+        if discount_rate <= -1.0:
+            raise ValueError(f"{pid}.discount_rate must be greater than -1")
         plans[pid] = BusinessPlan(
             id=pid,
             name=raw["name"],
             sector=raw["sector"],
-            unit=raw.get("unit", ""),
+            unit=raw["unit"],
             economics=econ,
-            discount_rate=float(parse_metric(raw["discount_rate"], where=f"{pid}.discount")),
+            discount_rate=discount_rate,
             cashflows_musd=[float(x) for x in cashflows],
             terminal_growth=terminal_growth,
             terminal_method=terminal_method,
@@ -333,3 +418,16 @@ def load_business_plans(path: Path = BUSINESS_PLANS_YAML) -> dict[str, BusinessP
     if not plans:
         raise ValueError(f"{path.name}: no business plans defined")
     return plans
+
+
+def _validate_meta(raw: object, path: Path) -> None:
+    if raw is None:
+        return
+    if not isinstance(raw, dict):
+        raise ValueError(f"{path.name}.meta must be a mapping")
+    unknown = sorted(set(raw) - PLAN_META_KEYS)
+    if unknown:
+        raise ValueError(f"{path.name}.meta unknown keys: {unknown}")
+    for key in PLAN_META_KEYS:
+        if key in raw and (not isinstance(raw[key], str) or not raw[key].strip()):
+            raise ValueError(f"{path.name}.meta.{key} must be a non-empty string")

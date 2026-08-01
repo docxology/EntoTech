@@ -1,11 +1,12 @@
 # Tests Directory Guide
 
-The suite is a no-mocks contract over real YAML, hand-computed expectations,
+The suite is a real-input contract over real YAML, hand-computed expectations,
 coverage, and generated artifact boundaries.
 
 ## Test Rules
 
-- Do not use mocks or snapshot-only assertions to approve numerical behavior.
+- Do not replace production behavior with a test-double framework or snapshot-only
+  assertions when approving numerical behavior.
 - Prefer small failing-first tests for parser failures, provenance drift, figure
   sidecar contracts, manuscript placeholders, and public CLI behavior.
 - Bind manuscript tables and figures to live engine output rather than copied

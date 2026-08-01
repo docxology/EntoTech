@@ -114,7 +114,7 @@ models:
     combine: product
     point_method: geometric
     unit: USD_millions
-    scale: 1000  # USD billions -> USD millions (deterministic unit conversion, not an uncertain driver)
+    scale: {value: 1000, source: "USD billions to USD millions unit conversion", confidence: high, tag: MODEL}
     factors:
       - id: pollinator_dependent_crop_value_busd
         name: "Pollinator-dependent crop value (USD billions)"

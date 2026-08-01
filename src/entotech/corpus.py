@@ -7,21 +7,48 @@ claim ledger into one object, with cross-reference validation (every Tech-Tree
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 
 import networkx as nx
 import pandas as pd
 
 from . import business_plan as bp
+from . import claims as cl
 from . import evidence as ev
 from . import fermi as fr
 from . import projections as pj
+from . import recalibration as rc
 from . import sectors as sc
 from . import tech_tree as tt
 from .config import load_yaml
-from .methodology import HORIZON_YEARS
+from .methodology import HORIZON_YEARS, NUMERICAL_TOLERANCE
 from .project_paths import CLAIM_LEDGER_YAML, SECTOR_OVERLAP_YAML
 from .provenance import Metric, parse_metric, provenance_breakdown
+
+
+@dataclass(frozen=True)
+class OverlapScenario:
+    """Configured stress surface for pairwise and higher-order overlap."""
+
+    id: str
+    pairwise_multiplier: float
+    higher_order_multiplier: float
+    dependence: float
+
+
+@dataclass(frozen=True)
+class OverlapScenarioResult:
+    """Gross, raw, clamped, and component overlap values for one scenario."""
+
+    scenario_id: str
+    gross_musd: float
+    pairwise_deduction_musd: float
+    higher_order_addback_musd: float
+    raw_net_musd: float
+    clamped_net_musd: float
+    clamp_activated: bool
+    dependence: float
 
 
 @dataclass
@@ -38,6 +65,9 @@ class EntoTechCorpus:
     evidence_records: list[ev.EvidenceRecord]
     claims: list[dict]
     sector_overlaps: list[tuple[str, str, float]]
+    higher_order_overlaps: list[tuple[tuple[str, ...], float]]
+    overlap_scenarios: dict[str, OverlapScenario]
+    recalibration_decisions: list[rc.RecalibrationDecision]
 
     @classmethod
     def load(cls) -> EntoTechCorpus:
@@ -54,8 +84,12 @@ class EntoTechCorpus:
             valid_sector_ids=sector_ids,
             valid_capability_ids=set(tree.nodes),
         )
-        ledger = load_yaml(CLAIM_LEDGER_YAML, allowed_top_keys={"meta", "claims"})
-        overlaps = _load_sector_overlaps(sector_ids)
+        claims = cl.load_claims(CLAIM_LEDGER_YAML)
+        recalibrations = rc.load_recalibration_decisions(
+            valid_sector_ids=sector_ids,
+            sectors=sectors,
+        )
+        overlap_config = _load_sector_overlap_config(sector_ids)
 
         # Cross-reference validation.
         unknown_proj = set(proj) - sector_ids
@@ -65,7 +99,7 @@ class EntoTechCorpus:
         if unknown_plan:
             raise ValueError(f"business plans reference unknown sectors: {sorted(unknown_plan)}")
 
-        return cls(
+        corpus = cls(
             sectors=sectors,
             tech_tree=tree,
             fermi_models=fermi,
@@ -74,9 +108,22 @@ class EntoTechCorpus:
             scenario_probabilities=scen_probs,
             business_plans=plans,
             evidence_records=evidence_records,
-            claims=ledger.get("claims", []),
-            sector_overlaps=overlaps,
+            claims=claims,
+            sector_overlaps=overlap_config[0],
+            higher_order_overlaps=overlap_config[1],
+            overlap_scenarios=overlap_config[2],
+            recalibration_decisions=recalibrations,
         )
+        unsupported = corpus.unsupported_model_claims()
+        if unsupported:
+            raise ValueError(
+                "claim ledger contains MODEL claims without an explicit live derivation: "
+                f"{unsupported}"
+            )
+        mismatches = corpus.ledger_value_mismatches()
+        if mismatches:
+            raise ValueError(f"claim ledger disagrees with engine: {mismatches}")
+        return corpus
 
     # --- aggregate queries ---------------------------------------------------
 
@@ -95,18 +142,61 @@ class EntoTechCorpus:
         gross headline so the no-double-count assumption is auditable, not silent.
         With all-zero overlaps ``net == gross``.
 
-        Pairwise inclusion-exclusion is only a first-order approximation: with three
-        or more mutually-overlapping sectors it double-subtracts shared triple (and
-        higher) intersections, so with aggressive overlap priors the summed deduction
-        can exceed the gross total and drive the raw figure negative. A negative
-        de-double-counted market is not a meaningful quantity, so the result is
-        clamped at 0 rather than reported as-is (the gross headline and per-pair
-        priors remain available for audit).
+        The central scenario adds back configured higher-order intersections. The raw
+        and clamped values remain separately available through
+        :meth:`overlap_scenario_surface`.
         """
+        scenario_id = "base_overlap" if "base_overlap" in self.overlap_scenarios else None
+        if scenario_id is None:
+            return self._net_market_components(
+                pairwise_multiplier=1.0, higher_order_multiplier=0.0, dependence=0.0
+            ).clamped_net_musd
+        return self.overlap_scenario_surface()[scenario_id].clamped_net_musd
+
+    def overlap_scenario_surface(self) -> dict[str, OverlapScenarioResult]:
+        """Evaluate every configured overlap scenario, including clamp status."""
+        return {
+            scenario_id: self._net_market_components(
+                pairwise_multiplier=scenario.pairwise_multiplier,
+                higher_order_multiplier=scenario.higher_order_multiplier,
+                dependence=scenario.dependence,
+                scenario_id=scenario_id,
+            )
+            for scenario_id, scenario in self.overlap_scenarios.items()
+        }
+
+    def _net_market_components(
+        self,
+        *,
+        pairwise_multiplier: float,
+        higher_order_multiplier: float,
+        dependence: float,
+        scenario_id: str = "pairwise",
+    ) -> OverlapScenarioResult:
         by_id = {s.id: s.market_size_2024 for s in self.sectors}
         gross = self.total_market_2024()
-        deduction = sum(frac * min(by_id[a], by_id[b]) for a, b, frac in self.sector_overlaps)
-        return max(0.0, gross - deduction)
+        pairwise = sum(
+            pairwise_multiplier * fraction * min(by_id[a], by_id[b])
+            for a, b, fraction in self.sector_overlaps
+        )
+        higher_order = sum(
+            higher_order_multiplier
+            * dependence
+            * fraction
+            * min(by_id[sector_id] for sector_id in sector_ids)
+            for sector_ids, fraction in self.higher_order_overlaps
+        )
+        raw = gross - pairwise + higher_order
+        return OverlapScenarioResult(
+            scenario_id=scenario_id,
+            gross_musd=gross,
+            pairwise_deduction_musd=pairwise,
+            higher_order_addback_musd=higher_order,
+            raw_net_musd=raw,
+            clamped_net_musd=max(0.0, raw),
+            clamp_activated=raw < 0.0,
+            dependence=dependence,
+        )
 
     def total_market_2035_base(self) -> float:
         """Sum of each sector's base-scenario 2035 projection."""
@@ -196,17 +286,43 @@ class EntoTechCorpus:
         the guard that prevents the ledger silently going stale, e.g. when a sector
         is added). Claims with no ``value`` (pure-derivation entries) are skipped.
         """
-        live = {
-            "sector_count": len(self.sectors),
-            "tech_tree_node_count": self.tech_tree.number_of_nodes(),
-            "tech_tree_critical_depth": tt.longest_chain_length(self.tech_tree),
-        }
+        live = self.live_claim_values()
         mismatches: list[tuple[str, object, object]] = []
         for claim in self.claims:
-            cid = claim.get("id")
-            if "value" in claim and cid in live and claim["value"] != live[cid]:
+            raw_cid = claim.get("id")
+            cid = raw_cid if isinstance(raw_cid, str) else "<missing-id>"
+            if claim.get("tag") == "MODEL" and cid not in live:
+                mismatches.append((cid, claim.get("value", "<missing>"), "<unbound>"))
+            elif (
+                "value" in claim
+                and cid in live
+                and not _claim_values_equal(claim["value"], live[cid])
+            ):
                 mismatches.append((cid, claim["value"], live[cid]))
         return mismatches
+
+    def live_claim_values(self) -> dict[str, object]:
+        """Return every explicit MODEL claim derivation from live engine objects."""
+        return {
+            "sector_count": len(self.sectors),
+            "total_market_2024": self.total_market_2024(),
+            "total_market_2035_base": self.total_market_2035_base(),
+            "fastest_growing_sector": self.fastest_growing_sector().name,
+            "largest_sector_2024": self.largest_sector_2024().name,
+            "tech_tree_node_count": self.tech_tree.number_of_nodes(),
+            "tech_tree_critical_depth": tt.longest_chain_length(self.tech_tree),
+            "fermi_feed_addressable_mid": self.fermi_models["feed_protein_displaceable"].estimate(),
+            "provenance_fact_share": self.provenance_breakdown()["FACT"],
+        }
+
+    def unsupported_model_claims(self) -> list[str]:
+        """Return MODEL claim IDs that lack an explicit live engine derivation."""
+        live = self.live_claim_values()
+        return sorted(
+            str(claim.get("id"))
+            for claim in self.claims
+            if claim.get("tag") == "MODEL" and claim.get("id") not in live
+        )
 
     def scenario_band_for(self, sector_id: str) -> pj.ScenarioBand:
         s = self.sector_by_id(sector_id)
@@ -221,6 +337,14 @@ class EntoTechCorpus:
         )
 
 
+def _claim_values_equal(left: object, right: object) -> bool:
+    if isinstance(left, bool) or isinstance(right, bool):
+        return left == right
+    if isinstance(left, (int, float)) and isinstance(right, (int, float)):
+        return math.isclose(float(left), float(right), rel_tol=0.0, abs_tol=NUMERICAL_TOLERANCE)
+    return left == right
+
+
 def _load_sector_overlaps(valid_sector_ids: set[str]) -> list[tuple[str, str, float]]:
     """Load pairwise sector overlap fractions for the net-aggregate calculation.
 
@@ -228,15 +352,127 @@ def _load_sector_overlaps(valid_sector_ids: set[str]) -> list[tuple[str, str, fl
     exist and the fraction is in [0, 1]; an overlap referencing an unknown sector
     raises (fail-closed, like the other cross-reference checks).
     """
-    data = load_yaml(SECTOR_OVERLAP_YAML, allowed_top_keys={"meta", "overlaps"})
+    return _load_sector_overlap_config(valid_sector_ids)[0]
+
+
+def _load_sector_overlap_config(
+    valid_sector_ids: set[str],
+) -> tuple[
+    list[tuple[str, str, float]], list[tuple[tuple[str, ...], float]], dict[str, OverlapScenario]
+]:
+    """Load pairwise, higher-order, and dependence-stress overlap configuration."""
+    data = load_yaml(
+        SECTOR_OVERLAP_YAML,
+        allowed_top_keys={"meta", "overlaps", "higher_order", "scenarios"},
+    )
+    _validate_overlap_meta(data.get("meta"))
     out: list[tuple[str, str, float]] = []
-    for raw in data.get("overlaps", []):
+    seen_pairs: set[frozenset[str]] = set()
+    raw_overlaps = data.get("overlaps", [])
+    if not isinstance(raw_overlaps, list):
+        raise ValueError("sector overlap overlaps must be a list")
+    for raw in raw_overlaps:
+        if not isinstance(raw, dict):
+            raise ValueError("sector overlap entries must be mappings")
+        missing = sorted({"a", "b", "fraction"} - set(raw))
+        unknown_keys = sorted(set(raw) - {"a", "b", "fraction"})
+        if missing:
+            raise ValueError(f"sector overlap missing required keys: {missing}")
+        if unknown_keys:
+            raise ValueError(f"sector overlap unknown keys: {unknown_keys}")
         a, b = raw["a"], raw["b"]
+        if not all(isinstance(value, str) and value.strip() for value in (a, b)):
+            raise ValueError("sector overlap endpoints must be non-empty strings")
+        if a == b:
+            raise ValueError(f"sector overlap cannot be self-referential: {a}")
         unknown = {a, b} - valid_sector_ids
         if unknown:
             raise ValueError(f"sector_overlap references unknown sectors: {sorted(unknown)}")
+        pair = frozenset((a, b))
+        if pair in seen_pairs:
+            raise ValueError(f"duplicate sector overlap pair: {a}~{b}")
+        seen_pairs.add(pair)
         frac = float(parse_metric(raw["fraction"], where=f"overlap {a}~{b}.fraction"))
         if not 0.0 <= frac <= 1.0:
             raise ValueError(f"overlap {a}~{b} fraction must be in [0,1], got {frac}")
         out.append((a, b, frac))
-    return out
+
+    higher_order: list[tuple[tuple[str, ...], float]] = []
+    seen_higher: set[frozenset[str]] = set()
+    raw_higher = data.get("higher_order", [])
+    if not isinstance(raw_higher, list):
+        raise ValueError("sector overlap higher_order must be a list")
+    for index, raw in enumerate(raw_higher):
+        if not isinstance(raw, dict):
+            raise ValueError(f"higher_order[{index}] must be a mapping")
+        expected = {"sectors", "fraction"}
+        missing = sorted(expected - set(raw))
+        unknown_keys = sorted(set(raw) - expected)
+        if missing:
+            raise ValueError(f"higher_order[{index}] missing required keys: {missing}")
+        if unknown_keys:
+            raise ValueError(f"higher_order[{index}] unknown keys: {unknown_keys}")
+        sectors = raw["sectors"]
+        if (
+            not isinstance(sectors, list)
+            or len(sectors) < 3
+            or not all(isinstance(sector, str) and sector.strip() for sector in sectors)
+        ):
+            raise ValueError(f"higher_order[{index}].sectors must contain >=3 sector IDs")
+        if len(sectors) != len(set(sectors)):
+            raise ValueError(f"higher_order[{index}].sectors must not contain duplicates")
+        unknown_sectors = set(sectors) - valid_sector_ids
+        if unknown_sectors:
+            raise ValueError(
+                f"higher_order[{index}] references unknown sectors: {sorted(unknown_sectors)}"
+            )
+        key = frozenset(sectors)
+        if key in seen_higher:
+            raise ValueError(f"duplicate higher-order overlap set: {sorted(key)}")
+        seen_higher.add(key)
+        fraction = float(parse_metric(raw["fraction"], where=f"higher_order[{index}].fraction"))
+        if not 0.0 <= fraction <= 1.0:
+            raise ValueError(f"higher_order[{index}] fraction must be in [0,1]")
+        higher_order.append((tuple(sectors), fraction))
+
+    scenarios: dict[str, OverlapScenario] = {}
+    raw_scenarios = data.get("scenarios", [])
+    if not isinstance(raw_scenarios, list):
+        raise ValueError("sector overlap scenarios must be a list")
+    for index, raw in enumerate(raw_scenarios):
+        if not isinstance(raw, dict):
+            raise ValueError(f"scenarios[{index}] must be a mapping")
+        expected = {"id", "pairwise_multiplier", "higher_order_multiplier", "dependence"}
+        missing = sorted(expected - set(raw))
+        unknown_keys = sorted(set(raw) - expected)
+        if missing:
+            raise ValueError(f"scenarios[{index}] missing required keys: {missing}")
+        if unknown_keys:
+            raise ValueError(f"scenarios[{index}] unknown keys: {unknown_keys}")
+        scenario_id = raw["id"]
+        if not isinstance(scenario_id, str) or not scenario_id.strip():
+            raise ValueError(f"scenarios[{index}].id must be a non-empty string")
+        if scenario_id in scenarios:
+            raise ValueError(f"duplicate overlap scenario id: {scenario_id}")
+        values = {
+            key: float(parse_metric(raw[key], where=f"scenarios[{index}].{key}"))
+            for key in ("pairwise_multiplier", "higher_order_multiplier", "dependence")
+        }
+        if values["pairwise_multiplier"] < 0 or values["higher_order_multiplier"] < 0:
+            raise ValueError(f"scenarios[{index}] overlap multipliers must be non-negative")
+        if not 0.0 <= values["dependence"] <= 1.0:
+            raise ValueError(f"scenarios[{index}].dependence must be in [0,1]")
+        scenarios[scenario_id] = OverlapScenario(scenario_id, **values)
+    return out, higher_order, scenarios
+
+
+def _validate_overlap_meta(raw: object) -> None:
+    if raw is None:
+        return
+    if not isinstance(raw, dict):
+        raise ValueError("sector_overlap.yaml.meta must be a mapping")
+    unknown = sorted(set(raw) - {"note"})
+    if unknown:
+        raise ValueError(f"sector_overlap.yaml.meta unknown keys: {unknown}")
+    if "note" in raw and (not isinstance(raw["note"], str) or not raw["note"].strip()):
+        raise ValueError("sector_overlap.yaml.meta.note must be a non-empty string")

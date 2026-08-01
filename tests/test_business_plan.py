@@ -1,4 +1,4 @@
-"""Tests for the business-plan engine (no mocks; hand-computed values)."""
+"""Tests for the business-plan engine (hand-computed values)."""
 
 import math
 
@@ -358,3 +358,22 @@ def test_load_business_plans_rejects_empty(tmp_path):
     p = _write_plan_yaml(tmp_path, "plans: []\n")
     with pytest.raises(ValueError, match="no business plans defined"):
         bp.load_business_plans(p)
+
+
+def test_business_plan_loader_rejects_unknown_meta_key(tmp_path):
+    p = _write_plan_yaml(tmp_path, "meta:\n  typo: x\nplans: []\n")
+    with pytest.raises(ValueError, match="meta unknown keys"):
+        bp.load_business_plans(p)
+
+
+def test_business_plan_rejects_nonfinite_discount_rate():
+    with pytest.raises(ValueError, match="discount_rate"):
+        bp.BusinessPlan(
+            id="x",
+            name="x",
+            sector="s",
+            unit="u",
+            economics=bp.unit_economics(1.0, 0.5, 1.0, 1.0),
+            discount_rate=float("nan"),
+            cashflows_musd=[-1.0, 2.0],
+        )

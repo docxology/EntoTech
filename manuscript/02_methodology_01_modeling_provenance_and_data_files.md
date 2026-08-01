@@ -72,5 +72,10 @@ the live mix.
 | `business_plans.yaml` | Archetypal unit-economics + cash-flow series |
 | `claim_ledger.yaml` | Every headline number bound to a source + tag |
 
-A single validated loader (`config.load_yaml`) rejects unknown top-level keys
-**loudly** — a typo'd key never silently drops an assumption.
+A single validated loader (`config.load_yaml`) rejects duplicate keys and unknown
+top-level keys **loudly** — a typo'd or repeated key never silently drops or
+overwrites an assumption. Scenario multipliers and probabilities use the same
+provenance-bearing metric shape as the market inputs. The claim ledger is validated
+as a schema, and `recalibration_decisions.yaml` is bound to the live sector values:
+the corpus will not load if a reviewed revised/held decision drifts from the data it
+is supposed to document.

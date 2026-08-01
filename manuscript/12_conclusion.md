@@ -56,12 +56,14 @@ The quantitative picture (mixed-provenance — ~3% of sector metrics FACT plus p
 
 - A **~${{total_market_2024_busd:.1f}}B** aggregate market in 2024 growing to
   **~${{total_market_2035_base_busd:.1f}}B** by 2035 on the uncapped-CAGR *upper rail*
-  — a ~5× expansion concentrated in feed, food, infrastructure, and tech-enabled
-  non-agricultural pest control. That rail exceeds the sum of sector TAMs (${{sum_of_tams_busd:.1f}}B);
-  the TAM-respecting figure is ~${{tam_capped_2035_busd:.1f}}B (§7.1). The corpus-level
-  Monte-Carlo brackets the point with an explicit P10–P90 band.
+  — concentrated in feed, food, infrastructure, and tech-enabled non-agricultural
+  pest control. The sum of sector TAMs is **~${{sum_of_tams_busd:.1f}}B**;
+  **{{tam_breach_count}} of 12 sectors** breach their individual ceilings, while
+  the sector-capped roll-up is **~${{tam_capped_2035_busd:.1f}}B** (§7.1). The
+  corpus-level Monte-Carlo brackets the point with an explicit P10–P90 band.
 - A **mature cash base** (biocontrol, pollination — TRL 9) funding **high-growth
-  bets** (feed at 28% CAGR, best return-per-risk of the large markets).
+  bets** (feed at {{fastest_growing_cagr_pct:.0f}}% CAGR, best return-per-risk of
+  the large markets).
 - **Early optionality** in pharma and vector control, gated by upstream capability
   maturity that the Tech Tree's critical-depth and leverage analysis expose.
 - A mapped **frontier tier** (acoustic/EMF abatement, EMF pollination, phototactic
@@ -72,7 +74,7 @@ engines it now carries a **portfolio-analysis layer** — composite risk scoring
 risk-adjusted capital allocation, corpus-level aggregate Monte-Carlo, CAGR-vs-
 logistic bracketing, Tech-Tree leverage metrics, and comonotonic dependence-stress
 comparison that turns the independence caveat into a computed scenario pair. Every
-method is tested against hand-checked properties; 33 figures render deterministically
+method is tested against hand-checked properties; 34 figures render deterministically
 from the data (including a provenance dashboard of the live FACT/ESTIMATE/MODEL mix).
 
 Because every number lives in provenance-tagged YAML and every calculation is
@@ -80,7 +82,7 @@ tested, this is a **falsifiable, re-runnable instrument**, not a static report. 
 honest posture — sourced FACT anchors plus triangulated ESTIMATE priors, a claim
 ledger bound to the engine, a clean FACT-swap contract, a provenance watermark on
 every figure, an explicit speculative tier, and uncertainty bands that bracket
-rather than assert — is what makes it trustworthy as scaffolding for real diligence.
+rather than assert — is what makes it trustworthy as a foundation for real diligence.
 
 ## The One Non-Obvious Synthesis
 
@@ -115,8 +117,9 @@ than the growth curve alone implies.
 
 ## The Bets, Named
 
-- **Highest conviction:** Insect-Based Animal Feed — top attractiveness score (0.79),
-  fastest CAGR (28%), largest aggregate lever, on already-commercial (TRL 8)
+- **Highest conviction:** Insect-Based Animal Feed — top attractiveness score,
+  fastest CAGR ({{fastest_growing_cagr_pct:.0f}}%), largest aggregate lever, on
+  already-commercial (TRL 8)
   technology. The mature **biocontrol** insectary is the cash-generative anchor that
   funds the wait (best near-term IRR {{best_near_term_irr_pct:.0f}}% /
   payback {{best_near_term_payback_label}}, §8) — note the conviction

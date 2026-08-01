@@ -25,6 +25,18 @@ from .provenance import parse_metric
 from .simulation import sample_uniforms
 
 FERMI_TOP_KEYS = {"meta", "models"}
+FERMI_META_KEYS = {"note"}
+FERMI_MODEL_KEYS = {
+    "id",
+    "name",
+    "description",
+    "combine",
+    "point_method",
+    "unit",
+    "scale",
+    "factors",
+}
+FERMI_FACTOR_KEYS = {"id", "name", "low", "mid", "high"}
 
 
 def _triangular_ppf(u: np.ndarray, low: float, mid: float, high: float) -> np.ndarray:
@@ -34,6 +46,8 @@ def _triangular_ppf(u: np.ndarray, low: float, mid: float, high: float) -> np.nd
     sampling, where one quantile drives every factor identically.
     """
     span = high - low
+    if span <= 0:
+        return np.full_like(u, low, dtype=float)
     fc = (mid - low) / span  # CDF at the mode
     left = low + np.sqrt(u * span * (mid - low))
     right = high - np.sqrt((1.0 - u) * span * (high - mid))
@@ -51,6 +65,9 @@ class Factor:
     high: float
 
     def __post_init__(self) -> None:
+        values = (self.low, self.mid, self.high)
+        if not all(math.isfinite(value) and value >= 0.0 for value in values):
+            raise ValueError(f"factor {self.id!r}: band values must be finite and non-negative")
         if not (self.low <= self.mid <= self.high):
             raise ValueError(
                 f"factor {self.id!r}: require low<=mid<=high, "
@@ -97,6 +114,8 @@ class FermiModel:
             raise ValueError(f"point_method must be geometric|linear, got {self.point_method!r}")
         if not self.factors:
             raise ValueError(f"model {self.id!r} has no factors")
+        if not math.isfinite(self.scale) or self.scale <= 0.0:
+            raise ValueError(f"model {self.id!r} scale must be finite and positive")
 
     def _combine(self, values: np.ndarray, axis: int | None = None) -> float | np.ndarray:
         if self.combine == "product":
@@ -271,10 +290,22 @@ class FermiModel:
 
 
 def _parse_factor(raw: dict) -> Factor:
+    if not isinstance(raw, dict):
+        raise ValueError("Fermi factor must be a mapping")
+    missing = sorted(FERMI_FACTOR_KEYS - set(raw))
+    unknown = sorted(set(raw) - FERMI_FACTOR_KEYS)
+    if missing:
+        raise ValueError(f"Fermi factor missing required keys: {missing}")
+    if unknown:
+        raise ValueError(f"Fermi factor unknown keys: {unknown}")
     fid = raw["id"]
+    if not isinstance(fid, str) or not fid.strip():
+        raise ValueError("Fermi factor id must be a non-empty string")
+    if not isinstance(raw["name"], str) or not raw["name"].strip():
+        raise ValueError(f"factor {fid}.name must be a non-empty string")
     return Factor(
         id=fid,
-        name=raw.get("name", fid),
+        name=raw["name"],
         low=float(parse_metric(raw["low"], where=f"factor {fid}.low")),
         mid=float(parse_metric(raw["mid"], where=f"factor {fid}.mid")),
         high=float(parse_metric(raw["high"], where=f"factor {fid}.high")),
@@ -284,9 +315,37 @@ def _parse_factor(raw: dict) -> Factor:
 def load_fermi_models(path: Path = FERMI_YAML) -> dict[str, FermiModel]:
     """Load all Fermi models keyed by id."""
     data = load_yaml(path, allowed_top_keys=FERMI_TOP_KEYS)
+    _validate_meta(data.get("meta"), path)
+    raw_models = data.get("models")
+    if not isinstance(raw_models, list) or not raw_models:
+        raise ValueError(f"{path.name}: no Fermi models defined")
     models: dict[str, FermiModel] = {}
-    for raw in data.get("models", []):
+    for raw in raw_models:
+        if not isinstance(raw, dict):
+            raise ValueError("Fermi model entries must be mappings")
+        missing = sorted({"id", "name", "factors"} - set(raw))
+        unknown = sorted(set(raw) - FERMI_MODEL_KEYS)
+        if missing:
+            raise ValueError(f"Fermi model missing required keys: {missing}")
+        if unknown:
+            raise ValueError(f"Fermi model unknown keys: {unknown}")
         mid = raw["id"]
+        if not isinstance(mid, str) or not mid.strip():
+            raise ValueError("Fermi model id must be a non-empty string")
+        if not isinstance(raw["name"], str) or not raw["name"].strip():
+            raise ValueError(f"{mid}.name must be a non-empty string")
+        for key in ("description", "unit"):
+            if key in raw and (not isinstance(raw[key], str) or not raw[key].strip()):
+                raise ValueError(f"{mid}.{key} must be a non-empty string")
+        if mid in models:
+            raise ValueError(f"duplicate Fermi model id: {mid}")
+        factors = raw["factors"]
+        if not isinstance(factors, list) or not factors:
+            raise ValueError(f"{mid}.factors must be a non-empty list")
+        parsed_factors = [_parse_factor(f) for f in factors]
+        factor_ids = [factor.id for factor in parsed_factors]
+        if len(factor_ids) != len(set(factor_ids)):
+            raise ValueError(f"{mid}: duplicate factor ids")
         models[mid] = FermiModel(
             id=mid,
             name=raw["name"],
@@ -294,9 +353,23 @@ def load_fermi_models(path: Path = FERMI_YAML) -> dict[str, FermiModel]:
             combine=raw.get("combine", "product"),
             point_method=raw.get("point_method", "geometric"),
             unit=raw.get("unit", ""),
-            factors=[_parse_factor(f) for f in raw["factors"]],
-            scale=float(raw.get("scale", 1.0)),
+            factors=parsed_factors,
+            scale=(
+                float(parse_metric(raw["scale"], where=f"{mid}.scale")) if "scale" in raw else 1.0
+            ),
         )
     if not models:
         raise ValueError(f"{path.name}: no Fermi models defined")
     return models
+
+
+def _validate_meta(raw: object, path: Path) -> None:
+    if raw is None:
+        return
+    if not isinstance(raw, dict):
+        raise ValueError(f"{path.name}.meta must be a mapping")
+    unknown = sorted(set(raw) - FERMI_META_KEYS)
+    if unknown:
+        raise ValueError(f"{path.name}.meta unknown keys: {unknown}")
+    if "note" in raw and (not isinstance(raw["note"], str) or not raw["note"].strip()):
+        raise ValueError(f"{path.name}.meta.note must be a non-empty string")

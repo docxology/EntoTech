@@ -1,4 +1,4 @@
-"""Tests for the validated YAML loader (no mocks; real temp files)."""
+"""Tests for the validated YAML loader (real temp files)."""
 
 import pytest
 
@@ -34,3 +34,17 @@ def test_allowed_keys_pass(tmp_path):
     p = tmp_path / "x.yaml"
     p.write_text("meta: {}\nsectors: []\n", encoding="utf-8")
     assert load_yaml(p, allowed_top_keys={"meta", "sectors"}) == {"meta": {}, "sectors": []}
+
+
+def test_duplicate_top_level_key_raises(tmp_path):
+    p = tmp_path / "duplicate.yaml"
+    p.write_text("meta: {}\nmeta: {note: overwritten}\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="duplicate key"):
+        load_yaml(p)
+
+
+def test_duplicate_nested_key_raises(tmp_path):
+    p = tmp_path / "duplicate_nested.yaml"
+    p.write_text("meta:\n  note: first\n  note: second\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="duplicate key"):
+        load_yaml(p)

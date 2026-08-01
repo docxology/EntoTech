@@ -149,6 +149,11 @@ def test_model_validation():
         FermiModel("x", "x", "", "product", "linear", "u", [])
 
 
+def test_factor_rejects_nonfinite_band():
+    with pytest.raises(ValueError, match="finite"):
+        Factor("bad", "bad", float("nan"), 1.0, 2.0)
+
+
 def test_comonotonic_reproducible():
     m = _product_model()
     r1 = m.monte_carlo_comonotonic(seed=9, n=4000)

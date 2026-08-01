@@ -115,9 +115,7 @@ def monte_carlo_diagnostics(
     interval_low = mean - z * standard_error
     interval_high = mean + z * standard_error
     relative_mcse = standard_error / max(abs(mean), np.finfo(float).eps)
-    pooled_quantiles = np.percentile(
-        values, [10, 50, 90], method=cast(Any, quantile_method)
-    )
+    pooled_quantiles = np.percentile(values, [10, 50, 90], method=cast(Any, quantile_method))
     batch_quantiles = np.percentile(
         batches, [10, 50, 90], axis=1, method=cast(Any, quantile_method)
     )

@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import math
 from collections import Counter
+from datetime import date
 
 import _bootstrap  # noqa: F401  (sys.path setup)
 from entotech import analysis as an
@@ -20,6 +21,10 @@ from entotech import tech_tree as tt
 from entotech.corpus import HORIZON_YEARS, EntoTechCorpus
 from entotech.methodology import (
     BASE_YEAR,
+    EVIDENCE_AS_OF,
+    HISTORICAL_PRE1500_CUTOFF_YEAR,
+    HISTORICAL_PRE1900_CUTOFF_YEAR,
+    HISTORICAL_SOURCE_ERA_BANDS,
     HORIZON_YEAR,
     SIMULATION_CONFIDENCE_LEVEL,
     SIMULATION_DEFAULT_SEED,
@@ -39,40 +44,6 @@ from entotech.project_paths import MANUSCRIPT_DIR
 FERMI_MC_SEED = SIMULATION_DEFAULT_SEED
 FERMI_MC_N = SIMULATION_FERMI_SAMPLE_SIZE
 HISTORICAL_TOPIC = "premodern_entotech_history"
-PRE1500_SOURCE_CUTOFF_YEAR = 1500
-PRE1900_SOURCE_CUTOFF_YEAR = 1900
-HISTORICAL_SOURCE_ERA_BANDS = (
-    (
-        "Classical and late antique",
-        -350,
-        400,
-        "Observation, apiculture, insect products, and farm-handbook practice.",
-    ),
-    (
-        "Medieval agronomy",
-        401,
-        1499,
-        "Sericulture, apiculture, and pest practice transmitted through agronomic compilations.",
-    ),
-    (
-        "Early modern observability",
-        1500,
-        1699,
-        "Printed insect natural history, microscopy, experiment, anatomy, and metamorphosis.",
-    ),
-    (
-        "Eighteenth-century observation, taxonomy, and pest practice",
-        1700,
-        1799,
-        "Domestic pest practice, life-cycle observation, taxonomy, and apiculture become practical infrastructure.",
-    ),
-    (
-        "Nineteenth-century applied entomology",
-        1800,
-        1899,
-        "Disciplinary synthesis, economic entomology, edible insects, apiculture, biocontrol, sericulture pathology, and vector theory.",
-    ),
-)
 
 
 def _rounded_finite(value: float, digits: int) -> float | None:
@@ -90,7 +61,13 @@ def _historical_source_date_label(year: int, unit: str | None) -> str:
 
 def _build_historical_source_era_rows(chronology_rows: list[dict]) -> list[dict]:
     era_rows = []
-    for label, start_year, end_year, reading in HISTORICAL_SOURCE_ERA_BANDS:
+    for era in HISTORICAL_SOURCE_ERA_BANDS:
+        label, start_year, end_year, reading = (
+            era.label,
+            era.start_year,
+            era.end_year,
+            era.reading,
+        )
         rows = [row for row in chronology_rows if start_year <= row["source_year"] <= end_year]
         if not rows:
             continue
@@ -130,10 +107,10 @@ def _build_historical_source_vars(corpus: EntoTechCorpus) -> dict:
             }
         )
     pre1500_rows = [
-        row for row in chronology_rows if row["source_year"] < PRE1500_SOURCE_CUTOFF_YEAR
+        row for row in chronology_rows if row["source_year"] < HISTORICAL_PRE1500_CUTOFF_YEAR
     ]
     pre1900_rows = [
-        row for row in chronology_rows if row["source_year"] < PRE1900_SOURCE_CUTOFF_YEAR
+        row for row in chronology_rows if row["source_year"] < HISTORICAL_PRE1900_CUTOFF_YEAR
     ]
     era_rows = _build_historical_source_era_rows(pre1900_rows)
     return {
@@ -175,6 +152,16 @@ def build_variables(corpus: EntoTechCorpus) -> dict:
     frontier = an.corpus_risk_return_frontier(corpus)
     avt = an.aggregate_vs_tam(corpus)
     sev = an.scenario_expected_value(corpus)
+    attractiveness_rows = an.sector_attractiveness(corpus)
+    growth_rows = an.growth_contribution(corpus)
+    sensitivity_rows = dict(an.aggregate_cagr_sensitivity(corpus))
+    growth_by_id = {row.sector_id: row for row in growth_rows}
+    attractiveness_by_id = {row.sector_id: row for row in attractiveness_rows}
+    risk_adjusted_weights = an.portfolio_allocation(corpus)
+    portfolio_returns = an.portfolio_expected_returns(corpus)
+    overlap_surface = corpus.overlap_scenario_surface()
+    portfolio_sensitivity = an.portfolio_ranking_sensitivity(corpus)
+    base_overlap = overlap_surface["base_overlap"]
     feed_curve = lc.load_learning_curves()["insect_feed_meal"]
     plans = list(bp.load_business_plans().values())
     plan_by_id = {plan.id: plan for plan in plans}
@@ -187,20 +174,50 @@ def build_variables(corpus: EntoTechCorpus) -> dict:
         "total_market_2024_musd": round(corpus.total_market_2024(), 1),
         "total_market_2024_busd": round(corpus.total_market_2024() / 1000, 2),
         "net_total_market_2024_busd": round(corpus.net_total_market_2024() / 1000, 2),
+        "overlap_base_raw_net_market_2024_busd": round(base_overlap.raw_net_musd / 1000, 2),
+        "overlap_base_clamped_net_market_2024_busd": round(base_overlap.clamped_net_musd / 1000, 2),
+        "overlap_base_pairwise_deduction_busd": round(
+            base_overlap.pairwise_deduction_musd / 1000, 2
+        ),
+        "overlap_base_higher_order_addback_busd": round(
+            base_overlap.higher_order_addback_musd / 1000, 2
+        ),
+        "overlap_base_clamp_activated": base_overlap.clamp_activated,
+        "overlap_scenario_rows": [
+            {
+                "scenario_id": result.scenario_id,
+                "gross_busd": round(result.gross_musd / 1000, 2),
+                "pairwise_deduction_busd": round(result.pairwise_deduction_musd / 1000, 2),
+                "higher_order_addback_busd": round(result.higher_order_addback_musd / 1000, 2),
+                "raw_net_busd": round(result.raw_net_musd / 1000, 2),
+                "clamped_net_busd": round(result.clamped_net_musd / 1000, 2),
+                "clamp_activated": result.clamp_activated,
+                "dependence": result.dependence,
+            }
+            for result in overlap_surface.values()
+        ],
         "total_market_2035_base_musd": round(corpus.total_market_2035_base(), 1),
         "total_market_2035_base_busd": round(corpus.total_market_2035_base() / 1000, 2),
+        "fastest_growing_2035_busd": round(fg.projected(HORIZON_YEARS) / 1000, 1),
         "sum_of_tams_busd": round(avt.sum_of_tams_musd / 1000, 1),
         "tam_capped_2035_busd": round(avt.tam_capped_total_musd / 1000, 1),
         "tam_breach_count": len(avt.breaches),
-        "tam_breach_pct": round((avt.uncapped_over_sum_tam - 1) * 100, 0),
+        "tam_aggregate_gap_pct": round((avt.uncapped_over_sum_tam - 1) * 100, 0),
         "scenario_ev_2035_busd": round(sev.expected_value_musd / 1000, 1),
+        "scenario_bear_2035_busd": round(agg_band.bear[-1] / 1000, 1),
+        "scenario_base_2035_busd": round(agg_band.base[-1] / 1000, 1),
+        "scenario_bull_2035_busd": round(agg_band.bull[-1] / 1000, 1),
         "monte_carlo_sample_size": aggregate_mc_diagnostics.n,
         "monte_carlo_diagnostic_batch_count": aggregate_mc_diagnostics.batch_count,
         "monte_carlo_quantile_method": SIMULATION_QUANTILE_METHOD,
         "simulation_confidence_level_pct": round(SIMULATION_CONFIDENCE_LEVEL * 100, 0),
         "monte_carlo_relative_mcse_pct": round(aggregate_mc_diagnostics.relative_mcse * 100, 2),
-        "monte_carlo_error_interval_low_busd": round(aggregate_mc_diagnostics.interval_low / 1000, 2),
-        "monte_carlo_error_interval_high_busd": round(aggregate_mc_diagnostics.interval_high / 1000, 2),
+        "monte_carlo_error_interval_low_busd": round(
+            aggregate_mc_diagnostics.interval_low / 1000, 2
+        ),
+        "monte_carlo_error_interval_high_busd": round(
+            aggregate_mc_diagnostics.interval_high / 1000, 2
+        ),
         "monte_carlo_max_relative_quantile_spread_pct": round(
             aggregate_mc_diagnostics.max_relative_quantile_spread * 100, 2
         ),
@@ -296,13 +313,58 @@ def build_variables(corpus: EntoTechCorpus) -> dict:
             )
         },
         "top_attractiveness": [
-            {"name": a.name, "score": round(a.score, 2)}
-            for a in an.sector_attractiveness(corpus)[:3]
+            {"name": a.name, "score": round(a.score, 2)} for a in attractiveness_rows[:3]
         ],
+        "top_attractiveness_score": round(attractiveness_rows[0].score, 2),
+        "second_attractiveness_score": round(attractiveness_rows[1].score, 2),
+        "bioluminescent_attractiveness_score": round(
+            attractiveness_by_id["bioluminescent_novelty"].score, 2
+        ),
         "top_growth_share": [
             {"name": g.name, "growth_share_pct": round(g.growth_share * 100, 0)}
-            for g in an.growth_contribution(corpus)[:3]
+            for g in growth_rows[:3]
         ],
+        "feed_growth_share_pct": round(growth_by_id["insect_feed"].growth_share * 100, 0),
+        "structural_growth_share_pct": round(
+            growth_by_id["structural_pest_control"].growth_share * 100, 0
+        ),
+        "insect_food_growth_share_pct": round(growth_by_id["insect_food"].growth_share * 100, 0),
+        "top_three_growth_share_pct": round(
+            sum(row.growth_share for row in growth_rows[:3]) * 100, 0
+        ),
+        "feed_cagr_sensitivity_busd": round(sensitivity_rows["insect_feed"] / 1000, 1),
+        "sericulture_cagr_sensitivity_busd": round(
+            sensitivity_rows["sericulture_biomaterials"] / 1000, 1
+        ),
+        "structural_cagr_sensitivity_busd": round(
+            sensitivity_rows["structural_pest_control"] / 1000, 1
+        ),
+        "risk_adjusted_feed_weight_pct": round(risk_adjusted_weights["insect_feed"] * 100, 0),
+        "risk_adjusted_food_weight_pct": round(risk_adjusted_weights["insect_food"] * 100, 0),
+        "risk_adjusted_biocontrol_weight_pct": round(risk_adjusted_weights["biocontrol"] * 100, 0),
+        "portfolio_equal_return_pct": round(portfolio_returns["equal"] * 100, 1),
+        "portfolio_market_cap_return_pct": round(portfolio_returns["market_cap"] * 100, 1),
+        "portfolio_risk_adjusted_return_pct": round(portfolio_returns["risk_adjusted"] * 100, 1),
+        "portfolio_risk_adjusted_uplift_pct": round(
+            (portfolio_returns["risk_adjusted"] - portfolio_returns["equal"]) * 100, 1
+        ),
+        "portfolio_sensitivity_rows": [
+            {
+                "parameter": row.parameter,
+                "value": row.value,
+                "top_sector_id": row.top_sector_id,
+                "top_weight_pct": round(dict(row.allocation)[row.top_sector_id] * 100, 1),
+                "ranking": list(row.ranking),
+                "allocation": [
+                    {"sector_id": sector_id, "weight_pct": round(weight * 100, 1)}
+                    for sector_id, weight in row.allocation
+                ],
+            }
+            for row in portfolio_sensitivity
+        ],
+        "portfolio_composite_risk": round(frontier["portfolio_composite_risk"], 2),
+        "market_effective_sectors": round(mc["effective_sectors"], 1),
+        "market_largest_share_pct": round(mc["max_share"] * 100, 0),
         "aggregate_correlation_widening": round(
             an.aggregate_correlation_widening(corpus)["widening"], 2
         ),
@@ -324,6 +386,7 @@ def build_variables(corpus: EntoTechCorpus) -> dict:
         **_build_historical_source_vars(corpus),
         **_build_saturation_reach_vars(corpus),
         **_build_sector_depth_vars(corpus),
+        **_build_evidence_quality_vars(corpus),
         **_build_method_visualization_vars(corpus),
     }
 
@@ -390,6 +453,35 @@ def _build_sector_depth_vars(corpus: EntoTechCorpus) -> dict:
                 "fermi_model_count": row.fermi_model_count,
                 "business_plan_count": row.business_plan_count,
                 "next_lane": row.next_lane,
+            }
+            for row in rows
+        ],
+    }
+
+
+def _build_evidence_quality_vars(corpus: EntoTechCorpus) -> dict:
+    # Anchor the audit AND its emitted label to the configured snapshot date so a
+    # dated bundle is bit-reproducible (the as_of lives in methodology.yaml, not
+    # the wall clock). Fall back to today when no snapshot is configured.
+    snapshot = EVIDENCE_AS_OF if EVIDENCE_AS_OF is not None else date.today()
+    rows = an.evidence_quality_audit(corpus, as_of=snapshot)
+    weakest = rows[0]
+    return {
+        "evidence_quality_as_of": snapshot.isoformat(),
+        "evidence_quality_weakest_sector": weakest.name,
+        "evidence_quality_weakest_score_pct": round(weakest.quality_score * 100, 0),
+        "evidence_quality_total_stale_records": sum(row.stale_record_count for row in rows),
+        "evidence_quality_total_gate_records": sum(row.gate_topic_count for row in rows),
+        "evidence_quality_rows": [
+            {
+                "sector_id": row.sector_id,
+                "name": row.name,
+                "quality_score_pct": round(row.quality_score * 100, 0),
+                "record_count": row.record_count,
+                "topic_count": row.topic_count,
+                "source_type_count": row.source_type_count,
+                "stale_record_count": row.stale_record_count,
+                "gate_topic_count": row.gate_topic_count,
             }
             for row in rows
         ],
@@ -499,12 +591,15 @@ def to_markdown(v: dict) -> str:
         "sectors",
         "business_plans",
         "sector_depth_rows",
+        "evidence_quality_rows",
         "historical_source_chronology_rows",
         "pre1500_source_chronology_rows",
         "pre1900_source_chronology_rows",
         "pre1900_source_era_rows",
         "top_attractiveness",
         "top_growth_share",
+        "overlap_scenario_rows",
+        "portfolio_sensitivity_rows",
     }
     for k, val in v.items():
         if k in _scalar_skip:
@@ -547,6 +642,32 @@ def to_markdown(v: dict) -> str:
             f"{row['evidence_record_count']} | {row['evidence_topic_count']} | "
             f"{row['source_type_count']} | {row['fermi_model_count']} | "
             f"{row['business_plan_count']} | {row['next_lane']} |"
+        )
+    lines += [
+        "",
+        "## Overlap scenario surface (engine-computed)",
+        "",
+        "| scenario | gross ($B) | pairwise deduction ($B) | higher-order addback ($B) | raw net ($B) | clamped net ($B) | clamp | dependence |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | --- | ---: |",
+    ]
+    for row in v["overlap_scenario_rows"]:
+        lines.append(
+            f"| {row['scenario_id']} | {row['gross_busd']} | {row['pairwise_deduction_busd']} | "
+            f"{row['higher_order_addback_busd']} | {row['raw_net_busd']} | "
+            f"{row['clamped_net_busd']} | {row['clamp_activated']} | {row['dependence']} |"
+        )
+    lines += [
+        "",
+        "## Portfolio ranking sensitivity (engine-computed)",
+        "",
+        "| parameter | value | top sector | top weight (%) | ranking (top three) |",
+        "| --- | ---: | --- | ---: | --- |",
+    ]
+    for row in v["portfolio_sensitivity_rows"]:
+        ranking = " > ".join(row["ranking"][:3])
+        lines.append(
+            f"| {row['parameter']} | {row['value']} | {row['top_sector_id']} | "
+            f"{row['top_weight_pct']} | {ranking} |"
         )
     lines += [
         "",
