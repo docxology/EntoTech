@@ -90,6 +90,40 @@ def test_claims_reject_collection_value(tmp_path):
         load_claims(path)
 
 
+def test_claims_reject_malformed_range_string(tmp_path):
+    path = _write_claims(
+        tmp_path,
+        """
+        claims:
+          - id: c1
+            statement: A claim
+            source: a source
+            confidence: high
+            tag: FACT
+            value: "235-Hmm"
+        """,
+    )
+    with pytest.raises(ValueError, match="number or 'low-high' range"):
+        load_claims(path)
+
+
+def test_claims_accept_valid_range_string(tmp_path):
+    path = _write_claims(
+        tmp_path,
+        """
+        claims:
+          - id: c1
+            statement: A claim
+            source: a source
+            confidence: high
+            tag: FACT
+            value: "235-577"
+        """,
+    )
+    rows = load_claims(path)
+    assert rows[0]["value"] == "235-577"
+
+
 def test_claims_reject_unknown_meta_key(tmp_path):
     path = _write_claims(
         tmp_path,

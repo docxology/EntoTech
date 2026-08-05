@@ -3,7 +3,52 @@
 import numpy as np
 import pytest
 
-from entotech.simulation import monte_carlo_diagnostics, sample_uniforms
+from entotech.simulation import (
+    monte_carlo_diagnostics,
+    sample_triangular,
+    sample_uniforms,
+    triangular_ppf,
+)
+
+
+def test_triangular_ppf_endpoints_and_mode():
+    u = np.array([0.0, 1.0])
+    out = triangular_ppf(u, 2.0, 5.0, 10.0)
+    assert out[0] == pytest.approx(2.0)
+    assert out[1] == pytest.approx(10.0)
+    fc = (5.0 - 2.0) / (10.0 - 2.0)
+    assert triangular_ppf(np.array([fc]), 2.0, 5.0, 10.0)[0] == pytest.approx(5.0)
+
+
+def test_sample_triangular_reproducible_constant_band_and_shared_u():
+    a = sample_triangular(np.random.default_rng(3), 1.0, 2.0, 4.0, 1000)
+    b = sample_triangular(np.random.default_rng(3), 1.0, 2.0, 4.0, 1000)
+    np.testing.assert_array_equal(a, b)
+    # degenerate point band -> constant, and does not consume the RNG stream.
+    out = sample_triangular(np.random.default_rng(9), 5.0, 5.0, 5.0, 50)
+    np.testing.assert_array_equal(out, np.full(50, 5.0))
+    # shared_u couples the draw to an external quantile array.
+    u = np.full(5, 0.5)
+    out2 = sample_triangular(np.random.default_rng(1), 0.0, 1.0, 2.0, 5, shared_u=u)
+    np.testing.assert_array_equal(out2, triangular_ppf(u, 0.0, 1.0, 2.0))
+
+
+def test_sample_triangular_inverted_band_raises():
+    with pytest.raises(ValueError, match="low<=mid<=high"):
+        sample_triangular(np.random.default_rng(1), 3.0, 2.0, 1.0, 10)
+
+
+def test_mc_diagnostics_near_zero_mean_uses_absolute_mcse_floor():
+    # Deterministic zero-mean alternating sequence: tiny absolute standard error,
+    # astronomically large relative MCSE (mean ~= 0). The absolute floor must
+    # recognize the run as converged instead of flagging a perfectly stable
+    # near-zero mean as unconverged at any sample size.
+    samples = np.tile([0.001, -0.001], 50000)
+    diag = monte_carlo_diagnostics(samples, sampling="random", batch_count=4)
+    assert diag.mean == pytest.approx(0.0, abs=1e-12)
+    assert diag.standard_error <= diag.absolute_mcse_target
+    assert diag.relative_mcse > 1.0  # relative criterion alone would fail
+    assert diag.converged
 
 
 def test_random_uniforms_are_reproducible():

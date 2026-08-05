@@ -211,15 +211,15 @@ def test_comonotonic_band_wider_for_current_model_scenario():
 
 
 def test_triangular_ppf_endpoints():
-    from entotech.fermi import _triangular_ppf
+    from entotech.simulation import triangular_ppf
 
     u = np.array([0.0, 1.0])
-    out = _triangular_ppf(u, 2.0, 5.0, 10.0)
+    out = triangular_ppf(u, 2.0, 5.0, 10.0)
     assert out[0] == pytest.approx(2.0)
     assert out[1] == pytest.approx(10.0)
     # At the CDF value of the mode, the ppf returns the mode.
     fc = (5.0 - 2.0) / (10.0 - 2.0)
-    assert _triangular_ppf(np.array([fc]), 2.0, 5.0, 10.0)[0] == pytest.approx(5.0)
+    assert triangular_ppf(np.array([fc]), 2.0, 5.0, 10.0)[0] == pytest.approx(5.0)
 
 
 def test_load_real_models():

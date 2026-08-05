@@ -86,6 +86,7 @@ def _valid_methodology() -> str:
           diagnostic_batch_count: {value: 4, source: x, confidence: high, tag: MODEL}
           confidence_level: {value: 0.95, source: x, confidence: high, tag: MODEL}
           relative_mcse_target: {value: 0.01, source: x, confidence: high, tag: MODEL}
+          absolute_mcse_target: {value: 0.001, source: x, confidence: high, tag: MODEL}
           quantile_stability_target: {value: 0.05, source: x, confidence: high, tag: MODEL}
           quantile_method: {value: linear, source: x, confidence: high, tag: MODEL}
         evidence:
@@ -547,6 +548,14 @@ def test_p_nonpositive_ceiling_raises(tmp_path):
         pj.load_projection_params(path=_write(tmp_path / "projections.yaml", body))
 
 
+def test_p_som_exceeds_adoption_ceiling_raises(tmp_path):
+    body = _valid_proj().replace(
+        "adoption_ceiling: {value: 9000", "adoption_ceiling: {value: 500", 1
+    )
+    with pytest.raises(ValueError, match="adoption_ceiling"):
+        pj.load_projection_params(path=_write(tmp_path / "projections.yaml", body))
+
+
 def test_p_scenario_probabilities_must_sum_to_one(tmp_path):
     body = _valid_proj().replace("value: 0.20", "value: 0.02", 1)
     with pytest.raises(ValueError, match="sum to 1"):
@@ -634,6 +643,41 @@ def test_s_frontier_not_bool_raises(tmp_path):
 def test_s_nonempty_string_list_raises(tmp_path):
     body = _valid_sector().replace("players: [A]", "players: [A, '']", 1)
     with pytest.raises(ValueError, match="non-empty strings"):
+        sc.load_sectors(path=_write(tmp_path / "sectors.yaml", _sector_yaml(body)))
+
+
+def test_s_sector_trl_non_integer_raises(tmp_path):
+    body = _valid_sector().replace("trl: {value: 8,", "trl: {value: 12.5,")
+    with pytest.raises(ValueError, match="integer in \\[1, 9\\]"):
+        sc.load_sectors(path=_write(tmp_path / "sectors.yaml", _sector_yaml(body)))
+
+
+def test_s_sector_trl_out_of_range_raises(tmp_path):
+    body = _valid_sector().replace("trl: {value: 8,", "trl: {value: 10,")
+    with pytest.raises(ValueError, match="integer in \\[1, 9\\]"):
+        sc.load_sectors(path=_write(tmp_path / "sectors.yaml", _sector_yaml(body)))
+
+
+def test_s_sector_negative_market_raises(tmp_path):
+    body = _valid_sector().replace(
+        "market_size_2024: {value: 1500,", "market_size_2024: {value: -500,"
+    )
+    with pytest.raises(ValueError, match="market_size_2024 must be non-negative"):
+        sc.load_sectors(path=_write(tmp_path / "sectors.yaml", _sector_yaml(body)))
+
+
+def test_s_sector_negative_cagr_raises(tmp_path):
+    body = _valid_sector().replace("cagr: {value: 0.25,", "cagr: {value: -0.2,")
+    with pytest.raises(ValueError, match="cagr must be non-negative"):
+        sc.load_sectors(path=_write(tmp_path / "sectors.yaml", _sector_yaml(body)))
+
+
+def test_s_subsector_negative_cagr_raises(tmp_path):
+    body = _valid_sector().replace(
+        "cagr: {value: 0.2, source: s, confidence: low, tag: ESTIMATE}",
+        "cagr: {value: -0.1, source: s, confidence: low, tag: ESTIMATE}",
+    )
+    with pytest.raises(ValueError, match="cagr must be non-negative"):
         sc.load_sectors(path=_write(tmp_path / "sectors.yaml", _sector_yaml(body)))
 
 

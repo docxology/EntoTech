@@ -14,7 +14,7 @@ from typing import Any, cast
 
 import numpy as np
 
-from .config import load_yaml
+from .config import load_yaml, validate_meta
 from .methodology import (
     SIMULATION_DEFAULT_SEED,
     SIMULATION_FERMI_SAMPLE_SIZE,
@@ -22,7 +22,7 @@ from .methodology import (
 )
 from .project_paths import FERMI_YAML
 from .provenance import parse_metric
-from .simulation import sample_uniforms
+from .simulation import sample_triangular, sample_uniforms
 
 FERMI_TOP_KEYS = {"meta", "models"}
 FERMI_META_KEYS = {"note"}
@@ -37,21 +37,6 @@ FERMI_MODEL_KEYS = {
     "factors",
 }
 FERMI_FACTOR_KEYS = {"id", "name", "low", "mid", "high"}
-
-
-def _triangular_ppf(u: np.ndarray, low: float, mid: float, high: float) -> np.ndarray:
-    """Inverse CDF (quantile function) of a triangular(low, mid, high) distribution.
-
-    Maps shared uniform draws ``u`` to triangular values — the basis of comonotonic
-    sampling, where one quantile drives every factor identically.
-    """
-    span = high - low
-    if span <= 0:
-        return np.full_like(u, low, dtype=float)
-    fc = (mid - low) / span  # CDF at the mode
-    left = low + np.sqrt(u * span * (mid - low))
-    right = high - np.sqrt((1.0 - u) * span * (high - mid))
-    return np.where(u < fc, left, right)
 
 
 @dataclass(frozen=True)
@@ -208,11 +193,7 @@ class FermiModel:
         rng = np.random.default_rng(seed)
         draws = np.empty((n, len(self.factors)), dtype=float)
         for j, f in enumerate(self.factors):
-            if f.low == f.high:
-                draws[:, j] = f.mid
-            else:
-                u = sample_uniforms(rng, n, method=sampling)
-                draws[:, j] = _triangular_ppf(u, f.low, f.mid, f.high)
+            draws[:, j] = sample_triangular(rng, f.low, f.mid, f.high, n, sampling=sampling)
         combined = np.asarray(self._combine(draws, axis=1), dtype=float) * self.scale
         quantiles = np.percentile(
             combined, [10, 50, 90], method=cast(Any, SIMULATION_QUANTILE_METHOD)
@@ -249,10 +230,9 @@ class FermiModel:
         u = sample_uniforms(rng, n, method=sampling)  # one shared quantile per draw
         draws = np.empty((n, len(self.factors)), dtype=float)
         for j, f in enumerate(self.factors):
-            if f.low == f.high:
-                draws[:, j] = f.mid
-            else:
-                draws[:, j] = _triangular_ppf(u, f.low, f.mid, f.high)
+            draws[:, j] = sample_triangular(
+                rng, f.low, f.mid, f.high, n, sampling=sampling, shared_u=u
+            )
         combined = np.asarray(self._combine(draws, axis=1), dtype=float) * self.scale
         quantiles = np.percentile(
             combined, [10, 50, 90], method=cast(Any, SIMULATION_QUANTILE_METHOD)
@@ -270,15 +250,21 @@ class FermiModel:
     def sensitivity(self) -> list[tuple[str, float]]:
         """Tornado ranking: each factor's output swing with others held at mid.
 
-        Returns ``[(factor_id, swing), ...]`` sorted by swing descending.
+        Returns ``[(factor_id, swing), ...]`` sorted by swing descending. Swings
+        are expressed in the model's output units (``scale`` applied), matching
+        :meth:`estimate`. The swing basis is the raw combine (product or sum) —
+        consistent with the headline for ``product`` and ``sum``/``linear``
+        models; for ``sum``/``geometric`` models the tornado ranks on the
+        additive basis while the point estimate uses the geometric mean of mids
+        (documented approximation; no shipped model uses that combination).
         """
         mids = {f.id: f.mid for f in self.factors}
         ranking: list[tuple[str, float]] = []
         for f in self.factors:
             low_vals = np.array([(f.low if g.id == f.id else mids[g.id]) for g in self.factors])
             high_vals = np.array([(f.high if g.id == f.id else mids[g.id]) for g in self.factors])
-            out_low = float(self._combine(low_vals))
-            out_high = float(self._combine(high_vals))
+            out_low = float(self._combine(low_vals)) * self.scale
+            out_high = float(self._combine(high_vals)) * self.scale
             ranking.append((f.id, abs(out_high - out_low)))
         return sorted(ranking, key=lambda t: t[1], reverse=True)
 
@@ -383,12 +369,4 @@ def load_fermi_models(path: Path = FERMI_YAML) -> dict[str, FermiModel]:
 
 
 def _validate_meta(raw: object, path: Path) -> None:
-    if raw is None:
-        return
-    if not isinstance(raw, dict):
-        raise ValueError(f"{path.name}.meta must be a mapping")
-    unknown = sorted(set(raw) - FERMI_META_KEYS)
-    if unknown:
-        raise ValueError(f"{path.name}.meta unknown keys: {unknown}")
-    if "note" in raw and (not isinstance(raw["note"], str) or not raw["note"].strip()):
-        raise ValueError(f"{path.name}.meta.note must be a non-empty string")
+    validate_meta(raw, FERMI_META_KEYS, path)

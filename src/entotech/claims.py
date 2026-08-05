@@ -9,10 +9,11 @@ rows directly, while this loader makes the provenance contract fail closed.
 from __future__ import annotations
 
 import math
+import re
 from pathlib import Path
 from typing import Any
 
-from .config import load_yaml
+from .config import load_yaml, validate_meta
 from .project_paths import CLAIM_LEDGER_YAML
 from .provenance import Provenance
 
@@ -79,8 +80,17 @@ def _required_string(raw: dict[str, Any], key: str, where: str) -> str:
     return value
 
 
+_CLAIM_RANGE_RE = re.compile(r"-?\d+(?:,\d+)*(?:\s*-\s*-?\d+(?:,\d+)*)?\Z")
+
+
 def _validate_claim_value(value: object, where: str) -> None:
-    """Allow a finite scalar or disclosed range string, never a collection."""
+    """Allow a finite scalar or a disclosed numeric-range string, never a collection.
+
+    A string claim value is either a single number (``"1730"``) or a low-high
+    range (``"235-577"``); anything else (``"abc"``, ``"1,,2"``,
+    ``"235-577-999"``) is a malformed value and must fail closed rather than load
+    as if it were a valid disclosed range.
+    """
     if isinstance(value, bool):
         raise ValueError(f"{where}.value must not be boolean")
     if isinstance(value, (int, float)):
@@ -88,17 +98,13 @@ def _validate_claim_value(value: object, where: str) -> None:
             raise ValueError(f"{where}.value must be finite")
         return
     if isinstance(value, str) and value.strip():
+        if _CLAIM_RANGE_RE.fullmatch(value.strip()) is None:
+            raise ValueError(
+                f"{where}.value range string must be a number or 'low-high' range, got {value!r}"
+            )
         return
     raise ValueError(f"{where}.value must be a finite scalar or non-empty range string")
 
 
 def _validate_meta(raw: object, path: Path) -> None:
-    if raw is None:
-        return
-    if not isinstance(raw, dict):
-        raise ValueError(f"{path.name}.meta must be a mapping")
-    unknown = sorted(set(raw) - CLAIM_META_KEYS)
-    if unknown:
-        raise ValueError(f"{path.name}.meta unknown keys: {unknown}")
-    if "note" in raw and (not isinstance(raw["note"], str) or not raw["note"].strip()):
-        raise ValueError(f"{path.name}.meta.note must be a non-empty string")
+    validate_meta(raw, CLAIM_META_KEYS, path)

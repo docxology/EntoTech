@@ -10,7 +10,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from .config import load_yaml
+from .config import load_yaml, validate_meta
 from .project_paths import SECTORS_YAML
 from .provenance import Metric, parse_metric
 
@@ -117,14 +117,33 @@ def _parse_subsector(raw: dict) -> Subsector:
         or not raw["name"].strip()
     ):
         raise ValueError("subsector id and name must be non-empty strings")
+    market = parse_metric(raw["market_size_2024"], where=f"subsector {sid}.market_size_2024")
+    cagr = parse_metric(raw["cagr"], where=f"subsector {sid}.cagr")
+    _validate_market_cagr(sid, float(market), float(cagr))
     return Subsector(
         id=sid,
         name=raw["name"],
-        market_size_2024_metric=parse_metric(
-            raw["market_size_2024"], where=f"subsector {sid}.market_size_2024"
-        ),
-        cagr_metric=parse_metric(raw["cagr"], where=f"subsector {sid}.cagr"),
+        market_size_2024_metric=market,
+        cagr_metric=cagr,
     )
+
+
+def _validate_market_cagr(sid: str, market: float, cagr: float) -> None:
+    """Range-guard sector/subsector numeric inputs.
+
+    ``market_size_2024`` must be non-negative and ``cagr`` non-negative: the
+    scenario-band machinery scales a sector's CAGR by bear/base/bull multipliers
+    (validated ordered ``bear<=base<=bull``), which is only well-defined for
+    non-negative growth — a negative CAGR inverts the band ordering and silently
+    collapses or crashes the aggregate Monte-Carlo / scenario engines. A declining
+    market is out of scope for the current framework (noted in the backlog); a
+    malformed negative value must fail closed here, not flow into
+    ``total_market_2024`` or the manuscript.
+    """
+    if market < 0.0:
+        raise ValueError(f"{sid}.market_size_2024 must be non-negative, got {market}")
+    if cagr < 0.0:
+        raise ValueError(f"{sid}.cagr must be non-negative, got {cagr}")
 
 
 def _parse_sector(raw: dict) -> Sector:
@@ -163,15 +182,20 @@ def _parse_sector(raw: dict) -> Sector:
     frontier = raw.get("frontier", False)
     if not isinstance(frontier, bool):
         raise ValueError(f"sector {sid}.frontier must be boolean")
+    market = parse_metric(raw["market_size_2024"], where=f"sector {sid}.market_size_2024")
+    cagr = parse_metric(raw["cagr"], where=f"sector {sid}.cagr")
+    trl = parse_metric(raw["trl"], where=f"sector {sid}.trl")
+    _validate_market_cagr(sid, float(market), float(cagr))
+    trl_value = float(trl)
+    if not trl_value.is_integer() or not 1 <= trl_value <= 9:
+        raise ValueError(f"sector {sid}.trl must be an integer in [1, 9], got {trl_value}")
     return Sector(
         id=sid,
         name=raw["name"],
         description=raw.get("description", ""),
-        market_size_2024_metric=parse_metric(
-            raw["market_size_2024"], where=f"sector {sid}.market_size_2024"
-        ),
-        cagr_metric=parse_metric(raw["cagr"], where=f"sector {sid}.cagr"),
-        trl_metric=parse_metric(raw["trl"], where=f"sector {sid}.trl"),
+        market_size_2024_metric=market,
+        cagr_metric=cagr,
+        trl_metric=trl,
         players=lists["players"],
         business_models=lists["business_models"],
         drivers=lists["drivers"],
@@ -203,20 +227,13 @@ def _string_list(raw: object, where: str) -> list[str]:
 
 
 def _validate_meta(raw: object, path: Path) -> None:
-    if raw is None:
-        return
-    if not isinstance(raw, dict):
-        raise ValueError(f"{path.name}.meta must be a mapping")
-    unknown = sorted(set(raw) - SECTOR_META_KEYS)
-    if unknown:
-        raise ValueError(f"{path.name}.meta unknown keys: {unknown}")
-    if "unit" in raw and (not isinstance(raw["unit"], str) or not raw["unit"].strip()):
-        raise ValueError(f"{path.name}.meta.unit must be a non-empty string")
-    if "note" in raw and (not isinstance(raw["note"], str) or not raw["note"].strip()):
-        raise ValueError(f"{path.name}.meta.note must be a non-empty string")
-    for key in ("base_year", "horizon_year"):
-        if key in raw and (isinstance(raw[key], bool) or not isinstance(raw[key], int)):
-            raise ValueError(f"{path.name}.meta.{key} must be an integer")
+    validate_meta(
+        raw,
+        SECTOR_META_KEYS,
+        path,
+        string_keys={"unit", "note"},
+        int_keys={"base_year", "horizon_year"},
+    )
 
 
 def total_market_2024(sectors: list[Sector]) -> float:

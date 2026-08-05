@@ -7,6 +7,32 @@ import pytest
 from entotech import business_plan as bp
 
 
+def test_load_rejects_gordon_terminal_growth_at_or_above_discount_rate(tmp_path):
+    p = tmp_path / "plans.yaml"
+    p.write_text(
+        """meta:
+  currency: USD
+  note: n
+plans:
+  - id: p
+    name: P
+    sector: s
+    unit: u
+    price_per_unit: {value: 10, source: x, confidence: medium, tag: MODEL}
+    variable_cost_per_unit: {value: 4, source: x, confidence: medium, tag: MODEL}
+    fixed_cost_annual: {value: 100, source: x, confidence: medium, tag: MODEL}
+    annual_units: {value: 100, source: x, confidence: medium, tag: MODEL}
+    discount_rate: {value: 0.10, source: x, confidence: medium, tag: MODEL}
+    cashflows_musd: {value: [-100, 30, 40, 50], source: x, confidence: medium, tag: MODEL}
+    terminal_method: gordon
+    terminal_growth: {value: 0.15, source: x, confidence: medium, tag: MODEL}
+""",
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="discount_rate > terminal_growth"):
+        bp.load_business_plans(path=p)
+
+
 def test_unit_economics_hand_calc():
     e = bp.unit_economics(
         price_per_unit=10.0,

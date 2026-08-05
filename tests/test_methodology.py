@@ -52,6 +52,24 @@ def test_methodology_config_rejects_bad_as_of(tmp_path):
         mt.load_methodology_config(path=_write(tmp_path, body))
 
 
+def test_methodology_config_rejects_unknown_meta_key(tmp_path):
+    body = _valid_methodology_yaml().replace("time:\n", "meta:\n  typo: 1\ntime:\n", 1)
+    with pytest.raises(ValueError, match="meta unknown keys"):
+        mt.load_methodology_config(path=_write(tmp_path, body))
+
+
+def test_methodology_config_rejects_non_integer_schema_version(tmp_path):
+    body = _valid_methodology_yaml().replace("time:\n", "meta:\n  schema_version: '1'\ntime:\n", 1)
+    with pytest.raises(ValueError, match="schema_version must be an integer"):
+        mt.load_methodology_config(path=_write(tmp_path, body))
+
+
+def test_methodology_config_accepts_bare_meta_note(tmp_path):
+    body = _valid_methodology_yaml().replace("time:\n", "meta:\n  note: n\ntime:\n", 1)
+    config = mt.load_methodology_config(path=_write(tmp_path, body))
+    assert config.horizon_year == 2035
+
+
 def test_methodology_config_rejects_unknown_top_level_key(tmp_path):
     body = "as_of_typo: 1\n" + _valid_methodology_yaml()
     with pytest.raises(ValueError, match="unknown top-level keys"):
@@ -114,6 +132,7 @@ def test_methodology_config_rejects_unknown_nested_keys(tmp_path):
               diagnostic_batch_count: {metric}
               confidence_level: {metric}
               relative_mcse_target: {metric}
+              absolute_mcse_target: {metric}
               quantile_stability_target: {metric}
               quantile_method:
                 value: linear
@@ -198,6 +217,7 @@ def _valid_methodology_yaml(
           diagnostic_batch_count: {{value: 4, source: x, confidence: high, tag: MODEL}}
           confidence_level: {{value: 0.95, source: x, confidence: high, tag: MODEL}}
           relative_mcse_target: {{value: 0.01, source: x, confidence: high, tag: MODEL}}
+          absolute_mcse_target: {{value: 0.001, source: x, confidence: high, tag: MODEL}}
           quantile_stability_target: {{value: 0.05, source: x, confidence: high, tag: MODEL}}
           quantile_method: {{value: linear, source: x, confidence: high, tag: MODEL}}
         evidence:

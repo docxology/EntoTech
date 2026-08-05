@@ -72,3 +72,39 @@ def load_yaml(path: Path, *, allowed_top_keys: set[str] | None = None) -> dict[s
                 f"allowed: {sorted(allowed_top_keys)}"
             )
     return data
+
+
+def validate_meta(
+    raw: object,
+    allowed_keys: set[str],
+    path: Path,
+    *,
+    string_keys: set[str] | None = None,
+    int_keys: set[str] | None = None,
+) -> None:
+    """Shared fail-closed validation for a loader's ``meta`` block.
+
+    Checks the block is a mapping, rejects unknown keys, and requires every
+    string-valued key to be non-empty. Loaders with typed meta keys pass
+    ``string_keys`` / ``int_keys`` for the keys they type-check; when
+    ``string_keys`` is None every present value must be a non-empty string (the
+    common case — most meta blocks carry only ``note``/``currency``/``as_of``).
+
+    Centralizing this removes the near-identical hand-copied ``_validate_meta``
+    bodies that drifted across the loaders (a guard added to one loader would
+    never reach its siblings).
+    """
+    if raw is None:
+        return
+    if not isinstance(raw, dict):
+        raise ValueError(f"{path.name}.meta must be a mapping")
+    unknown = sorted(set(raw) - allowed_keys)
+    if unknown:
+        raise ValueError(f"{path.name}.meta unknown keys: {unknown}")
+    checked_strings = string_keys if string_keys is not None else set(raw)
+    for key in checked_strings & set(raw):
+        if not isinstance(raw[key], str) or not raw[key].strip():
+            raise ValueError(f"{path.name}.meta.{key} must be a non-empty string")
+    for key in int_keys or set():
+        if key in raw and (isinstance(raw[key], bool) or not isinstance(raw[key], int)):
+            raise ValueError(f"{path.name}.meta.{key} must be an integer")

@@ -21,21 +21,9 @@ def test_cagr_negative_years_raises():
         pj.cagr_project(100, 0.1, -1)
 
 
-def test_cagr_series_length_and_endpoints():
-    s = pj.cagr_series(100.0, 0.1, 5)
-    assert len(s) == 6
-    assert s[0] == 100.0
-    assert s[-1] == pytest.approx(100.0 * 1.1**5)
-
-
 def test_logistic_midpoint_is_half():
     val = pj.logistic_adoption(t=2030, ceiling=1000, t50=2030, steepness=0.5)
     assert val == pytest.approx(500.0)
-
-
-def test_logistic_monotone_increasing():
-    ys = pj.logistic_series(list(range(2024, 2036)), ceiling=1000, t50=2030, steepness=0.5)
-    assert all(b >= a for a, b in zip(ys, ys[1:], strict=False))
 
 
 def test_logistic_bounded_by_ceiling():

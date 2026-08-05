@@ -254,6 +254,36 @@ def test_sector_depth_config_rejects_fractional_count_threshold(corpus, tmp_path
         an.sector_depth_audit(corpus)
 
 
+def test_sector_depth_link_missing_rationale_raises(corpus, tmp_path, monkeypatch):
+    raw = yaml.safe_load(an.SECTOR_DEPTH_YAML.read_text(encoding="utf-8"))
+    del raw["fermi_model_sector_links"][0]["rationale"]
+    p = tmp_path / "sector_depth.yaml"
+    p.write_text(yaml.safe_dump(raw), encoding="utf-8")
+    monkeypatch.setattr(an, "SECTOR_DEPTH_YAML", p)
+    with pytest.raises(ValueError, match="rationale"):
+        an.sector_depth_audit(corpus)
+
+
+def test_sector_depth_link_unknown_key_raises(corpus, tmp_path, monkeypatch):
+    raw = yaml.safe_load(an.SECTOR_DEPTH_YAML.read_text(encoding="utf-8"))
+    raw["fermi_model_sector_links"][0]["extra"] = 1
+    p = tmp_path / "sector_depth.yaml"
+    p.write_text(yaml.safe_dump(raw), encoding="utf-8")
+    monkeypatch.setattr(an, "SECTOR_DEPTH_YAML", p)
+    with pytest.raises(ValueError, match="unknown keys"):
+        an.sector_depth_audit(corpus)
+
+
+def test_sector_depth_link_non_string_sector_ids_raises(corpus, tmp_path, monkeypatch):
+    raw = yaml.safe_load(an.SECTOR_DEPTH_YAML.read_text(encoding="utf-8"))
+    raw["fermi_model_sector_links"][0]["sector_ids"] = "insect_feed"
+    p = tmp_path / "sector_depth.yaml"
+    p.write_text(yaml.safe_dump(raw), encoding="utf-8")
+    monkeypatch.setattr(an, "SECTOR_DEPTH_YAML", p)
+    with pytest.raises(ValueError, match="sector_ids"):
+        an.sector_depth_audit(corpus)
+
+
 def test_sector_depth_audit_scores_local_analysis_coverage(corpus):
     rows = an.sector_depth_audit(corpus)
     by_id = {row.sector_id: row for row in rows}

@@ -16,9 +16,10 @@ import pytest
 from entotech import analysis as an
 from entotech import business_plan as bp
 from entotech.corpus import EntoTechCorpus
-from entotech.fermi import Factor, FermiModel, _triangular_ppf
+from entotech.fermi import Factor, FermiModel
 from entotech.methodology import SIMULATION_DEFAULT_SEED, SIMULATION_FERMI_SAMPLE_SIZE
 from entotech.project_paths import MANUSCRIPT_DIR
+from entotech.simulation import triangular_ppf
 
 # --- rank 1: the TAM breach is real, quantified, and pinned ----------------------
 
@@ -85,7 +86,7 @@ def test_monte_carlo_percentiles_match_closed_form_triangular():
     r = m.monte_carlo(seed=2024, n=200000)
     import numpy as np
 
-    q = _triangular_ppf(np.array([0.10, 0.50, 0.90]), 0.0, 5.0, 10.0)
+    q = triangular_ppf(np.array([0.10, 0.50, 0.90]), 0.0, 5.0, 10.0)
     assert r.p10 == pytest.approx(float(q[0]), rel=0.03)
     assert r.p50 == pytest.approx(float(q[1]), rel=0.02)
     assert r.p90 == pytest.approx(float(q[2]), rel=0.02)
@@ -110,7 +111,7 @@ def test_comonotonic_band_matches_shared_quantile_closed_form():
     for p_attr, qv in (("p10", 0.10), ("p90", 0.90)):
         expected = 1.0
         for f in facs:
-            expected *= float(_triangular_ppf(np.array([qv]), f.low, f.mid, f.high)[0])
+            expected *= float(triangular_ppf(np.array([qv]), f.low, f.mid, f.high)[0])
         assert getattr(r, p_attr) == pytest.approx(expected, rel=0.03)
 
 

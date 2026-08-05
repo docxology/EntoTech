@@ -11,7 +11,7 @@ import math
 from dataclasses import dataclass
 from pathlib import Path
 
-from .config import load_yaml
+from .config import load_yaml, validate_meta
 from .methodology import (
     IRR_LOWER_BOUND,
     IRR_MAX_ITERATIONS,
@@ -404,6 +404,11 @@ def load_business_plans(path: Path = BUSINESS_PLANS_YAML) -> dict[str, BusinessP
         discount_rate = float(parse_metric(raw["discount_rate"], where=f"{pid}.discount"))
         if discount_rate <= -1.0:
             raise ValueError(f"{pid}.discount_rate must be greater than -1")
+        if terminal_method == "gordon" and discount_rate <= terminal_growth:
+            raise ValueError(
+                f"{pid}: terminal_method gordon requires discount_rate > terminal_growth, "
+                f"got rate={discount_rate}, g={terminal_growth}"
+            )
         plans[pid] = BusinessPlan(
             id=pid,
             name=raw["name"],
@@ -421,13 +426,4 @@ def load_business_plans(path: Path = BUSINESS_PLANS_YAML) -> dict[str, BusinessP
 
 
 def _validate_meta(raw: object, path: Path) -> None:
-    if raw is None:
-        return
-    if not isinstance(raw, dict):
-        raise ValueError(f"{path.name}.meta must be a mapping")
-    unknown = sorted(set(raw) - PLAN_META_KEYS)
-    if unknown:
-        raise ValueError(f"{path.name}.meta unknown keys: {unknown}")
-    for key in PLAN_META_KEYS:
-        if key in raw and (not isinstance(raw[key], str) or not raw[key].strip()):
-            raise ValueError(f"{path.name}.meta.{key} must be a non-empty string")
+    validate_meta(raw, PLAN_META_KEYS, path)

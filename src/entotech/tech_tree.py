@@ -11,7 +11,7 @@ from pathlib import Path
 
 import networkx as nx
 
-from .config import load_yaml
+from .config import load_yaml, validate_meta
 from .project_paths import TECH_TREE_YAML
 from .provenance import parse_metric
 
@@ -106,15 +106,7 @@ def build_tech_tree(
 
 
 def _validate_meta(raw: object, path: Path) -> None:
-    if raw is None:
-        return
-    if not isinstance(raw, dict):
-        raise ValueError(f"{path.name}.meta must be a mapping")
-    unknown = sorted(set(raw) - META_KEYS)
-    if unknown:
-        raise ValueError(f"{path.name}.meta unknown keys: {unknown}")
-    if "note" in raw and (not isinstance(raw["note"], str) or not raw["note"].strip()):
-        raise ValueError(f"{path.name}.meta.note must be a non-empty string")
+    validate_meta(raw, META_KEYS, path)
 
 
 def validate_dag(graph: nx.DiGraph) -> None:

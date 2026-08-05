@@ -51,7 +51,12 @@ from .methodology import (
 )
 from .project_paths import SECTOR_DEPTH_YAML
 from .provenance import parse_metric
-from .simulation import MonteCarloDiagnostics, monte_carlo_diagnostics, sample_uniforms
+from .simulation import (
+    MonteCarloDiagnostics,
+    monte_carlo_diagnostics,
+    sample_triangular,
+    sample_uniforms,
+)
 
 
 @dataclass(frozen=True)
@@ -348,8 +353,6 @@ def aggregate_projection_mc(
     observed P10–P90 widths is therefore a scenario comparison, not a confidence
     interval or a theorem that the unknown band lies between them.
     """
-    from .fermi import _triangular_ppf
-
     seed = SIMULATION_DEFAULT_SEED if seed is None else seed
     n = SIMULATION_AGGREGATE_SAMPLE_SIZE if n is None else n
     rng = np.random.default_rng(seed)
@@ -358,11 +361,10 @@ def aggregate_projection_mc(
     shared_u = sample_uniforms(rng, n, method=sampling) if comonotonic else None
     for s in corpus.sectors:
         lo, mid, hi = s.cagr * m["bear"], s.cagr * m["base"], s.cagr * m["bull"]
-        if lo >= hi:
-            rates = np.full(n, mid)
-        else:
-            u = shared_u if shared_u is not None else sample_uniforms(rng, n, method=sampling)
-            rates = _triangular_ppf(u, lo, mid, hi)
+        # Sector load enforces cagr >= 0 and the loader orders bear<=base<=bull, so
+        # the band is always well-ordered; sample_triangular fails loud otherwise
+        # (the old silent lo>=hi collapse could hide an inverted band).
+        rates = sample_triangular(rng, lo, mid, hi, n, sampling=sampling, shared_u=shared_u)
         totals += s.market_size_2024 * (1.0 + rates) ** HORIZON_YEARS
     quantiles = np.percentile(totals, [10, 50, 90], method=cast(Any, SIMULATION_QUANTILE_METHOD))
     return AggregateMC(
@@ -1057,6 +1059,23 @@ def _sector_depth_config(
     linked_models: dict[str, list[str]] = {sector_id: [] for sector_id in sector_ids}
     seen_model_ids: set[str] = set()
     for raw in data.get("fermi_model_sector_links", []):
+        if not isinstance(raw, dict):
+            raise ValueError("sector_depth Fermi link must be a mapping")
+        unknown_link = sorted(set(raw) - {"model_id", "sector_ids", "rationale"})
+        if unknown_link:
+            raise ValueError(f"sector_depth Fermi link unknown keys: {unknown_link}")
+        raw_ids = raw.get("sector_ids")
+        if (
+            not isinstance(raw_ids, list)
+            or not raw_ids
+            or not all(isinstance(x, str) and x.strip() for x in raw_ids)
+        ):
+            raise ValueError(
+                "sector_depth Fermi link sector_ids must be a non-empty list of strings"
+            )
+        rationale = raw.get("rationale")
+        if not isinstance(rationale, str) or not rationale.strip():
+            raise ValueError("sector_depth Fermi link rationale must be a non-empty string")
         model_id = raw["model_id"]
         if model_id not in corpus.fermi_models:
             raise ValueError(f"sector_depth references unknown Fermi model: {model_id}")

@@ -190,6 +190,7 @@ def _write_audit_report(report_path: Path, manifest: dict[str, Any]) -> None:
         f"- All valid: {manifest['all_valid']}",
         f"- Missing files: {len(manifest['missing_filenames'])}",
         f"- Stale files: {len(manifest['stale_filenames'])}",
+        f"- Stale layout sidecars: {len(manifest['stale_layout_filenames'])}",
         f"- Contact sheets: {len(manifest['contact_sheets'])}",
         "",
         "## Rubric Pass Counts",
@@ -241,6 +242,11 @@ def build_figure_manifest(
     present_pngs = {p.name for p in fig_dir.glob("*.png")}
     stale = sorted(present_pngs - expected)
     missing = sorted(expected - present_pngs)
+    expected_layouts = {
+        Path(name).with_suffix(".layout.json").name for name in figures.expected_figure_filenames()
+    }
+    present_layouts = {p.name for p in fig_dir.glob("*.layout.json")}
+    stale_layouts = sorted(present_layouts - expected_layouts)
     corpus = EntoTechCorpus.load()
     corpus_source_keys = figures.corpus_source_keys(corpus)
     method_rows = an.method_validation_matrix(corpus)
@@ -279,11 +285,13 @@ def build_figure_manifest(
         method_payload = _method_payload(entry)
         width = height = 0
         std = 0.0
+        # Directory-level staleness (stray PNGs / orphaned sidecars) is a manifest
+        # gate, not a per-figure property: one unrelated orphan must not mark every
+        # correctly-rendered figure as failed.
         checks = {
             "exists": path.exists(),
             "min_dimensions": False,
             "nonblank": False,
-            "no_stale_filename": not stale,
         }
         if path.exists():
             width, height, std = _image_stats(path)
@@ -328,8 +336,14 @@ def build_figure_manifest(
         "expected_filenames": figures.expected_figure_filenames(),
         "missing_filenames": missing,
         "stale_filenames": stale,
+        "stale_layout_filenames": stale_layouts,
         "minimum_dimensions": {"width": min_width, "height": min_height},
-        "all_valid": not missing and not stale and all(row["status"] == "pass" for row in rows),
+        "all_valid": (
+            not missing
+            and not stale
+            and not stale_layouts
+            and all(row["status"] == "pass" for row in rows)
+        ),
         "provenance_footer": figures.PROVENANCE_FOOTER,
         "corpus_source_keys": corpus_source_keys,
         "corpus_source_key_count": len(corpus_source_keys),

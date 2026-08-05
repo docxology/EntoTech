@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
+from pathlib import Path
 
 import networkx as nx
 import pandas as pd
@@ -21,7 +22,7 @@ from . import projections as pj
 from . import recalibration as rc
 from . import sectors as sc
 from . import tech_tree as tt
-from .config import load_yaml
+from .config import load_yaml, validate_meta
 from .methodology import HORIZON_YEARS, NUMERICAL_TOLERANCE
 from .project_paths import CLAIM_LEDGER_YAML, SECTOR_OVERLAP_YAML
 from .provenance import Metric, parse_metric, provenance_breakdown
@@ -472,12 +473,4 @@ def _load_sector_overlap_config(
 
 
 def _validate_overlap_meta(raw: object) -> None:
-    if raw is None:
-        return
-    if not isinstance(raw, dict):
-        raise ValueError("sector_overlap.yaml.meta must be a mapping")
-    unknown = sorted(set(raw) - {"note"})
-    if unknown:
-        raise ValueError(f"sector_overlap.yaml.meta unknown keys: {unknown}")
-    if "note" in raw and (not isinstance(raw["note"], str) or not raw["note"].strip()):
-        raise ValueError("sector_overlap.yaml.meta.note must be a non-empty string")
+    validate_meta(raw, {"note"}, Path("sector_overlap.yaml"))

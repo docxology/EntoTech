@@ -63,6 +63,7 @@ from .corpus import EntoTechCorpus  # noqa: E402
 from .methodology import (  # noqa: E402
     BASE_YEAR,
     BUSINESS_PLAN_HURDLE_RATE,
+    EVIDENCE_AS_OF,
     HORIZON_YEAR,
     NPV_SENSITIVITY_MAX_RATE,
     NPV_SENSITIVITY_MIN_RATE,
@@ -1294,7 +1295,28 @@ def _insight_from_caption(caption: str) -> str:
 
 
 def _make_figure_entries() -> tuple[FigureEntry, ...]:
-    """Build the validator registry from the public caption registry."""
+    """Build the validator registry from the public caption registry.
+
+    Every registry dictionary (captions, sections, roles, renderers, questions,
+    data relationships) is keyed by the same figure numbers; a figure added to one
+    but not its siblings would otherwise fail late or drift. Guard the sync here so
+    a mismatch raises at import with a clear message.
+    """
+    _REGISTRY_DICTS = (
+        FIGURE_CAPTIONS,
+        _FIGURE_SECTIONS,
+        _FIGURE_ROLES,
+        _FIGURE_RENDERERS,
+        _FIGURE_QUESTIONS,
+        _FIGURE_DATA_RELATIONSHIPS,
+    )
+    for registry_dict in _REGISTRY_DICTS:
+        if set(registry_dict) != set(FIGURE_CAPTIONS):
+            raise ValueError(
+                "figure registry dicts out of sync: expected the same figure "
+                f"numbers as FIGURE_CAPTIONS in {type(registry_dict).__name__} "
+                f"({sorted(set(registry_dict) ^ set(FIGURE_CAPTIONS))})"
+            )
     rows: list[FigureEntry] = []
     for number in sorted(FIGURE_CAPTIONS):
         slug, caption = FIGURE_CAPTIONS[number]
@@ -2763,8 +2785,13 @@ def fig_mc_convergence(corpus: EntoTechCorpus, path: Path) -> Path:
 
 
 def fig_evidence_quality(corpus: EntoTechCorpus, path: Path) -> Path:
-    """Render the evidence freshness/source-quality diligence audit."""
-    rows = an.evidence_quality_audit(corpus)
+    """Render the evidence freshness/source-quality diligence audit.
+
+    ``as_of`` is pinned to the reproducible methodology snapshot (``EVIDENCE_AS_OF``)
+    rather than ``date.today()`` so the figure's stale-record annotations — and thus
+    its pixels — are byte-stable across days, matching the dated manuscript bundle.
+    """
+    rows = an.evidence_quality_audit(corpus, as_of=EVIDENCE_AS_OF)
     labels = [row.name for row in rows]
     scores = [row.quality_score for row in rows]
     fig, ax = _styled_ax(

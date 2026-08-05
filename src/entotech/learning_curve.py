@@ -17,7 +17,7 @@ import math
 from dataclasses import dataclass
 from pathlib import Path
 
-from .config import load_yaml
+from .config import load_yaml, validate_meta
 from .methodology import BASE_YEAR, SATURATION_HORIZON_YEAR
 from .project_paths import LEARNING_CURVES_YAML
 from .provenance import parse_metric
@@ -180,12 +180,4 @@ def load_learning_curves(path: Path = LEARNING_CURVES_YAML) -> dict[str, Learnin
 
 
 def _validate_meta(raw: object, path: Path) -> None:
-    if raw is None:
-        return
-    if not isinstance(raw, dict):
-        raise ValueError(f"{path.name}.meta must be a mapping")
-    unknown = sorted(set(raw) - LEARNING_META_KEYS)
-    if unknown:
-        raise ValueError(f"{path.name}.meta unknown keys: {unknown}")
-    if "note" in raw and (not isinstance(raw["note"], str) or not raw["note"].strip()):
-        raise ValueError(f"{path.name}.meta.note must be a non-empty string")
+    validate_meta(raw, LEARNING_META_KEYS, path)

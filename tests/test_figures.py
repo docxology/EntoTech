@@ -201,6 +201,88 @@ def test_figure_registry_has_editorial_framing():
         }
 
 
+def test_layout_readability_degrades_gracefully_on_malformed_sidecar(tmp_path):
+    from entotech import figure_quality as fq
+
+    png = tmp_path / "figure.png"
+    sidecar = png.with_suffix(".layout.json")
+    # Bad JSON
+    sidecar.write_text("{not json", encoding="utf-8")
+    out = fq.layout_readability(png)
+    assert out["exists"] is True and out["parse_error"] == "unparsable"
+    assert out["text_count"] == 0  # degraded to MISSING baseline, not a crash
+    # Non-mapping root
+    sidecar.write_text("[1, 2, 3]", encoding="utf-8")
+    assert fq.layout_readability(png)["parse_error"] == "not-a-mapping"
+    # Present but missing required keys
+    sidecar.write_text('{"text_count": 2}', encoding="utf-8")
+    out = fq.layout_readability(png)
+    assert out["exists"] is True and "min_body_font_size" in out["missing_keys"]
+    assert out["text_count"] == 0
+
+
+def test_layout_readability_preserves_valid_sidecar(tmp_path):
+    from entotech import figure_quality as fq
+
+    png = tmp_path / "figure.png"
+    png.with_suffix(".layout.json").write_text(
+        '{"text_count": 5, "min_font_size": 9.0, "min_body_font_size": 8.5, '
+        '"clipped_text_count": 1, "text_overlap_count": 0, '
+        '"provenance_footer_rendered": true}',
+        encoding="utf-8",
+    )
+    out = fq.layout_readability(png)
+    assert out["exists"] is True and out["text_count"] == 5
+    assert out["min_body_font_size"] == 8.5
+
+
+def test_evidence_quality_figure_anchors_to_reproducible_snapshot():
+    # The evidence figure pins as_of to the methodology snapshot (EVIDENCE_AS_OF),
+    # not date.today(), so its stale-record annotations and pixels are byte-stable
+    # across days and consistent with the dated manuscript bundle.
+    from datetime import date
+
+    from entotech import analysis as an
+    from entotech.methodology import EVIDENCE_AS_OF
+
+    assert EVIDENCE_AS_OF == date(2026, 7, 31)  # the reproducible snapshot anchor
+    corpus = EntoTechCorpus.load()
+    first = an.evidence_quality_audit(corpus, as_of=EVIDENCE_AS_OF)
+    second = an.evidence_quality_audit(corpus, as_of=EVIDENCE_AS_OF)
+    assert [r.stale_record_count for r in first] == [r.stale_record_count for r in second]
+
+
+def test_manifest_reports_orphan_layout_sidecar(tmp_path):
+    # The manifest must surface orphaned/stale .layout.json sidecars alongside stale
+    # PNGs (previously only the *.png glob was checked, so orphan sidecars silently
+    # accumulated while all_valid stayed True).
+
+    specs = [
+        (
+            Path(__file__).resolve().parents[1] / "scripts" / "validate_figures.py",
+            "_validate_figs_manifest",
+        ),
+    ]
+    import importlib.util
+    import sys
+
+    scripts_dir = Path(__file__).resolve().parents[1] / "scripts"
+    if str(scripts_dir) not in sys.path:
+        sys.path.insert(0, str(scripts_dir))
+    spec = importlib.util.spec_from_file_location("_validate_figs_manifest", specs[0][0])
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules["_validate_figs_manifest"] = mod
+    spec.loader.exec_module(mod)
+
+    fig_dir = tmp_path / "figures"
+    fig_dir.mkdir(parents=True)
+    (fig_dir / "000_orphan.layout.json").touch()
+    manifest = mod.build_figure_manifest(fig_dir)
+    assert "000_orphan.layout.json" in manifest["stale_layout_filenames"]
+    # The orphan also forces the manifest gate red (not silently green).
+    assert manifest["all_valid"] is False
+
+
 def test_save_writes_layout_readability_sidecar(tmp_path):
     from entotech import figures as F
 

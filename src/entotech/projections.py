@@ -12,7 +12,7 @@ import math
 from dataclasses import dataclass
 from pathlib import Path
 
-from .config import load_yaml
+from .config import load_yaml, validate_meta
 from .methodology import NUMERICAL_TOLERANCE
 from .project_paths import PROJECTIONS_YAML
 from .provenance import parse_metric
@@ -30,11 +30,6 @@ def cagr_project(base: float, rate: float, years: int) -> float:
     return base * (1.0 + rate) ** years
 
 
-def cagr_series(base: float, rate: float, years: int) -> list[float]:
-    """Year-by-year trajectory from year 0 (=base) through ``years`` inclusive."""
-    return [cagr_project(base, rate, y) for y in range(years + 1)]
-
-
 def logistic_adoption(
     t: float, ceiling: float, t50: float, steepness: float, floor: float = 0.0
 ) -> float:
@@ -45,21 +40,10 @@ def logistic_adoption(
     """
     if ceiling <= floor:
         raise ValueError("ceiling must exceed floor")
-    # Numerically stable sigmoid: avoids math.exp overflow for large |t - t50|.
-    x = steepness * (t - t50)
-    if x >= 0:
-        sigmoid = 1.0 / (1.0 + math.exp(-x))
-    else:
-        ex = math.exp(x)
-        sigmoid = ex / (1.0 + ex)
+    # Numerically stable sigmoid shared with solve_logistic_floor (single source
+    # so the curve and its inversion can never diverge).
+    sigmoid = _sigmoid(steepness * (t - t50))
     return floor + (ceiling - floor) * sigmoid
-
-
-def logistic_series(
-    years: list[float], ceiling: float, t50: float, steepness: float, floor: float = 0.0
-) -> list[float]:
-    """Logistic adoption value across a list of (absolute or relative) years."""
-    return [logistic_adoption(t, ceiling, t50, steepness, floor) for t in years]
 
 
 def _sigmoid(x: float) -> float:
@@ -143,8 +127,6 @@ class ScenarioBand:
             for bear, base, bull in zip(self.bear, self.base, self.bull, strict=True)
         ):
             raise ValueError("scenario trajectories must satisfy bear<=base<=bull pointwise")
-        if not (self.bear[-1] <= self.base[-1] <= self.bull[-1]):
-            raise ValueError("scenario end values must satisfy bear<=base<=bull")
 
 
 def scenario_band(
@@ -215,6 +197,12 @@ def load_projection_params(path: Path = PROJECTIONS_YAML) -> dict[str, SectorPro
             raise ValueError(
                 f"{sid}: adoption_ceiling must be positive, t50_year integral, "
                 "and steepness positive"
+            )
+        if funnel.som > adoption_ceiling:
+            raise ValueError(
+                f"{sid}: som ({funnel.som}) must not exceed adoption_ceiling "
+                f"({adoption_ceiling}) — a logistic curve capped at the ceiling can "
+                "never reach the claimed SOM"
             )
         out[sid] = SectorProjectionParams(
             sector_id=sid,
@@ -298,15 +286,10 @@ def _scenario_rows(data: dict, *, required_keys: set[str]) -> dict[str, dict]:
 
 
 def _validate_meta(raw: object, path: Path) -> None:
-    if raw is None:
-        return
-    if not isinstance(raw, dict):
-        raise ValueError(f"{path.name}.meta must be a mapping")
-    unknown = sorted(set(raw) - PROJECTIONS_META_KEYS)
-    if unknown:
-        raise ValueError(f"{path.name}.meta unknown keys: {unknown}")
-    if "note" in raw and (not isinstance(raw["note"], str) or not raw["note"].strip()):
-        raise ValueError(f"{path.name}.meta.note must be a non-empty string")
-    for key in ("base_year", "horizon_year"):
-        if key in raw and (isinstance(raw[key], bool) or not isinstance(raw[key], int)):
-            raise ValueError(f"{path.name}.meta.{key} must be an integer")
+    validate_meta(
+        raw,
+        PROJECTIONS_META_KEYS,
+        path,
+        string_keys={"note"},
+        int_keys={"base_year", "horizon_year"},
+    )

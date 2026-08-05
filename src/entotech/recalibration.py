@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
-from .config import load_yaml
+from .config import load_yaml, validate_meta
 from .evidence import VALID_SOURCE_TYPES
 from .methodology import RECALIBRATION_DECISIONS
 from .project_paths import MANUSCRIPT_DIR, RECALIBRATION_DECISIONS_YAML
@@ -200,13 +200,4 @@ def _source_keys(path: Path) -> set[str]:
 
 
 def _validate_meta(raw: object, path: Path) -> None:
-    if raw is None:
-        return
-    if not isinstance(raw, dict):
-        raise ValueError(f"{path.name}.meta must be a mapping")
-    unknown = sorted(set(raw) - RECALIBRATION_META_KEYS)
-    if unknown:
-        raise ValueError(f"{path.name}.meta unknown keys: {unknown}")
-    for key in RECALIBRATION_META_KEYS:
-        if key in raw and (not isinstance(raw[key], str) or not raw[key].strip()):
-            raise ValueError(f"{path.name}.meta.{key} must be a non-empty string")
+    validate_meta(raw, RECALIBRATION_META_KEYS, path)

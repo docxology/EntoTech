@@ -38,6 +38,108 @@ finding was implemented and closed below.
   and `..._matches_finalize_figure_convention`) so the cleanup naming can never
   drift from the sidecar writer again.
 
+- **MAJOR 2 (closed) — sector numeric inputs had no range/integrality checks.**
+  Affected: `src/entotech/sectors.py` `_parse_sector` / `_parse_subsector`.
+  `trl`, `market_size_2024`, and `cagr` were parsed only through `parse_metric`
+  (finite + not-bool): a TRL of `12.5` silently truncated to `12`, a negative
+  market or a `cagr < -1` flowed into `total_market_2024`, `projected()`, and the
+  manuscript — a `Sector(trl=12.5, market=-500, cagr=-2)` constructed with no
+  error. (The sibling `tech_tree.py` already enforced `trl ∈ [1,9]` integer.)
+  Fix: `_validate_market_cagr` now requires `market >= 0` and `cagr >= 0`, and
+  TRL must be an integer in `[1, 9]`, for sectors and subsectors. `cagr >= 0`
+  (not merely `> -1`) is deliberate: the scenario-band machinery (bear/base/bull
+  CAGR multipliers) is only well-defined for non-negative growth, so a negative
+  CAGR inverts the band ordering and silently collapses or crashes the aggregate
+  Monte-Carlo / scenario engines. Declining-market support is therefore a
+  documented design constraint (scoped for owner decision in the backlog), and any
+  negative value now fails closed at load. Added 5 real loader tests.
+
+- **MAJOR 3 (closed) — `fig_evidence_quality` was date-dependent, breaking
+  byte-reproducibility across days.**
+  Affected: `src/entotech/figures.py` `fig_evidence_quality`.
+  It called `an.evidence_quality_audit(corpus)` with no `as_of`, so the audit used
+  `date.today()`; its `stale_record_count` annotations change whenever a record
+  crosses the freshness boundary, making fig 34's pixels non-reproducible across
+  days despite the `as_of`-injectable API being built for exactly that. Fix: the
+  figure now pins `as_of=EVIDENCE_AS_OF` (the reproducible methodology snapshot,
+  2026-07-31), consistent with the dated manuscript bundle. Regression test added.
+
+- **MEDIUM 1 (closed) — duplicated Monte-Carlo / triangular sampling logic.**
+  Affected: `src/entotech/fermi.py`, `src/entotech/analysis.py`,
+  `src/entotech/simulation.py`.
+  `FermiModel.monte_carlo`, `monte_carlo_comonotonic`, and
+  `aggregate_projection_mc` each re-implemented the same triangular-band sampling,
+  and `analysis` reached into `fermi`'s **private** `_triangular_ppf` — the exact
+  place where the negative-CAGR collapse diverged across engines. Fix: moved
+  `triangular_ppf` into `simulation.py` (public) and added a shared
+  `sample_triangular(rng, low, mid, high, n, *, sampling, shared_u)` helper that
+  preserves the RNG draw-order for both independence and comonotonic coupling and
+  fails loud on an inverted (`low>mid`/`mid>high`) band instead of silently
+  collapsing it. All three engines now use it; the private cross-module import is
+  gone. Byte-reproducibility preserved (verified in-suite). Added
+  `sample_triangular`/`triangular_ppf` unit tests.
+
+- **MEDIUM 2 (closed) — Gordon terminal growth at/above the discount rate only
+  failed lazily.**
+  Affected: `src/entotech/business_plan.py` `load_business_plans`.
+  A `terminal_method: gordon` plan with `terminal_growth >= discount_rate` passed
+  the loader and only raised when the optional continuing-value ceiling was
+  computed, while the truncated-floor headline silently returned. Fix: validate
+  `discount_rate > terminal_growth` at load for gordon plans. Regression test added.
+
+- **MEDIUM 3 (closed) — duplicated `_validate_meta` drifted across 9 loaders.**
+  Affected: `src/entotech/config.py`, and the `_validate_meta` bodies in sectors,
+  tech_tree, learning_curve, business_plan, claims, recalibration, projections,
+  fermi, corpus. A guard added in one loader would never reach its siblings —
+  contradicting the shared-validator discipline. Fix: added
+  `config.validate_meta(raw, allowed_keys, path, *, string_keys, int_keys)` and
+  made every loader delegate to it (behavior preserved; tests unchanged + green).
+
+- **MEDIUM 4 (closed) — figure manifest never detected orphaned `.layout.json`
+  sidecars, and a malformed sidecar hard-crashed the validator.**
+  Affected: `scripts/validate_figures.py`, `src/entotech/figure_quality.py`.
+  The manifest globbed only `*.png`, so orphan/leftover sidecars accumulated
+  silently; and `layout_readability` did `json.loads(...)` with no schema check,
+  so a malformed sidecar raised a `KeyError` that aborted the whole manifest
+  build. Fix: the manifest now computes `stale_layout_filenames` (surfaced in the
+  manifest + audit report and folded into `all_valid`), and `layout_readability`
+  degrades gracefully — bad JSON / non-mapping / missing required keys fall back
+  to the MISSING baseline with a diagnostic field instead of crashing. Also moved
+  the global stale-PNG gate out of every per-figure `checks` (one unrelated orphan
+  no longer marks all figures failed; staleness is a manifest-level gate).
+  Regression tests added.
+
+- **MINOR (batch, closed) — remaining loader hardening + dead-code removal.**
+  - `sector_depth.yaml` Fermi-link rows are now validated (unknown keys rejected,
+    `sector_ids` must be a non-empty list of strings, `rationale` a non-empty
+    string) instead of silently ignoring `rationale`.
+  - `methodology.yaml` `meta` is now validated (`{schema_version, note}`;
+    `schema_version` must be an integer), previously accepted untyped.
+  - Claim ledger string values must match a numeric singleton/range pattern —
+    `"abc"`, `"1,,2"`, `"235-577-999"` fail closed instead of loading as a "range".
+  - Projection `som <= adoption_ceiling` is enforced at load (an unattainable SOM
+    under a logistic ceiling no longer loads silently).
+  - `logistic_adoption` now shares the numerically-stable `_sigmoid` with
+    `solve_logistic_floor` (single source, so the curve and its inversion cannot
+    diverge); removed the redundant `ScenarioBand` end-ordering check (already
+    covered by the pointwise check).
+  - Removed dead helpers `projections.cagr_series` / `logistic_series` (no
+    production callers, only their own tests).
+  - `FermiModel.sensitivity` now applies `scale` to swing values (units match the
+    headline) and documents the `sum`/`geometric` basis caveat.
+  - `monte_carlo_diagnostics` gained an `absolute_mcse_target` floor so a
+    near-zero-mean distribution with a tiny standard error is not spuriously
+    flagged unconverged (new provenance-bearing knob in `data/methodology.yaml`).
+  - Added a figure-registry sync guard (`_make_figure_entries` raises at import if
+    the parallel caption/section/role/renderer/question/relationship dicts drift).
+
+- **Design constraint recorded (owner decision, non-blocking).** `cagr >= 0` is
+  now enforced at sector load. Declining market segments are valid market
+  phenomena but are out of scope for the current framework's scenario-band
+  machinery; supporting them would require sign-aware scenario ordering in
+  `ScenarioBand` + `aggregate_projection_mc` and is scoped in the Open backlog
+  for an owner decision if a declining sector is ever needed.
+
 - **MEDIUM 2 (closed) — Fermi `sum`/`geometric` point estimate silently
   collapsed on a zero mid.**
   Affected: `src/entotech/fermi.py` `FermiModel.estimate()` /
@@ -258,8 +360,20 @@ Closed; verified in source, tests, and rendered outputs. Kept for the record:
   manuscript bundle via the root `AGENTS.md` release sequence.
 
 ### Minor
-- None currently open. (The 2026-08-05 render-figures cleanup bug and Fermi
-  geometric guard were actioned and closed this pass.)
+- None currently open. (All validated findings from the 2026-08-05 fresh hostile
+  re-scan of the numerical engines, data/model loaders, and figure pipeline were
+  actioned and closed this pass.)
+
+## Scoped for owner decision (non-blocking, not an open defect)
+
+- **Declining-market support (optional).** `cagr >= 0` is enforced at sector load
+  because the scenario-band machinery (bear/base/bull CAGR multipliers) and the
+  aggregate Monte-Carlo are only well-defined for non-negative growth. If a
+  declining market segment (e.g. a legacy pesticide sector) must ever be modeled,
+  this requires an owner decision + sign-aware scenario ordering in
+  `projections.ScenarioBand` and `analysis.aggregate_projection_mc` (plus tests
+  and figures). Data today has no negative CAGR, so this is a design extension,
+  not a correctness gap; leave as-is unless a declining sector is added.
 
 ## Standing release sequence
 

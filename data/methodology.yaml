@@ -252,6 +252,11 @@ simulation:
     source: "EntoTech Monte Carlo precision gate: relative standard error target for the simulated mean"
     confidence: medium
     tag: MODEL
+  absolute_mcse_target:
+    value: 0.001
+    source: "EntoTech simulation-precision policy: absolute standard-error floor so a near-zero-mean distribution is not spuriously flagged unconverged"
+    confidence: medium
+    tag: MODEL
   quantile_stability_target:
     value: 0.02
     source: "EntoTech convergence audit convention: maximum batch quantile spread relative to pooled quantile"

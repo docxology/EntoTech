@@ -17,6 +17,7 @@ from .config import load_yaml
 from .project_paths import METHODOLOGY_YAML
 from .provenance import Provenance, parse_metric
 
+METHODOLOGY_META_KEYS = {"schema_version", "note"}
 METHODOLOGY_TOP_KEYS = {
     "meta",
     "as_of",
@@ -71,6 +72,7 @@ SIMULATION_KEYS = {
     "diagnostic_batch_count",
     "confidence_level",
     "relative_mcse_target",
+    "absolute_mcse_target",
     "quantile_stability_target",
     "quantile_method",
 }
@@ -131,6 +133,7 @@ class MethodologyConfig:
     simulation_diagnostic_batch_count: int
     simulation_confidence_level: float
     simulation_relative_mcse_target: float
+    simulation_absolute_mcse_target: float
     simulation_quantile_stability_target: float
     simulation_quantile_method: str
     source_stale_after_days: int
@@ -157,6 +160,19 @@ def load_methodology_config(path: Path = METHODOLOGY_YAML) -> MethodologyConfig:
     historical = _mapping(data, "historical", HISTORICAL_KEYS)
     simulation = _mapping(data, "simulation", SIMULATION_KEYS)
     evidence = _mapping(data, "evidence", EVIDENCE_KEYS)
+    meta = data.get("meta")
+    if meta is not None:
+        if not isinstance(meta, dict):
+            raise ValueError("meta must be a mapping")
+        unknown_meta = sorted(set(meta) - METHODOLOGY_META_KEYS)
+        if unknown_meta:
+            raise ValueError(f"meta unknown keys: {unknown_meta}")
+        if "schema_version" in meta and (
+            isinstance(meta["schema_version"], bool) or not isinstance(meta["schema_version"], int)
+        ):
+            raise ValueError("meta.schema_version must be an integer")
+        if "note" in meta and (not isinstance(meta["note"], str) or not meta["note"].strip()):
+            raise ValueError("meta.note must be a non-empty string")
 
     config = MethodologyConfig(
         base_year=_metric_int(time["base_year"], "time.base_year"),
@@ -248,6 +264,9 @@ def load_methodology_config(path: Path = METHODOLOGY_YAML) -> MethodologyConfig:
         simulation_relative_mcse_target=_metric_float(
             simulation["relative_mcse_target"], "simulation.relative_mcse_target"
         ),
+        simulation_absolute_mcse_target=_metric_float(
+            simulation["absolute_mcse_target"], "simulation.absolute_mcse_target"
+        ),
         simulation_quantile_stability_target=_metric_float(
             simulation["quantile_stability_target"], "simulation.quantile_stability_target"
         ),
@@ -313,6 +332,8 @@ def load_methodology_config(path: Path = METHODOLOGY_YAML) -> MethodologyConfig:
         )
     if config.simulation_relative_mcse_target <= 0.0:
         raise ValueError("simulation.relative_mcse_target must be > 0")
+    if config.simulation_absolute_mcse_target <= 0.0:
+        raise ValueError("simulation.absolute_mcse_target must be > 0")
     if config.simulation_quantile_stability_target <= 0.0:
         raise ValueError("simulation.quantile_stability_target must be > 0")
     if config.simulation_quantile_method not in {
@@ -529,6 +550,7 @@ SIMULATION_AGGREGATE_SAMPLE_SIZE = METHODOLOGY.simulation_aggregate_sample_size
 SIMULATION_DIAGNOSTIC_BATCH_COUNT = METHODOLOGY.simulation_diagnostic_batch_count
 SIMULATION_CONFIDENCE_LEVEL = METHODOLOGY.simulation_confidence_level
 SIMULATION_RELATIVE_MCSE_TARGET = METHODOLOGY.simulation_relative_mcse_target
+SIMULATION_ABSOLUTE_MCSE_TARGET = METHODOLOGY.simulation_absolute_mcse_target
 SIMULATION_QUANTILE_STABILITY_TARGET = METHODOLOGY.simulation_quantile_stability_target
 SIMULATION_QUANTILE_METHOD = METHODOLOGY.simulation_quantile_method
 SOURCE_STALE_AFTER_DAYS = METHODOLOGY.source_stale_after_days
