@@ -1111,3 +1111,51 @@ def test_recalibration_source_keys_exist_in_references():
     data = load_yaml(RECALIBRATION_DECISIONS_YAML, allowed_top_keys={"meta", "decisions"})
     keys = {key for row in data["decisions"] for key in row["source_keys"]}
     assert keys <= known_keys
+
+
+def test_record_value_as_int_coerces_numeric(tmp_path):
+    records = ev.load_evidence_register(
+        _register(tmp_path, _valid_yaml()),
+        valid_sector_ids={"insect_feed"},
+        valid_capability_ids={"mass_rearing"},
+        references_path=_refs(tmp_path),
+    )
+    assert records[0].value_as_int() == 1
+
+
+def test_record_value_as_int_rejects_bool_and_non_numeric(tmp_path):
+    for bad in ("one", "not a year"):
+        body = _valid_yaml().replace("value: 1", f"value: {bad!r}", 1)
+        record = ev.load_evidence_register(
+            _register(tmp_path, body),
+            valid_sector_ids={"insect_feed"},
+            valid_capability_ids={"mass_rearing"},
+            references_path=_refs(tmp_path),
+        )[0]
+        with pytest.raises(ValueError, match="numeric integer"):
+            record.value_as_int()
+
+
+def test_record_value_as_int_rejects_boolean_true(tmp_path):
+    body = _valid_yaml().replace("value: 1", "value: true", 1)
+    record = ev.load_evidence_register(
+        _register(tmp_path, body),
+        valid_sector_ids={"insect_feed"},
+        valid_capability_ids={"mass_rearing"},
+        references_path=_refs(tmp_path),
+    )[0]
+    with pytest.raises(ValueError, match="numeric integer"):
+        record.value_as_int()
+
+
+def test_record_value_as_int_raises_when_absent(tmp_path):
+    body = _valid_yaml().replace("        value: 1\n", "")
+    record = ev.load_evidence_register(
+        _register(tmp_path, body),
+        valid_sector_ids={"insect_feed"},
+        valid_capability_ids={"mass_rearing"},
+        references_path=_refs(tmp_path),
+    )[0]
+    assert record.value is None
+    with pytest.raises(ValueError, match="numeric integer"):
+        record.value_as_int()

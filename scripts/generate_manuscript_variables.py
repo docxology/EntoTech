@@ -11,6 +11,7 @@ import json
 import math
 from collections import Counter
 from datetime import date
+from typing import TypedDict
 
 import _bootstrap  # noqa: F401  (sys.path setup)
 from entotech import analysis as an
@@ -59,7 +60,9 @@ def _historical_source_date_label(year: int, unit: str | None) -> str:
     return f"{prefix}{abs(year)} BCE" if year < 0 else f"{prefix}{year}"
 
 
-def _build_historical_source_era_rows(chronology_rows: list[dict]) -> list[dict]:
+def _build_historical_source_era_rows(
+    chronology_rows: list[HistoricalChronologyRow],
+) -> list[dict]:
     era_rows = []
     for era in HISTORICAL_SOURCE_ERA_BANDS:
         label, start_year, end_year, reading = (
@@ -89,13 +92,26 @@ def _build_historical_source_era_rows(chronology_rows: list[dict]) -> list[dict]
     return era_rows
 
 
+class HistoricalChronologyRow(TypedDict):
+    """One dated historical evidence row in the generated chronology."""
+
+    date: str
+    source_key: str
+    source_url: str
+    source_year: int
+    historical_function: str
+    entotech_reading: str
+
+
 def _build_historical_source_vars(corpus: EntoTechCorpus) -> dict:
     records = [record for record in corpus.evidence_records if record.topic == HISTORICAL_TOPIC]
-    chronology_rows = []
-    for record in sorted(records, key=lambda r: int(r.value) if r.value is not None else math.inf):
+    chronology_rows: list[HistoricalChronologyRow] = []
+    for record in sorted(
+        records, key=lambda r: r.value_as_int() if r.value is not None else math.inf
+    ):
         if record.value is None:
             raise ValueError(f"{record.id} needs a source year for historical chronology")
-        year = int(record.value)
+        year = record.value_as_int()
         chronology_rows.append(
             {
                 "date": _historical_source_date_label(year, record.unit),

@@ -264,7 +264,12 @@ def _parse_date(value: object, where: str) -> date:
 
 def _valid_url(value: str) -> bool:
     parsed = urlparse(value)
-    return parsed.scheme in {"http", "https"} and bool(parsed.netloc)
+    if parsed.scheme not in {"http", "https"} or not parsed.netloc:
+        return False
+    # Reject embedded credentials: public source URLs must never carry userinfo.
+    if parsed.username is not None or parsed.password is not None:
+        return False
+    return True
 
 
 def _canonical_url(value: str) -> str:

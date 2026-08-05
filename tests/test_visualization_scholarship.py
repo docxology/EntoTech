@@ -499,3 +499,16 @@ def test_current_visualization_scholarship_ledger_is_reference_bound_and_current
         "semantic_color_scales",
         "perceptual_color_modeling",
     } <= {standard for row in rows for standard in row.standards}
+
+
+def test_load_visualization_scholarship_rejects_url_with_credentials(tmp_path):
+    body = _valid_yaml().replace(
+        "https://example.test/visualization",
+        "https://user:pass@example.test/visualization",
+        1,
+    )
+    with pytest.raises(ValueError, match="http"):
+        vs.load_visualization_scholarship(
+            _ledger(tmp_path, body),
+            references_path=_refs(tmp_path),
+        )

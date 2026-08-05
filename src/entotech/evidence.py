@@ -7,6 +7,7 @@ necessarily model inputs or market figures.
 
 from __future__ import annotations
 
+import math
 import re
 from dataclasses import dataclass
 from datetime import date
@@ -66,6 +67,25 @@ class EvidenceRecord:
     paper_use: str
     value: object | None = None
     unit: str | None = None
+
+    def value_as_int(self) -> int:
+        """Coerce ``value`` to an integer (e.g. a historical source year).
+
+        ``value`` is an optional, untyped ``object`` on the record so diligence
+        facts can carry heterogeneous payloads. This accessor gives callers a
+        typed, fail-loud read when the record is expected to carry a whole-number
+        value (the historical chronology builder stores a source year here).
+        Raises ``ValueError`` when the value is missing, non-numeric, or boolean
+        (a bool is an ``int`` subclass in Python and must not silently coerce to
+        0/1).
+        """
+        if isinstance(self.value, bool) or not isinstance(self.value, (int, float)):
+            raise ValueError(
+                f"evidence {self.id} value must be a numeric integer, got {self.value!r}"
+            )
+        if not math.isfinite(float(self.value)):
+            raise ValueError(f"evidence {self.id} value must be finite, got {self.value!r}")
+        return int(self.value)
 
 
 def load_evidence_register(
