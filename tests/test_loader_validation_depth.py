@@ -104,11 +104,6 @@ def _valid_methodology() -> str:
             source: x
             confidence: high
             tag: MODEL
-          depth_thresholds:
-            min_records_per_sector: {value: 1, source: x, confidence: high, tag: MODEL}
-            min_topics_per_sector: {value: 1, source: x, confidence: high, tag: MODEL}
-            min_source_types_per_sector: {value: 1, source: x, confidence: high, tag: MODEL}
-            min_high_confidence_per_sector: {value: 1, source: x, confidence: high, tag: MODEL}
         """
     )
 

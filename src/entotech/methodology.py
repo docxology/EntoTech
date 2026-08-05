@@ -80,13 +80,6 @@ EVIDENCE_KEYS = {
     "confidence_rank",
     "diligence_gate_topics",
     "recalibration_decisions",
-    "depth_thresholds",
-}
-DEPTH_THRESHOLD_KEYS = {
-    "min_records_per_sector",
-    "min_topics_per_sector",
-    "min_source_types_per_sector",
-    "min_high_confidence_per_sector",
 }
 
 
@@ -145,10 +138,6 @@ class MethodologyConfig:
     confidence_rank: dict[str, int]
     diligence_gate_topics: frozenset[str]
     recalibration_decisions: frozenset[str]
-    evidence_min_records_per_sector: int
-    evidence_min_topics_per_sector: int
-    evidence_min_source_types_per_sector: int
-    evidence_min_high_confidence_per_sector: int
     as_of: date | None = None
 
     @property
@@ -168,7 +157,6 @@ def load_methodology_config(path: Path = METHODOLOGY_YAML) -> MethodologyConfig:
     historical = _mapping(data, "historical", HISTORICAL_KEYS)
     simulation = _mapping(data, "simulation", SIMULATION_KEYS)
     evidence = _mapping(data, "evidence", EVIDENCE_KEYS)
-    depth = _mapping(evidence, "depth_thresholds", DEPTH_THRESHOLD_KEYS)
 
     config = MethodologyConfig(
         base_year=_metric_int(time["base_year"], "time.base_year"),
@@ -276,20 +264,6 @@ def load_methodology_config(path: Path = METHODOLOGY_YAML) -> MethodologyConfig:
         ),
         recalibration_decisions=_string_values(
             evidence["recalibration_decisions"], "evidence.recalibration_decisions"
-        ),
-        evidence_min_records_per_sector=_metric_int(
-            depth["min_records_per_sector"], "evidence.depth_thresholds.min_records_per_sector"
-        ),
-        evidence_min_topics_per_sector=_metric_int(
-            depth["min_topics_per_sector"], "evidence.depth_thresholds.min_topics_per_sector"
-        ),
-        evidence_min_source_types_per_sector=_metric_int(
-            depth["min_source_types_per_sector"],
-            "evidence.depth_thresholds.min_source_types_per_sector",
-        ),
-        evidence_min_high_confidence_per_sector=_metric_int(
-            depth["min_high_confidence_per_sector"],
-            "evidence.depth_thresholds.min_high_confidence_per_sector",
         ),
         as_of=_optional_date(data.get("as_of"), "as_of"),
     )
@@ -562,8 +536,4 @@ SOURCE_TYPE_RANK = METHODOLOGY.source_type_rank
 CONFIDENCE_RANK = METHODOLOGY.confidence_rank
 DILIGENCE_GATE_TOPICS = METHODOLOGY.diligence_gate_topics
 RECALIBRATION_DECISIONS = METHODOLOGY.recalibration_decisions
-EVIDENCE_MIN_RECORDS_PER_SECTOR = METHODOLOGY.evidence_min_records_per_sector
-EVIDENCE_MIN_TOPICS_PER_SECTOR = METHODOLOGY.evidence_min_topics_per_sector
-EVIDENCE_MIN_SOURCE_TYPES_PER_SECTOR = METHODOLOGY.evidence_min_source_types_per_sector
-EVIDENCE_MIN_HIGH_CONFIDENCE_PER_SECTOR = METHODOLOGY.evidence_min_high_confidence_per_sector
 EVIDENCE_AS_OF = METHODOLOGY.as_of

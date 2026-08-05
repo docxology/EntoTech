@@ -4,12 +4,47 @@
   external Cross-Forge/Advisor sign-off, which cannot be truthfully completed
   inside this workspace.
 - **Owner:** DAF
-- **Last reviewed:** 2026-08-04 (deepest hostile red-team + continuation pass)
+- **Last reviewed:** 2026-08-04 (comprehensive completion pass, round 3)
 
 This is the human-readable companion to `tasks.yaml`. A deepest hostile red-team
 pass was run on 2026-08-04; its two validated findings are closed below. The only
 remaining open item is external coordination that cannot be truthfully completed
 inside this workspace.
+
+## Completed — 2026-08-04 comprehensive completion pass (round 3)
+
+A completion pass deep-scoped the entire open backlog, re-scanned all 8 axes over
+surfaces not yet read (manuscript prose, docs, remaining data/tests, Lean core),
+and implemented every actionable item:
+
+- **MEDIUM 3 (closed) — '2 frontier' sector count was stale prose.**
+  Affected: `manuscript/00_executive_summary.md`, `README.md`, and its root cause
+  (a hand-typed count with no binding).
+  Live `corpus.frontier_sectors()` returns exactly one frontier sector
+  (`bioluminescent_novelty`); the exec-summary cell and README layout still said
+  '2 frontier' (the manuscript elsewhere already reads it singular, e.g.
+  §11.17 'frontier sectors (bioluminescent novelty)'). This is exactly the
+  generated-number drift the framework exists to prevent, and it slipped past the
+  audits because it was neither a placeholder nor in the stale-phrase list.
+  Fix: added a derived `frontier_sector_count` variable in
+  `generate_manuscript_variables.py`; the exec cell now uses
+  `{{frontier_sector_count}}`; README corrected to '1 frontier'; and added
+  `test_assembled_manuscript_frontier_count_matches_engine` binding the rendered
+  cell to the live corpus so it can never drift again.
+
+- **MINOR 3 (closed) — Dead duplicated methodology config surface.**
+  Affected: `src/entotech/methodology.py`, `data/methodology.yaml`,
+  `tests/test_methodology.py`, `tests/test_loader_validation_depth.py`.
+  `methodology.evidence.depth_thresholds` (4 knobs: min_records / min_topics /
+  min_source_types / min_high_confidence per sector) was loaded and exported as 4
+  module constants but never consumed anywhere; the sector-depth audit actually
+  reads the (duplicating) `data/sector_depth.yaml` thresholds. A dead, duplicated
+  config surface contradicting the single-source-of-truth discipline.
+  Fix: removed the dead `depth_thresholds` block from `methodology.yaml`, the
+  4 fields/constants and loader schema from `methodology.py`, and the matching
+  fixture blocks from the two methodology-loader test files (an unknown-key test
+  was repointed to a live `evidence` key). Verified: whole suite + mypy + ruff +
+  release gates all still green.
 
 ## Completed — 2026-08-04 continuation pass (session 2)
 

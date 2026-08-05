@@ -37,7 +37,7 @@ lake build                                             # prove Lean structural-i
 
 ```
 data/                  All numbers + provenance (the configurable heart)
-  sectors.yaml         12 sectors (incl. 2 frontier) x subsectors: market, CAGR, TRL, players, models, risks
+  sectors.yaml         12 sectors (incl. 1 frontier) x subsectors: market, CAGR, TRL, players, models, risks
   tech_tree.yaml       27 capability nodes + dependency edges (a DAG; frontier nodes ringed)
   fermi_models.yaml    Factor-decomposed Fermi estimates (low/mid/high)
   projections.yaml     Per-sector TAM/SAM/SOM, logistic knobs, scenario multipliers

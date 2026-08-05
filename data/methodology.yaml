@@ -291,24 +291,3 @@ evidence:
     source: "allowed recalibration-decision classes"
     confidence: high
     tag: MODEL
-  depth_thresholds:
-    min_records_per_sector:
-      value: 3
-      source: "sector-depth evidence sufficiency threshold"
-      confidence: medium
-      tag: MODEL
-    min_topics_per_sector:
-      value: 3
-      source: "sector-depth topic breadth threshold"
-      confidence: medium
-      tag: MODEL
-    min_source_types_per_sector:
-      value: 2
-      source: "sector-depth source-diversity threshold"
-      confidence: medium
-      tag: MODEL
-    min_high_confidence_per_sector:
-      value: 2
-      source: "sector-depth high-confidence-source threshold"
-      confidence: medium
-      tag: MODEL

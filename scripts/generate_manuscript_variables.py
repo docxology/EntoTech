@@ -185,6 +185,7 @@ def build_variables(corpus: EntoTechCorpus) -> dict:
     feed_plan = plan_by_id["bsf_feed_plant"]
     return {
         "sector_count": len(corpus.sectors),
+        "frontier_sector_count": len(corpus.frontier_sectors()),
         "base_year": BASE_YEAR,
         "horizon_year": HORIZON_YEAR,
         "total_market_2024_musd": round(corpus.total_market_2024(), 1),

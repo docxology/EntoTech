@@ -136,12 +136,7 @@ def test_methodology_config_rejects_unknown_nested_keys(tmp_path):
                 source: x
                 confidence: high
                 tag: MODEL
-              depth_thresholds:
-                min_records_per_sector: {metric}
-                min_topics_per_sector: {metric}
-                min_source_types_per_sector: {metric}
-                min_high_confidence_per_sector: {metric}
-                typo: {metric}
+              typo: {metric}
             """
         ),
         encoding="utf-8",
@@ -221,11 +216,6 @@ def _valid_methodology_yaml(
             source: x
             confidence: high
             tag: MODEL
-          depth_thresholds:
-            min_records_per_sector: {{value: 1, source: x, confidence: high, tag: MODEL}}
-            min_topics_per_sector: {{value: 1, source: x, confidence: high, tag: MODEL}}
-            min_source_types_per_sector: {{value: 1, source: x, confidence: high, tag: MODEL}}
-            min_high_confidence_per_sector: {{value: 1, source: x, confidence: high, tag: MODEL}}
         """
     )
 

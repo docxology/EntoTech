@@ -42,7 +42,7 @@ test-covered calculations.
 
 | Metric | Value | Tag |
 | --- | --- | --- |
-| Sectors analyzed | {{sector_count}} (incl. 2 frontier) | MODEL |
+| Sectors analyzed | {{sector_count}} (incl. {{frontier_sector_count}} frontier) | MODEL |
 | Aggregate market, 2024 (gross sum) | **${{total_market_2024_busd:.1f}}B** | ESTIMATE→MODEL (sum) |
 | Aggregate market, 2024 (net of sector overlaps) | **${{net_total_market_2024_busd:.1f}}B** | MODEL (de-double-counted) |
 | Aggregate market, 2035 (base, uncapped CAGR — optimistic upper rail) | **${{total_market_2035_base_busd:.1f}}B** | MODEL (CAGR projection) |

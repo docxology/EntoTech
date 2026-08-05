@@ -325,3 +325,17 @@ def test_assembled_manuscript_uses_sector_depth_audit():
     assert "{{table:sector_depth}}" not in md
     for row in EntoTechCorpus.load().sectors:
         assert row.name in md
+
+
+def test_assembled_manuscript_frontier_count_matches_engine():
+    """The '(incl. N frontier)' sector-count cell binds to the live corpus.
+
+    This count was hand-typed as '2 frontier' and went stale when the corpus
+    settled on a single frontier sector (bioluminescent_novelty). Bind the rendered
+    executive-summary cell to ``corpus.frontier_sectors()`` so it cannot drift again.
+    """
+    corpus = EntoTechCorpus.load()
+    expected = len(corpus.frontier_sectors())
+    assert expected == 1  # the live corpus has exactly one frontier sector
+    md = _assembled()
+    assert f"(incl. {expected} frontier)" in md, "exec-summary frontier count drifted"
