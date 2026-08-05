@@ -130,11 +130,25 @@ def test_ensure_output_dirs_creates_figures_dir():
 
 
 def test_water_fill_even_distribution_when_all_capped():
-    # One weight far over the cap, the rest at zero: capping it leaves free_total==0,
-    # so the residual excess distributes evenly (the 132-134 fallback branch).
+    # One weight over the cap, the rest at zero: capping it leaves the residual
+    # uncapped total == 0, so the freed excess must go to the uncapped (zero) sector
+    # only. The old "all" branch also pushed the capped sector back above max_weight,
+    # silently violating the documented cap contract.
     out = an._water_fill_cap({"a": 1.0, "b": 0.0}, 0.5)
-    # The invariant the fallback guarantees is "weights still sum to 1" — the cap is
-    # best-effort and this last-resort even split can exceed it (it is a defensive
-    # branch unreachable from the public allocation, where weights are always feasible).
     assert sum(out.values()) == pytest.approx(1.0)
     assert set(out) == {"a", "b"}
+    assert max(out.values()) <= 0.5 + 1e-12
+    assert out["a"] == pytest.approx(0.5)
+
+
+def test_water_fill_respects_cap_with_zero_weight_sector():
+    # Two sectors over the cap and a third at zero: after capping both, the residual
+    # excess goes to the zero-weight sector. Regression for the branch that previously
+    # re-inflated the capped weights above max_weight.
+    out = an._water_fill_cap({"a": 0.5, "b": 0.5, "c": 0.0}, 0.35)
+    assert sum(out.values()) == pytest.approx(1.0)
+    assert set(out) == {"a", "b", "c"}
+    assert max(out.values()) <= 0.35 + 1e-12
+    assert out["a"] == pytest.approx(0.35)
+    assert out["b"] == pytest.approx(0.35)
+    assert out["c"] == pytest.approx(0.30)

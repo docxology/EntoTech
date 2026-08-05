@@ -19,7 +19,7 @@ from entotech.project_paths import FIGURES_DIR
 def expected_layout_filenames(png_filenames: Iterable[str]) -> set[str]:
     """Map expected PNG filenames to their readability-sidecar names.
 
-    ``figures._finalize_figure`` writes a figure's sidecar as
+    ``figures._save`` writes a figure's sidecar as
     ``path.with_suffix(".layout.json")`` — so ``01_sector_market_bar.png`` owns
     ``01_sector_market_bar.layout.json`` (suffix *replaced*, not appended). The
     stale-cleanup must reuse that exact naming so it removes only stale sidecars

@@ -259,10 +259,7 @@ def build_figure_manifest(
         if entry.number == 0:
             return {
                 "method_validation_lanes": ["Cover graphical abstract"],
-                "method_engine_methods": [
-                    "figures._build_graphical_abstract_spec",
-                    "figures.fig_graphical_abstract",
-                ],
+                "method_engine_methods": ["figures.fig_graphical_abstract"],
                 "method_data_inputs": ["data/*.yaml", "data/evidence_register.yaml"],
                 "method_test_modules": ["tests/test_figures.py"],
                 "method_validation_contracts": [

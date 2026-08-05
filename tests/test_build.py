@@ -19,7 +19,7 @@ def _load_render_figures():
 def test_render_figures_layout_cleanup_uses_suffix_replacement_naming():
     """The stale-`.layout.json` cleanup must map a PNG to its sidecar by suffix
     replacement (``fig.png -> fig.layout.json``), matching how
-    ``figures._finalize_figure`` writes it via ``path.with_suffix(".layout.json")``.
+    ``figures._save`` writes it via ``path.with_suffix(".layout.json")``.
 
     The previous implementation built ``f"{name}.layout.json"`` from a name that
     already ended in ``.png``, yielding ``fig.png.layout.json`` — which never matched

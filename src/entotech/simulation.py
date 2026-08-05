@@ -55,6 +55,8 @@ def triangular_ppf(u: np.ndarray, low: float, mid: float, high: float) -> np.nda
     ``fermi`` so every Monte-Carlo consumer (Fermi models, aggregate projection)
     samples from one shared implementation instead of a private cross-module name.
     """
+    if not (low <= mid <= high):
+        raise ValueError(f"triangular band must satisfy low<=mid<=high, got ({low}, {mid}, {high})")
     span = high - low
     if span <= 0:
         return np.full_like(u, low, dtype=float)

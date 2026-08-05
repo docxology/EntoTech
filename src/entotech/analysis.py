@@ -147,9 +147,16 @@ def _water_fill_cap(weights: dict[str, float], max_weight: float) -> dict[str, f
             capped.add(k)
         free = {k: w[k] for k in w if k not in capped}
         free_total = sum(free.values())
-        if free_total <= 0:  # everything capped; remaining excess distributes evenly
-            for k in w:
-                w[k] += excess / n
+        if free_total <= 0:  # every remaining uncapped weight is ~0
+            # Give the freed excess to the uncapped sectors only. The old "all"
+            # branch added it to the CAPPED sectors too, pushing them back above
+            # max_weight — a silent violation of this function's documented cap
+            # contract (reachable whenever raw weights include a zero-weight
+            # sector and two or more sectors exceed the cap). With max_weight >=
+            # 1/N and the weights summing to 1, excess/len(free) <= max_weight,
+            # so the cap is preserved.
+            for k in free:
+                w[k] += excess / len(free)
             break
         for k in free:
             w[k] += excess * (free[k] / free_total)
