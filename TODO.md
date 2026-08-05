@@ -4,12 +4,71 @@
   external Cross-Forge/Advisor sign-off, which cannot be truthfully completed
   inside this workspace.
 - **Owner:** DAF
-- **Last reviewed:** 2026-08-04 (comprehensive completion pass, round 3)
+- **Last reviewed:** 2026-08-05 (comprehensive completion pass, round 3 —
+  fresh hostile re-scan)
 
-This is the human-readable companion to `tasks.yaml`. A deepest hostile red-team
-pass was run on 2026-08-04; its two validated findings are closed below. The only
-remaining open item is external coordination that cannot be truthfully completed
-inside this workspace.
+This is the human-readable companion to `tasks.yaml`. A fresh 8-axis hostile
+re-scan was run on 2026-08-05 over the full tree (numerical engines, data/model
+loaders, figure pipeline, scripts, docs/prose, tests, Lean core, release
+sequence), the full release gate was executed end-to-end, and every validated
+finding was implemented and closed below.
+
+## Completed — 2026-08-05 comprehensive completion pass (this session)
+
+- **MAJOR 1 (closed) — `render_figures.py` stale-`.layout.json` cleanup was a
+  broken double-extension no-op that deleted live sidecars.**
+  Affected: `scripts/render_figures.py`; built by the 2026-08-04 session-2
+  MINOR-2 fix and left unverified end-to-end.
+  `expected_layouts = {f"{name}.layout.json" for name in expected}` where every
+  `name` *already* ends in `.png` — so it produced `fig.png.layout.json`, which
+  never matches the real sidecar `fig.layout.json` (suffix *replaced*, per
+  `figures._finalize_figure`'s `path.with_suffix(".layout.json")`). The cleanup
+  loop therefore matched **nothing** and unlinked **every** `.layout.json` —
+  including all live readability sidecars — on each render. It only appeared
+  benign because `render_all()` immediately rewrites the live sidecars; on a
+  partial render failure the whole readability surface is lost.
+  Fix: factored `expected_layout_filenames()` (suffix-replacement naming) and
+  used it in the cleanup; hardened the fragile
+  `from entotech import figures` against `__init__.__all__` to the explicit
+  `import entotech.figures as figures` (full-tree mypy was flagging the former).
+  Verified end-to-end: dropped a stale `999_stale.png` + `999_stale.layout.json`,
+  ran `render_figures.py`, confirmed the stale pair is removed while all 35 live
+  sidecars survive with matching PNGs. Added two regression tests in
+  `tests/test_build.py` (`test_render_figures_layout_cleanup_uses_suffix_replacement_naming`
+  and `..._matches_finalize_figure_convention`) so the cleanup naming can never
+  drift from the sidecar writer again.
+
+- **MEDIUM 2 (closed) — Fermi `sum`/`geometric` point estimate silently
+  collapsed on a zero mid.**
+  Affected: `src/entotech/fermi.py` `FermiModel.estimate()` /
+  `estimate_mean()`.
+  The geometric branch computed `exp(mean(log(mids)))`; a zero mid yields
+  `log(0) = -inf` → `-inf` mean → `0.0` point estimate with only a runtime
+  `RuntimeWarning` (no exception). `Factor` legitimately permits `mid == 0`
+  (multiplicative zero is a real value under `combine="product"`), so the
+  malformed geometric input was not caught at load and produced a silent,
+  misleading zero instead of failing closed. No shipped model used a zero mid
+  (verified: `zero_mid_factors = 0` across all `fermi_models.yaml` models), so
+  this is a latent robustness gap, not a data error.
+  Fix: added a fail-loud `_geometric_mid_value()` helper used by both geometric
+  branches — it raises a clear `ValueError` on any non-positive mid while
+  leaving the legitimate `product`/zero path unchanged. Added two real tests in
+  `tests/test_fermi.py` (zero-mid geometric fails loud; `product` with a zero
+  mid is still allowed).
+
+  (Both fixes verified by the full release sequence: suite 560 passed at 92.05%
+  coverage, `ruff check` + `format --check` clean, full-tree `mypy src scripts
+  tests` green over 58 files via a clean run, both render/documentation audits
+  0 findings, and `lake build` success.)
+
+- **Confidence note on the re-scan.** A fresh fresh-read of the numerical
+  engines (analysis, fermi, simulation, projections), the data/model loaders
+  (corpus, sectors, tech_tree, business_plan, learning_curve, recalibration,
+  claims, config, provenance), the figure/spine modules (figures, evidence,
+  methodology, visualization_scholarship, rendering/validation scripts), the
+  Lean core, and the scripts/docs/prose surfaces surfaced no further proven
+  correctness, security, or data-integrity defect beyond the two above; the
+  project remains release-green.
 
 ## Completed — 2026-08-04 comprehensive completion pass (round 3)
 
@@ -72,7 +131,9 @@ two further validated findings, both closed here:
   `output/figures/` (disposable but accumulating cruft; asymmetric with the
   existing stale-PNG cleanup).
   Fix: the stale-cleanup loop now also removes `*.layout.json` files not in the
-  registry's expected layout set.
+  registry's expected layout set. *(2026-08-05 note: this first implementation
+  had the double-extension bug closed as MAJOR 1 above — the cleanup now works as
+  intended.)*
 
 ## Completed — 2026-08-04 deepest hostile red-team pass
 
@@ -197,8 +258,8 @@ Closed; verified in source, tests, and rendered outputs. Kept for the record:
   manuscript bundle via the root `AGENTS.md` release sequence.
 
 ### Minor
-- None currently open. (The 2026-08-04 MAJOR-1 typing gap and MINOR-1 URL
-  inconsistency were actioned and closed this pass.)
+- None currently open. (The 2026-08-05 render-figures cleanup bug and Fermi
+  geometric guard were actioned and closed this pass.)
 
 ## Standing release sequence
 

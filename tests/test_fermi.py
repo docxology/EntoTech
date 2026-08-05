@@ -40,6 +40,37 @@ def test_product_estimate_ignores_point_method():
     assert geometric.estimate() == linear.estimate() == pytest.approx(40.0, abs=1e-9)
 
 
+def test_sum_geometric_zero_mid_fails_loud():
+    """A zero mid under the sum/geometric point method must raise, not silently
+    collapse the point estimate to 0.0 via log(0) -> -inf."""
+    m = FermiModel(
+        "s",
+        "s",
+        "",
+        "sum",
+        "geometric",
+        "u",
+        [Factor("a", "a", 1, 2, 3), Factor("b", "b", 0, 0, 5)],
+    )
+    with pytest.raises(ValueError, match="strictly positive"):
+        m.estimate()
+
+
+def test_product_with_zero_mid_still_allowed():
+    """A zero mid is legitimate under combine=product (multiplicative zero is a
+    real value); the guard must only apply to the geometric path."""
+    m = FermiModel(
+        "p",
+        "p",
+        "",
+        "product",
+        "geometric",
+        "u",
+        [Factor("a", "a", 0, 0, 5), Factor("b", "b", 1, 2, 3)],
+    )
+    assert m.estimate() == pytest.approx(0.0, abs=1e-12)
+
+
 def test_sum_geometric_point():
     m = FermiModel(
         "s",

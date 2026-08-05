@@ -7,10 +7,25 @@ manifest collection.
 
 from __future__ import annotations
 
+from collections.abc import Iterable
+from pathlib import Path
+
 import _bootstrap  # noqa: F401  (sys.path setup)
-from entotech import figures
+import entotech.figures as figures
 from entotech.corpus import EntoTechCorpus
 from entotech.project_paths import FIGURES_DIR
+
+
+def expected_layout_filenames(png_filenames: Iterable[str]) -> set[str]:
+    """Map expected PNG filenames to their readability-sidecar names.
+
+    ``figures._finalize_figure`` writes a figure's sidecar as
+    ``path.with_suffix(".layout.json")`` — so ``01_sector_market_bar.png`` owns
+    ``01_sector_market_bar.layout.json`` (suffix *replaced*, not appended). The
+    stale-cleanup must reuse that exact naming so it removes only stale sidecars
+    and never deletes a live one.
+    """
+    return {Path(name).with_suffix(".layout.json").name for name in png_filenames}
 
 
 def main() -> int:
@@ -20,7 +35,7 @@ def main() -> int:
     for stale in FIGURES_DIR.glob("*.png"):
         if stale.name not in expected:
             stale.unlink()
-    expected_layouts = {f"{name}.layout.json" for name in expected}
+    expected_layouts = expected_layout_filenames(expected)
     for stale in FIGURES_DIR.glob("*.layout.json"):
         if stale.name not in expected_layouts:
             stale.unlink()

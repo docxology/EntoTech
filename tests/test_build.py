@@ -5,6 +5,49 @@ import sys
 from pathlib import Path
 
 
+def _load_render_figures():
+    scripts_dir = Path(__file__).resolve().parents[1] / "scripts"
+    if str(scripts_dir) not in sys.path:
+        sys.path.insert(0, str(scripts_dir))
+    spec = importlib.util.spec_from_file_location("_render_figs", scripts_dir / "render_figures.py")
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules["_render_figs"] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_render_figures_layout_cleanup_uses_suffix_replacement_naming():
+    """The stale-`.layout.json` cleanup must map a PNG to its sidecar by suffix
+    replacement (``fig.png -> fig.layout.json``), matching how
+    ``figures._finalize_figure`` writes it via ``path.with_suffix(".layout.json")``.
+
+    The previous implementation built ``f"{name}.layout.json"`` from a name that
+    already ended in ``.png``, yielding ``fig.png.layout.json`` — which never matched
+    a real sidecar, so the loop deleted *every* live readability sidecar each render.
+    """
+    mod = _load_render_figures()
+    expected = {"01_sector_market_bar.png", "02_landscape_bubble.png"}
+    layouts = mod.expected_layout_filenames(expected)
+    assert layouts == {
+        "01_sector_market_bar.layout.json",
+        "02_landscape_bubble.layout.json",
+    }
+    # A live figure's sidecar is preserved; a retired figure's sidecar is not in the set.
+    assert "01_sector_market_bar.layout.json" in layouts
+    assert "03_tech_tree.layout.json" not in layouts
+
+
+def test_render_figures_layout_cleanup_matches_finalize_figure_convention():
+    """Expose the naming used by the real figure registry + sidecar writer so the
+    cleanup set can never drift from how sidecars are actually written."""
+    from entotech import figures
+
+    mod = _load_render_figures()
+    png_names = figures.expected_figure_filenames()
+    written = {Path(name).with_suffix(".layout.json").name for name in png_names}
+    assert mod.expected_layout_filenames(png_names) == written
+
+
 def _load_build():
     scripts_dir = Path(__file__).resolve().parents[1] / "scripts"
     if str(scripts_dir) not in sys.path:

@@ -75,6 +75,25 @@ class Factor:
             )
 
 
+def _geometric_mid_value(mids: np.ndarray) -> float:
+    """Geometric mean of factor mids, failing loud on non-positive values.
+
+    ``np.log(0)`` is ``-inf``, and a single zero additionally makes the arithmetic
+    mean of the logs ``-inf``, silently collapsing the whole geometric point to
+    0.0 (with only a runtime math-domain warning). A zero/negative mid under the
+    ``sum``/``geometric`` point method is a malformed config, not a value — raise
+    rather than emit a warning and return a misleading zero. (``combine ==
+    product`` never reaches this: its point is the plain product of mids, where a
+    zero factor is legitimate.)
+    """
+    if np.any(np.asarray(mids, dtype=float) <= 0.0):
+        raise ValueError(
+            "geometric point method requires strictly positive factor mids; "
+            f"got {np.asarray(mids, dtype=float).tolist()}"
+        )
+    return float(math.exp(np.mean(np.log(mids))))
+
+
 @dataclass(frozen=True)
 class FermiResult:
     """Monte-Carlo result with percentiles."""
@@ -146,7 +165,7 @@ class FermiModel:
         if self.combine == "product":
             return float(np.prod(mids)) * self.scale
         if self.point_method == "geometric":
-            return float(math.exp(np.mean(np.log(mids)))) * self.scale
+            return _geometric_mid_value(mids) * self.scale
         return float(np.sum(mids)) * self.scale
 
     def estimate_mean(self) -> float:
@@ -167,7 +186,7 @@ class FermiModel:
             return prod * self.scale
         if self.point_method == "geometric":
             mids = np.array([f.mid for f in self.factors], dtype=float)
-            return float(math.exp(np.mean(np.log(mids)))) * self.scale
+            return _geometric_mid_value(mids) * self.scale
         return sum((f.low + f.mid + f.high) / 3.0 for f in self.factors) * self.scale
 
     def monte_carlo(
