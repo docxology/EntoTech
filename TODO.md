@@ -4,12 +4,40 @@
   external Cross-Forge/Advisor sign-off, which cannot be truthfully completed
   inside this workspace.
 - **Owner:** DAF
-- **Last reviewed:** 2026-08-04 (deepest hostile red-team pass)
+- **Last reviewed:** 2026-08-04 (deepest hostile red-team + continuation pass)
 
 This is the human-readable companion to `tasks.yaml`. A deepest hostile red-team
 pass was run on 2026-08-04; its two validated findings are closed below. The only
 remaining open item is external coordination that cannot be truthfully completed
 inside this workspace.
+
+## Completed — 2026-08-04 continuation pass (session 2)
+
+A follow-on hostile pass re-verified the 2026-08-04 fixes (full suite 554
+passed, mypy green over the tree, both release gates, `lake build`) and added
+two further validated findings, both closed here:
+
+- **MEDIUM 2 (closed) — Figure byte-reproducibility was verified manually but
+  never asserted in the suite.**
+  Affected: `tests/test_figures.py`; ISA ISC constraints-pins the
+  "seeded Monte Carlo runs are reproducible/deterministic across runs" claim and
+  the review discipline lists "render twice -> byte-identical PNGs" as a
+  verification step, but only file-existence / non-blank checks existed. An
+  accidental unseeded RNG, time-stamped label, or nondeterministic ordering
+  regression would pass silently.
+  Fix: added `test_figures_render_byte_identical_across_runs`, which renders a
+  seeded Fermi MC figure, the seeded aggregate-MC figure, and the pure-data
+  provenance dashboard twice into separate dirs and asserts identical bytes.
+  Confirmed deterministic live; guards the seed/determinism invariant.
+
+- **MINOR 2 (closed) — `render_figures.py` cleaned stale `.png` but left stale
+  `*.layout.json` sidecars.**
+  Affected: `scripts/render_figures.py`.
+  When a figure is retired from the registry, its readability sidecar lingered in
+  `output/figures/` (disposable but accumulating cruft; asymmetric with the
+  existing stale-PNG cleanup).
+  Fix: the stale-cleanup loop now also removes `*.layout.json` files not in the
+  registry's expected layout set.
 
 ## Completed — 2026-08-04 deepest hostile red-team pass
 

@@ -785,3 +785,35 @@ def test_intelligent_additions_figures(tmp_path):
     assert _nonzero_png(figures.fig_scenario_expected_value(corpus, tmp_path / "sev.png"))
     assert _nonzero_png(figures.fig_time_to_tam_saturation(corpus, tmp_path / "tts.png"))
     assert _nonzero_png(figures.fig_capability_reach(corpus, tmp_path / "cr.png"))
+
+
+def test_figures_render_byte_identical_across_runs(tmp_path):
+    """Seeded figures must be bit-reproducible across independent renders.
+
+    The ISA pins "Monte Carlo Fermi runs must be reproducible (seeded) and
+    deterministic across runs" and the review discipline lists "render_all() twice
+    -> byte-identical PNGs" as a verification step, but no test has asserted it. An
+    accidental unseeded RNG, a time-stamped label, or a nondeterministic iteration
+    order would silently break reproducibility the moment it was introduced. This
+    renders a seeded Fermi MC figure, the seeded aggregate-MC figure, and a pure-data
+    provenance dashboard twice into separate directories and asserts identical bytes.
+    """
+    corpus = EntoTechCorpus.load()
+    renders = {
+        "fermi": lambda d: figures.fig_fermi_distribution(
+            corpus, "feed_protein_displaceable", d / "fermi.png"
+        ),
+        "aggregate_mc": lambda d: figures.fig_aggregate_mc(corpus, d / "agg.png"),
+        "provenance": lambda d: figures.fig_provenance(corpus, d / "prov.png"),
+    }
+    first_dir = tmp_path / "first"
+    second_dir = tmp_path / "second"
+    first_dir.mkdir()
+    second_dir.mkdir()
+    for name, render in renders.items():
+        first = render(first_dir).read_bytes()
+        second = render(second_dir).read_bytes()
+        assert first == second, (
+            f"{name} figure is not byte-reproducible; an unseeded RNG or "
+            "nondeterministic label/order source slipped in"
+        )

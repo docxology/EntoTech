@@ -20,6 +20,10 @@ def main() -> int:
     for stale in FIGURES_DIR.glob("*.png"):
         if stale.name not in expected:
             stale.unlink()
+    expected_layouts = {f"{name}.layout.json" for name in expected}
+    for stale in FIGURES_DIR.glob("*.layout.json"):
+        if stale.name not in expected_layouts:
+            stale.unlink()
     cover = figures.fig_graphical_abstract(
         corpus, FIGURES_DIR / figures.COVER_FIGURE_ENTRY.filename
     )
