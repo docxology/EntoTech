@@ -20,7 +20,7 @@ data/*.yaml ──► config.load_yaml (duplicate-key + top-level validation)
             ┌─────────────────┼───────────────────────────┐
             ▼                 ▼                           ▼
        analysis.py        figures.py            scripts/generate_manuscript_variables.py
-   (portfolio methods)   (34 figures)        (variables.json + List of Figures)
+   (portfolio methods)   (35 figures)        (variables.json + List of Figures)
                                                           │
                                                           ▼
                                           manuscript/*.md ──► scripts/build_manuscript.py

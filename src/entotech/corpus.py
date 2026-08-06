@@ -18,6 +18,7 @@ from . import business_plan as bp
 from . import claims as cl
 from . import evidence as ev
 from . import fermi as fr
+from . import milestones as ms
 from . import projections as pj
 from . import recalibration as rc
 from . import sectors as sc
@@ -69,6 +70,7 @@ class EntoTechCorpus:
     higher_order_overlaps: list[tuple[tuple[str, ...], float]]
     overlap_scenarios: dict[str, OverlapScenario]
     recalibration_decisions: list[rc.RecalibrationDecision]
+    milestones: list[ms.Milestone]
 
     @classmethod
     def load(cls) -> EntoTechCorpus:
@@ -91,6 +93,7 @@ class EntoTechCorpus:
             sectors=sectors,
         )
         overlap_config = _load_sector_overlap_config(sector_ids)
+        milestones = ms.load_milestones(valid_sector_ids=sector_ids)
 
         # Cross-reference validation.
         unknown_proj = set(proj) - sector_ids
@@ -122,6 +125,7 @@ class EntoTechCorpus:
             higher_order_overlaps=overlap_config[1],
             overlap_scenarios=overlap_config[2],
             recalibration_decisions=recalibrations,
+            milestones=milestones,
         )
         unsupported = corpus.unsupported_model_claims()
         if unsupported:

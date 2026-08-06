@@ -34,7 +34,7 @@
 scientific capabilities built on or around insects. This framework decomposes the
 landscape into **12 sectors** (each with subsectors, players, business models, and
 risk profiles — including a **frontier tier** of speculative, low-TRL technologies),
-connects them through a **27-node capability Tech Tree**, and projects each sector
+connects them through a **30-node capability Tech Tree**, and projects each sector
 to **2035** under bear/base/bull scenarios — entirely from configurable,
 test-covered calculations.
 
@@ -75,7 +75,7 @@ test-covered calculations.
    bracketing, computed Tech-Tree leverage, and comonotonic dependence-stress
    comparison (the independence caveat turned into a computed scenario pair —
    [§11](11_portfolio_and_capital_allocation.md), [§2.5](02_methodology.md)).
-5. **Big, bold, reproducible visuals** — 34 figures generated deterministically
+5. **Big, bold, reproducible visuals** — 35 figures generated deterministically
    from the data (all embedded with numbered captions; see the generated
    List of Figures), including a provenance
    dashboard (Figure 18) showing the live FACT/ESTIMATE/MODEL mix and per-sector

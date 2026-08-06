@@ -50,7 +50,7 @@ claims:
 
   - id: tech_tree_node_count
     statement: "Number of capabilities in the Tech Tree"
-    value: 27
+    value: 30
     unit: count
     source: "tech_tree.yaml"
     confidence: high

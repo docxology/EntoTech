@@ -91,7 +91,7 @@ sectors:
   farming_infrastructure:
     tam: {value: 8000, source: "EntoTech equipment-and-integration ceiling from insect-farming investment and conditional capacity forecasts [INSECT-FARMING-INVEST][IPIFF-PAP-2030]", confidence: low, tag: ESTIMATE}
     sam: {value: 3500, source: "EntoTech reachable infrastructure prior constrained by producer distress and paused capacity [INSECT-FARMING-INVEST][INNOVAFEED-DECATUR-PAUSE-2025]", confidence: low, tag: ESTIMATE}
-    som: {value: 900, source: "= 2024 market", confidence: low, tag: ESTIMATE}
+    som: {value: 1400, source: "= 2024 market", confidence: low, tag: ESTIMATE}
     adoption_ceiling: {value: 8000, source: "= TAM", confidence: low, tag: MODEL}
     t50_year: {value: 2031, source: "tracks farm buildout", confidence: low, tag: ESTIMATE}
     steepness: {value: 0.46, source: "EntoTech logistic steepness prior tracking farm buildout; assumption surface with no public equipment-adoption curve", confidence: low, tag: ESTIMATE}

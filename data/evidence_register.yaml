@@ -2859,3 +2859,260 @@ evidence:
     paper_use: >-
       Add the vector-control endpoint before 1900: public-health EntoTech rests
       on experimentally connecting insect bodies, pathogens, and disease risk.
+  - id: anvisa_wolbachia_production_authorization_2026
+    topic: vector_control_regulation
+    sector_ids: [vector_control_tech]
+    capability_ids: [wolbachia_tech, gm_vector_product]
+    statement: >-
+      On 2026-07-08 Brazil's Anvisa granted Oxitec do Brasil (Flyttr) a five-year
+      exceptional authorization to produce and deploy Wolbachia-carrying Aedes
+      aegypti for the Ministry of Health's National Arbovirus Programme, building
+      on the Oct-2025 Campinas biofactory (~190 M mosquitoes/week capacity).
+    source_key: ANVISA-WOLBACHIA-2026
+    source_url: https://www1.folha.uol.com.br/equilibrioesaude/2026/07/anvisa-autoriza-por-5-anos-producao-de-mosquito-com-wolbachia-da-oxitec.shtml
+    source_type: official
+    confidence: high
+    tag: FACT
+    checked_date: "2026-08-05"
+    paper_use: >-
+      Program-anchored Wolbachia scale is a real deployment signal, but it remains
+      public-health procurement/rearing revenue, not a private product TAM.
+  - id: oxitec_brazil_wolbachia_biofactory_2025
+    topic: vector_control_deployment
+    sector_ids: [vector_control_tech]
+    capability_ids: [wolbachia_tech]
+    statement: >-
+      Oxitec opened its Campinas Wolbachia mosquito biofactory in Oct 2025,
+      designed to protect up to 100 M people; expansion announced for 40+ cities
+      (Jan 2025).
+    source_key: OXITEC-BRAZIL-2025
+    source_url: https://agenciabrasil.ebc.com.br/saude/noticia/2025-10/fabrica-de-mosquitos-oferece-tecnologias-para-reducao-da-dengue
+    source_type: official
+    confidence: high
+    tag: FACT
+    checked_date: "2026-08-05"
+    paper_use: >-
+      Deployment scale supports the vector-control need narrative; revenue capture
+      remains program/procurement-mediated.
+  - id: fairgene_bsf_genetics_jv_2026
+    topic: farming_genetics
+    sector_ids: [farming_infrastructure, insect_feed]
+    capability_ids: [genetics_breeding]
+    statement: >-
+      Fairville Farming and NRGene Canada formed FairGene (Jul 2026) to run a
+      dedicated BSF-egg genetics facility in Bassano, Alberta on the MaxBSF
+      platform, selling eggs to producers worldwide (hub-and-spoke, non-GMO).
+    source_key: FAIRGENE-BSF-2026
+    source_url: https://www.prnewswire.com/news-releases/fairville-and-nrgene-canada-launch-fairgene-bsf-egg-facility-in-alberta-302827668.html
+    source_type: official
+    confidence: medium
+    tag: ESTIMATE
+    checked_date: "2026-08-05"
+    paper_use: >-
+      Company announcement; evidence of a genetics-as-a-service lane forming, not
+      a market-size fact.
+  - id: innovafeed_realized_throughput_2026
+    topic: plant_throughput
+    sector_ids: [insect_feed, farming_infrastructure]
+    capability_ids: [protein_meal_product, mass_rearing]
+    statement: >-
+      InnovaFeed closed a EUR 51 M round (Jun 2026); Nesle produced >15,000 t of
+      protein+oil over 3 years with output x10 and unit costs /7 (company-sourced).
+      Decatur 60 kt plant remains planned, not operating, with no restart date.
+    source_key: INNOVAFEED-SCALE-2026
+    source_url: https://innovafeed.com/en/innovafeed-successfully-scales-up-operations-and-enters-a-new-phase-of-development-backed-by-a-e51-million-funding-round/
+    source_type: trade_report
+    confidence: medium
+    tag: ESTIMATE
+    checked_date: "2026-08-05"
+    paper_use: >-
+      Company-sourced realized-throughput anchor partially closes the
+      commissioned-output honest gap; stays diligence evidence, not an audit.
+  - id: ynsect_liquidation_finalized_2025
+    topic: sector_distress
+    sector_ids: [insect_feed]
+    capability_ids: [mass_rearing]
+    statement: >-
+      Ynsect's judicial liquidation was finalized at the Dec 2025 Evry hearing;
+      the Dole vertical mealworm farm was sold (Jun 2025), the pilot facility went
+      to ex-CEO Keprea, and ~EUR 148 M of French public financing was lost.
+    source_key: YNSECT-LIQUIDATION-FINAL-2025
+    source_url: https://www.elespanol.com/reportajes/20260301/granja-grande-europa-insectos-comestibles-erige-salamanca-francia-cierra-perder-millones/1003744149375_0.html
+    source_type: trade_report
+    confidence: high
+    tag: ESTIMATE
+    checked_date: "2026-08-05"
+    paper_use: >-
+      Liquidation risk became a completed event; update sector TRL and risk-frame
+      language from risk to completed.
+  - id: protix_asia_pivot_2026
+    topic: sector_strategy
+    sector_ids: [insect_feed]
+    capability_ids: [protein_meal_product]
+    statement: >-
+      Protix's Tyson JV Nebraska plant (Dakota City, ~70 kt LLE) is indefinitely on
+      hold with the air permit withdrawn (Dec 2025); Protix pivots to SE-Asia
+      joint ventures, shelved Poland, and Bergen op Zoom as a development hub.
+    source_key: PROTIX-ASIA-2026
+    source_url: https://agfundernews.com/dutch-insect-ag-firm-protix-shifts-focus-to-asia-we-could-be-cost-competitive-there-from-day-one
+    source_type: trade_report
+    confidence: medium
+    tag: ESTIMATE
+    checked_date: "2026-08-05"
+    paper_use: >-
+      Materially revises the US-JV diligence line; planned US capacity should not
+      be cited as near-term operating output.
+  - id: aspire_receivership_sale_2025
+    topic: sector_distress
+    sector_ids: [insect_food]
+    capability_ids: [food_ingredient_product]
+    statement: >-
+      Aspire Food Group went into receivership (May 2025) and its London, Ontario
+      cricket farm (at <=50% capacity since May 2024) was sold to Halali Group
+      (Oct 2025).
+    source_key: ASPIRE-RECEIVERSHIP-2025
+    source_url: https://agfundernews.com/exclusive-aspire-food-groups-ontario-cricket-farm-sold-to-halali-as-firm-collapses-under-debt
+    source_type: trade_report
+    confidence: medium
+    tag: ESTIMATE
+    checked_date: "2026-08-05"
+    paper_use: >-
+      Cricket-scale distress signal for the edible-insect sector; supports
+      keeping cricket-flour growth assumptions conservative.
+  - id: beewise_series_d_2025
+    topic: funding
+    sector_ids: [apiculture_tech]
+    capability_ids: [robotic_hive_product]
+    statement: >-
+      Beewise closed a USD 50 M Series D (Jun 2025, ~USD 170 M cumulative) with
+      1,240 BeeHomes operating and BeeHome 4 launched with heat-chamber varroa
+      treatment.
+    source_key: BEEWISE-SERIES-D-2025
+    source_url: https://www.prnewswire.com/news-releases/beewise-inc-raises-50-million-in-series-d-financing-to-accelerate-innovation-and-expansion-302476268.html
+    source_type: trade_report
+    confidence: medium
+    tag: ESTIMATE
+    checked_date: "2026-08-05"
+    paper_use: >-
+      Funding + deployed-unit evidence for the robotic-hive lane; revenue still
+      not separately disclosed.
+  - id: tebrio_ofarm_phase1_ramp_2026
+    topic: plant_throughput
+    sector_ids: [insect_feed, insect_biomaterials]
+    capability_ids: [mass_rearing, chitin_extraction]
+    statement: >-
+      Tebrio's oFarm (Salamanca, world's largest mealworm plant) phase-1 runs at
+      ~20% capacity; 2026 plan ~600 t protein, 250 t fat, 6,000 t frass-fertiliser,
+      100-200 kg chitosan, with six phases targeting >100 kt/yr by 2028.
+    source_key: TEBRIO-OFARM-2026
+    source_url: https://www.salamancahoy.es/salamanca/ciudad/mayor-granja-gusanos-mundo-funciona-salamanca-factoria-20260512140917-nt.html
+    source_type: trade_report
+    confidence: low
+    tag: ESTIMATE
+    checked_date: "2026-08-05"
+    paper_use: >-
+      Fractional-capacity ramp marker: nameplate tonnage is not operating output.
+  - id: nasekomo_ai_breeding_hub_2026
+    topic: farming_automation
+    sector_ids: [farming_infrastructure, insect_feed]
+    capability_ids: [automation_robotics, genetics_breeding]
+    statement: >-
+      Nasekomo opened an AI-automated BSF multiplication center (Jul 2026,
+      ~80% automation, machine-vision counting ~7,000 neonate larvae/s) on a
+      franchisor/neonate-supply model.
+    source_key: NASEKOMO-AI-2026
+    source_url: https://www.feedbusinessmea.com/2026/07/13/nasekomo-opens-ai-powered-insect-breeding-hub-to-scale-sustainable-feed-protein-production/
+    source_type: trade_report
+    confidence: medium
+    tag: ESTIMATE
+    checked_date: "2026-08-05"
+    paper_use: >-
+      Automation/CV adoption evidence for the farming-infrastructure sector.
+  - id: arugga_robotic_pollination_2025
+    topic: pollination_deployment
+    sector_ids: [managed_pollination]
+    capability_ids: [automation_robotics]
+    statement: >-
+      Arugga's Polly+ robotic pollination reached 60 commercially deployed robots
+      (Sep 2025) with +2-5% yield in trials; deployment evidence, not a market
+      revenue figure.
+    source_key: ARUGGA-POLLY-2025
+    source_url: https://www.arugga.com/news/polly-plus-launched
+    source_type: official
+    confidence: medium
+    tag: ESTIMATE
+    checked_date: "2026-08-05"
+    paper_use: >-
+      Extends the managed-pollination analytical depth with robotic-pollination
+      deployment evidence, kept separate from the EMF frontier.
+  - id: china_bsf_feed_catalog_2025
+    topic: regulation
+    sector_ids: [insect_feed]
+    capability_ids: [protein_meal_product]
+    statement: >-
+      MARA's reply (Aug 2025) lists black soldier fly under the Feed-Materials
+      Catalog (9.2.7) and a feed-use BSF standard (T/CFIAS 8016-2026, Apr 2026)
+      was published; China's 15th Five-Year Plan names new protein sources as a
+      strategic priority. Regulatory door opened; no reliable China market size
+      exists publicly.
+    source_key: CHINA-BSF-FEED-2025
+    source_url: https://www.moa.gov.cn/govpublic/xmsyj/202508/t20250815_6476493.htm
+    source_type: official
+    confidence: high
+    tag: FACT
+    checked_date: "2026-08-05"
+    paper_use: >-
+      A China lane is now a diligence-worthy geographic axis; keep the market-size
+      gap honest until a defensible figure appears.
+  - id: eu_frass_cmc10_draft_2026
+    topic: regulation
+    sector_ids: [insect_feed]
+    capability_ids: [protein_meal_product]
+    statement: >-
+      A draft Commission delegated regulation (consultation Apr-May 2026) would
+      add processed insect frass to CMC 10 of Reg (EU) 2019/1009, allowing
+      CE-marked EU fertilisers to contain it for the first time, with labelling
+      duties (insect-allergen warning, ammonia note, selenium declaration).
+    source_key: EU-FRASS-CMC10-2026
+    source_url: https://www.theunionreport.eu/feedback-open-on-draft-to-expand-animal-by-producs-used-in-fertilisers/
+    source_type: official
+    confidence: high
+    tag: FACT
+    checked_date: "2026-08-05"
+    paper_use: >-
+      Partially closes the frass-economics gap on the regulatory side; commercial
+      frass pricing by crop and region remains open.
+  - id: fda_gras_rulemaking_2026
+    topic: food_regulation
+    sector_ids: [insect_food]
+    capability_ids: [food_ingredient_product]
+    statement: >-
+      FDA's proposed GRAS rule (RIN 0910-AJ02, expected Dec 2026) would require
+      mandatory premarket GRAS notice with non-notified substances presumed not
+      GRAS, materially changing the self-affirmed-GRAS basis of US cricket flour.
+    source_key: FDA-GRAS-RULE-2026
+    source_url: https://www.petfoodindustry.com/nutrition/pet-food-ingredients/news/15830817/fda-gras-rule-timeline-pushed-to-december-2026
+    source_type: official
+    confidence: high
+    tag: FACT
+    checked_date: "2026-08-05"
+    paper_use: >-
+      Highest-regulatory-risk update for the US edible-insect pathway; extend the
+      existing GRAS/additive gate evidence.
+  - id: bsf_genetics_conversion_gain_2026
+    topic: genetics_evidence
+    sector_ids: [farming_infrastructure, insect_feed]
+    capability_ids: [genetics_breeding]
+    statement: >-
+      A CRISPR/Cas9 giant-knockout study reports +13.1% food-waste conversion
+      efficiency in BSF (2026), with genotype-by-diet heritabilities 0.05-0.14 and
+      a domestication-bottleneck caveat (effective Ne collapse post-2022).
+    source_key: BSF-GENETICS-GAIN-2026
+    source_url: https://www.mdpi.com/2075-4450/17/1/70
+    source_type: peer_reviewed
+    confidence: medium
+    tag: ESTIMATE
+    checked_date: "2026-08-05"
+    paper_use: >-
+      Quantified genetics upside plus a genetic-diversity risk; supports the
+      genetics_breeding TRL reasoning without inventing a market number.

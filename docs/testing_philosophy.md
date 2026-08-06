@@ -23,7 +23,7 @@ follows five rules.
    auto-generated `{{table:…}}` includes and the headline numbers are `{{variable}}`
    placeholders, the consistency tests parse the *assembled* manuscript (and the
    build fails loud on any unresolved placeholder). `tests/test_figures.py` binds the
-   figure registry to `render_all()` so the 34 body figures and captions stay in
+   figure registry to `render_all()` so the 35 body figures and captions stay in
    lockstep, and `tests/test_build.py` exercises the assembly/templating pipeline
    end to end.
 

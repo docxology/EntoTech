@@ -30,12 +30,12 @@ def _load_doc_audit():
 def test_stale_phrase_scanner_reports_line_and_excerpt(tmp_path):
     audit = _load_doc_audit()
     path = tmp_path / "doc.md"
-    path.write_text("good line\nold claim: 35 figures\n", encoding="utf-8")
+    path.write_text("good line\nold claim: 40 figures\n", encoding="utf-8")
     findings = audit.scan_stale_phrases([path])
     assert len(findings) == 1
     assert findings[0].contract == "stale_documentation_phrase"
     assert findings[0].line == 2
-    assert "35 figures" in findings[0].excerpt
+    assert "40 figures" in findings[0].excerpt
 
 
 def test_required_term_scanner_detects_missing_contract(tmp_path):

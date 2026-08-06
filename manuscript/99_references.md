@@ -353,6 +353,23 @@ loaded fail-closed against a reference key.
 - **[SCI-REP-MICROWAVE-TERMITE-2020]** Scientific Reports paper on microwave termite control and energy-consumption limits. https://www.nature.com/articles/s41598-020-61902-6
 - **[APPL-SCI-TERMITE-EM-DETECTION-2023]** Applied Sciences paper on electromagnetic-induction termite detection and monitoring. https://www.mdpi.com/2076-3417/13/21/11956
 
+- **[ANVISA-WOLBACHIA-2026]** Brazil Anvisa five-year exceptional authorization for Oxitec do Brasil (Flyttr) Wolbachia mosquito production/deployment under the National Arbovirus Programme. https://www1.folha.uol.com.br/equilibrioesaude/2026/07/anvisa-autoriza-por-5-anos-producao-de-mosquito-com-wolbachia-da-oxitec.shtml
+- **[OXITEC-BRAZIL-2025]** Oxitec Campinas (Brazil) Wolbachia biofactory opening, ~190 M mosquitoes/week capacity. https://agenciabrasil.ebc.com.br/saude/noticia/2025-10/fabrica-de-mosquitos-oferece-tecnologias-para-reducao-da-dengue
+- **[FAIRGENE-BSF-2026]** Fairville Farming + NRGene Canada launch FairGene, a dedicated BSF-egg genetics facility in Alberta (MaxBSF platform). https://www.prnewswire.com/news-releases/fairville-and-nrgene-canada-launch-fairgene-bsf-egg-facility-in-alberta-302827668.html
+- **[INNOVAFEED-SCALE-2026]** InnovaFeed EUR 51 M round (Jun 2026); Nesle plant realized >15,000 t protein+oil over 3 years, output x10, unit costs /7 (company-sourced; diligence-grade, not a public audit). https://innovafeed.com/en/innovafeed-successfully-scales-up-operations-and-enters-a-new-phase-of-development-backed-by-a-e51-million-funding-round/
+- **[YNSECT-LIQUIDATION-FINAL-2025]** Ynsect judicial liquidation finalized Dec 2025; Dole mealworm farm sold Jun 2025; ~EUR 148 M French public financing lost. https://www.elespanol.com/reportajes/20260301/granja-grande-europa-insectos-comestibles-erige-salamanca-francia-cierra-perder-millones/1003744149375_0.html
+- **[PROTIX-ASIA-2026]** Protix shifts focus to SE-Asia joint ventures; Tyson Nebraska plant (Dakota City) indefinitely on hold with air permit withdrawn; Poland shelved. https://agfundernews.com/dutch-insect-ag-firm-protix-shifts-focus-to-asia-we-could-be-cost-competitive-there-from-day-one
+- **[ASPIRE-RECEIVERSHIP-2025]** Aspire Food Group receivership (May 2025) and sale of its Ontario cricket farm to Halali Group (Oct 2025). https://agfundernews.com/exclusive-aspire-food-groups-ontario-cricket-farm-sold-to-halali-as-firm-collapses-under-debt
+- **[BEEWISE-SERIES-D-2025]** Beewise USD 50 M Series D (Jun 2025), ~USD 170 M cumulative; 1,240 BeeHomes operating. https://www.prnewswire.com/news-releases/beewise-inc-raises-50-million-in-series-d-financing-to-accelerate-innovation-and-expansion-302476268.html
+- **[TEBRIO-OFARM-2026]** Tebrio oFarm (Salamanca) phase-1 live at ~20% capacity; 2026 plan ~600 t protein, 250 t fat, 6,000 t frass-fertiliser, 100-200 kg chitosan. https://www.salamancahoy.es/salamanca/ciudad/mayor-granja-gusanos-mundo-funciona-salamanca-factoria-20260512140917-nt.html
+- **[NASEKOMO-AI-2026]** Nasekomo AI-automated BSF multiplication center opening (Jul 2026); machine-vision neonate counting, franchisor model. https://www.feedbusinessmea.com/2026/07/13/nasekomo-opens-ai-powered-insect-breeding-hub-to-scale-sustainable-feed-protein-production/
+- **[ARUGGA-POLLY-2025]** Arugga Polly+ robotic bumblebee-alternative pollination, 60 commercial robots deployed, +2-5% yield (deployment evidence, not revenue). https://www.arugga.com/news/polly-plus-launched
+- **[CHINA-BSF-FEED-2025]** MARA Feed-Materials Catalog includes black soldier fly (9.2.7); CFIAS BSF protein-feed standard T/CFIAS 8016-2026. https://www.moa.gov.cn/govpublic/xmsyj/202508/t20250815_6476493.htm
+- **[EU-FRASS-CMC10-2026]** Draft Commission delegated regulation to admit processed insect frass to CMC 10 of Reg (EU) 2019/1009 (consultation Apr-May 2026). https://www.theunionreport.eu/feedback-open-on-draft-to-expand-animal-by-producs-used-in-fertilisers/
+- **[FDA-GRAS-RULE-2026]** FDA proposed rule RIN 0910-AJ02 (expected Dec 2026): mandatory premarket GRAS notice; non-notified substances presumed not GRAS. https://www.petfoodindustry.com/nutrition/pet-food-ingredients/news/15830817/fda-gras-rule-timeline-pushed-to-december-2026
+- **[BSF-GENETICS-GAIN-2026]** CRISPR/Cas9 giant-knockout in BSF: +13.1% food-waste conversion efficiency (with domestication-bottleneck caveat). https://www.mdpi.com/2075-4450/17/1/70
+
+
 ## Statistical Visualization Scholarship Sources
 
 These sources back `data/visualization_scholarship.yaml` and the visualization

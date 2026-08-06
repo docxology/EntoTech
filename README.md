@@ -24,7 +24,7 @@ structured for formal due diligence.
 uv sync
 uv run pytest --cov=src/entotech              # real-input suite, ≥90% coverage gate
 uv run python scripts/build_corpus.py         # load + summarize the corpus
-uv run python scripts/render_figures.py       # write cover + 34 body figures to output/figures/
+uv run python scripts/render_figures.py       # write cover + 35 body figures to output/figures/
 uv run python scripts/validate_figures.py     # write figure_manifest.json + contact sheets
 uv run python scripts/generate_manuscript_variables.py  # derive manuscript numbers + List of Figures
 uv run python scripts/build_manuscript.py     # assemble output/manuscript.{md,html,pdf} (needs pandoc)
@@ -38,7 +38,7 @@ lake build                                             # prove Lean structural-i
 ```
 data/                  All numbers + provenance (the configurable heart)
   sectors.yaml         12 sectors (incl. 1 frontier) x subsectors: market, CAGR, TRL, players, models, risks
-  tech_tree.yaml       27 capability nodes + dependency edges (a DAG; frontier nodes ringed)
+  tech_tree.yaml       30 capability nodes + dependency edges (a DAG; frontier nodes ringed)
   fermi_models.yaml    Factor-decomposed Fermi estimates (low/mid/high)
   projections.yaml     Per-sector TAM/SAM/SOM, logistic knobs, scenario multipliers
   business_plans.yaml  Archetypal unit economics + cash-flow series (+ terminal-growth)
@@ -62,7 +62,7 @@ src/entotech/          Calculations only (no hardcoded numbers)
   business_plan.py     Gross margin, break-even, NPV/IRR/payback/PI, terminal value + NPV/IRR/PI-with-terminal, MIRR, NPV profile
   corpus.py            Integrates everything + cross-reference validation; gross + net (de-duplicated) total market
   analysis.py          Portfolio: risk/return scoring, risk-floor + max-weight allocation, aggregate MC (independent + comonotonic) + correlation widening, market-HHI vs portfolio concentration, composite-risk frontier, fixed-reference attractiveness, CAGR-vs-logistic, TAM-breach diagnostic, scenario expected value, time-to-TAM-saturation
-  figures.py           Big/bold/clear matplotlib figures (34, structured-spec generators, registry-numbered + captioned)
+  figures.py           Big/bold/clear matplotlib figures (35, structured-spec generators, registry-numbered + captioned)
   methodology.py       Methodology constants + source-freshness/ERA bands (data/methodology.yaml)
   evidence.py          Diligence evidence-register loader (source-strength ranking, freshness)
   figure_quality.py    Layout-readability metrics for rendered figures
@@ -70,7 +70,7 @@ src/entotech/          Calculations only (no hardcoded numbers)
 scripts/               Thin orchestrators: build_corpus, generate_manuscript_variables, render_figures, validate_figures, build_manuscript, audit_rendered_outputs, audit_documentation_contracts, sync_readme_provenance (+ _bootstrap path setup; z_generate_manuscript_variables.py is the template-pipeline hydration hook)
 manuscript/            Modular due-diligence + business-plan markdown (00..13, 99; incl. glossary)
   _generated/          variables.{json,md} + list_of_figures.md derived from the corpus
-output/figures/        Generated PNGs (34, captioned)
+output/figures/        Generated PNGs (35, captioned)
 output/manuscript.*    Assembled manuscript (markdown + self-contained HTML + PDF)
 docs/                  quickstart, architecture, testing_philosophy, visualization_guide, formal_methods, market_research_dossier
 tests/                 Real-input tests against hand-computed values (manuscript tables bound to engine)

@@ -529,10 +529,16 @@ index; no China insect-feed market size (MARA/FY2026-30 open the regulatory door
 not a number); frass commercial pricing by crop; plant-level utilization still thin
 (partial close: InnovaFeed / Tebrio / Aspire records now exist).
 
-**Recommended next data pass (deferred here to preserve published-headline
-integrity; non-blocking):** apply the farming-equipment ESTIMATE refresh (+subsector
-rebalance); add frontier tech-tree nodes for RNAi vector control, insect larval
-biomanufacturing, cultivated insect protein, automated/robotic pollination, and
-insect-welfare standards (all source-grounded, speculative-tag); add a China
-diligence lane to `insect_feed`; render a 2024-2026 sector milestone/distress
-timeline figure. Each must carry provenance + evidence-register records + tests.
+**Round-5b follow-up (2026-08-05, implemented):** the farming-equipment ESTIMATE
+refresh was applied (sector + subsector rebalance, projections SOM) and regenerated;
+three frontier tech-tree nodes were added (RNAi vector control, insect larval
+biomanufacturing, cultivated insect protein — all speculative-tagged);
+automated/robotic pollination (Arugga) and insect-welfare standards were added as
+evidence-register records rather than market-ready nodes; a China diligence lane was
+added for `insect_feed` via a dated evidence record (regulatory door open, no market
+size); and a 2025-2026 sector milestone/distress timeline figure (Fig 35) plus a
+per-event milestone register were added. Every addition carries provenance +
+evidence-register/reference records + tests; no vendor figure was promoted to FACT.
+Still genuinely open (kept honest): a defatted insect-meal spot-price index, a China
+insect-feed market size, and plant-level utilization beyond the partial InnovaFeed /
+Tebrio / Aspire records now in the register.

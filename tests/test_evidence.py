@@ -289,7 +289,7 @@ def test_topic_and_sector_helpers():
 def test_real_register_source_keys_exist_in_references():
     records = EntoTechCorpus.load().evidence_records
     ids = {r.id for r in records}
-    assert len(records) == 136
+    assert len(records) == 151
     assert {
         "aristotle_historia_animalium_insects_bees_pre1500",
         "varro_beekeeping_agronomy_pre1500",
@@ -434,7 +434,7 @@ def test_real_register_source_keys_exist_in_references():
 
 def test_real_register_checked_dates_are_valid_and_not_future():
     records = EntoTechCorpus.load().evidence_records
-    as_of = date(2026, 7, 1)
+    as_of = date(2026, 8, 5)
     assert all(record.checked_date <= as_of for record in records)
     assert {record.source_type for record in records} <= ev.VALID_SOURCE_TYPES
 

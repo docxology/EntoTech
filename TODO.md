@@ -61,19 +61,28 @@ full release sequence is green (92.6% branch coverage, audit gates 0 findings).
   internet-research refresh appendix recording every verified anchor, the vendor
   drift, and 2025-26 company/regulatory events.
 
-## Deferred (documented; dedicated data pass)
+## Applied — Round-5b "comprehensively proceed" follow-up (2026-08-05)
 
-- **Vendor ESTIMATE refresh (recommended, non-blocking):** insect-farming-equipment
-  anchor rises ~2x to the $1.1-1.8 B cluster (VMR retitled "Insect Farming
-  Technology Market" $1.2B; cross-vendor). Minor drifts: Mordor edible-insects low
-  anchor, pollination horizon, Dataintelo smart-pest-trap. Caveats: these change
-  published headline numbers AND subsector splits — apply plus regenerate in its
-  own reviewed pass.
-- **New frontier tech-tree nodes** source-grounded but unmodeled: RNAi vector
-  control, insect larval biomanufacturing (enzymes/recombinant proteins), cultivated
-  insect protein, automated/robotic pollination, insect-welfare standards.
-- **China insect-feed lane**: MARA feed-catalog + CFIAS standard + 15th-FYP open
-  the regulatory door; no reliable market size yet — keep an honest gap.
+- **Vendor ESTIMATE refresh applied:** insect-farming-equipment anchor raised 900 ->
+  1400 (the $1.1-1.8 B cluster: VMR insect-farming technology $1.2B, WiseGuy $1.68B,
+  GMR $1.14B, DataIntelo $1.8B) with subsector rebalance (rearing_automation 850,
+  genetics_breeding 550) and projections SOM update; minor vendor source strings
+  refreshed (Mordor edible-insects low anchor, pollination horizon, Dataintelo
+  smart-pest-traps). Regenerated; total 2024 market and net move accordingly.
+- **Frontier tech-tree nodes added (speculative):** RNAi vector control (TRL 4),
+  insect larval biomanufacturing (TRL 5), cultivated insect protein (TRL 3) — the
+  tree is now 30 nodes / 39 edges; automated/robotic pollination and insect-welfare
+  standards added as evidence-register records (deployment evidence, not market).
+- **Milestone timeline figure 35** + `data/milestones.yaml` register + loader:
+  renders the dated 2025-2026 facility/funding/regulatory/distress/deployment
+  cohort record; manuscript 10.6 documents the new frontier nodes.
+- **15 new evidence-register records + 15 reference keys** (Anvisa/Oxitec Wolbachia,
+  FairGene BSF genetics, InnovaFeed realized throughput, Ynsect liquidation final,
+  Protix-Tyson hold, Aspire receivership, Beewise Series D, Tebrio ramp, Nasekomo AI,
+  Arugga robotic pollination, China BSF feed catalog, EU frass CMC-10, FDA GRAS rule,
+  BSF genetics conversion gain). China lane kept as an honest gap (no market size).
+- Still open and honest: defatted insect-meal spot-price index; China insect-feed
+  market size; full plant-level utilization beyond the partial records now registered.
 
 ## Completed / Closed — 2026-08-05 hostile re-scan pass (this session)
 
@@ -172,7 +181,7 @@ snapshot anchored to `EVIDENCE_AS_OF`; figure-registry sync guard; figure
 byte-reproducibility test; stale `.layout.json` cleanup with suffix-replacement
 naming; manifest failing on stale/orphaned layout sidecars with graceful
 malformed-sidecar degradation; full-tree `mypy src scripts tests` green (58
-files); the released 34 body figures + cover with captioned registry; and the
+files); the released 35 body figures + cover with captioned registry; and the
 two release-gate audits (`audit_rendered_outputs.py --check`,
 `audit_documentation_contracts.py --check`) that reject render-hostile prose,
 stale phrases, and method/figure traceability drift. Those gates were re-run

@@ -74,7 +74,7 @@ engines it now carries a **portfolio-analysis layer** — composite risk scoring
 risk-adjusted capital allocation, corpus-level aggregate Monte-Carlo, CAGR-vs-
 logistic bracketing, Tech-Tree leverage metrics, and comonotonic dependence-stress
 comparison that turns the independence caveat into a computed scenario pair. Every
-method is tested against hand-checked properties; 34 figures render deterministically
+method is tested against hand-checked properties; 35 figures render deterministically
 from the data (including a provenance dashboard of the live FACT/ESTIMATE/MODEL mix).
 
 Because every number lives in provenance-tagged YAML and every calculation is

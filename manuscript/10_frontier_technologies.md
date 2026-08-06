@@ -136,3 +136,32 @@ Every figure and number here is `speculative`-tagged. The disciplined use is:
 pollination, physical viability) and design a cheap experiment against it before
 assigning any weight. The framework's job is to keep these honestly on the map and
 re-derive their implied numbers the instant a real data point arrives.
+## 10.6 2025-2026 Frontier Additions (source-grounded, speculative)
+
+The 2026-08-05 internet-research refresh added three frontier capability nodes to
+the Tech Tree on top of the sections above, all `speculative`-tagged and kept off
+any market sizing because their economics are unproven:
+
+- **RNAi vector control** (`rnai_vector_control`, TRL 4) — yeast dsRNA insecticides
+  and attractive-targeted sugar baits in semi-field/field trials; framed as a
+  resistance-robust complement to existing vector tools rather than a replacement
+  [BSF-GENETICS-GAIN-2026 is unrelated; see the RNAi trial literature listed in the
+  evidence register and MDPI 2075-4450/14/12/950, 2073-4425/16/11/1276].
+- **Insect larval biomanufacturing** (`insect_larval_biomanufacturing`, TRL 5) —
+  living-insect and insect-cell bioreactor platforms for enzymes and recombinant
+  proteins, distinct from microbial fermentation and from the AMP drug-discovery
+  lane; pilot/GMP scale exists (e.g. Cocoon Bioscience, EntoZyme) but it is not a
+  public market.
+- **Cultivated insect protein** (`cultivated_insect_protein`, TRL 3) — insect cell
+  lines scaled to bioreactor biomass for edible protein; lab-scale cell lines exist,
+  edible-market economics are unproven, so it is carried as a far-horizon lane.
+
+Frame each as a **cheap-test hypothesis**, consistent with §10.5: RNAi needs a
+field-efficacy and non-target-effect trial, biomanufacturing needs a per-gram COGS
+against an incumbent enzyme, and cultivated protein needs a taste/price/acceptance
+test before any market weight is assigned. The refresh's dated 2025-2026 sector
+milestones and distress events (facilities, funding rounds, regulatory gates, and
+failures) — the observed cohort record the frontier narrative sits next to — are
+plotted in Figure 35.
+
+{{figure:milestone_timeline}}

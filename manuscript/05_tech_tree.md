@@ -6,7 +6,7 @@ from an opinion into a computed answer.
 
 The Tech Tree models EntoTech as a **capability dependency DAG** (a directed acyclic
 graph — capabilities pointing to the capabilities they enable, with no circular
-dependencies): 27 capability nodes and 34 prerequisite edges, from foundational
+dependencies): 30 capability nodes and 39 prerequisite edges, from foundational
 layers (left) to product layers (right). It is built and validated by `tech_tree.py`
 and is guaranteed acyclic. The point of drawing it as a graph rather than a list is
 that *position* carries information: a capability that many others depend on is

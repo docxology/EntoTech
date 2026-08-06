@@ -1,0 +1,149 @@
+# Dated EntoTech sector milestone / distress events for the cohort timeline figure.
+# These are diligence records (facility, funding, regulatory, deployment, distress)
+# with an explicit year/month for a horizontal timeline; each carries a reference key.
+# They do not change any market/CAGR/TRL input in sectors.yaml.
+meta:
+  note: >-
+    2026-08-05: compiled from the internet-research refresh; every event maps to a
+    source key in manuscript/99_references.md. Chart dataset only - not market inputs.
+milestones:
+  - id: aspire_receivership
+    year: 2025
+    month: 5
+    kind: distress
+    sector_ids: [insect_food]
+    label: "Aspire receivership"
+    source_key: ASPIRE-RECEIVERSHIP-2025
+    source_type: trade_report
+    confidence: medium
+    tag: ESTIMATE
+  - id: beewise_series_d
+    year: 2025
+    month: 6
+    kind: funding
+    sector_ids: [apiculture_tech]
+    label: "Beewise $50M Series D"
+    source_key: BEEWISE-SERIES-D-2025
+    source_type: trade_report
+    confidence: medium
+    tag: ESTIMATE
+  - id: china_bsf_feed_catalog
+    year: 2025
+    month: 8
+    kind: regulatory
+    sector_ids: [insect_feed]
+    label: "China MARA BSF catalog"
+    source_key: CHINA-BSF-FEED-2025
+    source_type: official
+    confidence: high
+    tag: FACT
+  - id: arugga_polly_deployment
+    year: 2025
+    month: 9
+    kind: deployment
+    sector_ids: [managed_pollination]
+    label: "Arugga Polly+ 60 robots"
+    source_key: ARUGGA-POLLY-2025
+    source_type: official
+    confidence: medium
+    tag: ESTIMATE
+  - id: aspire_sale
+    year: 2025
+    month: 10
+    kind: distress
+    sector_ids: [insect_food]
+    label: "Aspire farm sold"
+    source_key: ASPIRE-RECEIVERSHIP-2025
+    source_type: trade_report
+    confidence: medium
+    tag: ESTIMATE
+  - id: oxitec_campinas_factory
+    year: 2025
+    month: 10
+    kind: facility
+    sector_ids: [vector_control_tech]
+    label: "Oxitec Campinas biofarm"
+    source_key: OXITEC-BRAZIL-2025
+    source_type: official
+    confidence: high
+    tag: FACT
+  - id: ynsect_liquidation_finalized
+    year: 2025
+    month: 12
+    kind: distress
+    sector_ids: [insect_feed]
+    label: "Ynsect liquidation finalized"
+    source_key: YNSECT-LIQUIDATION-FINAL-2025
+    source_type: trade_report
+    confidence: high
+    tag: ESTIMATE
+  - id: protix_tyson_hold
+    year: 2025
+    month: 12
+    kind: distress
+    sector_ids: [insect_feed]
+    label: "Protix-Tyson plant on hold"
+    source_key: PROTIX-ASIA-2026
+    source_type: trade_report
+    confidence: medium
+    tag: ESTIMATE
+  - id: tebrio_ofarm_ramp
+    year: 2026
+    month: 5
+    kind: facility
+    sector_ids: [insect_feed, insect_biomaterials]
+    label: "Tebrio oFarm phase-1"
+    source_key: TEBRIO-OFARM-2026
+    source_type: trade_report
+    confidence: low
+    tag: ESTIMATE
+  - id: eu_frass_cmc10
+    year: 2026
+    month: 5
+    kind: regulatory
+    sector_ids: [insect_feed]
+    label: "EU frass CMC-10 draft"
+    source_key: EU-FRASS-CMC10-2026
+    source_type: official
+    confidence: high
+    tag: FACT
+  - id: innovafeed_scaleup
+    year: 2026
+    month: 6
+    kind: funding
+    sector_ids: [insect_feed]
+    label: "InnovaFeed 51M / Nesle x10"
+    source_key: INNOVAFEED-SCALE-2026
+    source_type: trade_report
+    confidence: medium
+    tag: ESTIMATE
+  - id: fairgene_bsf_eggs
+    year: 2026
+    month: 7
+    kind: facility
+    sector_ids: [farming_infrastructure, insect_feed]
+    label: "FairGene BSF-egg facility"
+    source_key: FAIRGENE-BSF-2026
+    source_type: official
+    confidence: medium
+    tag: ESTIMATE
+  - id: nasekomo_ai_hub
+    year: 2026
+    month: 7
+    kind: facility
+    sector_ids: [farming_infrastructure, insect_feed]
+    label: "Nasekomo AI breeding hub"
+    source_key: NASEKOMO-AI-2026
+    source_type: trade_report
+    confidence: medium
+    tag: ESTIMATE
+  - id: anvisa_wolbachia_auth
+    year: 2026
+    month: 7
+    kind: regulatory
+    sector_ids: [vector_control_tech]
+    label: "Anvisa 5-yr Wolbachia auth"
+    source_key: ANVISA-WOLBACHIA-2026
+    source_type: official
+    confidence: high
+    tag: FACT

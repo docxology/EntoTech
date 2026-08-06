@@ -177,3 +177,21 @@ nodes:
     trl: {value: 2, source: "novelty prototypes; engineered product unproven", confidence: speculative, tag: ESTIMATE}
     depends_on: [bioluminescence_engineering]
     enables: [bioluminescent_novelty]
+  - id: rnai_vector_control
+    name: "RNAi vector control (FRONTIER)"
+    layer: frontier
+    trl: {value: 4, source: "yeast dsRNA insecticides and attractive-targeted sugar baits in semi-field/field trials; resistance-robust but pre-commercial", confidence: speculative, tag: ESTIMATE}
+    depends_on: [gene_editing]
+    enables: [vector_control_tech]
+  - id: insect_larval_biomanufacturing
+    name: "Insect larval biomanufacturing (FRONTIER)"
+    layer: frontier
+    trl: {value: 5, source: "living-insect bioreactor platforms (enzymes, recombinant proteins) at pilot/GMP scale; distinct from microbial fermentation", confidence: speculative, tag: ESTIMATE}
+    depends_on: [bioprocessing, mass_rearing]
+    enables: [insect_pharma, insect_biomaterials]
+  - id: cultivated_insect_protein
+    name: "Cultivated insect protein (FRONTIER)"
+    layer: frontier
+    trl: {value: 3, source: "insect cell lines scaled to bioreactor biomass; edible-market economics unproven", confidence: speculative, tag: ESTIMATE}
+    depends_on: [mass_rearing, bioprocessing]
+    enables: [insect_food]

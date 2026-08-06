@@ -1019,6 +1019,13 @@ FIGURE_CAPTIONS: dict[int, tuple[str, str]] = {
         "The ranking identifies where review effort is most urgent; it does not turn "
         "a recent or official record into a true market forecast.",
     ),
+    35: (
+        "35_milestone_timeline",
+        "Horizontal milestone timeline plots dated EntoTech sector events (facility, "
+        "funding, regulatory, distress, deployment) across 2025-2026, color-coded by "
+        "kind. It renders a cohort snapshot of who opened, scaled, funded, regulated, "
+        "or failed when - a diligence map, not a market claim.",
+    ),
 }
 
 _FIGURE_SECTIONS: dict[int, str] = {
@@ -1056,6 +1063,7 @@ _FIGURE_SECTIONS: dict[int, str] = {
     32: "11 Portfolio Construction and Capital Allocation",
     33: "02 Methodology — Configurable Data, Tested Engines, and Analytical Invariants",
     34: "09 Risk, Diligence Gates, and Evidence Limits",
+    35: "09 Risk, Diligence Gates, and Evidence Limits",
 }
 
 _FIGURE_ROLES: dict[int, str] = {
@@ -1093,6 +1101,7 @@ _FIGURE_ROLES: dict[int, str] = {
     32: "portfolio",
     33: "uncertainty",
     34: "provenance",
+    35: "provenance",
 }
 
 _FIGURE_RENDERERS: dict[int, str] = {
@@ -1130,6 +1139,7 @@ _FIGURE_RENDERERS: dict[int, str] = {
     32: "fig_aggregate_cagr_sensitivity",
     33: "fig_mc_convergence",
     34: "fig_evidence_quality",
+    35: "fig_milestone_timeline",
 }
 
 _FIGURE_QUESTIONS: dict[int, str] = {
@@ -1170,6 +1180,10 @@ _FIGURE_QUESTIONS: dict[int, str] = {
         "at the configured draw count?"
     ),
     34: "Where is evidence stale, sparse, or weak enough to change diligence priority?",
+    35: (
+        "Which dated 2025-2026 events mark capacity, funding, regulation, and "
+        "distress across the sectors?"
+    ),
 }
 
 _FIGURE_DATA_RELATIONSHIPS: dict[int, str] = {
@@ -1212,6 +1226,10 @@ _FIGURE_DATA_RELATIONSHIPS: dict[int, str] = {
     34: (
         "Sector evidence audit linking source-type rank, confidence rank, "
         "freshness, and gate-topic coverage."
+    ),
+    35: (
+        "Dated sector milestone/distress events from the milestone register, "
+        "grouped by diligence kind along a 2025-2026 timeline."
     ),
 }
 
@@ -3780,6 +3798,49 @@ def fig_capability_reach(corpus: EntoTechCorpus, path: Path) -> Path:
     return _render_ranked_barh(_build_capability_reach_spec(corpus), path)
 
 
+_KIND_ORDER_MILESTONES = ("facility", "funding", "regulatory", "distress", "deployment")
+_KIND_COLORS = {
+    "facility": "#2c7fb8",
+    "funding": "#2ca25f",
+    "regulatory": "#f6a650",
+    "distress": "#d7263d",
+    "deployment": "#756bb1",
+}
+
+
+def fig_milestone_timeline(corpus: EntoTechCorpus, path: Path) -> Path:
+    """Render a 2025-2026 cohort milestone/distress timeline (diligence map, not a claim).
+
+    One row per dated event, sorted most-recent-first; the event label is the row's
+    y-tick so no two labels ever share a lane and collide.
+    """
+    events = sorted(corpus.milestones, key=lambda m: m.date_fraction, reverse=True)
+    fig, ax = plt.subplots(figsize=(13, 9))
+    y_positions = list(range(len(events))) if events else [0]
+    for y, m in zip(y_positions, events, strict=True):
+        color = _KIND_COLORS.get(m.kind, _KIND_COLORS["deployment"])
+        ax.scatter(
+            [m.date_fraction], [y], s=130, color=color, zorder=3, edgecolors="k", linewidths=0.6
+        )
+    ax.set_yticks(y_positions)
+    ax.set_yticklabels([m.label for m in events], fontsize=9)
+    ax.set_xlim(2024.5, 2027.9)
+    ax.set_xticks(range(2024, 2028))
+    ax.set_ylim(-0.6, max(y_positions) + 0.8 if y_positions else 1)
+    ax.set_xlabel("Year", fontsize=11)
+    ax.set_title("EntoTech sector milestones and distress events, 2025-2026", fontsize=13)
+    ax.grid(axis="x", alpha=0.3)
+    handles = [
+        plt.Line2D(
+            [0], [0], marker="o", linestyle="", markersize=8, color=_KIND_COLORS[k], label=k.title()
+        )
+        for k in _KIND_ORDER_MILESTONES
+    ]
+    ax.legend(handles=handles, loc="lower right", fontsize=9, frameon=True)
+    fig.tight_layout()
+    return _save(fig, path)
+
+
 def render_all(corpus: EntoTechCorpus, out_dir: Path) -> list[Path]:
     """Render every standard figure; returns the list of written paths."""
     os.environ.setdefault("MPLBACKEND", "Agg")
@@ -3846,4 +3907,5 @@ def render_all(corpus: EntoTechCorpus, out_dir: Path) -> list[Path]:
     )
     paths.append(fig_mc_convergence(corpus, out_dir / "33_mc_convergence.png"))
     paths.append(fig_evidence_quality(corpus, out_dir / "34_evidence_quality.png"))
+    paths.append(fig_milestone_timeline(corpus, out_dir / "35_milestone_timeline.png"))
     return paths

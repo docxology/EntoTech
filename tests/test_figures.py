@@ -39,7 +39,7 @@ def _nonzero_png(path) -> bool:
 def test_render_all_writes_all_pngs(tmp_path):
     corpus = EntoTechCorpus.load()
     paths = figures.render_all(corpus, tmp_path)
-    assert len(paths) == 34
+    assert len(paths) == 35
     for p in paths:
         assert _nonzero_png(p), f"{p} missing or too small"
 
@@ -245,7 +245,7 @@ def test_evidence_quality_figure_anchors_to_reproducible_snapshot():
     from entotech import analysis as an
     from entotech.methodology import EVIDENCE_AS_OF
 
-    assert EVIDENCE_AS_OF == date(2026, 7, 31)  # the reproducible snapshot anchor
+    assert EVIDENCE_AS_OF == date(2026, 8, 5)  # the reproducible snapshot anchor (2026-08-05 research refresh)
     corpus = EntoTechCorpus.load()
     first = an.evidence_quality_audit(corpus, as_of=EVIDENCE_AS_OF)
     second = an.evidence_quality_audit(corpus, as_of=EVIDENCE_AS_OF)
@@ -676,9 +676,9 @@ def test_time_to_saturation_all_sectors_have_defined_year():
     )
 
 
-def test_figure_captions_keys_34():
-    """FIGURE_CAPTIONS must have exactly 34 entries, keys 1..34."""
-    assert sorted(figures.FIGURE_CAPTIONS) == list(range(1, 35))
+def test_figure_captions_keys_35():
+    """FIGURE_CAPTIONS must have exactly 35 entries, keys 1..35."""
+    assert sorted(figures.FIGURE_CAPTIONS) == list(range(1, 36))
 
 
 # --------------------------------------------------------------------------- #
@@ -933,6 +933,7 @@ def test_grouped_figures_meet_layout_readability(tmp_path):
         figures.fig_frontier_landscape,
         figures.fig_trl_readiness,
         figures.fig_market_composition,
+        figures.fig_milestone_timeline,
     ]
     for renderer in renderers:
         png = renderer(corpus, tmp_path / f"{renderer.__name__}.png")

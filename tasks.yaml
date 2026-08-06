@@ -408,4 +408,4 @@ tasks:
   tags:
   - release
   - manuscript
-  notes: 'Local publication bundle, generated variables, 34 figures, rendered manuscript, audits, and Lean verification are complete as of 2026-07-17. External Cross-Forge/Advisor sign-off and final archive/publication remain outside this workspace.'
+  notes: 'Local publication bundle, generated variables, the full body figure set, rendered manuscript, audits, and Lean verification are complete as of 2026-07-17. External Cross-Forge/Advisor sign-off and final archive/publication remain outside this workspace.'

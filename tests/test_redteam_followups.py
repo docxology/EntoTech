@@ -31,14 +31,17 @@ def test_aggregate_vs_tam_breach_is_pinned():
     # individual sectors can still breach their own ceilings and remain auditable.
     assert avt.uncapped_total_musd < avt.sum_of_tams_musd
     assert avt.tam_capped_total_musd <= avt.sum_of_tams_musd
-    # Exactly these 4 sectors breach their own TAM by 2035 — pinned so any CAGR/TAM
-    # edit forces a re-review of the §7.1 / §7.5 upper-rail framing.
+    # Exactly these 5 sectors breach their own TAM by 2035 — pinned so any CAGR/TAM
+    # edit forces a re-review of the §7.1 / §7.5 upper-rail framing. farming_infrastructure
+    # joined after the 2026-08-05 market refresh (900 -> 1400) lifted its 2035 CAGR path
+    # above its TAM ceiling; the breach stays auditable via the saturation lens (fig 30).
     breaching = {b.sector_id for b in avt.breaches}
     assert breaching == {
         "structural_pest_control",
         "insect_feed",
         "insect_food",
         "insect_biomaterials",
+        "farming_infrastructure",
     }
     # Structural pest control is now the largest multiple (~1.56x its $9B TAM).
     structural = next(b for b in avt.breaches if b.sector_id == "structural_pest_control")
@@ -46,6 +49,9 @@ def test_aggregate_vs_tam_breach_is_pinned():
     # Insect feed remains a material breach (~1.46x its $12B TAM).
     feed = next(b for b in avt.breaches if b.sector_id == "insect_feed")
     assert feed.multiple == pytest.approx(17462.298 / 12000, rel=0.01)
+    # Farming infrastructure joined after the market refresh (~1.30x its $8B TAM).
+    farming = next(b for b in avt.breaches if b.sector_id == "farming_infrastructure")
+    assert farming.multiple == pytest.approx(10402.1 / 8000, rel=0.01)
 
 
 # --- rank 3: terminal-value perpetuity seed vs nameplate operating-profit ceiling -
