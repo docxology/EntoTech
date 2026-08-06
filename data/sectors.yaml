@@ -272,7 +272,7 @@ sectors:
       ACOUSTIC and ELECTROMAGNETIC-FIELD (EMF) abatement — sit alongside more mature
       IoT smart-trap monitoring. Non-ag pest problems are large and chronic: the
       built environment, food storage, museums/archives, and biosecurity.
-    market_size_2024: {value: 2500, source: "tech-enabled slice of pest-control services (total ~$25-33B 2024; Rollins FY25 rev $3.761B and termite/ancillary $781.5M; termite control $5.89B Mordor; US termite damage ~$5B/yr EPA) [ROLLINS-2025][TERMITE][EPA-TERMITE]", confidence: low, tag: ESTIMATE}
+    market_size_2024: {value: 2500, source: "tech-enabled slice of pest-control services (total ~$25-33B 2024; Rollins FY25 rev $3.761B and termite/ancillary $781.5M; termite control $5.89B Mordor; US termite damage ~$5B/yr (industry/USDA-derived; EPA page states billions in damage + >$2B to treat)) [ROLLINS-2025][TERMITE][EPA-TERMITE]", confidence: low, tag: ESTIMATE}
     cagr: {value: 0.17, source: "smart-trap/IoT monitoring 7-12.6%; tech-enabled slice assumed faster than ~6% incumbent [SMART-PEST][TERMITE]", confidence: low, tag: ESTIMATE}
     trl: {value: 5, source: "IoT monitoring mature ($1.0-1.5B 2024); acoustic/EMF abatement frontier: FTC substantiation warning, microwave thermal method has energy drawback, EM induction evidence is monitoring not abatement [SMART-PEST][FTC-ULTRASONIC-2001][SCI-REP-MICROWAVE-TERMITE-2020][APPL-SCI-TERMITE-EM-DETECTION-2023]", confidence: low, tag: ESTIMATE}
     players: ["pest-control majors (Rentokil, Rollins)", "smart-trap startups", "acoustic/EMF R&D groups"]

@@ -63,12 +63,16 @@ src/entotech/          Calculations only (no hardcoded numbers)
   corpus.py            Integrates everything + cross-reference validation; gross + net (de-duplicated) total market
   analysis.py          Portfolio: risk/return scoring, risk-floor + max-weight allocation, aggregate MC (independent + comonotonic) + correlation widening, market-HHI vs portfolio concentration, composite-risk frontier, fixed-reference attractiveness, CAGR-vs-logistic, TAM-breach diagnostic, scenario expected value, time-to-TAM-saturation
   figures.py           Big/bold/clear matplotlib figures (34, structured-spec generators, registry-numbered + captioned)
-scripts/               Thin orchestrators: build_corpus, generate_manuscript_variables, render_figures, build_manuscript (+ _bootstrap path setup)
+  methodology.py       Methodology constants + source-freshness/ERA bands (data/methodology.yaml)
+  evidence.py          Diligence evidence-register loader (source-strength ranking, freshness)
+  figure_quality.py    Layout-readability metrics for rendered figures
+  visualization_scholarship.py  Statistical-visualization source-ledger loader
+scripts/               Thin orchestrators: build_corpus, generate_manuscript_variables, render_figures, validate_figures, build_manuscript, audit_rendered_outputs, audit_documentation_contracts, sync_readme_provenance (+ _bootstrap path setup; z_generate_manuscript_variables.py is the template-pipeline hydration hook)
 manuscript/            Modular due-diligence + business-plan markdown (00..13, 99; incl. glossary)
   _generated/          variables.{json,md} + list_of_figures.md derived from the corpus
 output/figures/        Generated PNGs (34, captioned)
 output/manuscript.*    Assembled manuscript (markdown + self-contained HTML + PDF)
-docs/                  quickstart, architecture, testing_philosophy, market_research_dossier
+docs/                  quickstart, architecture, testing_philosophy, visualization_guide, formal_methods, market_research_dossier
 tests/                 Real-input tests against hand-computed values (manuscript tables bound to engine)
 ```
 

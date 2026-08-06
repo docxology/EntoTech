@@ -20,11 +20,11 @@ models:
     factors:
       - id: global_feed_protein_mt
         name: "Global feed protein (Mt/yr)"
-        # Anchored to Alltech 1.39 Bt compound feed (2024); protein-ingredient share
-        # ~18-29% -> ~250-400 Mt. Mid 320 = ~23% of 1.39 Bt.
-        low: {value: 250, source: "Alltech 1.39Bt feed x ~18% protein share [ALLTECH-FEED-2024]", confidence: medium, tag: ESTIMATE}
-        mid: {value: 320, source: "Alltech 1.39Bt feed x ~23% protein share [ALLTECH-FEED-2024]", confidence: medium, tag: ESTIMATE}
-        high: {value: 400, source: "Alltech 1.39Bt feed x ~29% protein share [ALLTECH-FEED-2024]", confidence: medium, tag: ESTIMATE}
+        # Anchored to Alltech 1.44 Bt compound feed (2025, 2026 survey); protein-ingredient
+        # share ~17-28% -> ~250-400 Mt. Mid 320 = ~22% of 1.44 Bt.
+        low: {value: 250, source: "Alltech 1.44Bt feed (2025) x ~17% protein share [ALLTECH-FEED-2026]", confidence: medium, tag: ESTIMATE}
+        mid: {value: 320, source: "Alltech 1.44Bt feed (2025) x ~22% protein share [ALLTECH-FEED-2026]", confidence: medium, tag: ESTIMATE}
+        high: {value: 400, source: "Alltech 1.44Bt feed (2025) x ~28% protein share [ALLTECH-FEED-2026]", confidence: medium, tag: ESTIMATE}
       - id: insect_substitution_share
         name: "Plausible insect-meal substitution share"
         low: {value: 0.005, source: "low adoption constrained by price-parity and regulatory uptake [RETHINK-BSFL-COSTS-2024]", confidence: low, tag: ESTIMATE}

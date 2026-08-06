@@ -30,7 +30,7 @@ methodologies are paywalled and unauditable. Honest practice is therefore to:
 | Annual global crop output *dependent on* pollinators (a dependence figure, not "at-risk loss") | **USD 235–577 B** | IPBES (2016) Assessment on Pollinators, Pollination & Food Production | HIGH |
 | US almond pollination fee/colony | **USD 209** (2025), up from $181 (2024) | USDA NASS *Cost of Pollination* report released Feb 2026 | HIGH |
 | US pollination services spend | **> USD 400 M** on 1.728 M acres (2024); Region 6 & 7 almond pollination value $340.67 M (2025) | USDA ERS/NASS *Cost of Pollination* (2024-25) | HIGH |
-| Global compound feed production | **1.39 billion tonnes** (2024) | Alltech 14th Global Feed Survey (2024) | HIGH |
+| Global compound feed production | **1.44 billion tonnes** (2025; 2024 revised ~1.40 Bt) | Alltech 15th Global Feed Survey (2026 Agri-Food Outlook) | HIGH |
 | Global fishmeal production | **5.6 Mt/yr**; price ~USD 1,400–1,720/t | IFFO (2024–25); Procurement Tactics / World Bank PFISHUSDM | HIGH / MED |
 | EU novel-food authorised insects | **4 species** (yellow mealworm, migratory locust, house cricket, lesser mealworm/buffalo worm); UV-mealworm powder added 20 Jan 2025; 5 more under EFSA review | European Commission, food.ec.europa.eu | HIGH |
 | Edible-insect consumers worldwide | **≥ 2 billion** people; 1,900+ species | FAO Forestry Paper 171 (2013) | HIGH |
@@ -46,7 +46,7 @@ methodologies are paywalled and unauditable. Honest practice is therefore to:
 
 ### Insect-based animal feed
 - **Insect feed market:** Mordor (fetched) $1.28 B (2025) → $2.84 B (2031), **14.18% CAGR**; "animal-feed insect protein" $2.53 B (Credence); insect protein all-uses $0.57 B (Polaris) – $1.53 B (MRF). BSF = 61.6% of feed market (Mordor). BSF market specifically $3.96 B by 2033 @ ~31% (Meticulous, press release).
-- **Volume anchor (most credible):** Rabobank "No Longer Crawling" (Feb 2021) — demand 500,000 t/yr by 2030 (aqua 200k, pet 150k, poultry 70k, swine 30k).
+- **Volume anchor (most credible):** Rabobank "No Longer Crawling" (Feb 2021) — demand 500,000 t/yr by 2030 (aqua 200k, pet 150k, poultry 70k, swine 30k). Alltech compound-feed base updated to **1.44 Bt (2025)** on the 2026 survey.
 - **BSF meal price:** ~$2,000–3,500/t (Global Seafood Alliance, MDPI shrimp-diet studies); modeled production cost ~£490/t (~$615/t) at scale (Tesco/WWF).
 - **Verdict:** sector value $1,500 M held as ESTIMATE (mid of $1.0–2.5 B vendor range); CAGR re-sourced (range 14–31%, BSF-weighted). Confidence medium.
 
@@ -90,13 +90,14 @@ methodologies are paywalled and unauditable. Honest practice is therefore to:
 - **Verdict:** sector $700 M ESTIMATE/low re-sourced; note vendor data is single-publisher.
 
 ### Insect-farming infrastructure
-- Equipment market ~$450 M (2024) @ 12.5% (Verified Market Reports). Cumulative VC into insect farming ~**$2.0 B** to mid-2024 (Rethink Priorities). IPIFF EU capacity: 122k MT (2025) → 870k MT (2030); EU sector investment > €1.5 B (2022).
+- Equipment market ~$450 M (2024) @ 12.5% (Verified Market Reports). Cumulative VC into insect farming ~**$2.0 B** to mid-2024 (Rethink Priorities). IPIFF (Nov-2023 factsheet): EU insect-PAP capacity may reach c. 650k MT by 2030; EU sector investment > €1.5 B (2022).
 - **Verdict:** sector $900 M ESTIMATE re-sourced; cumulative-funding + IPIFF capacity added as context.
 
 ### Structural & urban pest control
 - Total pest control services ~$24.7–33 B (2024); Rollins FY2025 $3.761 B
   revenue and $781.5M termite/ancillary revenue (10-K). Termite control $5.89 B
-  (Mordor); US termite damage ~$5 B/yr (EPA). Smart-trap/IoT monitoring
+  (Mordor); US termite damage ~$5 B/yr (industry/USDA-derived; EPA states
+  billions in damage + >$2 B treatment spend). Smart-trap/IoT monitoring
   ~$1.0–1.5 B (2024) @ 7–12.6%. **Acoustic/EMF abatement: no market data exists —
   speculative frontier, stays speculative.**
 - **Verdict:** sector + smart_trap subsector re-sourced; frontier subsector unchanged (speculative).
@@ -459,3 +460,79 @@ citation-backed estimate to FACT.
   Kaplan et al. and He–Wang randomized/QMC quantile inference; Yin and Zhu's convex-order
   result for comonotonic sums; Hyndman–Fan quantile-definition guidance; and adversarial validation of the repository's
   independence/comonotonic scenario language. No market-size promotion was made.
+## 2026-08-05 internet-research refresh (verified-current + drift record)
+
+A fresh 3-analyst web pass (primary-source FACT anchors, vendor market sizes,
+company/regulatory events) was run on 2026-08-05 against the live sources. No
+syndicated figure was promoted to FACT. The pass confirms the corpus is largely
+current and records the material changes below.
+
+**FACT anchors — 11 of 14 verified verbatim; 3 corrected in this pass:**
+- VERIFIED: Gallai 2009 (EUR 153 B / 9.5%), IPBES 2016 (USD 235-577 B dependence,
+  >75% of crops), USDA NASS price of pollination 2024+2025 (USD 209/colony 2025),
+  FAO 2 B people / 1,900+ species, IFFO ~5.6 Mt fishmeal, Rollins FY25 10-K
+  (USD 3.76105 B total; termite/ancillary USD 781.542 M), EU novel food (still 4
+  species + UV-Tenebrio powder; 7 product authorisations), Rabobank 500 kt by
+  2030, IPIFF ~650 kt EU insect-PAP capacity by 2030 (factsheet), WHO Wolbachia
+  (recs late 2027), EU PAP regulations (in force; no 2025-26 amendments).
+- CORRECTED — Alltech compound feed: claim + Fermi source strings updated to
+  **1.44 Bt (2025)** on the 2026 survey (was 1.39 Bt 2024); see [ALLTECH-FEED-2026].
+- CORRECTED — EPA termite: the USD ~5 B/yr figure is industry/USDA-derived, not an
+  EPA statistic; the reference and sector source string now attribute it that way
+  and quote EPA's own "billions in damage + >USD 2 B treatment spend".
+- CORRECTED — IPIFF capacity: dossier + `99_references.md` now cite the factsheet's
+  **~650 k t EU insect-PAP capacity by 2030** (the 870 k figure is from IPIFF's
+  total-feed-ingredient brochure, a different scope).
+
+**Vendor market-size drift (all ESTIMATE; recorded for a dedicated data pass, not
+folded into published headline numbers this round):**
+- 12 of 16 re-checked figures VERIFIED-UNCHANGED (Mordor insect feed $1.28B/14.18%,
+  Meticulous BSF $3.96B/31%, M&M beneficial insects $0.877B/13.2%, Mordor biocontrol
+  $4.0B, Fortune silk $24.09B/9.2%, DataIntelo fibroin ~$487M/11.2%, Precedence
+  chitosan $19.15B, MDT ~$15.5M, M&M vector $21.72B, Mordor termite $5.89B,
+  Precedence smart pest $905.5M, GrowthMarketReports smart beehives $186.2M,
+  Rethink $2.0B / 221 kt, GMR insect chitin $132.4M).
+- MATERIAL DRIFT (recommend refresh in a data pass): insect-farming-equipment anchor
+  — VMR page retitled "Insect Farming Technology Market" at **$1.2B (2024) → $4.8B
+  (2033) 18.5%**; the repo's $450M survives only as a North-American slice; a new
+  cross-vendor cluster is $1.1-1.8B (WiseGuy $1.68B, GMR $1.14B, DataIntelo $1.8B).
+  This is a >2x upward move on the `farming_infrastructure` ESTIMATE and should be
+  applied with subsector rebalance + full regeneration in its own reviewed pass.
+- MINOR DRIFT: Mordor edible-insects low anchor $0.99B (2024) → $1.22B (2025);
+  pollination-services horizon $3.59B (2033) → $3.88B (2035); Dataintelo smart-pest
+  trap $1.48B (2024) → $1.2B (2025) @ 9.8%. None moves a repo midpoint materially.
+
+**Company / sector events (2025-2026; diligence evidence, most NOT yet in the
+evidence register — queue for the data pass):**
+- Ynsect judicial liquidation FINALIZED 2025-12-01; Dole mealworm farm sold
+  (Jun 2025); Keprea took the pilot. "Liquidation risk" source strings should
+  become "liquidation complete".
+- Protix-Tyson Nebraska plant INDEFINITELY ON HOLD (air permit withdrawn, Dec 2025);
+  Protix pivots to SE-Asia JVs; Poland shelved; Bergen op Zoom a development hub.
+- InnovaFeed raised EUR 51M (Jun 2026); Nesle realized >15,000 t protein+oil over
+  3 yrs (cost x/7, output x10); Decatur 60 kt plant still "alive" but undated.
+- Agronutris rescue completed (La Compagnie des Insectes majority, Sep 2025);
+  Rethel targeting full capacity end-2026.
+- Aspire Food Group receivership (May 2025) then sale to Halali (Oct 2025).
+- Beewise USD 50M Series D (Jun 2025, ~170M cumulative, 1,240 BeeHomes); BeeHero
+  ~330 k hives, Series C Apr 2025.
+- Oxitec Brazil Wolbachia scale-up: Campinas biofactory (Oct 2025) + 5-yr Anvisa
+  production authorization (Jul 2026); Flyttr rebrand.
+- Tebrio oFarm (Salamanca) phase-1 live at ~20% capacity, world's largest mealworm
+  plant; FairGene BSF-egg genetics JV (NRGene Canada, Jul 2026); Nasekomo AI
+  multiplication hub (Jul 2026).
+- Sector funding: ~USD 89-93 M insect-ag funding in 2025, down from ~USD 152 M
+  (2024); ENORM (DK) bankrupt 2025; Inseco (ZA) ceased.
+
+**Still-open honest gaps (unchanged):** no public defatted insect-meal spot-price
+index; no China insect-feed market size (MARA/FY2026-30 open the regulatory door,
+not a number); frass commercial pricing by crop; plant-level utilization still thin
+(partial close: InnovaFeed / Tebrio / Aspire records now exist).
+
+**Recommended next data pass (deferred here to preserve published-headline
+integrity; non-blocking):** apply the farming-equipment ESTIMATE refresh (+subsector
+rebalance); add frontier tech-tree nodes for RNAi vector control, insect larval
+biomanufacturing, cultivated insect protein, automated/robotic pollination, and
+insect-welfare standards (all source-grounded, speculative-tag); add a China
+diligence lane to `insect_feed`; render a 2024-2026 sector milestone/distress
+timeline figure. Each must carry provenance + evidence-register records + tests.

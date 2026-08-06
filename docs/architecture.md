@@ -31,6 +31,7 @@ data/*.yaml ──► config.load_yaml (duplicate-key + top-level validation)
 
 | Module | Responsibility |
 | --- | --- |
+| `project_paths.py` | Canonical filesystem paths (single source of truth). |
 | `provenance.py` | `Metric`/`Provenance`; fail-closed parser (missing source/confidence/tag raises). |
 | `config.py` | Single validated YAML loader; duplicate keys and unknown top-level keys raise. |
 | `claims.py` | Validates claim-ledger rows, provenance, unique IDs, and MODEL derivations. |
@@ -46,6 +47,9 @@ data/*.yaml ──► config.load_yaml (duplicate-key + top-level validation)
 | `corpus.py` | Integrates all of the above; validates every cross-reference and claim derivation; gross + scenario-surfaced `net_total_market_2024` (pairwise deductions, higher-order addbacks, raw/clamped values, and clamp status) from `sector_overlap.yaml`; carries scenario probabilities. |
 | `figures.py` | Cover + 34 big/bold body figures from structured specs (RankedBar/MCDistribution/ScenarioFan/Waterfall) plus Monte Carlo and evidence-quality audits + the `FIGURE_CAPTIONS` / `FIGURE_ENTRIES` registries + List of Figures. |
 | `visualization_scholarship.py` | Fail-closed loader for `data/visualization_scholarship.yaml`, which backs the statistical-visualization audit summaries. |
+| `evidence.py` | Diligence evidence-register loader: source-strength ranking, freshness cutoff, and fail-closed schema/key validation. |
+| `methodology.py` | Loader for `data/methodology.yaml` methodology constants, source-freshness/ERA bands, and audit thresholds. |
+| `figure_quality.py` | Layout-readability metrics (font size, clipped/overlapping text) for rendered figures. |
 
 ## Scripts & the build pipeline (`scripts/`)
 
@@ -58,6 +62,7 @@ data/*.yaml ──► config.load_yaml (duplicate-key + top-level validation)
 | `validate_figures.py` | Validate rendered PNGs against the registry and write `output/figures/figure_manifest.json`, contact sheets, and the figure audit report. |
 | `audit_rendered_outputs.py` | Rendered output audits reject raw placeholders, raw pipe tokens, and prose patterns that break HTML/PDF output. |
 | `audit_documentation_contracts.py` | Release gate for required docs, stale phrases, generated method variables, rendered method-grounding prose, and manifest traceability. |
+| `z_generate_manuscript_variables.py` | Template-pipeline hydration hook: mirrors the resolved manuscript into `output/manuscript/` for the sibling template renderer (invoked by exact name by the template engine). |
 | `build_manuscript.py` | Assemble + render the document (below). |
 
 `build_manuscript.py` is the most-evolved orchestrator. It does five passes so the

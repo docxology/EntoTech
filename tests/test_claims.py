@@ -140,3 +140,103 @@ def test_claims_reject_unknown_meta_key(tmp_path):
     )
     with pytest.raises(ValueError, match="meta unknown keys"):
         load_claims(path)
+
+
+def test_claims_reject_no_claims(tmp_path):
+    path = _write_claims(tmp_path, "claims: []\n")
+    with pytest.raises(ValueError, match="no claims defined"):
+        load_claims(path)
+
+
+def test_claims_reject_non_mapping_row(tmp_path):
+    path = _write_claims(
+        tmp_path,
+        """
+        claims:
+          - 42
+        """,
+    )
+    with pytest.raises(ValueError, match="must be a mapping"):
+        load_claims(path)
+
+
+def test_claims_reject_missing_required_keys(tmp_path):
+    path = _write_claims(
+        tmp_path,
+        """
+        claims:
+          - id: c1
+            statement: A claim
+        """,
+    )
+    with pytest.raises(ValueError, match="missing required keys"):
+        load_claims(path)
+
+
+def test_claims_reject_blank_id(tmp_path):
+    path = _write_claims(
+        tmp_path,
+        """
+        claims:
+          - id: "   "
+            statement: A claim
+            source: a source
+            confidence: high
+            tag: FACT
+        """,
+    )
+    with pytest.raises(ValueError, match="non-empty string"):
+        load_claims(path)
+
+
+def test_claims_reject_boolean_value(tmp_path):
+    path = _write_claims(
+        tmp_path,
+        """
+        claims:
+          - id: c1
+            statement: A claim
+            source: a source
+            confidence: high
+            tag: FACT
+            value: true
+        """,
+    )
+    with pytest.raises(ValueError, match="must not be boolean"):
+        load_claims(path)
+
+
+def test_claims_reject_non_finite_value(tmp_path):
+    path = _write_claims(
+        tmp_path,
+        """
+        claims:
+          - id: c1
+            statement: A claim
+            source: a source
+            confidence: high
+            tag: FACT
+            value: .inf
+        """,
+    )
+    with pytest.raises(ValueError, match="must be finite"):
+        load_claims(path)
+
+
+def test_claims_reject_inverted_range_value(tmp_path):
+    # Regression for the ordered low/high disclosed-range guard: an inverted band
+    # must fail closed rather than load as if it were a valid disclosed range.
+    path = _write_claims(
+        tmp_path,
+        """
+        claims:
+          - id: c1
+            statement: A claim
+            source: a source
+            confidence: high
+            tag: ESTIMATE
+            value: "577-235"
+        """,
+    )
+    with pytest.raises(ValueError, match="ordered low<=high"):
+        load_claims(path)

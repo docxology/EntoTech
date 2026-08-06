@@ -10,7 +10,6 @@ from __future__ import annotations
 import json
 import math
 from collections import Counter
-from datetime import date
 from typing import TypedDict
 
 import _bootstrap  # noqa: F401  (sys.path setup)
@@ -479,8 +478,14 @@ def _build_sector_depth_vars(corpus: EntoTechCorpus) -> dict:
 def _build_evidence_quality_vars(corpus: EntoTechCorpus) -> dict:
     # Anchor the audit AND its emitted label to the configured snapshot date so a
     # dated bundle is bit-reproducible (the as_of lives in methodology.yaml, not
-    # the wall clock). Fall back to today when no snapshot is configured.
-    snapshot = EVIDENCE_AS_OF if EVIDENCE_AS_OF is not None else date.today()
+    # the wall clock). Fail closed if the snapshot is unconfigured: falling back to
+    # the wall clock would silently break the reproducibility contract.
+    if EVIDENCE_AS_OF is None:
+        raise RuntimeError(
+            "methodology.yaml 'as_of' must be configured for manuscript variable "
+            "generation; refusing to fall back to the wall clock"
+        )
+    snapshot = EVIDENCE_AS_OF
     rows = an.evidence_quality_audit(corpus, as_of=snapshot)
     weakest = rows[0]
     return {

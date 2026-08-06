@@ -181,11 +181,16 @@ def monte_carlo_diagnostics(
     # The relative MCSE alone explodes for a near-zero-mean distribution (ratio of
     # a tiny SE to a tiny mean), flagging a perfectly converged run as unconverged
     # at any sample size. The absolute standard-error floor recognizes a genuinely
-    # converged near-zero mean: converged if EITHER precision target is met.
-    converged = bool(
-        (relative_mcse <= relative_mcse_target or standard_error <= absolute_mcse_target)
-        and np.max(relative_spreads) <= quantile_stability_target
+    # converged near-zero mean: converged if EITHER precision target is met. The
+    # quantile-stability term gets the same absolute floor: a tightly-converged
+    # near-zero distribution has tiny absolute batch-quantile spreads even when the
+    # relative spread (spread / ~0 quantile) is huge.
+    mcse_ok = relative_mcse <= relative_mcse_target or standard_error <= absolute_mcse_target
+    stability_ok = bool(
+        np.all(relative_spreads <= quantile_stability_target)
+        or np.max(spreads) <= absolute_mcse_target
     )
+    converged = bool(mcse_ok and stability_ok)
     return MonteCarloDiagnostics(
         n=int(values.size),
         batch_count=batch_count,

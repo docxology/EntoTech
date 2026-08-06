@@ -70,6 +70,11 @@ def solve_logistic_floor(
     denom = 1.0 - sigma
     if abs(denom) < NUMERICAL_TOLERANCE:
         raise ValueError("cannot solve floor: sigmoid at t is ~1 (t far above t50)")
+    if target_at_t >= ceiling:
+        raise ValueError(
+            f"cannot solve logistic floor: target {target_at_t} is not below ceiling "
+            f"{ceiling} — a logistic capped at the ceiling cannot start at or above it"
+        )
     return (target_at_t - ceiling * sigma) / denom
 
 

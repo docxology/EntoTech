@@ -139,3 +139,75 @@ def test_parity_year_none_when_unreachable_in_window():
         volume_cagr=0.05,
     )
     assert c.parity_year(max_year=2030) is None
+
+
+def _curve_row(**override):
+    row = {
+        "id": "insect_feed_meal",
+        "name": "Insect feed meal",
+        "initial_cost_usd_per_t": {
+            "value": 2000.0,
+            "source": "s",
+            "confidence": "low",
+            "tag": "ESTIMATE",
+        },
+        "benchmark_price_usd_per_t": {
+            "value": 1500.0,
+            "source": "s",
+            "confidence": "low",
+            "tag": "ESTIMATE",
+        },
+        "learning_rate": {"value": 0.15, "source": "s", "confidence": "low", "tag": "ESTIMATE"},
+        "cumulative_2024_kt": {
+            "value": 200.0,
+            "source": "s",
+            "confidence": "low",
+            "tag": "ESTIMATE",
+        },
+        "annual_2024_kt": {"value": 60.0, "source": "s", "confidence": "low", "tag": "ESTIMATE"},
+        "volume_cagr": {"value": 0.20, "source": "s", "confidence": "low", "tag": "ESTIMATE"},
+    }
+    row.update(override)
+    return row
+
+
+def test_learning_curve_rejects_non_mapping():
+    with pytest.raises(ValueError, match="must be mappings"):
+        lc._parse("not a mapping")
+
+
+def test_learning_curve_rejects_missing_required_keys():
+    row = _curve_row()
+    del row["learning_rate"]
+    with pytest.raises(ValueError, match="missing required keys"):
+        lc._parse(row)
+
+
+def test_learning_curve_rejects_unknown_keys():
+    with pytest.raises(ValueError, match="unknown keys"):
+        lc._parse(_curve_row(typo=1))
+
+
+def test_learning_curve_rejects_blank_id_and_name():
+    with pytest.raises(ValueError, match="id must be a non-empty string"):
+        lc._parse(_curve_row(id="   "))
+    with pytest.raises(ValueError, match="name must be a non-empty string"):
+        lc._parse(_curve_row(name=""))
+
+
+def test_learning_curve_rejects_duplicate_id(tmp_path):
+    curve_yaml = "meta: {note: test}\ncurves:\n" + "".join(
+        "  - id: dup\n"
+        f"    name: curve {i}\n"
+        "    initial_cost_usd_per_t: {value: 2000, source: s, confidence: low, tag: ESTIMATE}\n"
+        "    benchmark_price_usd_per_t: {value: 1500, source: s, confidence: low, tag: ESTIMATE}\n"
+        "    learning_rate: {value: 0.15, source: s, confidence: low, tag: ESTIMATE}\n"
+        "    cumulative_2024_kt: {value: 200, source: s, confidence: low, tag: ESTIMATE}\n"
+        "    annual_2024_kt: {value: 60, source: s, confidence: low, tag: ESTIMATE}\n"
+        "    volume_cagr: {value: 0.2, source: s, confidence: low, tag: ESTIMATE}\n"
+        for i in (1, 2)
+    )
+    path = tmp_path / "learning_curves.yaml"
+    path.write_text(curve_yaml, encoding="utf-8")
+    with pytest.raises(ValueError, match="duplicate learning curve id"):
+        lc.load_learning_curves(path)

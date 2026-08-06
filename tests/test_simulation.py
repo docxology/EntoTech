@@ -137,3 +137,29 @@ def test_mc_diagnostics_rejects_latin_hypercube_as_iid():
             sampling="latin_hypercube",
             batch_count=2,
         )
+
+
+def test_mcse_absolute_floor_recognizes_converged_near_zero_mean():
+    # A tightly-converged near-zero-mean distribution used to be flagged unconverged
+    # forever because the RELATIVE quantile-spread term explodes when the pooled
+    # quantiles are ~0. The absolute spread floor fixes that asymmetry.
+    rng = np.random.default_rng(2024)
+    near_zero = monte_carlo_diagnostics(
+        rng.normal(0.0, 1e-6, 100_000),
+        sampling="random",
+        batch_count=4,
+        relative_mcse_target=0.005,
+        absolute_mcse_target=0.001,
+        quantile_stability_target=0.02,
+    )
+    assert near_zero.converged
+    # A genuinely-unconverged small, wide sample must stay unconverged.
+    wide = monte_carlo_diagnostics(
+        rng.normal(0.0, 2.0, 120),
+        sampling="random",
+        batch_count=4,
+        relative_mcse_target=0.005,
+        absolute_mcse_target=0.001,
+        quantile_stability_target=0.02,
+    )
+    assert not wide.converged

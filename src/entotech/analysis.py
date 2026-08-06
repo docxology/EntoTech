@@ -74,7 +74,10 @@ class SectorRiskReturn:
 
     @property
     def return_per_risk(self) -> float:
-        return self.return_cagr / self.risk if self.risk > 0 else float("inf")
+        # Report on the same floored basis the allocation weights by
+        # (max(risk, risk_floor)); otherwise the headline ratio overstates the
+        # return-per-risk actually used to construct the portfolio.
+        return self.return_cagr / self.weighting_risk if self.weighting_risk > 0 else float("inf")
 
 
 def sector_risk_return(
@@ -741,7 +744,7 @@ def corpus_risk_return_frontier(corpus: EntoTechCorpus) -> dict[str, float]:
     rr = {x.sector_id: x for x in sector_risk_return(corpus)}
     w = portfolio_allocation(corpus, method="risk_adjusted")
     exp_return = sum(w[k] * rr[k].return_cagr for k in w)
-    composite_risk = sum(w[k] * rr[k].risk for k in w)
+    composite_risk = sum(w[k] * rr[k].weighting_risk for k in w)
     return {
         "expected_return": exp_return,
         "portfolio_composite_risk": composite_risk,
@@ -1223,7 +1226,6 @@ _SPEC_BUILDERS = {
     "fig_growth_waterfall": "_build_growth_waterfall_spec",
     "fig_aggregate_scenario_fan": "_build_aggregate_scenario_fan_spec",
     "fig_aggregate_cagr_sensitivity": "_build_aggregate_cagr_sensitivity_spec",
-    "fig_time_to_tam_saturation": "_build_time_to_tam_saturation_spec",
     "fig_capability_reach": "_build_capability_reach_spec",
 }
 

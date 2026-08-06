@@ -64,7 +64,8 @@ adoption, or venture-return estimates.
   5 further applications under EFSA evaluation.
 - **[ALLTECH-FEED-2024]** Alltech, *14th Annual Global Feed Survey* (2024), via
   World-Grain. https://www.alltech.com/agri-food-outlook —
-  Global compound feed production **1.39 billion tonnes** (2024).
+  Global compound feed production **1.39 billion tonnes** (2024). Holds the 2024
+  vintage; superseded for current use by [ALLTECH-FEED-2026].
 - **[IFFO-FISHMEAL]** IFFO – The Marine Ingredients Organisation, global fishmeal
   & fish-oil production estimates.
   https://www.iffo.com/global-fishmeal-and-fish-oil-production-well-track —
@@ -76,12 +77,15 @@ adoption, or venture-return estimates.
   https://www.rollins.com/investors/financial-information/sec-filings/content/0000084839-26-000008/rol-20251231.htm —
   FY2025 customer-service revenue **USD 3.76105 billion**; termite-and-ancillary
   revenue **USD 781.542 million**.
-- **[EPA-TERMITE]** US EPA, "Termites: How to Identify and Control Them" (and widely
-  cited USDA/extension figures): **~USD 5 billion/yr** in US structural termite damage
-  and treatment. https://www.epa.gov/safepestcontrol/termites-how-identify-and-control-them
+- **[EPA-TERMITE]** US EPA, "Termites: How to Identify and Control Them."
+  https://www.epa.gov/safepestcontrol/termites-how-identify-and-control-them —
+  EPA itself states termites cause **billions of dollars** in structural damage
+  yearly and property owners spend **over USD 2 billion** to treat them; the wider
+  ~USD 5 billion/yr damage-and-treatment figure is an industry/USDA-derived estimate
+  (NPMA/extension), not an EPA statistic, and should be cited as such.
 - **[RABOBANK-2021]** Rabobank, "No Longer Crawling: Insect Protein to Come of Age
   in the 2020s" (Feb 2021).
-  https://research.rabobank.com/far/en/sectors/animal-protein/insect-protein.html —
+  https://www.rabobank.com/knowledge/q011329132-no-longer-crawling-insect-protein-to-come-of-age-in-the-2020s —
   Insect-protein demand **~500,000 t/yr by 2030** (aqua 200k · pet 150k · poultry 70k · swine 30k).
 - **[MDPI-BSF-LIPID]** "Lauric Acid from the Black Soldier Fly…," *Sustainability*
   (2023). https://www.mdpi.com/2071-1050/15/13/10383 —
@@ -143,8 +147,8 @@ adoption, or venture-return estimates.
   (2024) → 573.8 M (2033), 13.4% CAGR (single-publisher; treat as MED-LOW).
   https://growthmarketreports.com/report/smart-beehives-market
 - **[INSECT-FARMING-INVEST]** Rethink Priorities, *Investments into Insect Farming*
-  (2024): ~USD 2.0 B cumulative to mid-2024. IPIFF EU capacity 122k MT (2025) →
-  870k MT (2030). https://rethinkpriorities.org/research-area/investments-into-insect-farming/
+  (2024): ~USD 2.0 B cumulative to mid-2024. IPIFF (Nov-2023 factsheet): EU
+  insect-PAP capacity may reach c. 650k MT by 2030. https://rethinkpriorities.org/research-area/investments-into-insect-farming/
 - **[BSF-CAPACITY]** InnovaFeed Nesle 15,000 t/yr; Decatur (US, w/ ADM) 60,000 t/yr
   planned; Ÿnsect ~200,000 t/yr full design, >USD 600 M raised.
   https://www.salmonbusiness.com/innovafeed-launches-worlds-largest-insect-factory-announces-new-us-site-and-closes-e140-million-in-new-fundraising/
@@ -263,6 +267,10 @@ loaded fail-closed against a reference key.
 - **[FSA-EDIBLE-INSECT-RISK-2022]** UK Food Standards Agency risk profile on edible insects, microbial controls, and allergen hazards. https://www.food.gov.uk/research/risk-profile-on-edible-insects
 - **[MEALWORM-OCCUPATIONAL-ASTHMA-2026]** Peer-reviewed occupational asthma case report for Tenebrio molitor exposure and worker allergen controls. https://www.jiaci.org/revistas/doi10.18176_jiaci.1175.pdf
 - **[ALLTECH-FEED-2025]** Alltech 2025 Agri-Food Outlook feed-production report. https://www.alltech.com/sites/default/files/2025-04/2025%20Alltech%20Agri-Food%20Outlook%20-%20English.pdf
+- **[ALLTECH-FEED-2026]** Alltech, *15th Annual Global Feed Survey* (2026 Agri-Food
+  Outlook, ~21 Apr 2026). https://www.alltech.com/press-release/2026-alltech-agri-food-outlook-shares-global-feed-production-survey-data —
+  Global feed production **1.44 billion tonnes (2025, +2.9% / +40.1 Mt)**; the same
+  survey revises 2024 to ~1.40 Bt.
 - **[EU-PAP-2021]** Commission Regulation (EU) 2021/1372 on insect processed animal protein in feed. https://eur-lex.europa.eu/eli/reg/2021/1372
 - **[EU-INSECT-SUBSTRATES-2017]** Commission Regulation (EU) 2017/893 on farmed-insect processed animal protein and substrate conditions. https://eur-lex.europa.eu/eli/reg/2017/893/oj
 - **[EU-FRASS-FERTILISER-2021]** Commission Regulation (EU) 2021/1925 on farmed-insect frass and related animal-by-product rules. https://eur-lex.europa.eu/eli/reg/2021/1925/oj

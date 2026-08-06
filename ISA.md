@@ -7,7 +7,7 @@ progress: 132/132
 mode: algorithm
 iteration: methods-viz-writing-2026-05-30
 started: 2026-05-28
-updated: 2026-05-30
+updated: 2026-08-05
 ---
 
 # EntoTech — Cross-Sector Analysis Framework — ISA

@@ -356,3 +356,12 @@ def test_load_sector_overlaps_rejects_out_of_range_fraction(tmp_path, monkeypatc
     monkeypatch.setattr(cmod, "SECTOR_OVERLAP_YAML", p)
     with pytest.raises(ValueError, match="fraction must be in"):
         cmod._load_sector_overlaps({"insect_feed", "insect_food"})
+
+
+def test_net_total_market_fails_closed_on_missing_scenario():
+    # The NET headline must not silently recompute from a no-overlap fallback when
+    # the configured base_overlap scenario is absent from the overlap config.
+    fresh = EntoTechCorpus.load()
+    fresh.overlap_scenarios = {}
+    with pytest.raises(KeyError, match="base_overlap"):
+        fresh.net_total_market_2024()

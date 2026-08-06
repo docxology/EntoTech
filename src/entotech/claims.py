@@ -81,6 +81,7 @@ def _required_string(raw: dict[str, Any], key: str, where: str) -> str:
 
 
 _CLAIM_RANGE_RE = re.compile(r"-?\d+(?:,\d+)*(?:\s*-\s*-?\d+(?:,\d+)*)?\Z")
+_RANGE_PARTS_RE = re.compile(r"^(-?\d+(?:,\d+)*)\s*-\s*(-?\d+(?:,\d+)*)\Z")
 
 
 def _validate_claim_value(value: object, where: str) -> None:
@@ -98,10 +99,19 @@ def _validate_claim_value(value: object, where: str) -> None:
             raise ValueError(f"{where}.value must be finite")
         return
     if isinstance(value, str) and value.strip():
-        if _CLAIM_RANGE_RE.fullmatch(value.strip()) is None:
+        stripped = value.strip()
+        if _CLAIM_RANGE_RE.fullmatch(stripped) is None:
             raise ValueError(
                 f"{where}.value range string must be a number or 'low-high' range, got {value!r}"
             )
+        parts = _RANGE_PARTS_RE.match(stripped)
+        if parts is not None:
+            low = float(parts.group(1).replace(",", ""))
+            high = float(parts.group(2).replace(",", ""))
+            if low > high:
+                raise ValueError(
+                    f"{where}.value disclosed range must be ordered low<=high, got {value!r}"
+                )
         return
     raise ValueError(f"{where}.value must be a finite scalar or non-empty range string")
 

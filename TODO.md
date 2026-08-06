@@ -4,7 +4,9 @@
   external Cross-Forge/Advisor sign-off, which cannot be truthfully completed
   inside this workspace.
 - **Owner:** DAF
-- **Last reviewed:** 2026-08-05 (fresh 8-axis hostile re-scan, round 4)
+- **Last reviewed:** 2026-08-05 (round 4 hostile re-scan; round 5 deepest
+  review + internet-research refresh — code robustness, test depth, doc/citation
+  accuracy, and a verified-current evidence dossier)
 
 This is the human-readable companion to `tasks.yaml`. On 2026-08-05 a fresh
 8-axis hostile re-scan was run over the tree (numerical engines, data/model
@@ -12,6 +14,66 @@ loaders, figure pipeline, scripts, docs/prose, tests, Lean core, release
 sequence). The full gate was executed and every validated finding was
 implemented and verified below. This pass also found and fixed a red release
 gate that the previous round's "release-ready" claim had missed.
+
+## Completed — Round 5 (2026-08-05) deepest review + improvement pass
+
+Three parallel hostile/review subagents (code, tests, docs) plus three web-research
+subagents (FACT anchors, vendor markets, 2025-26 developments) ran on 2026-08-05;
+every finding was trust-but-verified against source, implemented, and gated. The
+full release sequence is green (92.6% branch coverage, audit gates 0 findings).
+
+- **Code (6 fixes, all with regressions):**
+  - P2 — removed the phantom `figures._build_time_to_tam_saturation_spec` entry from
+    `analysis._SPEC_BUILDERS` (identifier of the round-4 cover-spec defect class; the
+    previously-cited builder does not exist — figure 30 is built inline).
+  - P3 — `claims` now rejects inverted disclosed ranges (`"577-235"`) at load.
+  - P3 — `simulation.monte_carlo_diagnostics` gives the quantile-stability term the
+    same absolute floor as the MCSE term, so a tightly-converged near-zero-mean
+    distribution is no longer flagged unconverged forever.
+  - P3 — `corpus.net_total_market_2024` fails closed (raises) when the
+    `base_overlap` scenario is absent, instead of silently recomputing from a
+    no-overlap fallback.
+  - P3 — `projections.solve_logistic_floor` + `corpus.load` now guard the latent
+    `market >= adoption_ceiling` case with a clear error.
+  - P3 — `SectorRiskReturn.return_per_risk` and the frontier composite risk now use
+    the floored `max(risk, risk_floor)` weighting basis, matching the allocation
+    (behavior-preserving today; every real sector is above the floor).
+  - P3 — `generate_manuscript_variables` fails loud if `methodology.as_of` is
+    unconfigured, instead of silently falling back to the wall clock.
+- **Tests (negative controls + regressions added):** parametrized recalibration-row
+  validator scan (14 cases); claims loader negatives (empty, non-mapping, missing,
+  blank, boolean, non-finite, inverted-range); learning-curve `_parse` negatives
+  (non-mapping, missing/unknown, blank id/name, duplicate id); MCSE near-zero
+  regression; claim-range, net-market fail-closed, logistic-floor, and
+  return-per-risk regressions; rendered-output clean-checkout now skips when
+  outputs are absent; a grouped figure `layout_readability` contract (13 renderers).
+- **Docs/citations:** README + architecture module tables now list all 19 modules
+  (evidence, methodology, figure_quality, project_paths, visualization_scholarship);
+  the `z_generate_manuscript_variables.py` template hook is documented (it is
+  invoked by exact name by the sibling template engine, so it is not an orphan);
+  IPIFF capacity corrected to ~650 k t (factsheet) across dossier + references;
+  Rabobank citation URL updated to the canonical knowledge page; README docs list,
+  and ISA `updated` date fixed.
+- **Data (internet-research grounded, all regenerated):** Alltech compound-feed
+  anchor updated to 1.44 Bt (2025) on the 2026 survey (claim ledger + Fermi source
+  strings + [ALLTECH-FEED-2026]); EPA termite sourcing corrected (USD 5 B is
+  industry/USDA-derived, not EPA); dossier gained a full 2026-08-05
+  internet-research refresh appendix recording every verified anchor, the vendor
+  drift, and 2025-26 company/regulatory events.
+
+## Deferred (documented; dedicated data pass)
+
+- **Vendor ESTIMATE refresh (recommended, non-blocking):** insect-farming-equipment
+  anchor rises ~2x to the $1.1-1.8 B cluster (VMR retitled "Insect Farming
+  Technology Market" $1.2B; cross-vendor). Minor drifts: Mordor edible-insects low
+  anchor, pollination horizon, Dataintelo smart-pest-trap. Caveats: these change
+  published headline numbers AND subsector splits — apply plus regenerate in its
+  own reviewed pass.
+- **New frontier tech-tree nodes** source-grounded but unmodeled: RNAi vector
+  control, insect larval biomanufacturing (enzymes/recombinant proteins), cultivated
+  insect protein, automated/robotic pollination, insect-welfare standards.
+- **China insect-feed lane**: MARA feed-catalog + CFIAS standard + 15th-FYP open
+  the regulatory door; no reliable market size yet — keep an honest gap.
 
 ## Completed / Closed — 2026-08-05 hostile re-scan pass (this session)
 

@@ -99,6 +99,14 @@ class EntoTechCorpus:
         unknown_plan = {p.sector for p in plans.values()} - sector_ids
         if unknown_plan:
             raise ValueError(f"business plans reference unknown sectors: {sorted(unknown_plan)}")
+        for sid, params in proj.items():
+            market = next(s.market_size_2024 for s in sectors if s.id == sid)
+            if market >= params.adoption_ceiling:
+                raise ValueError(
+                    f"{sid}: base market ({market}) must be below adoption_ceiling "
+                    f"({params.adoption_ceiling}) — a logistic capped at the ceiling "
+                    "cannot start at or above it"
+                )
 
         corpus = cls(
             sectors=sectors,
@@ -147,11 +155,13 @@ class EntoTechCorpus:
         and clamped values remain separately available through
         :meth:`overlap_scenario_surface`.
         """
-        scenario_id = "base_overlap" if "base_overlap" in self.overlap_scenarios else None
-        if scenario_id is None:
-            return self._net_market_components(
-                pairwise_multiplier=1.0, higher_order_multiplier=0.0, dependence=0.0
-            ).clamped_net_musd
+        scenario_id = "base_overlap"
+        if scenario_id not in self.overlap_scenarios:
+            raise KeyError(
+                f"sector_overlap.yaml must define the '{scenario_id}' scenario; found "
+                f"{sorted(self.overlap_scenarios)} — the NET headline must not silently "
+                "recompute on a missing scenario"
+            )
         return self.overlap_scenario_surface()[scenario_id].clamped_net_musd
 
     def overlap_scenario_surface(self) -> dict[str, OverlapScenarioResult]:

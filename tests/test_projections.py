@@ -151,3 +151,10 @@ def test_projection_meta_rejects_unknown_key(tmp_path):
     p.write_text("meta:\n  typo: x\nsectors: {}\n", encoding="utf-8")
     with pytest.raises(ValueError, match="meta unknown keys"):
         pj.load_projection_params(path=p)
+
+
+def test_solve_logistic_floor_rejects_target_not_below_ceiling():
+    # A logistic capped at the ceiling cannot start at/above it; fail loud at the
+    # solver rather than crash later with a confusing 'ceiling <= floor' error.
+    with pytest.raises(ValueError, match="not below ceiling"):
+        pj.solve_logistic_floor(15000.0, 2024.0, 12000.0, 2031.0, 0.45)

@@ -899,3 +899,41 @@ def test_figures_render_byte_identical_across_runs(tmp_path):
             f"{name} figure is not byte-reproducible; an unseeded RNG or "
             "nondeterministic label/order source slipped in"
         )
+
+
+def _readable_png(path, *, min_font=8.0, max_clipped=4, max_overlap=2) -> None:
+    """Assert a rendered PNG is present, non-trivial, and passes layout readability.
+
+    Contrast with a bare existence check: a renderer can write a visually-broken
+    chart that is still a nonzero PNG. The layout_readability contract (body font
+    size, clipped-text count, text-overlap count) catches that class on the grouped
+    statement figures the dedicated dense-label test does not already cover.
+    """
+    assert _nonzero_png(path), f"{path} missing or too small"
+    layout = figure_quality.layout_readability(path)
+    assert layout["exists"] is True
+    assert layout["min_body_font_size"] >= min_font, f"{path}: font too small"
+    assert layout["clipped_text_count"] <= max_clipped, f"{path}: clipped text"
+    assert layout["text_overlap_count"] <= max_overlap, f"{path}: overlapping text"
+
+
+def test_grouped_figures_meet_layout_readability(tmp_path):
+    corpus = EntoTechCorpus.load()
+    renderers = [
+        figures.fig_business_plan_comparison,
+        figures.fig_payback_curves,
+        figures.fig_sector_attractiveness,
+        figures.fig_growth_waterfall,
+        figures.fig_aggregate_cagr_sensitivity,
+        figures.fig_aggregate_scenario_fan,
+        figures.fig_npv_discount_sensitivity,
+        figures.fig_terminal_value_bracket,
+        figures.fig_tam_overlap_waterfall,
+        figures.fig_mirr_vs_irr,
+        figures.fig_frontier_landscape,
+        figures.fig_trl_readiness,
+        figures.fig_market_composition,
+    ]
+    for renderer in renderers:
+        png = renderer(corpus, tmp_path / f"{renderer.__name__}.png")
+        _readable_png(png)

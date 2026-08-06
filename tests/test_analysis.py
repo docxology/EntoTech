@@ -649,3 +649,32 @@ def test_capability_reach_scores_leaf_nodes_zero(corpus):
     scores = dict(an.capability_reach_scores(corpus))
     for leaf in leaf_nodes:
         assert scores.get(leaf, -1) == 0, f"Leaf {leaf!r} should have reach 0"
+
+
+def test_return_per_risk_uses_floored_weighting_basis():
+    from entotech.analysis import SectorRiskReturn
+
+    # The allocation weights by max(risk, risk_floor); the reported ratio must use
+    # that same floored basis so the headline matches the constructed portfolio.
+    floored = SectorRiskReturn(
+        sector_id="x",
+        name="x",
+        market_2024_musd=100.0,
+        return_cagr=0.10,
+        maturity_risk=0.1,
+        confidence_risk=0.1,
+        risk=0.04,
+        weighting_risk=0.08,
+    )
+    assert floored.return_per_risk == pytest.approx(0.10 / 0.08)
+    on_floor = SectorRiskReturn(
+        sector_id="y",
+        name="y",
+        market_2024_musd=100.0,
+        return_cagr=0.10,
+        maturity_risk=0.5,
+        confidence_risk=0.5,
+        risk=0.09,
+        weighting_risk=0.09,
+    )
+    assert on_floor.return_per_risk == pytest.approx(0.10 / 0.09)
