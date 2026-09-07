@@ -27,8 +27,8 @@ keywords:
 abstract_source: 00_executive_summary.md
 
 # Provenance posture for the whole document. Every headline number is generated
-# from the YAML corpus (see manuscript/_generated/variables.md) and tagged
+# from the YAML corpus (see docs/manuscript/_generated/variables.md) and tagged
 # FACT / ESTIMATE / MODEL. Seed values are ESTIMATE pending drop-in of sourced
 # figures; nothing here is investment advice.
 provenance:
-  note: "Mixed-provenance corpus (2026-05-29): primary anchors tagged FACT (IPBES, Gallai, USDA, Alltech, FAO, EU novel-food); vendor figures triangulated ESTIMATE; derived numbers MODEL. See manuscript/99_references.md + docs/market_research_dossier.md. Not investment advice."
+  note: "Mixed-provenance corpus (2026-05-29): primary anchors tagged FACT (IPBES, Gallai, USDA, Alltech, FAO, EU novel-food); vendor figures triangulated ESTIMATE; derived numbers MODEL. See docs/manuscript/99_references.md + docs/market_research_dossier.md. Not investment advice."

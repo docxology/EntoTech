@@ -5,7 +5,7 @@
 meta:
   note: >-
     2026-08-05: compiled from the internet-research refresh; every event maps to a
-    source key in manuscript/99_references.md. Chart dataset only - not market inputs.
+    source key in docs/manuscript/99_references.md. Chart dataset only - not market inputs.
 milestones:
   - id: aspire_receivership
     year: 2025

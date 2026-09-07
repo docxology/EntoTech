@@ -14,7 +14,7 @@ structured for formal due diligence.
 > sector metrics are sourced **FACT** (conservatively scoped to primary/regulatory
 > sources), with further primary anchors (Gallai 2009, IPBES 2016, USDA, Alltech,
 > IFFO, EU Commission, FAO) grounding the Fermi factors and claim ledger — see
-> `manuscript/99_references.md` and `docs/market_research_dossier.md`. Vendor
+> `docs/manuscript/99_references.md` and `docs/market_research_dossier.md`. Vendor
 > market-research figures stay **ESTIMATE** (they disagree 5–15× across firms) with
 > cited, triangulated source strings. This is not investment advice.
 
@@ -68,7 +68,7 @@ src/entotech/          Calculations only (no hardcoded numbers)
   figure_quality.py    Layout-readability metrics for rendered figures
   visualization_scholarship.py  Statistical-visualization source-ledger loader
 scripts/               Thin orchestrators: build_corpus, generate_manuscript_variables, render_figures, validate_figures, build_manuscript, audit_rendered_outputs, audit_documentation_contracts, sync_readme_provenance (+ _bootstrap path setup; z_generate_manuscript_variables.py is the template-pipeline hydration hook)
-manuscript/            Modular due-diligence + business-plan markdown (00..13, 99; incl. glossary)
+docs/manuscript/            Modular due-diligence + business-plan markdown (00..13, 99; incl. glossary)
   _generated/          variables.{json,md} + list_of_figures.md derived from the corpus
 output/figures/        Generated PNGs (35, captioned)
 output/manuscript.*    Assembled manuscript (markdown + self-contained HTML + PDF)
@@ -89,7 +89,7 @@ The framework is built so the source literature review's exact figures swap in w
    # after (sourced):
    market_size_2024: {value: 1730, source: "EntoTech review §4.1 (Smith 2025)", confidence: high, tag: FACT}
    ```
-3. Add the citation to `manuscript/99_references.md` keyed by the same source string.
+3. Add the citation to `docs/manuscript/99_references.md` keyed by the same source string.
 4. Re-run the build scripts above. Every downstream number, projection, figure, and
    manuscript variable updates consistently — and the manuscript's `{{variable}}`
    placeholders and `{{table:…}}` includes re-resolve from the regenerated

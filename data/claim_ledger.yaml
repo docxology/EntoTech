@@ -83,7 +83,7 @@ claims:
     derivation: "corpus.provenance_breakdown()"
 
   # --- Sourced FACT anchors (2026-05-29 scholarship-grounding pass) ---
-  # Externally cited reference points. Not engine-derived; bound to manuscript/99_references.md.
+  # Externally cited reference points. Not engine-derived; bound to docs/manuscript/99_references.md.
   - id: pollination_value_global_eur_b
     statement: "Global economic value of insect pollination (Gallai 2009)"
     value: 153

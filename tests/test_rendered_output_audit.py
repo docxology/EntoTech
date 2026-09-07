@@ -2,43 +2,18 @@
 
 from __future__ import annotations
 
-import importlib.util
-import sys
-from pathlib import Path
-
 import pytest
+
+from entotech import manuscript_build
+from entotech import render_audit
 
 
 def _load_audit():
-    scripts_dir = Path(__file__).resolve().parents[1] / "scripts"
-    if str(scripts_dir) not in sys.path:
-        sys.path.insert(0, str(scripts_dir))
-    spec = importlib.util.spec_from_file_location(
-        "_audit_rendered_outputs",
-        scripts_dir / "audit_rendered_outputs.py",
-    )
-    if spec is None or spec.loader is None:
-        raise ImportError("could not load audit_rendered_outputs.py")
-    mod = importlib.util.module_from_spec(spec)
-    sys.modules["_audit_rendered_outputs"] = mod
-    spec.loader.exec_module(mod)
-    return mod
+    return render_audit
 
 
 def _load_build():
-    scripts_dir = Path(__file__).resolve().parents[1] / "scripts"
-    if str(scripts_dir) not in sys.path:
-        sys.path.insert(0, str(scripts_dir))
-    spec = importlib.util.spec_from_file_location(
-        "_build_manuscript_for_audit_tests",
-        scripts_dir / "build_manuscript.py",
-    )
-    if spec is None or spec.loader is None:
-        raise ImportError("could not load build_manuscript.py")
-    mod = importlib.util.module_from_spec(spec)
-    sys.modules["_build_manuscript_for_audit_tests"] = mod
-    spec.loader.exec_module(mod)
-    return mod
+    return manuscript_build
 
 
 def test_unresolved_token_scanner_detects_raw_placeholder(tmp_path):

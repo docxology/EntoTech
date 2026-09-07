@@ -7,15 +7,14 @@ tables and assert every cell matches the engine-generated source of truth.
 
 from __future__ import annotations
 
-import importlib.util
 import math
 import re
-import sys
-from pathlib import Path
 
 import pytest
 
 from entotech import business_plan as bp
+from entotech import manuscript_build
+from entotech import manuscript_variables
 from entotech.corpus import HORIZON_YEARS, EntoTechCorpus
 from entotech.fermi import load_fermi_models
 from entotech.methodology import SIMULATION_DEFAULT_SEED, SIMULATION_FERMI_SAMPLE_SIZE
@@ -146,21 +145,8 @@ def test_manuscript_sector_table_total_matches_engine():
         assert f"{m2035}" in md, f"{s.id} 2035 ${m2035}B missing from §3.1 table"
 
 
-def _load_script_module(filename: str, alias: str):
-    scripts_dir = Path(__file__).resolve().parents[1] / "scripts"
-    if str(scripts_dir) not in sys.path:
-        sys.path.insert(0, str(scripts_dir))
-    spec = importlib.util.spec_from_file_location(alias, scripts_dir / filename)
-    if spec is None or spec.loader is None:
-        raise ImportError(f"could not load {filename}")
-    mod = importlib.util.module_from_spec(spec)
-    sys.modules[alias] = mod
-    spec.loader.exec_module(mod)
-    return mod
-
-
 def _load_gen_module():
-    return _load_script_module("generate_manuscript_variables.py", "_gen_vars2")
+    return manuscript_variables
 
 
 def _assembled() -> str:
@@ -169,8 +155,7 @@ def _assembled() -> str:
     ``assemble()`` raises on any unresolved/unknown placeholder, so simply building
     it is the fail-loud guard that every ``{{var}}`` and ``{{table:…}}`` resolved.
     """
-    build = _load_script_module("build_manuscript.py", "_build_ms")
-    return build.assemble()
+    return manuscript_build.assemble()
 
 
 def test_manuscript_assembles_without_unresolved_placeholders():

@@ -104,7 +104,7 @@ materially-wrong seed values, populate references, ground business plans, add a
 provenance visualization — keeping the suite green.
 
 - [x] ISC-44: Deep web research run (5 parallel analysts, WebSearch+WebFetch) across all 12 sectors + Fermi/business-plan anchors; triangulated with confidence grading.
-- [x] ISC-45: `manuscript/99_references.md` populated with ≥25 real citations (primary FACT-grade + secondary vendor), each with publisher + URL.
+- [x] ISC-45: `docs/manuscript/99_references.md` populated with ≥25 real citations (primary FACT-grade + secondary vendor), each with publisher + URL.
 - [x] ISC-46: `docs/market_research_dossier.md` written — durable triangulation + honest gaps.
 - [x] ISC-47: `sectors.yaml` — every "domain estimate"/"consensus range" placeholder source replaced with cited triangulated source; ≥1 metric flipped to FACT.
 - [x] ISC-48: Materially-wrong seeds corrected — biomedical_fibroin $1800M→$300M (FACT, DataIntelo), maggot_therapy $250M→$15M (FACT, Mordor/GVR).
@@ -243,7 +243,7 @@ to a smart non-specialist as well as a quant.
   List of Figures + tests in lockstep; accessibility pass (DPI 150, tick/annotation
   font floors, colorblind-safe Dark2, consistent $B units, alt-text caption openers).
   All 4 embedded (figs 24/25/27 → §8.3, fig 26 → §3.1); stale "23 figures" → 27 across
-  manuscript/README/docs.
+  docs/manuscript/README/docs.
 - [x] ISC-96: WRITING (parallel writing agent) — new §1.4 "How to read this document"
   reader's guide (plain-language FACT/ESTIMATE/MODEL, framework-vs-findings, navigation
   map) + "New here?" pointer in §0; a one-line **"Bottom line:"** takeaway atop every
@@ -835,7 +835,7 @@ validate · `audit_documentation_contracts.py --check` findings: [] · `lake bui
   widths universally bracket the truth with a documented dependence-stress reading.
 - Quantile reporting is now explicit: the provenance-bearing methodology config
   declares NumPy's linear/Hyndman–Fan type-7 convention, every engine and figure
-  uses it explicitly, and the assembled manuscript/precision audit names the method.
+  uses it explicitly, and the assembled docs/manuscript/precision audit names the method.
 
 **Current green state:** Ruff clean · mypy clean · pytest passes at 97.75% coverage ·
 34 rendered figures validate (33 body + cover) · rendered-output and documentation audits report zero findings ·

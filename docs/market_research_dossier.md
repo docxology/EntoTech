@@ -7,7 +7,7 @@
 > directly** (HIGH) vs **search-snippet only** (MED) vs **wide vendor dispersion /
 > pre-commercial** (LOW). This dossier is the provenance backbone for the
 > ESTIMATE→FACT swaps applied to `data/*.yaml`; full citations live in
-> `manuscript/99_references.md`.
+> `docs/manuscript/99_references.md`.
 
 ## Why most figures stay ESTIMATE even after sourcing
 
@@ -409,7 +409,7 @@ FACT. The current evidence boundary is more useful than a forced update:
   but does not make market assumptions more accurate.
 
 The Perplexity research pass was independently checked against the linked WHO,
-ISO, peer-reviewed, and regulatory sources in manuscript/99_references.md.
+ISO, peer-reviewed, and regulatory sources in docs/manuscript/99_references.md.
 No unsupported future market number was added to the corpus.
 
 ## 2026-07-17 evidence freshness closure

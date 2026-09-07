@@ -19,7 +19,7 @@ carry provenance, and survive both HTML and PDF rendering.
   provenance metadata, method-validation metadata, a complete editorial brief,
   renderer layout-readability sidecars, and rubric passes.
 - `scripts/generate_manuscript_variables.py` writes
-  `manuscript/_generated/list_of_figures.md` from the same registry used by
+  `docs/manuscript/_generated/list_of_figures.md` from the same registry used by
   `scripts/build_manuscript.py` for complete in-body captions.
 - `scripts/audit_documentation_contracts.py --check` is the release gate that
   verifies docs, rendered method-grounding prose, generated variables, and manifest

@@ -4,6 +4,8 @@ import importlib.util
 import sys
 from pathlib import Path
 
+from entotech import manuscript_build
+
 
 def _load_render_figures():
     scripts_dir = Path(__file__).resolve().parents[1] / "scripts"
@@ -49,14 +51,7 @@ def test_render_figures_layout_cleanup_matches_finalize_figure_convention():
 
 
 def _load_build():
-    scripts_dir = Path(__file__).resolve().parents[1] / "scripts"
-    if str(scripts_dir) not in sys.path:
-        sys.path.insert(0, str(scripts_dir))
-    spec = importlib.util.spec_from_file_location("_build_ms", scripts_dir / "build_manuscript.py")
-    mod = importlib.util.module_from_spec(spec)
-    sys.modules["_build_ms"] = mod
-    spec.loader.exec_module(mod)
-    return mod
+    return manuscript_build
 
 
 def test_assemble_includes_all_sections_and_lof():

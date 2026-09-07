@@ -1,9 +1,6 @@
 """Tests for figure generation (real inputs; renders real PNGs to tmp_path)."""
 
-import importlib.util
 import re
-import sys
-from pathlib import Path
 
 import matplotlib.image as mpimg
 import numpy as np
@@ -11,25 +8,13 @@ import pytest
 
 from entotech import analysis as an
 from entotech import business_plan as bp
-from entotech import figure_quality, figures
+from entotech import figure_quality, figure_validation, figures
 from entotech import tech_tree as tt
 from entotech.corpus import EntoTechCorpus
 
 
 def _load_validate_figures():
-    scripts_dir = Path(__file__).resolve().parents[1] / "scripts"
-    if str(scripts_dir) not in sys.path:
-        sys.path.insert(0, str(scripts_dir))
-    spec = importlib.util.spec_from_file_location(
-        "_validate_figures_for_tests",
-        scripts_dir / "validate_figures.py",
-    )
-    if spec is None or spec.loader is None:
-        raise ImportError("could not load validate_figures.py")
-    mod = importlib.util.module_from_spec(spec)
-    sys.modules["_validate_figures_for_tests"] = mod
-    spec.loader.exec_module(mod)
-    return mod
+    return figure_validation
 
 
 def _nonzero_png(path) -> bool:
@@ -257,22 +242,7 @@ def test_manifest_reports_orphan_layout_sidecar(tmp_path):
     # PNGs (previously only the *.png glob was checked, so orphan sidecars silently
     # accumulated while all_valid stayed True).
 
-    specs = [
-        (
-            Path(__file__).resolve().parents[1] / "scripts" / "validate_figures.py",
-            "_validate_figs_manifest",
-        ),
-    ]
-    import importlib.util
-    import sys
-
-    scripts_dir = Path(__file__).resolve().parents[1] / "scripts"
-    if str(scripts_dir) not in sys.path:
-        sys.path.insert(0, str(scripts_dir))
-    spec = importlib.util.spec_from_file_location("_validate_figs_manifest", specs[0][0])
-    mod = importlib.util.module_from_spec(spec)
-    sys.modules["_validate_figs_manifest"] = mod
-    spec.loader.exec_module(mod)
+    mod = _load_validate_figures()
 
     fig_dir = tmp_path / "figures"
     fig_dir.mkdir(parents=True)

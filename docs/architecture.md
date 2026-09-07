@@ -23,7 +23,7 @@ data/*.yaml ──► config.load_yaml (duplicate-key + top-level validation)
    (portfolio methods)   (35 figures)        (variables.json + List of Figures)
                                                           │
                                                           ▼
-                                          manuscript/*.md ──► scripts/build_manuscript.py
+                                          docs/manuscript/*.md ──► scripts/build_manuscript.py
                                                           ──► output/manuscript.{md,html,pdf}
 ```
 
@@ -57,7 +57,7 @@ data/*.yaml ──► config.load_yaml (duplicate-key + top-level validation)
 | --- | --- |
 | `_bootstrap.py` | `sys.path` setup so `import entotech` resolves when scripts run standalone. |
 | `build_corpus.py` | Load + cross-validate the corpus; print a summary. |
-| `generate_manuscript_variables.py` | Derive every headline number from the corpus and write `manuscript/_generated/variables.{json,md}` + `list_of_figures.md`. The **single source of truth** for manuscript numbers. |
+| `generate_manuscript_variables.py` | Derive every headline number from the corpus and write `docs/manuscript/_generated/variables.{json,md}` + `list_of_figures.md`. The **single source of truth** for manuscript numbers. |
 | `render_figures.py` | Render the graphical abstract and all 34 body figures to `output/figures/`, removing stale top-level PNGs. |
 | `validate_figures.py` | Validate rendered PNGs against the registry and write `output/figures/figure_manifest.json`, contact sheets, and the figure audit report. |
 | `audit_rendered_outputs.py` | Rendered output audits reject raw placeholders, raw pipe tokens, and prose patterns that break HTML/PDF output. |
@@ -104,4 +104,4 @@ document).
 `FACT` (primary/regulatory/peer-reviewed/exact) · `ESTIMATE` (domain/triangulated;
 vendor figures stay here even when cited) · `MODEL` (computed; derivation named in
 `data/claim_ledger.yaml`). See `docs/market_research_dossier.md` and
-`manuscript/99_references.md`.
+`docs/manuscript/99_references.md`.

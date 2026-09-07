@@ -7,14 +7,12 @@ an independent percentile oracle, and the disclosed subsector-partition gap.
 
 from __future__ import annotations
 
-import importlib.util
-import sys
-from pathlib import Path
 
 import pytest
 
 from entotech import analysis as an
 from entotech import business_plan as bp
+from entotech import manuscript_build
 from entotech.corpus import EntoTechCorpus
 from entotech.fermi import Factor, FermiModel
 from entotech.methodology import SIMULATION_DEFAULT_SEED, SIMULATION_FERMI_SAMPLE_SIZE
@@ -138,18 +136,7 @@ def test_subsector_partition_gaps_are_disclosed():
 
 
 def _assembled() -> str:
-    scripts_dir = Path(__file__).resolve().parents[1] / "scripts"
-    if str(scripts_dir) not in sys.path:
-        sys.path.insert(0, str(scripts_dir))
-    spec = importlib.util.spec_from_file_location(
-        "_build_ms_rt", scripts_dir / "build_manuscript.py"
-    )
-    if spec is None or spec.loader is None:
-        raise ImportError("could not load build_manuscript.py")
-    mod = importlib.util.module_from_spec(spec)
-    sys.modules["_build_ms_rt"] = mod
-    spec.loader.exec_module(mod)
-    return mod.assemble()
+    return manuscript_build.assemble()
 
 
 def test_headline_prose_bound_to_engine_in_assembled_manuscript():

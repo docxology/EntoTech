@@ -8,9 +8,7 @@ These tests prove the two claims that make the FACT-swap contract sound:
 
 from __future__ import annotations
 
-import importlib.util
 import re
-import sys
 from pathlib import Path
 
 import pytest
@@ -145,15 +143,7 @@ def test_swap_propagates_end_to_end(tmp_path):
 
 def test_swap_propagates_to_manuscript_variables(tmp_path):
     """A corpus change reaches the generated manuscript variables (prose layer)."""
-    scripts_dir = Path(__file__).resolve().parents[1] / "scripts"
-    if str(scripts_dir) not in sys.path:
-        sys.path.insert(0, str(scripts_dir))  # so the script's `import _bootstrap` resolves
-    spec = importlib.util.spec_from_file_location(
-        "_gen_vars", scripts_dir / "generate_manuscript_variables.py"
-    )
-    mod = importlib.util.module_from_spec(spec)
-    sys.modules["_gen_vars"] = mod
-    spec.loader.exec_module(mod)
+    from entotech import manuscript_variables as mod
 
     corpus = EntoTechCorpus.load()
     variables = mod.build_variables(corpus)

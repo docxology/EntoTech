@@ -24,7 +24,7 @@ def _run(script_name: str) -> None:
 
 
 def _copy_render_auxiliaries() -> None:
-    manuscript = ROOT / "manuscript"
+    manuscript = ROOT / "docs" / "manuscript"
     for name in ("config.yaml", "preamble.md"):
         source = manuscript / name
         if source.is_file():

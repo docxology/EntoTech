@@ -23,7 +23,7 @@ Everything is configuration. To replace a seed ESTIMATE with a sourced FACT:
 
 1. Edit the `value` and `source` of the metric in the relevant `data/*.yaml`.
 2. Flip `tag: ESTIMATE` → `tag: FACT`.
-3. Add the citation to `manuscript/99_references.md`, keyed by the same source string.
+3. Add the citation to `docs/manuscript/99_references.md`, keyed by the same source string.
 4. Re-run the three `scripts/` commands above. Every downstream number, projection,
    figure, and manuscript variable updates consistently — no code change.
 
@@ -36,7 +36,7 @@ headline tables bound to the engine so prose numbers cannot silently drift.
 - `data/*.yaml` — every number + provenance (the configurable heart).
 - `src/entotech/` — calculations only (no hardcoded domain numbers; a test guards this).
 - `scripts/` — thin I/O orchestrators (corpus build, variables, figures, manuscript).
-- `manuscript/` — modular sections (`NN_*.md`) + `_generated/` derived artifacts.
+- `docs/manuscript/` — modular sections (`NN_*.md`) + `_generated/` derived artifacts.
 - `output/figures/` — cover + 34 deterministic body PNGs; `output/manuscript.{md,html,pdf}` — the built document.
 - `data/visualization_scholarship.yaml` — source-backed FACT/ESTIMATE/MODEL disclosure guidance for the visualization audit.
 - `docs/market_research_dossier.md` — sourcing dossier with triangulation + honest gaps.

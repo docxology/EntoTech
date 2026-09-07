@@ -175,7 +175,7 @@ the Fermi sizings in [§6](06_fermi_estimation.md) and the projections in
 in the [Glossary](13_glossary.md).
 
 The manuscript is **modular**: each section stands alone and pulls its numbers from
-the generated variables file (`manuscript/_generated/variables.md`), which is itself
+the generated variables file (`docs/manuscript/_generated/variables.md`), which is itself
 derived from the YAML corpus. The honest posture on data quality — what is sourced
 vs. modeled — is stated up front and enforced by a **claim ledger**
 (`data/claim_ledger.yaml`).

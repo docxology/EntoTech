@@ -2,29 +2,16 @@
 
 from __future__ import annotations
 
-import importlib.util
-import sys
 from pathlib import Path
 
 from entotech import analysis as an
+from entotech import documentation_contracts
 from entotech import figures
 from entotech.corpus import EntoTechCorpus
 
 
 def _load_doc_audit():
-    scripts_dir = Path(__file__).resolve().parents[1] / "scripts"
-    if str(scripts_dir) not in sys.path:
-        sys.path.insert(0, str(scripts_dir))
-    spec = importlib.util.spec_from_file_location(
-        "_audit_documentation_contracts",
-        scripts_dir / "audit_documentation_contracts.py",
-    )
-    if spec is None or spec.loader is None:
-        raise ImportError("could not load audit_documentation_contracts.py")
-    mod = importlib.util.module_from_spec(spec)
-    sys.modules["_audit_documentation_contracts"] = mod
-    spec.loader.exec_module(mod)
-    return mod
+    return documentation_contracts
 
 
 def test_stale_phrase_scanner_reports_line_and_excerpt(tmp_path):
@@ -92,7 +79,7 @@ def test_hierarchical_agent_guidance_contracts_are_present():
             "real YAML",
             "coverage",
         ),
-        "manuscript/AGENTS.md": (
+        "docs/manuscript/AGENTS.md": (
             "{{variable}}",
             "claim boundaries",
             "99_references.md",

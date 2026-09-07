@@ -11,7 +11,7 @@ for formal due diligence. Honesty posture: quantitative inputs live in
 
 - `src/` — analysis engines (sectors, tech tree, Fermi, market projections, business plans)
 - `data/*.yaml` — every quantitative input with provenance tags
-- `manuscript/` — section files `00_executive_summary.md` … `13_glossary.md`, `99_references.md`
+- `docs/manuscript/` — section files `00_executive_summary.md` … `13_glossary.md`, `99_references.md`
 - `EntoTechFormal/` + `EntoTechFormal.lean`, `lakefile.lean` — Lean formalization
 - `scripts/`, `tests/` — thin orchestrators and tests
 - `docs/` — this hub

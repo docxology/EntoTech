@@ -8,7 +8,7 @@ htmlcov/
 .mypy_cache/
 .ruff_cache/
 output/
-manuscript/_generated/
+docs/manuscript/_generated/
 *.layout.json
 coverage_project.json
 SOURCE_*.md

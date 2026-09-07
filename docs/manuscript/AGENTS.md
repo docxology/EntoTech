@@ -9,7 +9,7 @@ headline numbers.
 - Use `{{variable}}` placeholders and `{{table:...}}` includes for generated
   values. `scripts/build_manuscript.py` must fail on unresolved placeholders.
 - Keep source claims aligned with `data/claim_ledger.yaml`,
-  `data/evidence_register.yaml`, and `manuscript/99_references.md`.
+  `data/evidence_register.yaml`, and `docs/manuscript/99_references.md`.
 - Do not overpromote sourced vendor estimates to facts. A citation makes a claim
   traceable, not necessarily true.
 - Regenerate `_generated/variables.*`, `_generated/list_of_figures.md`, and

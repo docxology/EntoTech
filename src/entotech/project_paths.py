@@ -13,7 +13,7 @@ PROJECT_ROOT: Path = Path(__file__).resolve().parents[2]
 DATA_DIR: Path = PROJECT_ROOT / "data"
 OUTPUT_DIR: Path = PROJECT_ROOT / "output"
 FIGURES_DIR: Path = OUTPUT_DIR / "figures"
-MANUSCRIPT_DIR: Path = PROJECT_ROOT / "manuscript"
+MANUSCRIPT_DIR: Path = PROJECT_ROOT / "docs" / "manuscript"
 
 SECTORS_YAML: Path = DATA_DIR / "sectors.yaml"
 TECH_TREE_YAML: Path = DATA_DIR / "tech_tree.yaml"
