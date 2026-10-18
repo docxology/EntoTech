@@ -12,3 +12,6 @@ docs/manuscript/_generated/
 *.layout.json
 coverage_project.json
 SOURCE_*.md
+
+# Local Lean/Lake compilation cache.
+/.lake/
