@@ -11,7 +11,7 @@ carry provenance, and survive both HTML and PDF rendering.
   decision question, insight title, data relationship, interpretation risk, and
   review focus in addition to caption, section, role, and renderer key.
 - The numbered body contract is 35 figures. `scripts/render_figures.py` writes
-  `00_graphical_abstract.png` plus those 34 body PNGs and removes stale top-level
+  `00_graphical_abstract.png` plus those 35 body PNGs and removes stale top-level
   PNGs not listed by `expected_figure_filenames()`.
 - `scripts/validate_figures.py` writes `output/figures/figure_manifest.json`,
   `output/figures/figure_audit.md`, and contact sheets. A passing manifest

@@ -3,9 +3,9 @@
 > EntoTech framework source: entotech/ package (core quantitative cross-sector analysis modules). Verified by direct listing (fleet doc pass, 2026-08-29).
 
 ## Scope
-- Local-only path under `projects/ongoing/` — matched by the root `.gitignore`
-  rule `projects/*`; never commit, add, or push anything here.
-- Parent standard: see `/Volumes/external_drive/Git/template/projects/ongoing/AGENTS.md`; parent project docs: `entotech/AGENTS.md`.
+- Part of the published `docxology/EntoTech` repository; commits and pushes go to
+  that repository's `main` branch.
+- Parent standard: the repository [`AGENTS.md`](../AGENTS.md); project docs: [`README.md`](../README.md).
 
 ## Layout
 Subfolders: `entotech/`
@@ -18,4 +18,4 @@ Files: `AGENTS.md`, `README.md`
 - See the parent project's AGENTS.md/README.md for the authoritative description.
 
 ## Gotchas
-- None beyond the local-only rule above.
+- None.

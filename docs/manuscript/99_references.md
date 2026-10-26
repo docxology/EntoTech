@@ -9,7 +9,7 @@
 > government, trade-association, or SEC source pins them. Nascent-niche figures
 > with wide vendor dispersion remain **ESTIMATE** with a *cited, triangulated*
 > source string. Full triangulation and confidence grading:
-> [`docs/market_research_dossier.md`](../docs/market_research_dossier.md).
+> [`docs/market_research_dossier.md`](../market_research_dossier.md).
 
 ## How Sourcing Works Here
 

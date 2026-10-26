@@ -30,7 +30,7 @@ plotted values to the engine output — converting the figure oracle from "rende
 succeeded" to "plotted values equal engine output".
 
 The PUBLIC API is stable: ``FIGURE_CAPTIONS`` (caption registry), ``list_of_figures_markdown``,
-``render_all`` (34 PNGs, fixed numbers/filenames), and every individually-named
+``render_all`` (35 PNGs, fixed numbers/filenames), and every individually-named
 ``fig_*`` function remain importable with unchanged signatures.
 """
 

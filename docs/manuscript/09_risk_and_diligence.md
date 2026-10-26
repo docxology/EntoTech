@@ -144,7 +144,7 @@ After the 2026-05-29 scholarship-grounding pass the corpus is **mixed-provenance
 **~3% of sector metrics are FACT** (conservatively scoped to primary/regulatory
 sources), with further primary anchors (Gallai, IPBES, USDA, Alltech, FAO) grounding
 the Fermi factors and claim ledger — see [§99](99_references.md) and
-[`docs/market_research_dossier.md`](../docs/market_research_dossier.md). Vendor
+[`docs/market_research_dossier.md`](../market_research_dossier.md). Vendor
 market-research figures stay ESTIMATE with *cited, triangulated* source strings. The
 honest consequences:
 

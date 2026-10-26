@@ -58,7 +58,7 @@ data/*.yaml ──► config.load_yaml (duplicate-key + top-level validation)
 | `_bootstrap.py` | `sys.path` setup so `import entotech` resolves when scripts run standalone. |
 | `build_corpus.py` | Load + cross-validate the corpus; print a summary. |
 | `generate_manuscript_variables.py` | Derive every headline number from the corpus and write `docs/manuscript/_generated/variables.{json,md}` + `list_of_figures.md`. The **single source of truth** for manuscript numbers. |
-| `render_figures.py` | Render the graphical abstract and all 34 body figures to `output/figures/`, removing stale top-level PNGs. |
+| `render_figures.py` | Render the graphical abstract and all 35 body figures to `output/figures/`, removing stale top-level PNGs. |
 | `validate_figures.py` | Validate rendered PNGs against the registry and write `output/figures/figure_manifest.json`, contact sheets, and the figure audit report. |
 | `audit_rendered_outputs.py` | Rendered output audits reject raw placeholders, raw pipe tokens, and prose patterns that break HTML/PDF output. |
 | `audit_documentation_contracts.py` | Release gate for required docs, stale phrases, generated method variables, rendered method-grounding prose, and manifest traceability. |

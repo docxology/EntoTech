@@ -11,7 +11,7 @@ across any single dimension (e.g. "every sector's top risk") without re-reading
 prose. Figures come from `sectors.yaml`; as of the 2026-05-29 grounding pass,
 anchors are sourced (FACT) where a primary/trade source pins them and triangulated
 (ESTIMATE) otherwise — see [§9](09_risk_and_diligence.md) and
-[`docs/market_research_dossier.md`](../docs/market_research_dossier.md). Citation
+[`docs/market_research_dossier.md`](../market_research_dossier.md). Citation
 keys (e.g. [FEED-MARKET], [GALLAI-2009]) resolve in
 [§99 References](99_references.md). **Listed subsectors are illustrative slices, not
 an exhaustive partition** — they need not sum to the bolded sector headline (the

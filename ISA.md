@@ -820,8 +820,8 @@ validate · `audit_documentation_contracts.py --check` findings: [] · `lake bui
 - The default Fermi and aggregate simulations now use 100,000 draws, with a four-way
   diagnostic split. The aggregate precision audit reports a 0.04% relative MCSE and
   a 0.21% maximum relative quantile spread, and passes its configured gate.
-- Figure 33 adds a two-panel convergence and finite-draw-error audit; the corpus now
-  renders 34 PNGs total (33 body figures plus the cover) and 33 figure references.
+- Figure 33 adds a two-panel convergence and finite-draw-error audit; the corpus
+  renders 36 PNGs total (35 body figures plus the cover).
 - Visualization scholarship grew to 105 traceable rows, adding ISO/IEC Monte Carlo
   guidance, Morris et al. simulation-study guidance, McKay et al. Latin-hypercube
   methodology, Owen's QMC error-estimation warning, Kaplan et al. randomized-QMC

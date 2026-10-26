@@ -1,7 +1,7 @@
 # Testing Philosophy
 
 The suite is expected to hold above the project's **≥90% coverage gate** and
-follows five rules.
+follows nine rules.
 
 1. **Real-input tests.** Every test uses real numerical examples, real YAML, real
    temporary files, and real objects. A repository-text guard keeps replacement

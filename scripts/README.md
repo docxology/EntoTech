@@ -5,7 +5,7 @@ parsing, validation, and formatting lives in `src/entotech/`; scripts only
 bootstrap paths (`_bootstrap.py`), parse CLI flags, read and write files, and
 delegate to module entrypoints.
 
-Part of `entotech` (EntoTech lane, local-only under `projects/ongoing/`).
+Part of `entotech` EntoTech project.
 
 ## Inventory
 
@@ -26,5 +26,5 @@ script is run directly.
 
 ## Usage
 
-- See `entotech/README.md` for how this directory is produced and used, and
-  `entotech/docs/quickstart.md` for the release sequence.
+- See `../README.md` for how this directory is produced and used, and
+  `../docs/quickstart.md` for the release sequence.
