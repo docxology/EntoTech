@@ -5,7 +5,7 @@ parsing, validation, and formatting lives in `src/entotech/`; scripts only
 bootstrap paths (`_bootstrap.py`), parse CLI flags, read and write files, and
 delegate to module entrypoints.
 
-Part of `entotech` EntoTech project.
+Part of the `entotech` EntoTech project.
 
 ## Inventory
 

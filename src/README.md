@@ -2,7 +2,7 @@
 
 `src/` of the EntoTech repository.
 
-Part of `entotech` EntoTech project.
+Part of the `entotech` EntoTech project.
 
 ## Contents
 Subfolders: `entotech/`

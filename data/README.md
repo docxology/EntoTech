@@ -2,7 +2,7 @@
 
 `data/` of the EntoTech repository.
 
-Part of `entotech` EntoTech project.
+Part of the `entotech` EntoTech project.
 
 ## Contents
 Files: `AGENTS.md`, `README.md`, `business_plans.yaml`, `claim_ledger.yaml`, `evidence_register.yaml`, `fermi_models.yaml`, `learning_curves.yaml`, `methodology.yaml`, `milestones.yaml`, `projections.yaml`, `recalibration_decisions.yaml`, `sector_depth.yaml`, `sector_overlap.yaml`, `sectors.yaml`, `tech_tree.yaml`, `visualization_scholarship.yaml`

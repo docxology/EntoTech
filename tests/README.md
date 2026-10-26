@@ -2,7 +2,7 @@
 
 `tests/` of the EntoTech repository.
 
-Part of `entotech` EntoTech project.
+Part of the `entotech` EntoTech project.
 
 ## Contents
 Files: `AGENTS.md`, `README.md`, `__init__.py`, `test_analysis.py`, `test_build.py`, `test_business_plan.py`, `test_claims.py`, `test_config.py`, `test_corpus.py`, `test_documentation_contracts.py`, `test_evidence.py`, `test_fermi.py`, `test_figures.py`, `test_formal_methods.py`, `test_guards_and_accessors.py`, `test_learning_curve.py`, `test_loader_validation_depth.py`, `test_manuscript_consistency.py`, `test_methodology.py`, `test_milestones.py`, `test_projections.py`, `test_provenance.py`, `test_provenance_integrity.py`, `test_recalibration.py`, `test_redteam_followups.py` — 31 files total
