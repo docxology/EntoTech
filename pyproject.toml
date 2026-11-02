@@ -3,7 +3,7 @@ name = "entotech"
 version = "0.1.0"
 description = "Configurable, tested cross-sector analysis framework for entomology technology (EntoTech): sectors, Tech Tree, Fermi estimation, market projections, and business plans."
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = { text = "MIT" }
 authors = [{ name = "Daniel Ari Friedman" }]
 dependencies = [
