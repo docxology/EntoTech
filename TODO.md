@@ -246,3 +246,7 @@ terms the `tests/test_retired_vocabulary.py` gate enumerates (it scans the whole
 and was not edited here; its only open items are ento-6 and ento-12 (external
 sign-off), which cannot be closed inside this workspace. The document-backed
 backlog lives in this file.
+
+## Workflowz review — 2026-11-10
+
+No actionable finding survived this bounded read-only review. Inspected the visible project guidance, README, existing TODO/tasks board excerpts, Python/dependency pins, package/path definitions, representative loader and validation code, manuscript/render/audit code, orchestration scripts, and behavioral tests enumerated in the review evidence. The packet contained 6 project files and excerpts from 18 source files (15 marker excerpts) out of 65 source candidates and 140 total files; it did not expose every source line, full data corpus, Lean implementation, lockfile, CI configuration, or generated release artifacts, and no commands were run. This is not an independent confirmation of the existing release-ready claim. Re-review on a concrete failing test/audit/build probe or a source change affecting the reviewed loaders, numerical engines, manuscript/figure pipelines, runtime pins, or release contracts.
