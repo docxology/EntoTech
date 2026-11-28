@@ -1,21 +1,44 @@
 # Quickstart
 
+## Standalone build
+
+From the EntoTech checkout, install the project’s pinned Python 3.15 and uv. The native
+builder writes `output/manuscript.md`, adds `output/manuscript.html` when
+Pandoc is installed, and uses a LaTeX engine for `output/manuscript.pdf`.
+The rendered-output audit checks the actual HTML.
+
 ```bash
 uv sync                                                   # install deps
-uv run pytest --cov=src/entotech                          # real-input suite, ≥90% gate
 uv run python scripts/build_corpus.py                     # load + summarize the corpus
-uv run python scripts/generate_manuscript_variables.py    # derive manuscript numbers + List of Figures
 uv run python scripts/render_figures.py                   # write cover + 35 body figures to output/figures/
 uv run python scripts/validate_figures.py                 # write figure_manifest.json + contact sheets
+uv run python scripts/generate_manuscript_variables.py    # derive manuscript numbers + List of Figures
 uv run python scripts/build_manuscript.py                 # assemble output/manuscript.{md,html,pdf}
 uv run python scripts/audit_rendered_outputs.py --check   # reject raw tokens / render-hostile prose
 uv run python scripts/audit_documentation_contracts.py --check
+uv run pytest --cov=src/entotech --cov-fail-under=90      # real-input suite and coverage
 ```
+
+Run `lake build` where the pinned Lean toolchain is installed to verify the
+formal core.
 
 > **Ordering note:** `validate_figures.py` reads the `*.layout.json` readability
 > sidecars that `render_figures.py` writes. Run render before validate — validating
 > stale PNGs without first re-rendering marks every figure's layout rubric as
 > missing and can produce spurious failures.
+
+## Template sidecar
+
+The external [Docxology Template](https://github.com/docxology/template/tree/87704feae0a4490ef7dad9c931d268e8c30273c2)
+can register a separate EntoTech checkout as `projects/working/EntoTech`.
+After generating and validating the native figures, run
+`uv run python scripts/z_generate_manuscript_variables.py` in EntoTech to
+stage the resolved manuscript at `output/manuscript/00_entotech.md`. The hook
+registers this generated input and copies the native derived variables to
+`output/entotech_variables.json` for Template’s evidence collector. Invoke
+Template with `--project working/EntoTech` for the registered checkout. The
+tracked manuscript configuration selects PDF and HTML for the sidecar. The
+standalone commands above produce the native document and its audit.
 
 ## The one workflow that matters: ingest a sourced figure
 
@@ -24,7 +47,7 @@ Everything is configuration. To replace a seed ESTIMATE with a sourced FACT:
 1. Edit the `value` and `source` of the metric in the relevant `data/*.yaml`.
 2. Flip `tag: ESTIMATE` → `tag: FACT`.
 3. Add the citation to `docs/manuscript/99_references.md`, keyed by the same source string.
-4. Re-run the three `scripts/` commands above. Every downstream number, projection,
+4. Re-run the standalone build commands above. Every downstream number, projection,
    figure, and manuscript variable updates consistently — no code change.
 
 `EntoTechCorpus.load().provenance_breakdown()` reports the FACT/ESTIMATE/MODEL share;

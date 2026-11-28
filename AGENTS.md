@@ -1,12 +1,10 @@
 # EntoTech — Agent Guide
 
 Quantitative cross-sector analysis framework for **entomology technology**. Read
-this with [`README.md`](README.md) and the project's
-[`docs/`](docs/) (quickstart, architecture, testing_philosophy,
-visualization_guide, market_research_dossier) before editing. Lifecycle:
-`working/` — an editable sidecar project under active hardening. It is not part
-of default all-project discovery; render it explicitly from the sibling template
-checkout with `--project working/EntoTech` (see [`../AGENTS.md`](../AGENTS.md)).
+this with the [project README](README.md) and [standalone quickstart](docs/quickstart.md).
+The project-owned builder is the entry point for the native document and its
+render audits. A separately registered `working/EntoTech` sidecar uses the
+Template hydration hook. [Template sidecar](docs/quickstart.md#template-sidecar)
 
 ## The one rule that defines this project
 
@@ -37,16 +35,18 @@ with the same provenance shape.
 
 ```bash
 uv sync
-uv run pytest --cov=src/entotech --cov-fail-under=90   # real-input tests; hand-computed expected values; seeded RNG
 uv run python scripts/build_corpus.py                  # load + summarize corpus
 uv run python scripts/render_figures.py                # 35 body figures plus cover graphical abstract
 uv run python scripts/validate_figures.py              # manifest + audit report + contact sheets
 uv run python scripts/generate_manuscript_variables.py # derive numbers + List of Figures
-uv run python scripts/build_manuscript.py              # assemble output/manuscript.{md,html,pdf} (needs pandoc)
+uv run python scripts/build_manuscript.py              # native manuscript (Pandoc and LaTeX for the full edition)
 uv run python scripts/audit_rendered_outputs.py --check        # fail on raw tokens / render-hostile prose
 uv run python scripts/audit_documentation_contracts.py --check # fail on docs/method/figure traceability drift
-lake build                                             # prove Lean structural-invariant core
+uv run pytest --cov=src/entotech --cov-fail-under=90   # real-input tests; hand-computed expected values; seeded RNG
 ```
+
+For the formal core, run `lake build` with the pinned
+[Lean toolchain](docs/formal_methods.md).
 
 The two audit scripts are **release gates**: documentation here is audited, not
 trusted (`audit_documentation_contracts.py` checks required docs, stale phrases,

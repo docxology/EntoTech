@@ -25,10 +25,25 @@ def _run(script_name: str) -> None:
 
 def _copy_render_auxiliaries() -> None:
     manuscript = ROOT / "docs" / "manuscript"
-    for name in ("config.yaml", "preamble.md"):
-        source = manuscript / name
-        if source.is_file():
-            shutil.copy2(source, INJECTED / name)
+    source_config = (manuscript / "config.yaml").read_text(encoding="utf-8")
+    generated_order = (
+        "# Generated manuscript ordering\n"
+        "front_matter:\n"
+        "  include_front_matter: true\n"
+        "  files:\n"
+        "    - 00_entotech.md\n"
+    )
+    (INJECTED / "config.yaml").write_text(
+        source_config.rstrip() + "\n\n" + generated_order,
+        encoding="utf-8",
+    )
+    preamble = manuscript / "preamble.md"
+    if preamble.is_file():
+        shutil.copy2(preamble, INJECTED / preamble.name)
+    shutil.copy2(
+        manuscript / "_generated" / "variables.json",
+        OUTPUT / "entotech_variables.json",
+    )
     for source in sorted(manuscript.glob("*.bib")):
         shutil.copy2(source, INJECTED / source.name)
 

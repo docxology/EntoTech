@@ -33,7 +33,7 @@ challenged, not just read):
 
 | Factor | Low | Mid | High | Basis |
 | --- | ---: | ---: | ---: | --- |
-| Global feed protein (Mt/yr) | 250 | 320 | 400 | Alltech 1.39 Bt compound feed × ~18–29% protein share [ALLTECH-FEED-2024]; base is all compound feed — the substitution share is *net* of the BSE/TSE-blocked ruminant fraction (§9.7) |
+| Global feed protein (Mt/yr) | 250 | 320 | 400 | Alltech {{global_compound_feed_2024_bt}} Bt compound feed in 2024 × ~18–29% protein share [ALLTECH-FEED-2025]; base is all compound feed — the substitution share is *net* of the BSE/TSE-blocked ruminant fraction (see the [regulatory timeline](09_risk_and_diligence.md#sec-09-7)) |
 | Insect-meal substitution share | 0.5% | 2% | 5% | adoption assumption (the binding variable, §6.2); realistically aqua/poultry/swine/pet + fishmeal displacement |
 | Insect-meal price (USD/t) | 2,000 | 3,500 | 5,000 | BSFLM diet/ROI band, not a public spot index: favorable around $2.00/kg and partially cost-competitive up to $3.50/kg, with modeled producer costs still above fishmeal parity [MDPI-BSFLM-SHRIMP-2023][RETHINK-BSFL-COSTS-2024] |
 
@@ -123,9 +123,9 @@ falls by a fixed **learning rate** for every doubling of cumulative production,
 `cost(cum) = cost_0·(cum/cum_0)^log2(1−learning_rate)`. Anchored at an illustrative
 cost base (~$2,200/t) against the fishmeal benchmark (~$1,500/t, [IFFO-FISHMEAL])
 and checked against Rethink's modeled producer-cost gap [RETHINK-BSFL-COSTS-2024],
-insect meal needs ~2.4 cumulative-volume doublings at a 15% learning rate to reach
+insect meal needs ~{{feed_parity_doublings}} cumulative-volume doublings at a 15% learning rate to reach
 parity — which, on the sector's own volume-growth trajectory, arrives **~{{feed_parity_year}}**
-(falling toward ~$1,130/t by 2035). This is a *dated, falsifiable* answer, not an
+(falling toward ~${{feed_horizon_unit_cost_usd_per_t:,.0f}}/t by {{horizon_year}}). This is a *dated, falsifiable* answer, not an
 assumed share: tune the learning rate, the starting cost, or the volume trajectory in
 `learning_curves.yaml` and the parity year moves. The caveat is the same honesty
 posture as everywhere else — the inputs are ESTIMATE/speculative, so read the parity

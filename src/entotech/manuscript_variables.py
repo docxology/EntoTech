@@ -174,6 +174,18 @@ def build_variables(corpus: EntoTechCorpus) -> dict:
     portfolio_sensitivity = an.portfolio_ranking_sensitivity(corpus)
     base_overlap = overlap_surface["base_overlap"]
     feed_curve = lc.load_learning_curves()["insect_feed_meal"]
+    feed_scale = next(
+        (record for record in corpus.evidence_records if record.id == "alltech_feed_scale_2025"),
+        None,
+    )
+    if (
+        feed_scale is None
+        or feed_scale.unit != "billion_metric_tons_global_feed_2024"
+        or not isinstance(feed_scale.value, (int, float))
+        or isinstance(feed_scale.value, bool)
+        or not math.isfinite(feed_scale.value)
+    ):
+        raise ValueError("The feed-scale evidence requires a finite value in billion metric tons")
     plans = list(bp.load_business_plans().values())
     plan_by_id = {plan.id: plan for plan in plans}
     best_irr_plan = max(plans, key=lambda plan: plan.irr())
@@ -234,6 +246,8 @@ def build_variables(corpus: EntoTechCorpus) -> dict:
             aggregate_mc_diagnostics.max_relative_quantile_spread * 100, 2
         ),
         "monte_carlo_precision_gate": "PASS" if aggregate_mc_diagnostics.converged else "REVIEW",
+        "global_compound_feed_2024_bt": feed_scale.value,
+        "feed_horizon_unit_cost_usd_per_t": round(feed_curve.cost_in_year(HORIZON_YEAR)),
         "feed_parity_year": feed_curve.parity_year(),
         "feed_parity_doublings": round(feed_curve.doublings_to_parity(), 1),
         "fastest_growing_sector": fg.name,
@@ -329,6 +343,9 @@ def build_variables(corpus: EntoTechCorpus) -> dict:
         ],
         "top_attractiveness_score": round(attractiveness_rows[0].score, 2),
         "second_attractiveness_score": round(attractiveness_rows[1].score, 2),
+        "attractiveness_scores_by_sector": {
+            sector_id: round(row.score, 2) for sector_id, row in attractiveness_by_id.items()
+        },
         "bioluminescent_attractiveness_score": round(
             attractiveness_by_id["bioluminescent_novelty"].score, 2
         ),
@@ -632,7 +649,8 @@ def to_markdown(v: dict) -> str:
     ]
     for s in v["sectors"]:
         lines.append(
-            f"| {s['name']} | {s['market_2024_busd']} | {s['cagr_pct']} | {s['trl']} | {s['market_2035_busd']} |"
+            f"| {s['name']} | {s['market_2024_busd']} | {s['cagr_pct']} | "
+            f"{s['trl']} | {s['market_2035_busd']} |"
         )
     lines += [
         "",
@@ -644,13 +662,15 @@ def to_markdown(v: dict) -> str:
     for p in v["business_plans"]:
         lines.append(
             f"| {p['name']} | {p['gross_margin_pct']:.0f}% | {p['break_even_units']:,.0f} | "
-            f"{p['npv_musd']} | {p['irr_pct']} | {p['payback_label']} | {p['profitability_index']} |"
+            f"{p['npv_musd']} | {p['irr_pct']} | {p['payback_label']} | "
+            f"{p['profitability_index']} |"
         )
     lines += [
         "",
         "## Sector-depth audit (engine-computed)",
         "",
-        "| sector | score | lanes | evidence | topics | source types | Fermi models | plans | next lane |",
+        "| sector | score | lanes | evidence | topics | source types | "
+        "Fermi models | plans | next lane |",
         "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |",
     ]
     for row in v["sector_depth_rows"]:
@@ -665,7 +685,8 @@ def to_markdown(v: dict) -> str:
         "",
         "## Overlap scenario surface (engine-computed)",
         "",
-        "| scenario | gross ($B) | pairwise deduction ($B) | higher-order addback ($B) | raw net ($B) | clamped net ($B) | clamp | dependence |",
+        "| scenario | gross ($B) | pairwise deduction ($B) | higher-order addback ($B) | "
+        "raw net ($B) | clamped net ($B) | clamp | dependence |",
         "| --- | ---: | ---: | ---: | ---: | ---: | --- | ---: |",
     ]
     for row in v["overlap_scenario_rows"]:

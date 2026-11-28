@@ -76,7 +76,8 @@ discount rate is one call away.
 
 > **Reader caution on the discount rates.** The 11–18% rates used here are
 > mature/growth-stage cost-of-capital anchors, **not** early-stage venture hurdle
-> rates. Pre-commercial, capital-intensive insect ventures of the kind §11.7
+> rates. Pre-commercial, capital-intensive insect ventures of the kind
+> [Exit Landscape and Comparables](11_portfolio_and_capital_allocation.md#sec-11-7)
 > describes (Ÿnsect's >$600M-into-distress; Bolt Threads' wind-down) would often
 > be underwritten at a higher hurdle than mature services or software-attached
 > operating models. Underwrite to your own stage-appropriate rate using Figure 24
@@ -103,7 +104,7 @@ designed conversion capacity but has to be read beside the later
 rescue/safeguard report; Protix/Tyson supports live-larvae equivalent scale, not
 defatted-meal profitability. Other anchors include cricket protein ~$55/kg
 wholesale and Beewise ~$400/mo per 24-colony unit — see
-[§99 References](99_references.md).
+[References](99_references.md).
 
 > **Unit convention.** Price, variable cost, and fixed cost are in plain USD (so
 > break-even and operating profit are internally consistent); the cash-flow series

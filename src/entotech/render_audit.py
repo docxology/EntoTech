@@ -4,9 +4,10 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
+from html.parser import HTMLParser
 from pathlib import Path
 
-from entotech.config import load_yaml
+from entotech.config import load_manuscript_config
 from entotech.project_paths import MANUSCRIPT_DIR, PROJECT_ROOT
 
 OUT_DIR = PROJECT_ROOT / "output"
@@ -28,6 +29,43 @@ class AuditFinding:
     line: int
     column: int
     excerpt: str
+
+
+class _ImageAltAudit(HTMLParser):
+    def __init__(self, path: Path) -> None:
+        super().__init__()
+        self.path = path
+        self.findings: list[AuditFinding] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag != "img":
+            return
+        attributes = dict(attrs)
+        if (attributes.get("alt") or "").strip():
+            return
+        line, column = self.getpos()
+        self.findings.append(
+            AuditFinding(
+                "missing_image_alt",
+                _display_path(self.path),
+                line,
+                column + 1,
+                "Expected a nonempty description on this image.",
+            )
+        )
+
+
+def scan_image_alt(paths: list[Path]) -> list[AuditFinding]:
+    """Check image alternatives on actual rendered HTML."""
+    findings: list[AuditFinding] = []
+    for path in paths:
+        if path.suffix not in {".html", ".htm"}:
+            continue
+        parser = _ImageAltAudit(path)
+        parser.feed(path.read_text(encoding="utf-8"))
+        parser.close()
+        findings.extend(parser.findings)
+    return findings
 
 
 def rendered_text_files() -> list[Path]:
@@ -111,18 +149,12 @@ def _display_path(path: Path) -> str:
 
 
 def _paper_title() -> str:
-    data = load_yaml(
-        CONFIG_YAML,
-        allowed_top_keys={"paper", "authors", "keywords", "abstract_source", "provenance"},
-    )
+    data = load_manuscript_config(CONFIG_YAML)
     return str(data["paper"]["title"])
 
 
 def _required_cover_terms() -> tuple[str, ...]:
-    data = load_yaml(
-        CONFIG_YAML,
-        allowed_top_keys={"paper", "authors", "keywords", "abstract_source", "provenance"},
-    )
+    data = load_manuscript_config(CONFIG_YAML)
     paper = data["paper"]
     authors = data.get("authors", [])
     author_names = tuple(str(author["name"]) for author in authors)
@@ -261,13 +293,25 @@ def scan_manuscript_structure(
                     "HTML title does not match project title",
                 )
             )
+    else:
+        findings.append(
+            AuditFinding(
+                "missing_rendered_html",
+                _display_path(html_path),
+                1,
+                1,
+                "output/manuscript.html is missing",
+            )
+        )
     return findings
 
 
 def audit() -> list[AuditFinding]:
     """Run all render-hygiene checks."""
+    outputs = rendered_text_files()
     return [
-        *scan_unresolved_tokens(rendered_text_files()),
+        *scan_unresolved_tokens(outputs),
+        *scan_image_alt(outputs),
         *scan_bare_pipe_patterns(prose_source_files()),
         *scan_manuscript_structure(),
     ]

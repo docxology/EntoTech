@@ -153,7 +153,7 @@ shown in *italics* and are themselves defined in this section.
   confidence: `w·(9−TRL)/8 + (1−w)·confidence-risk`. Read as a tier, not a precise
   measurement ([§11.1](11_portfolio_and_capital_allocation.md)).
 - **Sector attractiveness** — a tunable composite `w·normalized-return + (1−w)·(1−risk)`;
-  a triage judgment, not an objective ranking ([§11.3](11_portfolio_and_capital_allocation.md)).
+  a triage judgment, not an objective ranking ([Sector Attractiveness Composite Score](11_portfolio_and_capital_allocation.md#sec-11-3)).
 - **Risk-adjusted (Sharpe-like) allocation** — weighting each sector by return per
   unit of risk. Rewards growth-per-risk, but is an "error-maximizer" on noisy estimated
   inputs (the Michaud critique): it tilts hardest into whichever assumptions are most
@@ -174,11 +174,11 @@ shown in *italics* and are themselves defined in this section.
 - **PAP** — Processed Animal Protein: the EU regulatory category for animal-derived
   feed proteins. Insect PAP is approved for aquaculture (2017) and poultry/swine
   (2021); ruminant use remains blocked by BSE/TSE ("mad cow") rules
-  ([§9.7](09_risk_and_diligence.md)).
+  ([Regulatory Timeline](09_risk_and_diligence.md#sec-09-7)).
 - **Novel food** — the EU regulatory status required for foods without a significant
   pre-1997 consumption history, including most edible insects. Approval is
   species-by-species after an EFSA safety assessment ([§4.2](04_sector_deep_dives.md),
-  [§9.7](09_risk_and_diligence.md)).
+  [Regulatory Timeline](09_risk_and_diligence.md#sec-09-7)).
 - **SIT (Sterile Insect Technique)** — releasing mass-reared sterilized males to crash
   a pest population by causing failed matings; a shared capability across biocontrol
   and vector control ([§4.3](04_sector_deep_dives.md), [§4.8](04_sector_deep_dives.md)).
@@ -187,7 +187,7 @@ shown in *italics* and are themselves defined in this section.
   population; a non-GM vector-control approach ([§4.8](04_sector_deep_dives.md)).
 - **Gene drive** — a genetic system engineered to spread a trait through a wild
   population faster than normal inheritance. Powerful for vector suppression but with
-  no commercial regulatory framework anywhere yet ([§9.7](09_risk_and_diligence.md)).
+  no commercial regulatory framework anywhere yet ([Regulatory Timeline](09_risk_and_diligence.md#sec-09-7)).
 - **AMP (Antimicrobial Peptide)** — short antibacterial proteins produced by insect
   immune systems; an early-stage drug-discovery interest given antibiotic resistance
   ([§4.7](04_sector_deep_dives.md)).

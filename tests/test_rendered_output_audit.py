@@ -4,8 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from entotech import manuscript_build
-from entotech import render_audit
+from entotech import manuscript_build, render_audit
 
 
 def _load_audit():
@@ -55,6 +54,21 @@ def test_current_rendered_outputs_have_no_raw_tokens():
         # erroring so a clean-checkout coin run cannot fail on a build step.
         pytest.skip("rendered outputs not present (run the release sequence first)")
     assert audit.scan_unresolved_tokens(files) == []
+
+
+def test_rendered_html_requires_nonempty_image_alternatives(tmp_path):
+    audit = _load_audit()
+    path = tmp_path / "manuscript.html"
+    path.write_text(
+        '<img alt="Graphical summary" src="cover.png">\n'
+        '<img src="chart.png">\n'
+        '<IMG ALT=" " src="plot.png" />\n',
+        encoding="utf-8",
+    )
+    assert [(finding.kind, finding.line) for finding in audit.scan_image_alt([path])] == [
+        ("missing_image_alt", 2),
+        ("missing_image_alt", 3),
+    ]
 
 
 def test_source_built_markdown_starts_with_cover_graphical_abstract():

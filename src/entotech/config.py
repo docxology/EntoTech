@@ -74,6 +74,21 @@ def load_yaml(path: Path, *, allowed_top_keys: set[str] | None = None) -> dict[s
     return data
 
 
+def load_manuscript_config(path: Path) -> dict[str, Any]:
+    """Load the manuscript metadata shared by the native and Template routes."""
+    return load_yaml(
+        path,
+        allowed_top_keys={
+            "paper",
+            "authors",
+            "keywords",
+            "abstract_source",
+            "provenance",
+            "render",
+        },
+    )
+
+
 def validate_meta(
     raw: object,
     allowed_keys: set[str],

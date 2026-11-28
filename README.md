@@ -20,18 +20,25 @@ structured for formal due diligence.
 
 ## Quick start
 
+Run the project-owned manuscript build from the repository root. It needs
+Python 3.11 or newer and uv. The full edition also needs Pandoc and a LaTeX
+engine such as XeLaTeX. [Standalone quickstart](docs/quickstart.md)
+
 ```bash
 uv sync
-uv run pytest --cov=src/entotech              # real-input suite, ≥90% coverage gate
 uv run python scripts/build_corpus.py         # load + summarize the corpus
 uv run python scripts/render_figures.py       # write cover + 35 body figures to output/figures/
 uv run python scripts/validate_figures.py     # write figure_manifest.json + contact sheets
 uv run python scripts/generate_manuscript_variables.py  # derive manuscript numbers + List of Figures
-uv run python scripts/build_manuscript.py     # assemble output/manuscript.{md,html,pdf} (needs pandoc)
+uv run python scripts/build_manuscript.py     # write the native manuscript and render available formats
 uv run python scripts/audit_rendered_outputs.py --check
 uv run python scripts/audit_documentation_contracts.py --check
-lake build                                             # prove Lean structural-invariant core
+uv run pytest --cov=src/entotech --cov-fail-under=90  # real-input suite and coverage
 ```
+
+The separate `lake build` check requires the pinned
+[Lean toolchain](docs/formal_methods.md). If using a Template sidecar, follow
+its distinct hydration entry point. [Template sidecar](docs/quickstart.md#template-sidecar)
 
 ## Layout
 
