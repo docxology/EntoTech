@@ -143,6 +143,8 @@ def test_tag_enum_values():
     assert Tag.FACT.value == "FACT"
     assert Tag.ESTIMATE.value == "ESTIMATE"
     assert Tag.MODEL.value == "MODEL"
+    assert str(Tag.FACT) == "Tag.FACT"
+    assert f"{Tag.FACT}" == "Tag.FACT"
 
 
 def _metric_sources(value: object, path: str = "") -> list[tuple[str, str]]:

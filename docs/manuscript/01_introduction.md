@@ -101,7 +101,7 @@ structure that matters most to an operator or investor:
 
 - **Shared capabilities.** Mass-rearing, bioprocessing, and automation are common
   inputs across most sectors. A breakthrough in one propagates — the framework makes
-  this concrete with a computed capability map ([§5](05_tech_tree.md)).
+  this concrete with a computed capability map ([capability Tech Tree](05_tech_tree.md#sec-05)).
 - **Divergent maturity.** Biocontrol and pollination are decades-mature (TRL 9);
   insect pharma and recombinant silk are early (TRL 4–5). Risk and time-to-revenue
   differ by an order of magnitude, so the same dollar buys very different things in
@@ -131,10 +131,10 @@ structure that matters most to an operator or investor:
 Sectors 11–12 are largely **frontier**: they include speculative, low-TRL
 technologies (acoustic/EMF pest abatement, EMF tree pollination, phototactic
 moth-guidance, engineered bioluminescence) carried at `confidence: speculative`.
-They are mapped in detail in [§10 Frontier Technologies](10_frontier_technologies.md).
+They are mapped in detail in [frontier technologies](10_frontier_technologies.md#sec-10).
 
 Each sector is decomposed into subsectors with their own market size and growth
-rate in [§3](03_sector_landscape.md) and [§4](04_sector_deep_dives.md).
+rate in [market landscape](03_sector_landscape.md#sec-03) and [sector deep dives](04_sector_deep_dives.md#sec-04).
 
 ## 1.5 How to Read the Provenance, Models, and Outputs
 
@@ -166,12 +166,12 @@ on before you weight it.
 **Know where to look for each thing.** The investment thesis is stated in one line in
 the [Executive Summary](00_executive_summary.md) and developed in the
 [Conclusion](12_conclusion.md). The landscape on commensurable axes is
-[§3](03_sector_landscape.md); the sector-by-sector detail is
-[§4](04_sector_deep_dives.md). Where the numbers *come from* — the modeling
-philosophy, the testing, the uncertainty handling — is [§2](02_methodology.md), with
-the Fermi sizings in [§6](06_fermi_estimation.md) and the projections in
-[§7](07_market_projections.md). The honest caveats are concentrated in
-[§9](09_risk_and_diligence.md). Every term a non-specialist might trip on is defined
+[market landscape](03_sector_landscape.md#sec-03); the sector-by-sector detail is
+[sector deep dives](04_sector_deep_dives.md#sec-04). Where the numbers *come from* — the modeling
+philosophy, the testing, the uncertainty handling — is [methodology](02_methodology.md#sec-02), with
+the Fermi sizings in [Fermi estimates](06_fermi_estimation.md#sec-06) and the projections in
+[market projections](07_market_projections.md#sec-07). The honest caveats are concentrated in
+[risk and diligence](09_risk_and_diligence.md#sec-09). Every term a non-specialist might trip on is defined
 in the [Glossary](13_glossary.md).
 
 The manuscript is **modular**: each section stands alone and pulls its numbers from

@@ -13,7 +13,7 @@ same commensurable axes as the established sectors — and so a reader can stres
 each idea by editing one YAML value.
 
 **The one rule that governs this tier: do not Fermi-size unproven physics.** A Fermi
-estimate ([§6](06_fermi_estimation.md)) is only honest when every factor is something
+estimate ([Fermi estimates](06_fermi_estimation.md#sec-06)) is only honest when every factor is something
 you can actually reason about — a feed tonnage, a price, an adoption share. When the
 *mechanism itself* is in doubt (does an electromagnetic field move pollen at field
 scale? does acoustic energy suppress a termite colony through a wall?), multiplying
@@ -47,7 +47,7 @@ monitoring/detection evidence, not treatment evidence
 [SCI-REP-MICROWAVE-TERMITE-2020][APPL-SCI-TERMITE-EM-DETECTION-2023]. **Why it matters.** If it works, it is a
 non-toxic, in-place alternative to tenting/fumigation — a large, chronic,
 high-willingness-to-pay problem (termite damage alone runs into billions of dollars
-of structural loss annually). The Fermi model (§6) sizes a *speculative* addressable
+of structural loss annually). The Fermi model ([Fermi estimates](06_fermi_estimation.md#sec-06)) sizes a *speculative* addressable
 revenue at a ~${{fermi_frontier_point_musd:.0f}}M point with a wide P10–P90 band
 (~${{fermi_frontier_p10_busd:.1f}}B–${{fermi_frontier_p90_busd:.1f}}B), dominated by
 the adoption-share assumption.
@@ -156,7 +156,8 @@ any market sizing because their economics are unproven:
   lines scaled to bioreactor biomass for edible protein; lab-scale cell lines exist,
   edible-market economics are unproven, so it is carried as a far-horizon lane.
 
-Frame each as a **cheap-test hypothesis**, consistent with §10.5: RNAi needs a
+Frame each as a **cheap-test hypothesis**, consistent with the
+[frontier claim boundaries](10_frontier_technologies.md#sec-10-5): RNAi needs a
 field-efficacy and non-target-effect trial, biomanufacturing needs a per-gram COGS
 against an incumbent enzyme, and cultivated protein needs a taste/price/acceptance
 test before any market weight is assigned. The refresh's dated 2025-2026 sector

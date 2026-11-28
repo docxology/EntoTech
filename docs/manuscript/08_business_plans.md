@@ -63,7 +63,7 @@ six explicit years and assign **zero continuing value** beyond year 5. That is a
 floor, not the truth. The opposite extreme is a Gordon-growth perpetuity on the
 year-5 flow, which is aggressive because many rows are still ramping rather than
 steady-state. The honest move is to report **both bounds** — the same
-explicit scenario contrasts the framework uses for Fermi dependence stress (§6.4)
+explicit scenario contrasts the framework uses for Fermi dependence stress ([interpretation of Fermi bands](06_fermi_estimation.md#sec-06-4))
 — and read the ceiling as "what an exit-multiple optimist might pay," not a
 capacity-anchored derived value.
 
@@ -112,5 +112,5 @@ wholesale and Beewise ~$400/mo per 24-colony unit — see
 
 Some ventures return below their cost of capital on the illustrative ramp, and
 every input is an estimate — which is exactly why the next section is a **risk
-register and diligence checklist** ([§9](09_risk_and_diligence.md)) rather than a
+register and diligence checklist** ([risk and diligence](09_risk_and_diligence.md#sec-09)) rather than a
 recommendation.

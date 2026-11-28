@@ -14,7 +14,9 @@ into Python or manuscript prose to make a table, figure, or claim easier to edit
   assumption surface.
 - Keep market inputs in sector/projection/business-plan YAMLs. Put non-market
   diligence facts, regulatory gates, operating records, and safety frames in
-  `evidence_register.yaml`.
+  `evidence_register.yaml`. Use `source_values` for additional numeric values
+  from the same record's source, with a unit in the field name and a table,
+  row, or paragraph locator for each value.
 - When a public anchor changes, update the source string, evidence register,
   references, generated variables, and manuscript claim boundary together.
 

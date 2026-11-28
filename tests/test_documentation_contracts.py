@@ -5,8 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from entotech import analysis as an
-from entotech import documentation_contracts
-from entotech import figures
+from entotech import documentation_contracts, figures
 from entotech.corpus import EntoTechCorpus
 
 

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import math
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -45,8 +45,16 @@ _REQUIRED_FIELDS = {
     "checked_date",
     "paper_use",
 }
-_OPTIONAL_FIELDS = {"value", "unit"}
+_OPTIONAL_FIELDS = {"value", "unit", "source_values"}
 _ALLOWED_FIELDS = _REQUIRED_FIELDS | _OPTIONAL_FIELDS
+
+
+@dataclass(frozen=True)
+class SourceValue:
+    """An additional numeric value and its locator in the same source."""
+
+    value: int | float
+    locator: str
 
 
 @dataclass(frozen=True)
@@ -67,6 +75,7 @@ class EvidenceRecord:
     paper_use: str
     value: object | None = None
     unit: str | None = None
+    source_values: dict[str, SourceValue] = field(default_factory=dict, hash=False)
 
     def value_as_int(self) -> int:
         """Coerce ``value`` to an integer (e.g. a historical source year).
@@ -218,7 +227,30 @@ def _parse_record(
         paper_use=paper_use,
         value=raw.get("value"),
         unit=unit,
+        source_values=_parse_source_values(raw.get("source_values", {}), where),
     )
+
+
+def _parse_source_values(raw: object, where: str) -> dict[str, SourceValue]:
+    where = f"{where}.source_values"
+    if not isinstance(raw, dict):
+        raise ValueError(f"{where} must be a mapping")
+    values = {}
+    for name, detail in raw.items():
+        if not isinstance(name, str) or not re.fullmatch(r"[a-z][a-z0-9_]*", name):
+            raise ValueError(f"{where} keys must be lowercase identifiers")
+        entry = f"{where}.{name}"
+        if not isinstance(detail, dict) or set(detail) != {"value", "locator"}:
+            raise ValueError(f"{entry} must define a value and locator")
+        value = detail["value"]
+        if (
+            isinstance(value, bool)
+            or not isinstance(value, (int, float))
+            or (isinstance(value, float) and not math.isfinite(value))
+        ):
+            raise ValueError(f"{entry}.value must be a finite number")
+        values[name] = SourceValue(value, _required_str(detail, "locator", entry))
+    return values
 
 
 def _source_keys(path: Path) -> set[str]:

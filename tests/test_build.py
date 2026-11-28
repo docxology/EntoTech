@@ -1,6 +1,7 @@
 """Tests for the manuscript build orchestrator (assembly correctness; no pandoc)."""
 
 import importlib.util
+import re
 import sys
 from pathlib import Path
 
@@ -136,6 +137,29 @@ def test_body_document_has_no_duplicate_split_file_h1s_and_preserves_section_anc
     assert "### 2.1 Provenance as the Honesty Spine {#sec-02-1}" in body
     assert "### 4.1 Insect-Based Animal Feed" in body
     assert "### 7.4 Aggregate Uncertainty (Corpus-Level Monte Carlo)" in body
+
+
+def test_template_assembly_keeps_exact_targets_and_uses_rendered_heading_numbers():
+    native = manuscript_build.assemble()
+    template = manuscript_build.assemble(template_edition=True)
+
+    assert "# Contents" in native
+    assert "# Contents" not in template
+    assert "### 2.1 Provenance as the Honesty Spine {#sec-02-1}" in native
+    assert "### Provenance as the Honesty Spine {#sec-02-1}" in template
+    assert "### The Venture Set {#sec-08-1-1}" in template
+    assert re.search(r"^## Market Size and Growth by Sector \(2024, ESTIMATE\)", template, re.M)
+    assert "[how to read the provenance and models](#sec-01-5)" in template
+    assert "[aggregate market projection](#sec-07-1)" in template
+    assert "[references and source ledger](#sec-99)" in template
+
+    assert "![](figures/01_sector_market_bar.png)" in native
+    assert "![](../figures/01_sector_market_bar.png)" in template
+    assert "](figures/" not in template
+
+    for edition in (native, template):
+        targets = set(re.findall(r"\{#(sec-[a-z0-9-]+)\}", edition))
+        assert set(re.findall(r"\]\(#(sec-[a-z0-9-]+)\)", edition)) <= targets
 
 
 def test_historical_source_tables_order_pre1900_citations_by_date():

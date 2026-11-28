@@ -59,7 +59,7 @@ The quantitative picture (mixed-provenance — ~3% of sector metrics FACT plus p
   — concentrated in feed, food, infrastructure, and tech-enabled non-agricultural
   pest control. The sum of sector TAMs is **~${{sum_of_tams_busd:.1f}}B**;
   **{{tam_breach_count}} of 12 sectors** breach their individual ceilings, while
-  the sector-capped roll-up is **~${{tam_capped_2035_busd:.1f}}B** (§7.1). The
+  the sector-capped roll-up is **~${{tam_capped_2035_busd:.1f}}B** ([aggregate market projection](07_market_projections_01_reading_aggregate_scenarios_and_tam.md#sec-07-1)). The
   corpus-level Monte-Carlo brackets the point with an explicit P10–P90 band.
 - A **mature cash base** (biocontrol, pollination — TRL 9) funding **high-growth
   bets** (feed at {{fastest_growing_cagr_pct:.0f}}% CAGR, best return-per-risk of
@@ -90,9 +90,9 @@ The whole analysis produces a single counter-intuitive result worth stating plai
 **the EntoTech opportunity is more concentrated than the "twelve sectors" framing
 suggests, and the concentration and the leverage point at the same place.** Three
 sectors — feed, food, and tech-enabled pest control — supply over half of all
-2024→2035 growth (§11.4), the single highest-CAGR sector (feed) is also the largest
-aggregate-sensitivity lever (§11.5), and the capability that unlocks the most
-sectors (`mass_rearing`) sits at the root of the very same value chain (§5). Growth,
+2024→2035 growth ([growth contributions](11_portfolio_and_capital_allocation.md#sec-11-4)), the single highest-CAGR sector (feed) is also the largest
+aggregate-sensitivity lever ([portfolio uncertainty](11_portfolio_and_capital_allocation.md#sec-11-5)), and the capability that unlocks the most
+sectors (`mass_rearing`) sits at the root of the very same value chain ([capability Tech Tree](05_tech_tree.md#sec-05)). Growth,
 sensitivity, and capability-leverage all converge on **mass-rearing-fed feed/food**
 — so an operator's first dollar of capability investment and an investor's first
 dollar of market exposure want to go to the *same* place. That coincidence is the
@@ -103,15 +103,15 @@ One caveat sharpens this thesis rather than softening it: the sector where growt
 sensitivity, and leverage converge (feed) is **not** the sector with the best
 modeled unit economics. The biocontrol insectary posts the best near-term IRR
 ({{best_near_term_irr_pct:.0f}}%) and profitability index
-({{best_near_term_profitability_index:.2f}}, §8), while BSF feed is a
+({{best_near_term_profitability_index:.2f}}, [business plans](08_business_plans.md#sec-08)), while BSF feed is a
 {{feed_plan_gross_margin_pct:.0f}}%-margin commodity play
 (IRR {{feed_plan_irr_pct:.0f}}%) — and mass-rearing, the highest-*leverage* node,
 is also one of the
-lowest-*moat* activities in the graph (§9.6). Growth-leverage and defensible
+lowest-*moat* activities in the graph ([competitive moats](09_risk_and_diligence.md#sec-09-6)). Growth-leverage and defensible
 return-on-capital point to *different* places. The reconciliation is **temporal and
 structural**: biocontrol's mature cash funds the wait for feed's volume-driven margin
 expansion, and the defensible value in feed sits in feedstock access, regulatory
-approvals, and offtake contracts (§9.6) — not in the rearing the leverage metric
+approvals, and offtake contracts ([competitive moats](09_risk_and_diligence.md#sec-09-6)) — not in the rearing the leverage metric
 rewards. The thesis is a bet that scale economics and moats arrive *later* in feed
 than the growth curve alone implies.
 
@@ -122,9 +122,9 @@ than the growth curve alone implies.
   already-commercial (TRL 8)
   technology. The mature **biocontrol** insectary is the cash-generative anchor that
   funds the wait (best near-term IRR {{best_near_term_irr_pct:.0f}}% /
-  payback {{best_near_term_payback_label}}, §8) — note the conviction
-  rests on *future* scale economics and moats (§9.6), not on today's commodity margins.
-  The binding test of that wait is price parity: an experience-curve model (§6.6) puts
+  payback {{best_near_term_payback_label}}, [business plans](08_business_plans.md#sec-08)) — note the conviction
+  rests on *future* scale economics and moats ([competitive moats](09_risk_and_diligence.md#sec-09-6)), not on today's commodity margins.
+  The binding test of that wait is price parity: an experience-curve model ([price parity](06_fermi_estimation.md#sec-06-6)) puts
   insect-meal/fishmeal parity at **~{{feed_parity_year}}** under a 15% learning rate —
   the dated milestone the feed thesis should be underwritten against.
 - **Highest claim-boundary risk:** sustainability and adoption. The feed thesis
@@ -174,7 +174,7 @@ than the growth curve alone implies.
    WHO-priority pathogens with route, toxicity, stability, manufacturing, and
    reimbursement gates.
 8. **Test the frontier binding uncertainties** — design cheap experiments against
-   acoustic-abatement adoption and EMF-pollination physical viability (§10.5).
+   acoustic-abatement adoption and EMF-pollination physical viability ([frontier claim boundaries](10_frontier_technologies.md#sec-10-5)).
 9. **Estimate factor dependence** and replace the independent/comonotonic stress pair
    with a calibrated dependence model when evidence supports one.
 10. **Render to PDF** for distribution as a diligence pack.

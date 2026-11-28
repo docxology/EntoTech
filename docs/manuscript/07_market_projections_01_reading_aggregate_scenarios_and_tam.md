@@ -19,7 +19,7 @@ ceiling (the market's saturation point, here the sector's TAM). It is the more
 realistic shape for any technology that ultimately fills a finite need. It is the
 *saturating lower rail*. The honest forecast for an emerging sector lives **between**
 the CAGR rail and the logistic rail — which is exactly why the framework plots both
-([§7.5](07_market_projections.md)) rather than picking one and hiding the choice.
+([adoption models](07_market_projections_02_uncertainty_logistic_expected_value_and_saturation.md#sec-07-5)) rather than picking one and hiding the choice.
 
 **A scenario fan is a what-if, not a probability.** The bear/base/bull fan is built
 by *scaling the growth rate* up or down by fixed multipliers (×0.5, ×1.0, ×1.4). It
@@ -36,7 +36,7 @@ P50, P90). The P10–P90 band is genuinely probabilistic — *but only within th
 the model assumes*. If the model samples sectors independently (no shared shocks), its
 band can differ materially from a shared-shock scenario. The framework handles this
 honestly by computing both the independent band and a comonotonic dependence stress
-case ([§7.4](07_market_projections.md)). Comonotonicity is an upper bound in convex
+case ([aggregate uncertainty](07_market_projections_02_uncertainty_logistic_expected_value_and_saturation.md#sec-07-4)). Comonotonicity is an upper bound in convex
 order for sums with fixed marginals, but neither displayed P10–P90 width is a universal
 lower or upper bound on every possible dependence structure.
 

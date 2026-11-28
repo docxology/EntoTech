@@ -26,7 +26,7 @@ rather than asserting it:
 `aggregate_correlation_widening()` runs a fully-correlated (comonotonic) aggregate
 draw against the independent one and returns a **{{aggregate_correlation_widening}}×
 P10–P90 width ratio** (seeded, reproducible). This is the same independence caveat the
-Fermi layer exposes ([§2.5](02_methodology.md), [§6.4](06_fermi_estimation.md)); read
+Fermi layer exposes ([cross-cutting methods](02_methodology_02_engines_testing_analytics_and_invariants.md#sec-02-5), [interpretation of Fermi bands](06_fermi_estimation.md#sec-06-4)); read
 both as dependence scenarios, not calibrated intervals or universal quantile bounds.
 
 {{figure:aggregate_mc}}
@@ -50,7 +50,7 @@ model-choice sensitivity explicit rather than hidden.
 accelerates, inflects at the midpoint year `t50`, then saturates toward a ceiling.
 For emerging sectors over a long horizon it is the more realistic model than naïve
 CAGR compounding (which never saturates), and is the recommended lens for the 2030+
-tail — where the difference between the two rails ([§7.0](07_market_projections.md))
+tail — where the difference between the two rails ([projection guide](07_market_projections_01_reading_aggregate_scenarios_and_tam.md#sec-07-0))
 is largest and most consequential for any terminal-value estimate.
 
 ### 7.7 Scenario Expected Value (Base Is the Mode, Not the Mean)
@@ -58,7 +58,8 @@ is largest and most consequential for any terminal-value estimate.
 The base case is the *modal* path. `scenario_expected_value()` reports the
 probability-**weighted** 2035 aggregate using the subjective scenario probabilities in
 `projections.yaml` (bear 0.30 / base 0.50 / bull 0.20 — a heavier bear tail than bull,
-reflecting the execution/regulatory downside §9 stresses). The non-obvious result: the
+reflecting the execution and regulatory downside in the
+[risk register](09_risk_and_diligence.md#sec-09)). The non-obvious result: the
 probability-weighted expected value (**${{scenario_ev_2035_busd:.1f}}B**) sits slightly
 *above* the modal base (${{total_market_2035_base_busd:.1f}}B) — the large bull
 magnitude outweighs the heavier bear probability (mean > mode for a right-skewed
@@ -75,6 +76,9 @@ a derived quantity.
 
 `time_to_tam_saturation()` reports the first year each sector's logistic projection crosses 90% of its TAM ceiling. With the shipped parameters, the earliest-saturating sector is **{{saturation_soonest_sector}}** (reaching 90% of its TAM in **{{saturation_soonest_year}}**), and no sector in the corpus fails to saturate within the 2100 horizon ({{saturation_none_count}} of {{saturation_total_sectors}} non-saturating). Sectors that saturate earliest face a near-term market-ceiling risk regardless of CAGR assumption: the logistic bound, not the growth rate, is the binding constraint on their realistic upside.
 
-This is the bounded complement to the aggregate-vs-TAM analysis ([§7.1](07_market_projections.md)). Where §7.1 asks *whether* the uncapped CAGR rail overshoots the TAM sum, §7.8 asks *when* the realistic bounded rail arrives at 90% of that ceiling for each sector individually. Together they bracket the saturation story.
+The [aggregate market projection](07_market_projections_01_reading_aggregate_scenarios_and_tam.md#sec-07-1)
+asks *whether* the uncapped CAGR rail overshoots the TAM sum. Time to saturation asks
+*when* the bounded rail reaches 90% of that ceiling for each sector. Together they
+bracket the saturation story.
 
 {{figure:time_to_tam_saturation}}

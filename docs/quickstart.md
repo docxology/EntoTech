@@ -33,8 +33,12 @@ The external [Docxology Template](https://github.com/docxology/template/tree/877
 can register a separate EntoTech checkout as `projects/working/EntoTech`.
 After generating and validating the native figures, run
 `uv run python scripts/z_generate_manuscript_variables.py` in EntoTech to
-stage the resolved manuscript at `output/manuscript/00_entotech.md`. The hook
-registers this generated input and copies the native derived variables to
+stage the resolved manuscript at `output/manuscript/00_entotech.md`. Template
+supplies the heading numbers and table of contents in its PDF and HTML.
+Descriptive links land on the same sections in both editions. Keep
+`output/web/` and `output/figures/` together to preserve the HTML image paths.
+The hook
+registers this generated input and copies the derived variables to
 `output/entotech_variables.json` for Template’s evidence collector. Invoke
 Template with `--project working/EntoTech` for the registered checkout. The
 tracked manuscript configuration selects PDF and HTML for the sidecar. The

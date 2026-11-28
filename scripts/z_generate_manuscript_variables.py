@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Template-render hook for EntoTech manuscript hydration.
 
-The project-native builder resolves corpus variables into ``output/manuscript.md``.
-The sibling template renderer prefers a populated ``output/manuscript/`` directory,
-so this hook mirrors the resolved combined manuscript there before rendering.
+The project-native assembler resolves corpus variables for the registered
+``output/manuscript/`` input. Template supplies the heading numbers for this
+edition.
 """
 
 from __future__ import annotations
@@ -12,6 +12,9 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
+
+import _bootstrap  # noqa: F401  (sys.path setup so `entotech` imports)
+from entotech.manuscript_build import assemble
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / "scripts"
@@ -50,16 +53,11 @@ def _copy_render_auxiliaries() -> None:
 
 def main() -> int:
     _run("generate_manuscript_variables.py")
-    _run("build_manuscript.py")
-
-    source = OUTPUT / "manuscript.md"
-    if not source.is_file():
-        raise FileNotFoundError(f"resolved manuscript missing: {source}")
-
+    manuscript = assemble(template_edition=True)
     if INJECTED.exists():
         shutil.rmtree(INJECTED)
     INJECTED.mkdir(parents=True)
-    shutil.copy2(source, INJECTED / "00_entotech.md")
+    (INJECTED / "00_entotech.md").write_text(manuscript, encoding="utf-8")
     _copy_render_auxiliaries()
     return 0
 

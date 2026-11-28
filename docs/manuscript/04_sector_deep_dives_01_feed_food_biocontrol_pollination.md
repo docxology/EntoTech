@@ -173,7 +173,7 @@ captures the crop value, while the managed-pollination business captures only a
 *fee*. That fee-addressable slice is far smaller (~$2.5–2.7B,
 BusinessResearchInsights [POLLINATION-MKT]; US pollination spend >$400M in 2024,
 and Region 6 & 7 almond fees rose to $209/colony in 2025 with $340.67M of almond
-pollination value [USDA-POLLINATION-2024][USDA-POLLINATION-2025]). §6.1 sizes the
+pollination value [USDA-POLLINATION-2024][USDA-POLLINATION-2025]). [Fermi factors](06_fermi_estimation.md#sec-06-1) sizes the
 fee-addressable value explicitly rather than treating the IPBES dependence figure
 as a market.
 
