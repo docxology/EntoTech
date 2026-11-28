@@ -32,3 +32,11 @@ abstract_source: 00_executive_summary.md
 # figures; nothing here is investment advice.
 provenance:
   note: "Mixed-provenance corpus (2026-05-29): primary anchors tagged FACT (IPBES, Gallai, USDA, Alltech, FAO, EU novel-food); vendor figures triangulated ESTIMATE; derived numbers MODEL. See docs/manuscript/99_references.md + docs/market_research_dossier.md. Not investment advice."
+
+render:
+  formats:
+    pdf: true
+    html: true
+    slides: false
+    docx: false
+    epub: false

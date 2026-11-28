@@ -18,7 +18,7 @@ Agent guidance for this documentation directory.
   `{{table:<name>}}`, `{{figure:<name>}}` placeholders substituted at render
   time — never hard-code numbers.
 - Packaging via `pyproject.toml` (`uv`); tests under `tests/`
-  (`testpaths = ["tests"]`); Lean via `lakefile.lean`.
+  (`testpaths = ["tests"]`); Lean via `lakefile.toml`.
 
 ## Maintenance
 Keep `README.md` current as the index when files are added or removed. Only

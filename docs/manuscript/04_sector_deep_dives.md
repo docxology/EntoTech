@@ -13,7 +13,7 @@ anchors are sourced (FACT) where a primary/trade source pins them and triangulat
 (ESTIMATE) otherwise — see [§9](09_risk_and_diligence.md) and
 [`docs/market_research_dossier.md`](../market_research_dossier.md). Citation
 keys (e.g. [FEED-MARKET], [GALLAI-2009]) resolve in
-[§99 References](99_references.md). **Listed subsectors are illustrative slices, not
+[References](99_references.md). **Listed subsectors are illustrative slices, not
 an exhaustive partition** — they need not sum to the bolded sector headline (the
 authoritative figure); sectors with low-TRL or pre-commercial scope list only their
 nameable components.

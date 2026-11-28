@@ -29,9 +29,9 @@ failed on execution, not on demand.
 | **Policy-mediated demand** | vector control, pharma | High | Separate public-health burden from reimbursed or procured revenue |
 | **Biological scale-up & execution** | feed, infrastructure, biocontrol | High | Monoculture rearing carries disease/contamination/yield-variance risk that pilot data understates, and plant commissioning routinely slips; demand demonstrated yield *at target scale*, not lab bioconversion |
 
-> **Severities are editorial; the computed companion is §11.1.** The High/Medium
+> **Severities are editorial; the computed companion is the risk-return map.** The High/Medium
 > labels above are a diligence-lead's judgment of likelihood × impact. The
-> per-sector **composite risk** ∈ [0,1] in [§11.1](11_portfolio_and_capital_allocation.md)
+> per-sector **composite risk** ∈ [0,1] in [Risk-Return Map](11_portfolio_and_capital_allocation.md#sec-11-1)
 > is the *quantitative* view of the same risk model (maturity + provenance
 > confidence). Read the two together — the table names the mechanism, the engine
 > scores the magnitude — not as competing rankings. The newest row, biological
