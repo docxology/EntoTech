@@ -89,7 +89,7 @@ combine sectors and quantify uncertainty:
   sector between unbounded CAGR compounding and a saturating logistic S-curve.
 - **Sector attractiveness** (`analysis.sector_attractiveness`) — a single tunable
   composite score ∈ [0,1], `w·normalized_return + (1−w)·(1−risk)`, ranking sectors
-  by balanced growth-vs-safety (see [§11.3](11_portfolio_and_capital_allocation.md)).
+  by balanced growth-vs-safety (see [Sector Attractiveness Composite Score](11_portfolio_and_capital_allocation.md#sec-11-3)).
 - **Growth decomposition** (`analysis.growth_contribution`) — each sector's dollar
   growth 2024→horizon and its *share* of total corpus growth; the input to the
   growth waterfall, answering "where does the expansion come from?"

@@ -2,8 +2,7 @@
 #
 # Each entry names a directory that carries an alert-bearing manifest, or the workflow
 # directory when the tree tracks workflow files. Nothing is globbed; nothing inactive is
-# named. Archived paths are checked in every tree: no directory matching archive / archived /
-# deprecated / legacy / old / attic / `_archive` holds a manifest anywhere in this population.
+# named. The archive directory review found no dependency manifests to include.
 # Hosted CI cannot run here (private-partition billing lapse); the shape below is validated
 # locally against the tracked tree before merge.
 version: 2

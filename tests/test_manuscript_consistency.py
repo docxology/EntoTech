@@ -13,8 +13,7 @@ import re
 import pytest
 
 from entotech import business_plan as bp
-from entotech import manuscript_build
-from entotech import manuscript_variables
+from entotech import manuscript_build, manuscript_variables
 from entotech.corpus import HORIZON_YEARS, EntoTechCorpus
 from entotech.fermi import load_fermi_models
 from entotech.methodology import SIMULATION_DEFAULT_SEED, SIMULATION_FERMI_SAMPLE_SIZE
@@ -274,6 +273,26 @@ def test_generated_saturation_reach_variables_match_engine():
     reach_scores = an.capability_reach_scores(corpus)
     _top_node, top_score = reach_scores[0]
     assert v["capability_reach_top_score"] == top_score
+
+
+def test_manuscript_uses_registered_feed_scale_and_generated_model_scores():
+    from entotech import analysis
+    from entotech.learning_curve import load_learning_curves
+    from entotech.methodology import HORIZON_YEAR
+
+    corpus = EntoTechCorpus.load()
+    feed_scale = next(
+        record for record in corpus.evidence_records if record.id == "alltech_feed_scale_2025"
+    )
+    feed_curve = load_learning_curves()["insect_feed_meal"]
+    costs = round(feed_curve.cost_in_year(HORIZON_YEAR))
+    scores = {row.sector_id: row.score for row in analysis.sector_attractiveness(corpus)}
+    manuscript = _assembled()
+
+    assert f"Alltech {feed_scale.value} Bt compound feed in 2024" in manuscript
+    assert f"~${costs:,}/t by {HORIZON_YEAR}" in manuscript
+    assert f"**Infrastructure ({scores['farming_infrastructure']:.2f})**" in manuscript
+    assert "[regulatory timeline](#sec-09-7)" in manuscript
 
 
 def test_generated_sector_depth_variables_match_engine():

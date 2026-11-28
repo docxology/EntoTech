@@ -31,11 +31,13 @@ from html import escape as html_escape
 from pathlib import Path
 from typing import Any
 
-from entotech.config import load_yaml
+from entotech.config import load_manuscript_config
 from entotech.figures import (
+    COVER_FIGURE_ENTRY,
     FIGURE_CAPTIONS,
     figure_block_markdown,
     figure_caption_markdown,
+    figure_image_markdown,
     link_figure_references,
 )
 from entotech.project_paths import MANUSCRIPT_DIR, OUTPUT_DIR
@@ -46,10 +48,6 @@ VARIABLES_JSON = GENERATED / "variables.json"
 CONFIG_YAML = MANUSCRIPT_DIR / "config.yaml"
 
 _PLACEHOLDER = re.compile(r"\{\{\s*([a-zA-Z0-9_.]+)\s*(?::([^}]+))?\}\}")
-# Strip image alt text so pandoc's implicit_figures does NOT emit a second,
-# sequentially-auto-numbered "Figure N: <alt>" caption that competes with — and
-# mis-numbers relative to — our explicit, complete ``*Figure N. …*`` caption lines.
-_IMG_ALT = re.compile(r"!\[[^\]]*\]\(figures/")
 _SECTION_LINK = re.compile(r"\]\((\d{2})_[a-z0-9_]+\.md(#[A-Za-z0-9_.-]+)?\)")
 # A link whose TEXT is "§N.M" pointing at a section file resolves to that SUBSECTION's
 # anchor (#sec-NN-M), not just the section top — so "§11.3" lands on §11.3.
@@ -340,10 +338,7 @@ def _ordered_sections() -> list[Path]:
 
 
 def _manuscript_config() -> dict[str, Any]:
-    return load_yaml(
-        CONFIG_YAML,
-        allowed_top_keys={"paper", "authors", "keywords", "abstract_source", "provenance"},
-    )
+    return load_manuscript_config(CONFIG_YAML)
 
 
 def paper_metadata() -> dict[str, str]:
@@ -500,7 +495,7 @@ def _cover_block() -> str:
     )
     lines.extend(
         [
-            "![Graphical abstract](figures/00_graphical_abstract.png)",
+            figure_image_markdown(COVER_FIGURE_ENTRY),
             "",
             "*Cover graphical abstract. Three-panel synthesis of corpus scale, market "
             "range, provenance mix, and method coverage.*",
@@ -544,7 +539,6 @@ def _body_document() -> str:
         text = section.read_text(encoding="utf-8")
         text = _inject_section_id(text, section.stem)
         text = text.replace("../output/figures/", "figures/")
-        text = _IMG_ALT.sub("![](figures/", text)  # drop alt → single, complete caption
         text = _expand_tables(text, raw_nested)
         text = _insert_captions(text, anchored_figures)
         text = _rewrite_links(text)
@@ -582,9 +576,10 @@ def _cover_html() -> str:
             f'<p class="cover-orcid">ORCID: {_orcid_html_line()}</p>',
             f'<p class="cover-corresponding">{_corresponding_author_html_line()}</p>',
             f'<p class="cover-doi">DOI: {_html_link(doi, _doi_url(metadata["doi"]))}</p>',
-            '<img class="cover-abstract" src="figures/00_graphical_abstract.png" ',
-            'alt="EntoTech graphical abstract">',
-            '<p class="cover-caption">Cover graphical abstract. Data-driven synthesis of corpus scale, '
+            f'<img class="cover-abstract" src="figures/{COVER_FIGURE_ENTRY.filename}" '
+            f'alt="{html_escape(COVER_FIGURE_ENTRY.alt_text)}">',
+            '<p class="cover-caption">Cover graphical abstract. '
+            "Data-driven synthesis of corpus scale, "
             "evidence flow, market range, provenance mix, and decision surfaces.</p>",
             "</section>",
         ]
@@ -643,7 +638,8 @@ def _cover_tex() -> str:
             r"\vspace{0.8em}",
             r"\makebox[\textwidth][c]{\includegraphics[width=1.12\textwidth,height=0.62\textheight,keepaspectratio]{figures/00_graphical_abstract.png}}",
             r"\vspace{0.6em}",
-            r"{\small Cover graphical abstract. Data-driven synthesis of corpus scale, evidence flow, market range, provenance mix, and decision surfaces.\par}",
+            r"{\small Cover graphical abstract. Data-driven synthesis of corpus scale, "
+            r"evidence flow, market range, provenance mix, and decision surfaces.\par}",
             r"\end{center}",
             r"\end{titlepage}",
         ]

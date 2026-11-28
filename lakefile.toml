@@ -1,0 +1,9 @@
+name = "entotech_formal"
+defaultTargets = ["EntoTechFormal"]
+
+[leanOptions]
+autoImplicit = false
+
+[[lean_lib]]
+name = "EntoTechFormal"
+roots = ["EntoTechFormal"]

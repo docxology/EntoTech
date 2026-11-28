@@ -60,7 +60,7 @@ capital across two equally-immature sectors does not reduce maturity risk, and a
 of squaring weights, not real risk reduction). The only meaningful aggregation of a
 quality score is its capital-weighted average. The *genuine* diversification bracket —
 where there is real CAGR variance to diversify — is the Monte-Carlo vs scenario-fan
-band in §11.5, which is statistically sound.
+band in [Aggregate Portfolio Uncertainty](#sec-11-5).
 
 **Concentration.** `market_concentration()` reports a Herfindahl index of **0.14**
 (normalized 0.06) — an **effective ~{{market_effective_sectors:.1f}} equal-size sectors** out of 12, with the
@@ -77,9 +77,11 @@ score is a stable property, not an artifact of which other sectors happen to be 
 the set (adding a frontier sector no longer rescales everyone). It ranks **Insect
 Feed ({{top_attractiveness_score:.2f}})** and **Edible Insects
 ({{second_attractiveness_score:.2f}})** at the top — high growth at still-moderate
-risk — followed by **Biocontrol (0.60)**, **Infrastructure (0.53)**, and **Managed
-Pollination (0.50)**. The lowest scorers are **Sericulture (0.39)** and **Insect
-Pharma (0.38)** — not because growth is absent but because low TRL or low
+risk — followed by **Biocontrol ({{attractiveness_scores_by_sector.biocontrol:.2f}})**,
+**Infrastructure ({{attractiveness_scores_by_sector.farming_infrastructure:.2f}})**, and
+**Managed Pollination ({{attractiveness_scores_by_sector.managed_pollination:.2f}})**.
+The lowest scorers are **Sericulture ({{attractiveness_scores_by_sector.sericulture_biomaterials:.2f}})**
+and **Insect Pharma ({{attractiveness_scores_by_sector.insect_pharma:.2f}})** — not because growth is absent but because low TRL or low
 provenance-confidence drives risk up (Bioluminescent Novelty scores
 {{bioluminescent_attractiveness_score:.2f}} on 25% CAGR precisely because its risk is
 high). The weight `w` is the dial: set it high to chase growth, low to favour proven

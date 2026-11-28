@@ -21,6 +21,9 @@ carry provenance, and survive both HTML and PDF rendering.
 - `scripts/generate_manuscript_variables.py` writes
   `docs/manuscript/_generated/list_of_figures.md` from the same registry used by
   `scripts/build_manuscript.py` for complete in-body captions.
+- Both manuscript paths carry the registry's figure descriptions into HTML
+  image alternatives. `scripts/audit_rendered_outputs.py --check` verifies alt
+  text in rendered HTML. The native PDF uses the manual numbered captions.
 - `scripts/audit_documentation_contracts.py --check` is the release gate that
   verifies docs, rendered method-grounding prose, generated variables, and manifest
   metadata agree with the live analysis contract.

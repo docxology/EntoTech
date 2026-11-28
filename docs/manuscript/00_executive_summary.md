@@ -8,7 +8,7 @@
 > conservatively scoped to primary/regulatory sources: EU novel-food, USDA, GM/
 > Wolbachia deployment records), with **further primary anchors** (Gallai 2009,
 > IPBES 2016, USDA almond fees, Alltech feed tonnage, IFFO fishmeal, FAO) grounding
-> the **Fermi factors and claim ledger** — listed in [§99 References](99_references.md);
+> the **Fermi factors and claim ledger** — listed in [References](99_references.md);
 > full triangulation in [`docs/market_research_dossier.md`](../market_research_dossier.md).
 > Vendor market-research figures stay ESTIMATE (cited, triangulated) because they
 > disagree 5–15× across firms. The 2026-07-13 research refresh further tightens

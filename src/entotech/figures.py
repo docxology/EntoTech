@@ -1484,10 +1484,16 @@ def figure_caption_markdown(number: int, *, include_anchor: bool = True) -> str:
     return f"{anchor}*Figure {number}. {caption}*"
 
 
+def figure_image_markdown(entry: FigureEntry) -> str:
+    """Keep accessible image text and let the authored caption own numbering."""
+    alt = entry.alt_text.replace("\\", "\\\\").replace('"', '\\"')
+    return f'![](figures/{entry.filename}){{alt="{alt}"}}'
+
+
 def figure_block_markdown(number: int, *, include_anchor: bool = True) -> str:
-    slug, _caption = FIGURE_CAPTIONS[number]
     caption = figure_caption_markdown(number, include_anchor=include_anchor)
-    return f"![](figures/{slug}.png)\n\n{caption}"
+    entry = next(entry for entry in FIGURE_ENTRIES if entry.number == number)
+    return f"{figure_image_markdown(entry)}\n\n{caption}"
 
 
 def list_of_figures_markdown() -> str:

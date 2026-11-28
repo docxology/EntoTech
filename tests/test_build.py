@@ -231,7 +231,7 @@ def test_insert_captions_preserves_trailing_blank_line():
 def test_figure_tokens_expand_to_canonical_linkable_blocks():
     mod = _load_build()
     out = mod._insert_captions("{{figure:sector_market_bar}}\n")
-    assert "![](figures/01_sector_market_bar.png)" in out
+    assert '![](figures/01_sector_market_bar.png){alt="' in out
     assert '<span id="figure-01"></span>' in out
     assert "*Figure 1." in out
     assert "[Fig 6](#figure-06)" in out
@@ -242,7 +242,7 @@ def test_repeated_figure_tokens_only_anchor_first_occurrence():
     src = "{{figure:sector_market_bar}}\n\n{{figure:sector_market_bar}}\n"
     out = mod._insert_captions(src)
     assert out.count('id="figure-01"') == 1
-    assert out.count("![](figures/01_sector_market_bar.png)") == 2
+    assert out.count('![](figures/01_sector_market_bar.png){alt="') == 2
 
 
 def test_prose_figure_references_are_hyperlinked():

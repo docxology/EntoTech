@@ -11,8 +11,8 @@ for formal due diligence. Honesty posture: quantitative inputs live in
 
 - `src/` — analysis engines (sectors, tech tree, Fermi, market projections, business plans)
 - `data/*.yaml` — every quantitative input with provenance tags
-- `docs/manuscript/` — section files `00_executive_summary.md` … `13_glossary.md`, `99_references.md`
-- `EntoTechFormal/` + `EntoTechFormal.lean`, `lakefile.lean` — Lean formalization
+- [Manuscript source](manuscript/README.md) and [edition status](manuscript/MANUSCRIPT_STATUS.md)
+- `EntoTechFormal/` + `EntoTechFormal.lean`, `lakefile.toml` — Lean formalization
 - `scripts/`, `tests/` — thin orchestrators and tests
 - `docs/` — this hub
 
@@ -32,8 +32,9 @@ uv run pytest              # testpaths = ["tests"]
 - [testing_philosophy.md](testing_philosophy.md) — test approach
 - [visualization_guide.md](visualization_guide.md) — figures and visuals
 
-## Status
+## Manuscript editions
 
-Docs hub completed by the docs-audit pass (2026-08-29): README.md and AGENTS.md
-added to the six existing topic docs, all of which were audited and left
-unchanged.
+The [standalone build](quickstart.md#standalone-build) produces the native
+Markdown, HTML and PDF. The [Template sidecar](quickstart.md#template-sidecar)
+stages the resolved Markdown. A Template edition still needs a pinned render
+and a validation receipt for that staged source.
