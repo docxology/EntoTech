@@ -53,7 +53,7 @@ only against announced plant pipelines.
 
 Tech-enabled, non-chemical management of non-agricultural pests. Acoustic/EMF
 abatement is a frontier subsector detailed in
-[§10 Frontier Technologies](10_frontier_technologies.md).
+[frontier technologies](10_frontier_technologies.md#sec-10).
 
 | | |
 | --- | --- |
@@ -88,7 +88,7 @@ story.
 ### 4.12 Bioluminescent & Novelty Insect Products — $0.12B · 25% CAGR · TRL 3 (frontier)
 
 Consumer/educational products on living insects and insect optics. A frontier
-sector detailed in [§10 Frontier Technologies](10_frontier_technologies.md).
+sector detailed in [frontier technologies](10_frontier_technologies.md#sec-10).
 
 | | |
 | --- | --- |

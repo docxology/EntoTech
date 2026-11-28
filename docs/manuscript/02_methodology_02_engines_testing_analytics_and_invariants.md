@@ -49,7 +49,7 @@
 
 Coverage is held above the project's enforced **≥90% gate** for `src/entotech/`.
 Beyond the calculation tests, regression tests **bind the
-manuscript's headline tables to the engine** — the §3.1 sector table, the §8.1
+manuscript's headline tables to the engine** — the [market-size table](03_sector_landscape.md#sec-03-1) sector table, the [business-plan summary](08_business_plans.md#sec-08-1)
 business-plan table, the exec-summary/conclusion headline prose, and the generated
 variables are all asserted against live
 corpus output, so a number in the prose cannot silently drift from the code.
@@ -61,19 +61,19 @@ combine sectors and quantify uncertainty:
 
 | Decision question | Method | What to read |
 | --- | --- | --- |
-| Are the inputs sourced, estimated, or modeled? | `provenance_breakdown()` + fail-closed `Metric` parsing | §2.1, Fig 18 |
-| Which capabilities are bottlenecks? | Tech-tree leverage + capability reach | §5, Figs 12 and 31 |
-| Which assumptions drive hard-to-source figures? | Fermi tornado + independent/comonotonic bands | §6, Figs 4, 5, 17 |
-| Where does the market hit finite ceilings? | CAGR-vs-logistic, aggregate-vs-TAM, time-to-saturation | §7, Figs 15, 23, 30 |
-| Which sectors are attractive under explicit weights? | Risk/return, attractiveness, allocation policies | §11, Figs 13, 16, 21 |
-| Which growth assumptions move the whole corpus? | Growth contribution + aggregate CAGR sensitivity | §11.4, Figs 22 and 32 |
+| Are the inputs sourced, estimated, or modeled? | `provenance_breakdown()` + fail-closed `Metric` parsing | [provenance](02_methodology_01_modeling_provenance_and_data_files.md#sec-02-1), Fig 18 |
+| Which capabilities are bottlenecks? | Tech-tree leverage + capability reach | [capability Tech Tree](05_tech_tree.md#sec-05), Figs 12 and 31 |
+| Which assumptions drive hard-to-source figures? | Fermi tornado + independent/comonotonic bands | [Fermi estimates](06_fermi_estimation.md#sec-06), Figs 4, 5, 17 |
+| Where does the market hit finite ceilings? | CAGR-vs-logistic, aggregate-vs-TAM, time-to-saturation | [market projections](07_market_projections.md#sec-07), Figs 15, 23, 30 |
+| Which sectors are attractive under explicit weights? | Risk/return, attractiveness, allocation policies | [portfolio and capital allocation](11_portfolio_and_capital_allocation.md#sec-11), Figs 13, 16, 21 |
+| Which growth assumptions move the whole corpus? | Growth contribution + aggregate CAGR sensitivity | [growth contributions](11_portfolio_and_capital_allocation.md#sec-11-4), Figs 22 and 32 |
 | Are the displayed Monte Carlo summaries numerically stable? | MCSE + split-batch quantile stability | Fig 33 |
 | Where is evidence stale or weak enough to change diligence priority? | Evidence freshness, source-rank, confidence-rank, and gate-topic audit | Fig 34 |
 
 - **Tech-Tree leverage** (`tech_tree.leverage_scores`) — ranks every capability by
   *sectors unlocked* (transitive reach via `sectors_unlocked`), *downstream
   dependents*, and *betweenness centrality*. This replaces the hand-wave "mass
-  rearing is high-leverage" with a computed ranking (see [§5](05_tech_tree.md)).
+  rearing is high-leverage" with a computed ranking (see [capability Tech Tree](05_tech_tree.md#sec-05)).
 - **Composite risk scoring** (`analysis.sector_risk_return`) — risk ∈ [0,1] =
   `maturity_weight`·maturity-risk + (1−w)·confidence-risk, where maturity-risk =
   (9−TRL)/8 and confidence-risk maps the metric's provenance confidence

@@ -7,7 +7,6 @@ an independent percentile oracle, and the disclosed subsector-partition gap.
 
 from __future__ import annotations
 
-
 import pytest
 
 from entotech import analysis as an

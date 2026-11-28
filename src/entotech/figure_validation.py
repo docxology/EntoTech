@@ -202,7 +202,8 @@ def _write_audit_report(report_path: Path, manifest: dict[str, Any]) -> None:
             "",
             "## Figure-Level Review",
             "",
-            "| # | Figure | Section | Role | Decision brief | Method lane | Sources | Dimensions | Status | Rubric |",
+            "| # | Figure | Section | Role | Decision brief | Method lane | "
+            "Sources | Dimensions | Status | Rubric |",
             "| --- | --- | --- | --- | --- | --- | ---: | --- | --- | --- |",
         ]
     )

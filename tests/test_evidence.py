@@ -73,6 +73,35 @@ def test_load_evidence_register_accepts_valid_record(tmp_path):
     assert records[0].checked_date.isoformat() == "2026-06-02"
 
 
+def test_load_evidence_register_validates_reported_source_values(tmp_path):
+    evidence_yaml = _valid_yaml().replace(
+        'paper_use: "Use it as a gate."',
+        'paper_use: "Use it as a gate."\n'
+        '        source_values:\n'
+        '          million_acres: {value: 1.75, locator: "Table 2, acreage row"}',
+    )
+    records = ev.load_evidence_register(
+        _register(tmp_path, evidence_yaml), references_path=_refs(tmp_path)
+    )
+    assert records[0].source_values == {
+        "million_acres": ev.SourceValue(1.75, "Table 2, acreage row")
+    }
+
+    with pytest.raises(ValueError, match="million_acres.value must be a finite number"):
+        ev.load_evidence_register(
+            _register(tmp_path, evidence_yaml.replace("value: 1.75", "value: true")),
+            references_path=_refs(tmp_path),
+        )
+
+    with pytest.raises(ValueError, match="million_acres.locator"):
+        ev.load_evidence_register(
+            _register(
+                tmp_path, evidence_yaml.replace('locator: "Table 2, acreage row"', 'locator: ""')
+            ),
+            references_path=_refs(tmp_path),
+        )
+
+
 def test_load_evidence_register_rejects_bad_tag(tmp_path):
     p = _register(tmp_path, _valid_yaml().replace("tag: FACT", "tag: ASSERTION"))
     with pytest.raises(ValueError, match="tag"):
