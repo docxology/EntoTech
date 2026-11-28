@@ -52,8 +52,13 @@ _SECTION_LINK = re.compile(r"\]\((\d{2})_[a-z0-9_]+\.md(#[A-Za-z0-9_.-]+)?\)")
 # A link whose TEXT is "§N.M" pointing at a section file resolves to that SUBSECTION's
 # anchor (#sec-NN-M), not just the section top — so "§11.3" lands on §11.3.
 _SUBSECTION_LINK = re.compile(r"\[§(\d+)\.(\d+[a-z]?)\]\((\d{2})_[a-z0-9_]+\.md\)")
-# Numbered subsection headings (## N.M / ### N.M) get a matching explicit id.
-_SUBSECTION_HEADING = re.compile(r"^(#{2,3})\s+(\d+)\.(\d+[a-z]?)(\s.*)?$", re.MULTILINE)
+# Numbered subsection headings get matching explicit ids, including nested sections.
+_SUBSECTION_HEADING = re.compile(
+    r"^(#{2,6})[ 	]+(\d+)\.((?:\d+\.)*\d+[a-z]?)([ 	].*)?$", re.MULTILINE
+)
+_MANUAL_HEADING_NUMBER = re.compile(
+    r"^(#{1,6}[ 	]+)\d+(?:(?:\.\d+)+[a-z]?|\.)[ 	]+", re.MULTILINE
+)
 # NOTE: trailing match is ``[ \t]*$`` (horizontal whitespace only), NOT ``\s*$``.
 # ``\s`` matches newlines, and under re.MULTILINE the greedy ``\s*`` would swallow the
 # caption line's terminating newline + the following blank line; the newline-free
@@ -307,8 +312,8 @@ def _rewrite_links(text: str) -> str:
 
 def _inject_section_id(text: str, stem: str) -> str:
     """Give the section's first H1 ``{#sec-NN}`` and each numbered subsection
-    heading ``## N.M`` / ``### N.M`` a matching ``{#sec-NN-M}`` id, so subsection
-    cross-references resolve precisely."""
+    heading a matching ``{#sec-NN-M}`` id, so subsection cross-references
+    resolve precisely."""
     nn = stem.split("_", 1)[0]
     if not nn.isdigit():
         return text
@@ -324,7 +329,8 @@ def _inject_section_id(text: str, stem: str) -> str:
         hashes, mm, rest = m.group(1), m.group(3), m.group(4) or ""
         if rest.rstrip().endswith("}"):
             return m.group(0)
-        return f"{hashes} {m.group(2)}.{mm}{rest} {{#sec-{nn}-{mm}}}"
+        fragment = mm.replace(".", "-")
+        return f"{hashes} {m.group(2)}.{mm}{rest} {{#sec-{nn}-{fragment}}}"
 
     return _SUBSECTION_HEADING.sub(sub, text)
 
@@ -529,7 +535,7 @@ def _contents_block(body: str) -> str:
     return "\n".join(lines)
 
 
-def _body_document() -> str:
+def _body_document(*, template_edition: bool = False) -> str:
     raw_nested = json.loads(VARIABLES_JSON.read_text(encoding="utf-8"))
     flat = _load_variables()
     lof = GENERATED / "list_of_figures.md"
@@ -538,6 +544,10 @@ def _body_document() -> str:
     for i, section in enumerate(_ordered_sections()):
         text = section.read_text(encoding="utf-8")
         text = _inject_section_id(text, section.stem)
+        if template_edition:
+            # Template supplies the display numbers. Keep anchored titles and
+            # their source order so both editions resolve the same links.
+            text = _MANUAL_HEADING_NUMBER.sub(r"\1", text)
         text = text.replace("../output/figures/", "figures/")
         text = _expand_tables(text, raw_nested)
         text = _insert_captions(text, anchored_figures)
@@ -556,9 +566,18 @@ def _body_document() -> str:
     return combined
 
 
-def assemble() -> str:
-    body = _body_document()
-    return "\n\n\\newpage\n\n".join([_cover_block(), _contents_block(body), body]) + "\n"
+def assemble(*, template_edition: bool = False) -> str:
+    body = _body_document(template_edition=template_edition)
+    parts = [_cover_block()]
+    if not template_edition:
+        parts.append(_contents_block(body))
+    parts.append(body)
+    combined = "\n\n\\newpage\n\n".join(parts) + "\n"
+    if template_edition:
+        # Both the staged manuscript and rendered web pages are one level
+        # below the shared output/figures directory.
+        return combined.replace("](figures/", "](../figures/")
+    return combined
 
 
 def _cover_html() -> str:

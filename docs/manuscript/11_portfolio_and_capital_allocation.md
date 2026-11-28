@@ -65,7 +65,7 @@ band in [Aggregate Portfolio Uncertainty](#sec-11-5).
 **Concentration.** `market_concentration()` reports a Herfindahl index of **0.14**
 (normalized 0.06) — an **effective ~{{market_effective_sectors:.1f}} equal-size sectors** out of 12, with the
 largest (sericulture) at a **{{market_largest_share_pct:.0f}}% share**. The 2024 landscape is *diversified*, not
-dominated; the concentration the analysis flags is in *growth* (§11.4), not in
+dominated; the concentration the analysis flags is in *growth* ([growth contributions](11_portfolio_and_capital_allocation.md#sec-11-4)), not in
 *current market size*.
 
 ## 11.3 Sector Attractiveness Composite Score
@@ -134,8 +134,8 @@ bear/base/bull band: **~${{scenario_bear_2035_busd:.1f}}B** (bear) ·
 (bull). The
 **Monte-Carlo aggregate** (`aggregate_projection_mc()`) samples every sector's CAGR
 and sums — its band is *narrower* than the scenario fan because independent sampling
-diversifies away correlated shocks (the within-vs-cross independence caveat, §2.5,
-§9.4). Read the scenario fan as the honest *wide* bracket and the Monte-Carlo P10–P90
+diversifies away correlated shocks (the within-vs-cross independence caveat, [cross-cutting methods](02_methodology_02_engines_testing_analytics_and_invariants.md#sec-02-5),
+[methodological limitations](09_risk_and_diligence.md#sec-09-4)). Read the scenario fan as the honest *wide* bracket and the Monte-Carlo P10–P90
 as a *diversification scenario*, not a calibrated lower bound; the unknown dependence
 structure remains unresolved.
 
@@ -146,7 +146,7 @@ structure remains unresolved.
 ## 11.6 How to Use the Portfolio Outputs
 
 These weights are a **starting prior**, not a recommendation. The honest workflow:
-(1) replace ESTIMATE market/CAGR figures with sourced FACTs (§9.3); (2) re-run —
+(1) replace ESTIMATE market/CAGR figures with sourced FACTs ([sector diligence checklist](09_risk_and_diligence.md#sec-09-3)); (2) re-run —
 the allocation updates automatically; (3) overlay your own risk tolerance by
 tuning `maturity_weight` (the maturity-vs-provenance risk split). Because every
 input is configurable, the allocation is a living function of your assumptions, not
@@ -166,12 +166,12 @@ hard *how the capital comes back*. The honest picture for EntoTech:
   fishmeal/soy supply it substitutes.
 - **The cautionary comparables are real and recent.** Bolt Threads wound down its
   consumer (Mylo/recombinant-silk) business after years of funding — a direct
-  warning for the recombinant-silk thesis (§4.5). Ÿnsect, long the best-capitalized
+  warning for the recombinant-silk thesis ([silk biomaterials](04_sector_deep_dives_02_silk_biomaterials_pharma_vector.md#sec-04-5)). Ÿnsect, long the best-capitalized
   feed player (>$600M raised), entered well-publicized financial distress during the
   2023–24 funding compression. These are **execution and capital-intensity**
-  outcomes (§9.1 biological-scale-up row), not demand failures — which is precisely
+  outcomes ([cross-cutting risks](09_risk_and_diligence.md#sec-09-1) biological-scale-up row), not demand failures — which is precisely
   why the model's high-margin, capital-heavy plans (robotic-hive, edible CPG) carry
-  negative NPV at their hurdle rates (§8).
+  negative NPV at their hurdle rates ([business plans](08_business_plans.md#sec-08)).
 - **Diligence implication:** underwrite to a strategic-acquisition exit at a
   revenue or capacity multiple, not an IPO, and stress the financing path through a
   multi-year J-curve — the bet is as much *survival to scale* as *market growth*.

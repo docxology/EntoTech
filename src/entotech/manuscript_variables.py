@@ -94,6 +94,7 @@ class HistoricalChronologyRow(TypedDict):
     source_key: str
     source_url: str
     source_year: int
+    calendar_year: int
     historical_function: str
     entotech_reading: str
 
@@ -113,6 +114,7 @@ def _build_historical_source_vars(corpus: EntoTechCorpus) -> dict:
                 "source_key": record.source_key,
                 "source_url": record.source_url,
                 "source_year": year,
+                "calendar_year": abs(year),
                 "historical_function": record.statement,
                 "entotech_reading": record.paper_use,
             }
@@ -413,6 +415,11 @@ def build_variables(corpus: EntoTechCorpus) -> dict:
         },
         # ── E5 comprehensive pass: saturation timing + capability reach ──────
         **_build_historical_source_vars(corpus),
+        "source_values": {
+            record.id: {key: detail.value for key, detail in record.source_values.items()}
+            for record in corpus.evidence_records
+            if record.source_values
+        },
         **_build_saturation_reach_vars(corpus),
         **_build_sector_depth_vars(corpus),
         **_build_evidence_quality_vars(corpus),
@@ -627,6 +634,7 @@ def to_markdown(v: dict) -> str:
         "business_plans",
         "sector_depth_rows",
         "evidence_quality_rows",
+        "source_values",
         "historical_source_chronology_rows",
         "pre1500_source_chronology_rows",
         "pre1900_source_chronology_rows",

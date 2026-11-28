@@ -22,9 +22,10 @@
 > NPV/IRR/TAM numbers below are **illustrative pipeline output**, not results to
 > act on. A value-level FACT-swap grounds the point inputs but not the modeled
 > ranges, growth rates, and independence assumptions
-> (see [§6.4](06_fermi_estimation.md), [§9.2](09_risk_and_diligence.md)).
+> (see the [interpretation of Fermi bands](06_fermi_estimation.md#sec-06-4)
+> and the [data quality discussion](09_risk_and_diligence.md#sec-09-2)).
 
-> **New here?** [§1.4 "How to read this document"](01_introduction.md) is a
+> **New here?** [how to read the provenance and models](01_introduction.md#sec-01-5) is a
 > plain-language orientation: what the FACT/ESTIMATE/MODEL tags mean for you, why the
 > *framework* matters more than any single *finding*, and where in the document to
 > find the thesis, the numbers, and the caveats. Every specialist term is defined in
@@ -74,7 +75,8 @@ test-covered calculations.
    capital allocation, corpus-level aggregate Monte-Carlo, CAGR-vs-logistic
    bracketing, computed Tech-Tree leverage, and comonotonic dependence-stress
    comparison (the independence caveat turned into a computed scenario pair —
-   [§11](11_portfolio_and_capital_allocation.md), [§2.5](02_methodology.md)).
+   [portfolio and capital allocation](11_portfolio_and_capital_allocation.md#sec-11)
+   and [cross-cutting methods](02_methodology_02_engines_testing_analytics_and_invariants.md#sec-02-5)).
 5. **Big, bold, reproducible visuals** — 35 figures generated deterministically
    from the data (all embedded with numbered captions; see the generated
    List of Figures), including a provenance

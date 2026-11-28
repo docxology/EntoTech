@@ -28,7 +28,7 @@ the project guide treats script names and invocation shapes as public interfaces
 | `audit_rendered_outputs.py` | `entotech.render_audit.audit` | Release gate for render hygiene (`--check`). |
 | `audit_documentation_contracts.py` | `entotech.documentation_contracts.build_report` | Release gate for docs/method/figure traceability (`--check`). |
 | `sync_readme_provenance.py` | `entotech.provenance`, `entotech.visualization_scholarship`, `entotech.corpus` | Rewrites the README provenance/scholarship label spans; `--check` fails on staleness. |
-| `z_generate_manuscript_variables.py` | runs `generate_manuscript_variables.py` + `build_manuscript.py` via subprocess | Template-pipeline hydration hook; mirrors the resolved manuscript into `output/manuscript/`. |
+| `z_generate_manuscript_variables.py` | runs `generate_manuscript_variables.py` and calls `entotech.manuscript_build.assemble` | Stages the resolved manuscript in `output/manuscript/` with anchored headings for Template to number. |
 
 `_bootstrap.py` is the shared path bootstrap; keep it the only mechanism by
 which scripts import `src/entotech` when run directly.

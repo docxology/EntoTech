@@ -31,7 +31,7 @@ dead-end product sounds.
   sectors** (feed, food, biocontrol, pollination, vector control) and,
   *transitively* — through bioprocessing and the downstream product nodes — sits
   upstream of **all twelve** (which is why its betweenness centrality is the highest
-  in the graph, §5.3). It is the single highest-leverage capability — a Meadows-style
+  in the graph, [capability leverage](05_tech_tree.md#sec-05-3)). It is the single highest-leverage capability — a Meadows-style
   leverage point.
 - **Critical depth is 6.** The longest dependency chain runs feedstock → mass
   rearing → bioprocessing → … → product. Sectors whose products sit at the deep end
@@ -75,4 +75,4 @@ node in that chain bounds the sector's near-term ceiling.
 
 Where a capability chain resolves but the sector's headline market number resists
 direct sourcing, the next section decomposes that number into drivers and propagates
-the uncertainty — Fermi estimation ([§6](06_fermi_estimation.md)).
+the uncertainty — Fermi estimation ([Fermi estimates](06_fermi_estimation.md#sec-06)).

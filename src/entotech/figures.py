@@ -44,7 +44,7 @@ from collections import Counter
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, cast
+from typing import Any, Literal, cast
 
 import matplotlib
 
@@ -255,11 +255,26 @@ def _styled_ax(
     return fig, ax
 
 
+LegendLocation = Literal[
+    "best",
+    "upper right",
+    "upper left",
+    "lower left",
+    "lower right",
+    "right",
+    "center left",
+    "center right",
+    "lower center",
+    "upper center",
+    "center",
+]
+
+
 def _category_legend(
     ax: plt.Axes,
     entries: Sequence[tuple[str, str]],
     *,
-    loc: str = "lower right",
+    loc: LegendLocation = "lower right",
     fontsize: int = 12,
     framealpha: float = 0.95,
 ):
@@ -356,7 +371,7 @@ def _add_bubble_size_legend(
     max_musd: float,
     area_fn: Callable[[float], float],
     *,
-    loc: str = "lower right",
+    loc: LegendLocation = "lower right",
     bbox_to_anchor: tuple[float, float] | None = None,
     title: str = "2024 market",
 ) -> None:
@@ -503,7 +518,7 @@ class RankedBarSpec:
     x_margin: float = 0.20
     title_pad: float = 14
     legend: Sequence[tuple[str, str]] | None = None
-    legend_loc: str = "lower right"
+    legend_loc: LegendLocation = "lower right"
 
 
 def _render_ranked_barh(spec: RankedBarSpec, path: Path) -> Path:
@@ -585,7 +600,7 @@ class ScenarioFanSpec:
     ylabel: str
     figsize: tuple[float, float] = (13, 8)
     base_lw: float = 3.0
-    legend_loc: str = "upper left"
+    legend_loc: LegendLocation = "upper left"
     label_endpoints: bool = False  # label bear/base/bull endpoints (corpus fan)
     label_base_only: bool = False  # label only the base endpoint (per-sector fan)
     ceiling: float | None = None  # optional TAM ceiling line (SAME units as the series)

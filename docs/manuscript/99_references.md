@@ -29,7 +29,8 @@ adoption, or venture-return estimates.
 
 - **[GALLAI-2009]** Gallai N., Salles J.-M., Settele J., Vaissière B.E. (2009).
   "Economic valuation of the vulnerability of world agriculture confronted with
-  pollinator decline." *Ecological Economics* 68(3):810–821.
+  pollinator decline." *Ecological Economics*
+  {{source_values.gallai_pollination_value_evidence_2009.journal_volume}}({{source_values.gallai_pollination_value_evidence_2009.journal_issue}}):{{source_values.gallai_pollination_value_evidence_2009.first_page}}–{{source_values.gallai_pollination_value_evidence_2009.last_page}}.
   https://doi.org/10.1016/j.ecolecon.2008.06.014 —
   Global insect-pollination value **€153 billion (2005)**, 9.5% of world
   agricultural food output.
@@ -42,19 +43,26 @@ adoption, or venture-return estimates.
 - **[USDA-POLLINATION-2024]** USDA NASS, *Cost of Pollination* (2024) and USDA ERS
   *Charts of Note.*
   https://www.ers.usda.gov/data-products/charts-of-note/chart-detail?chartId=112782 —
-  US pollination spend **> USD 400 M** on 1.728 M acres; almond fee **USD 181/colony**;
-  almond pollination receipts **USD 325.8 M** (~81% of US total).
+  US pollination spend **> USD 400 M** on
+  {{source_values.us_pollination_services_2024.million_acres_pollinated:.3f}} M acres;
+  almond fee **USD {{source_values.us_pollination_services_2024.usd_per_almond_colony}}/colony**;
+  almond pollination receipts
+  **USD {{source_values.us_pollination_services_2024.million_usd_almond_pollination:.1f}} M**
+  (~81% of US total).
 - **[USDA-POLLINATION-2025]** USDA NASS, *Cost of Pollination* report released
-  13 Feb 2026. https://www.nass.usda.gov/Publications/Todays_Reports/reports/cospol25.pdf —
+  13 Feb 2026. https://release.nass.usda.gov/reports/cospol25.pdf —
   Region 6 & 7 almond pollination fee **USD 209/colony** in 2025, up from
-  **USD 181/colony** in 2024; almond pollination value **USD 340.67 M**.
+  **USD {{source_values.us_pollination_cost_report_2025.usd_per_almond_colony_2024}}/colony**
+  in 2024; almond pollination value
+  **USD {{source_values.us_pollination_cost_report_2025.million_usd_almond_pollination_2025:.2f}} M**.
 - **[UCDAVIS-ALMOND-2024]** Goodrich B. (UC Davis), "Almond Pollination Season
   Outlook," West Coast Nut, Jan 2024 (fee data from the *California State
   Beekeepers' 2023 Pollination Fee Survey*, reported by Goodrich).
   https://wcngg.com/2024/01/10/almond-pollination-season-outlook-how-to-cut-pollination-expenses-other-considerations/ —
   Almond pollination fee **~USD 196–209/colony** (2023–24).
 - **[FAO-2013]** van Huis A. et al. / FAO (2013). *Edible Insects: Future Prospects
-  for Food and Feed Security.* FAO Forestry Paper 171.
+  for Food and Feed Security.* FAO Forestry Paper
+  {{source_values.fao_entomophagy_baseline_2013.forestry_paper_number}}.
   https://www.fao.org/4/i3253e/i3253e.pdf — **≥ 2 billion** people consume insects;
   **1,900+** edible species documented.
 - **[EC-NOVELFOOD]** European Commission, Approval of insects as Novel Food.
@@ -76,7 +84,7 @@ adoption, or venture-return estimates.
 - **[ROLLINS-2025]** Rollins, Inc. FY2025 Form 10-K.
   https://www.rollins.com/investors/financial-information/sec-filings/content/0000084839-26-000008/rol-20251231.htm —
   FY2025 customer-service revenue **USD 3.76105 billion**; termite-and-ancillary
-  revenue **USD 781.542 million**.
+  revenue **USD {{source_values.rollins_incumbent_pest_control_revenue_2025.million_usd_termite_and_ancillary_revenue:.3f}} million**.
 - **[EPA-TERMITE]** US EPA, "Termites: How to Identify and Control Them."
   https://www.epa.gov/safepestcontrol/termites-how-identify-and-control-them —
   EPA itself states termites cause **billions of dollars** in structural damage
@@ -233,8 +241,10 @@ loaded fail-closed against a reference key.
   *Journal of the Linnean Society of London. Zoology*, 1878.
   https://www.biodiversitylibrary.org/part/376953
 - **[US-ENTOMOLOGICAL-COMMISSION-LOCUST-1878]** United States Entomological
-  Commission, *First annual report ... for the year 1877*, published 1878.
-  https://catalog.hathitrust.org/Record/002003377
+  Commission, *First annual report ... for the year
+  {{source_values.us_entomological_commission_locust_report_1878.reporting_year}}*,
+  published 1878. [Catalog record](https://catalog.hathitrust.org/Record/002003377) ·
+  [Digitized volume](https://archive.org/details/reportofuniteds01unit).
 - **[ORMEROD-MANUAL-INJURIOUS-INSECTS-1881]** Eleanor A. Ormerod, *A manual of
   injurious insects: with methods of prevention and remedy for their attacks to
   food crops, forest trees, and fruit*, 1881.
@@ -357,10 +367,10 @@ loaded fail-closed against a reference key.
 - **[OXITEC-BRAZIL-2025]** Oxitec Campinas (Brazil) Wolbachia biofactory opening, ~190 M mosquitoes/week capacity. https://agenciabrasil.ebc.com.br/saude/noticia/2025-10/fabrica-de-mosquitos-oferece-tecnologias-para-reducao-da-dengue
 - **[FAIRGENE-BSF-2026]** Fairville Farming + NRGene Canada launch FairGene, a dedicated BSF-egg genetics facility in Alberta (MaxBSF platform). https://www.prnewswire.com/news-releases/fairville-and-nrgene-canada-launch-fairgene-bsf-egg-facility-in-alberta-302827668.html
 - **[INNOVAFEED-SCALE-2026]** InnovaFeed EUR 51 M round (Jun 2026); Nesle plant realized >15,000 t protein+oil over 3 years, output x10, unit costs /7 (company-sourced; diligence-grade, not a public audit). https://innovafeed.com/en/innovafeed-successfully-scales-up-operations-and-enters-a-new-phase-of-development-backed-by-a-e51-million-funding-round/
-- **[YNSECT-LIQUIDATION-FINAL-2025]** Ynsect judicial liquidation finalized Dec 2025; Dole mealworm farm sold Jun 2025; ~EUR 148 M French public financing lost. https://www.elespanol.com/reportajes/20260301/granja-grande-europa-insectos-comestibles-erige-salamanca-francia-cierra-perder-millones/1003744149375_0.html
+- **[YNSECT-LIQUIDATION-FINAL-2025]** Ynsect judicial liquidation finalized Dec 2025; Dole mealworm farm sold Jun 2025; ~EUR {{source_values.ynsect_liquidation_finalized_2025.million_eur_public_financing}} M French public financing lost. https://www.elespanol.com/reportajes/20260301/granja-grande-europa-insectos-comestibles-erige-salamanca-francia-cierra-perder-millones/1003744149375_0.html
 - **[PROTIX-ASIA-2026]** Protix shifts focus to SE-Asia joint ventures; Tyson Nebraska plant (Dakota City) indefinitely on hold with air permit withdrawn; Poland shelved. https://agfundernews.com/dutch-insect-ag-firm-protix-shifts-focus-to-asia-we-could-be-cost-competitive-there-from-day-one
 - **[ASPIRE-RECEIVERSHIP-2025]** Aspire Food Group receivership (May 2025) and sale of its Ontario cricket farm to Halali Group (Oct 2025). https://agfundernews.com/exclusive-aspire-food-groups-ontario-cricket-farm-sold-to-halali-as-firm-collapses-under-debt
-- **[BEEWISE-SERIES-D-2025]** Beewise USD 50 M Series D (Jun 2025), ~USD 170 M cumulative; 1,240 BeeHomes operating. https://www.prnewswire.com/news-releases/beewise-inc-raises-50-million-in-series-d-financing-to-accelerate-innovation-and-expansion-302476268.html
+- **[BEEWISE-SERIES-D-2025]** Beewise USD 50 M Series D (Jun 2025), ~USD {{source_values.beewise_series_d_2025.million_usd_total_raised}} M cumulative; {{source_values.beewise_series_d_2025.operating_beehomes:,}} BeeHomes operating. https://www.prnewswire.com/news-releases/beewise-inc-raises-50-million-in-series-d-financing-to-accelerate-innovation-and-expansion-302476268.html
 - **[TEBRIO-OFARM-2026]** Tebrio oFarm (Salamanca) phase-1 live at ~20% capacity; 2026 plan ~600 t protein, 250 t fat, 6,000 t frass-fertiliser, 100-200 kg chitosan. https://www.salamancahoy.es/salamanca/ciudad/mayor-granja-gusanos-mundo-funciona-salamanca-factoria-20260512140917-nt.html
 - **[NASEKOMO-AI-2026]** Nasekomo AI-automated BSF multiplication center opening (Jul 2026); machine-vision neonate counting, franchisor model. https://www.feedbusinessmea.com/2026/07/13/nasekomo-opens-ai-powered-insect-breeding-hub-to-scale-sustainable-feed-protein-production/
 - **[ARUGGA-POLLY-2025]** Arugga Polly+ robotic bumblebee-alternative pollination, 60 commercial robots deployed, +2-5% yield (deployment evidence, not revenue). https://www.arugga.com/news/polly-plus-launched

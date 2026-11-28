@@ -392,6 +392,10 @@ evidence:
       uneven.
     value: 2
     unit: billion_people_with_traditional_insect_consumption
+    source_values:
+      forestry_paper_number:
+        value: 171
+        locator: "Cover, FAO Forestry Paper series number"
     source_key: FAO-2013
     source_url: https://www.fao.org/4/i3253e/i3253e.pdf
     source_type: official
@@ -413,6 +417,16 @@ evidence:
       at about USD 181 per colony and USD 325.8 million in almond receipts.
     value: 400
     unit: million_usd_us_pollination_services_spend_floor_2024
+    source_values:
+      million_acres_pollinated:
+        value: 1.728
+        locator: "Second paragraph; total acreage across seven reporting regions"
+      usd_per_almond_colony:
+        value: 181
+        locator: "Third paragraph; average fee per colony in 2024"
+      million_usd_almond_pollination:
+        value: 325.8
+        locator: "Third paragraph; 2024 almond pollination revenue"
     source_key: USDA-POLLINATION-2024
     source_url: https://www.ers.usda.gov/data-products/charts-of-note/chart-detail?chartId=112782
     source_type: official
@@ -435,8 +449,15 @@ evidence:
       USD 325.8 million to USD 340.67 million.
     value: 209
     unit: usd_per_colony_almond_pollination_fee_2025
+    source_values:
+      usd_per_almond_colony_2024:
+        value: 181
+        locator: "Regions 6 and 7, 2024 Almond row, average rate per colony"
+      million_usd_almond_pollination_2025:
+        value: 340.67
+        locator: "Regions 6 and 7, 2025 Almond row, Value of pollination (340,670 thousand dollars)"
     source_key: USDA-POLLINATION-2025
-    source_url: https://www.nass.usda.gov/Publications/Todays_Reports/reports/cospol25.pdf
+    source_url: https://release.nass.usda.gov/reports/cospol25.pdf
     source_type: official
     confidence: high
     tag: FACT
@@ -637,6 +658,10 @@ evidence:
       billion and termite-and-ancillary revenues of USD 781.542 million.
     value: 3.76105
     unit: billion_usd_fy2025_customer_service_revenue
+    source_values:
+      million_usd_termite_and_ancillary_revenue:
+        value: 781.542
+        locator: "Form 10-K customer service revenues by service line, 2025 Termite and ancillary revenues row (781,542 in thousands)"
     source_key: ROLLINS-2025
     source_url: https://www.rollins.com/investors/financial-information/sec-filings/content/0000084839-26-000008/rol-20251231.htm
     source_type: filing
@@ -1662,6 +1687,19 @@ evidence:
       revenue figure.
     value: 153
     unit: eur_billion_2005_global_insect_pollination_value
+    source_values:
+      journal_volume:
+        value: 68
+        locator: "Ecological Economics publication metadata, volume"
+      journal_issue:
+        value: 3
+        locator: "Ecological Economics publication metadata, issue"
+      first_page:
+        value: 810
+        locator: "Ecological Economics publication metadata, first page"
+      last_page:
+        value: 821
+        locator: "Ecological Economics publication metadata, last page"
     source_key: GALLAI-2009
     source_url: https://doi.org/10.1016/j.ecolecon.2008.06.014
     source_type: peer_reviewed
@@ -2683,6 +2721,10 @@ evidence:
       reporting.
     value: 1878
     unit: source_year
+    source_values:
+      reporting_year:
+        value: 1877
+        locator: "Volume 1 title page, the year covered by the first annual report"
     source_key: US-ENTOMOLOGICAL-COMMISSION-LOCUST-1878
     source_url: https://catalog.hathitrust.org/Record/002003377
     source_type: primary_source
@@ -2936,6 +2978,10 @@ evidence:
       Ynsect's judicial liquidation was finalized at the Dec 2025 Evry hearing;
       the Dole vertical mealworm farm was sold (Jun 2025), the pilot facility went
       to ex-CEO Keprea, and ~EUR 148 M of French public financing was lost.
+    source_values:
+      million_eur_public_financing:
+        value: 148
+        locator: "Paragraph citing the French Ministry of Economy's confirmation to AFP"
     source_key: YNSECT-LIQUIDATION-FINAL-2025
     source_url: https://www.elespanol.com/reportajes/20260301/granja-grande-europa-insectos-comestibles-erige-salamanca-francia-cierra-perder-millones/1003744149375_0.html
     source_type: trade_report
@@ -2987,6 +3033,13 @@ evidence:
       Beewise closed a USD 50 M Series D (Jun 2025, ~USD 170 M cumulative) with
       1,240 BeeHomes operating and BeeHome 4 launched with heat-chamber varroa
       treatment.
+    source_values:
+      million_usd_total_raised:
+        value: 170
+        locator: "Opening paragraph, cumulative funding reported as nearly this amount"
+      operating_beehomes:
+        value: 1240
+        locator: "Product development paragraph, current operating installations"
     source_key: BEEWISE-SERIES-D-2025
     source_url: https://www.prnewswire.com/news-releases/beewise-inc-raises-50-million-in-series-d-financing-to-accelerate-innovation-and-expansion-302476268.html
     source_type: trade_report

@@ -34,7 +34,7 @@ challenged, not just read):
 | Factor | Low | Mid | High | Basis |
 | --- | ---: | ---: | ---: | --- |
 | Global feed protein (Mt/yr) | 250 | 320 | 400 | Alltech {{global_compound_feed_2024_bt}} Bt compound feed in 2024 × ~18–29% protein share [ALLTECH-FEED-2025]; base is all compound feed — the substitution share is *net* of the BSE/TSE-blocked ruminant fraction (see the [regulatory timeline](09_risk_and_diligence.md#sec-09-7)) |
-| Insect-meal substitution share | 0.5% | 2% | 5% | adoption assumption (the binding variable, §6.2); realistically aqua/poultry/swine/pet + fishmeal displacement |
+| Insect-meal substitution share | 0.5% | 2% | 5% | adoption assumption (the binding variable, [Fermi sensitivity](06_fermi_estimation.md#sec-06-2)); realistically aqua/poultry/swine/pet + fishmeal displacement |
 | Insect-meal price (USD/t) | 2,000 | 3,500 | 5,000 | BSFLM diet/ROI band, not a public spot index: favorable around $2.00/kg and partially cost-competitive up to $3.50/kg, with modeled producer costs still above fishmeal parity [MDPI-BSFLM-SHRIMP-2023][RETHINK-BSFL-COSTS-2024] |
 
 Point = 320 Mt × 2% × $3,500/t = **$22.4B** (geometric product of mids). *Cross-check:*
@@ -55,8 +55,8 @@ value ($235–577B, the gross output of pollinator-reliant crops, **not** a reve
 pool) × the fraction genuinely at risk without pollinators (the 5–40% pollination
 deficit) × the fee captured as a share of that protected value (1–5%) → **$2.4B**
 mid. That value triangulates *independently* to the observed ~$2.5B managed-services
-market (§4.4) — a consistency check on the decomposition (two independent estimates
-agreeing is corroboration, not proof — see §6.4), where the old $4.8B (dependence ×
+market ([managed pollination](04_sector_deep_dives_01_feed_food_biocontrol_pollination.md#sec-04-4)) — a consistency check on the decomposition (two independent estimates
+agreeing is corroboration, not proof — see [interpretation of Fermi bands](06_fermi_estimation.md#sec-06-4)), where the old $4.8B (dependence ×
 a single bundled "share") overshot the real market ~2×. Every band is editable in
 `fermi_models.yaml`.
 

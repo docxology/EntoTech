@@ -10,7 +10,7 @@ laid out as a scannable attribute table so the twelve sectors can be compared
 across any single dimension (e.g. "every sector's top risk") without re-reading
 prose. Figures come from `sectors.yaml`; as of the 2026-05-29 grounding pass,
 anchors are sourced (FACT) where a primary/trade source pins them and triangulated
-(ESTIMATE) otherwise — see [§9](09_risk_and_diligence.md) and
+(ESTIMATE) otherwise — see [risk and diligence](09_risk_and_diligence.md#sec-09) and
 [`docs/market_research_dossier.md`](../market_research_dossier.md). Citation
 keys (e.g. [FEED-MARKET], [GALLAI-2009]) resolve in
 [References](99_references.md). **Listed subsectors are illustrative slices, not

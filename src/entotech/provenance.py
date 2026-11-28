@@ -26,7 +26,8 @@ LOW_INFORMATION_SOURCE_PATTERNS = (
 )
 
 
-class Tag(str, Enum):
+# Preserve the qualified string and format behavior of the published Enum.
+class Tag(str, Enum):  # noqa: UP042
     """Provenance tag classifying how a value was obtained."""
 
     FACT = "FACT"  # externally sourced figure
