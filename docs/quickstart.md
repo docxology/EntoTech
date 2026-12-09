@@ -19,6 +19,7 @@ uv run python scripts/build_manuscript.py                 # assemble output/manu
 uv run python scripts/package_release.py                  # copy reviewed PDF to release/ + checksums + manifest
 uv run python scripts/audit_rendered_outputs.py --check   # reject raw tokens / render-hostile prose
 uv run python scripts/audit_documentation_contracts.py --check
+uv run python scripts/audit_publication_readiness.py --check # local publication findings only; external actions reported separately
 uv run pytest --cov=src/entotech --cov-fail-under=90      # real-input suite and coverage
 ```
 
@@ -45,7 +46,12 @@ jq . manifest.json
 ```
 
 Commit the PDF, manifest, and checksum file together. `release/README.md`
-records the regeneration contract.
+records the regeneration contract. Citation metadata for manuscript version
+0.1.0 is in [`CITATION.cff`](../CITATION.cff); the DOI is forthcoming and not
+yet assigned. [`publication_readiness.md`](publication_readiness.md) records the
+local packet status and the external actions (Cross-Forge/Advisor sign-off, DOI
+assignment, archive deposit, Template edition validation) that remain outside
+this checkout.
 
 ## Template sidecar
 

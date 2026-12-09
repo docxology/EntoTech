@@ -19,6 +19,7 @@ Part of the `entotech` EntoTech project.
 | `package_release.py` | Copy the reviewed PDF to tracked `release/` with `manifest.json` and `SHA256SUMS`; refuses when the PDF is absent. | `entotech.figures`, `entotech.manuscript_build`, `entotech.project_paths` | `uv run python scripts/package_release.py` |
 | `audit_rendered_outputs.py` | Release gate: reject raw placeholders, render-hostile prose, and broken structure in rendered outputs. | `entotech.render_audit.audit` | `uv run python scripts/audit_rendered_outputs.py --check` |
 | `audit_documentation_contracts.py` | Release gate: required docs, stale phrases, generated method variables, rendered method-grounding prose, figure-manifest traceability. | `entotech.documentation_contracts.build_report` | `uv run python scripts/audit_documentation_contracts.py --check` |
+| `audit_publication_readiness.py` | Print the publication-readiness report; `--check` exits nonzero on local findings while listing external actions separately. | `entotech.publication_audit.audit_publication` | `uv run python scripts/audit_publication_readiness.py --check` |
 | `sync_readme_provenance.py` | Sync the README provenance FACT-share and scholarship as-of labels from live sources (`--check` fails on staleness). | `entotech.provenance`, `entotech.visualization_scholarship`, `entotech.corpus` | `uv run python scripts/sync_readme_provenance.py` |
 | `z_generate_manuscript_variables.py` | Template-pipeline hydration hook: runs the two manuscript scripts, then mirrors the resolved manuscript into `output/manuscript/` for the sibling template renderer (invoked by exact name). | `scripts/generate_manuscript_variables.py`, `scripts/build_manuscript.py` (subprocess) | `uv run python scripts/z_generate_manuscript_variables.py` |
 
@@ -27,6 +28,15 @@ abstract plus the 37 numbered body figures) and `output/abstracts/` (the four
 full-page visual abstracts placed on pages 2–5, ahead of the body in the 112-page
 release PDF). Both roots are pruned against the module registries so removed or
 renamed figures cannot survive a re-render.
+
+The publication audit splits its report in two. `findings` are local defects a
+maintainer can fix in this checkout — citation/manifest identity drift, a stale
+release checksum, or a PDF that does not carry the manuscript title — and
+`--check` fails only on those. `external_actions` are the steps that cannot be
+completed truthfully here (Cross-Forge/Advisor sign-off, DOI assignment, archive
+deposit, Template edition validation); they are reported for the handoff and are
+never counted as local failures. `local_ready` is true exactly when `findings`
+is empty.
 
 `_bootstrap.py` is the shared path helper that makes `src/` importable when a
 script is run directly.

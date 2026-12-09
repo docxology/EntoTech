@@ -46,16 +46,20 @@ uv run python scripts/build_manuscript.py              # native manuscript (Pand
 uv run python scripts/package_release.py               # tracked release/ PDF + SHA256SUMS + manifest
 uv run python scripts/audit_rendered_outputs.py --check        # fail on raw tokens / render-hostile prose
 uv run python scripts/audit_documentation_contracts.py --check # fail on docs/method/figure traceability drift
+uv run python scripts/audit_publication_readiness.py --check   # fail on local publication findings; external actions reported separately
 uv run pytest --cov=src/entotech --cov-fail-under=90   # real-input tests; hand-computed expected values; seeded RNG
 ```
 
 For the formal core, run `lake build` with the pinned
 [Lean toolchain](docs/formal_methods.md).
 
-The two audit scripts are **release gates**: documentation here is audited, not
+The audit scripts are **release gates**: documentation here is audited, not
 trusted (`audit_documentation_contracts.py` checks required docs, stale phrases,
 generated method variables, rendered method-grounding text, and figure-manifest
-method metadata). Run them after any change to data, figures, methods, or prose.
+method metadata; `audit_publication_readiness.py` checks citation metadata,
+release manifests and checksums, and the PDF front matter, and reports external
+actions separately from local findings). Run them after any change to data,
+figures, methods, or prose.
 
 ## Thin-orchestrator contract
 
@@ -67,7 +71,12 @@ full-page visual abstracts by `visual_abstracts.py` into `output/abstracts/`;
 `output/` is disposable — never commit it. The single tracked exception is the
 112-page reviewed publication copy under `release/`, written by
 `scripts/package_release.py` together with `SHA256SUMS` and `manifest.json`;
-commit those three files only after the release gates pass.
+commit those three files only after the release gates pass. Citation metadata
+lives in `CITATION.cff`, and `docs/publication_readiness.md` records the local
+packet status plus the external actions (Cross-Forge/Advisor sign-off, DOI
+assignment, archive deposit, Template edition validation) that are not local
+release gates; keep both honest and update neither to claim completed external
+work.
 
 ## Cursor Cloud specific instructions
 

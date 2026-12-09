@@ -26,6 +26,8 @@ REQUIRED_DOCS = (
     DOCS_DIR / "visualization_guide.md",
     DOCS_DIR / "market_research_dossier.md",
     DOCS_DIR / "market_source_reconciliation.md",
+    DOCS_DIR / "publication_readiness.md",
+    PROJECT_ROOT / "CITATION.cff",
     PROJECT_ROOT / "release" / "README.md",
 )
 
@@ -34,6 +36,7 @@ REQUIRED_TERMS: dict[Path, tuple[str, ...]] = {
         "37 body figures, four full-page visual abstracts, plus cover",
         "audit_rendered_outputs.py",
         "audit_documentation_contracts.py",
+        "audit_publication_readiness.py",
         "data/methodology.yaml",
         "scripts/package_release.py",
         "four full-page visual abstracts",
@@ -43,6 +46,9 @@ REQUIRED_TERMS: dict[Path, tuple[str, ...]] = {
     PROJECT_ROOT / "README.md": (
         "scripts/validate_figures.py",
         "scripts/audit_documentation_contracts.py",
+        "audit_publication_readiness.py",
+        "CITATION.cff",
+        "docs/publication_readiness.md",
         "data/visualization_scholarship.yaml",
         "audit_rendered_outputs.py",
         "scripts/package_release.py",
@@ -91,9 +97,24 @@ REQUIRED_TERMS: dict[Path, tuple[str, ...]] = {
         "ESTIMATE",
         "Honest gaps",
     ),
+    DOCS_DIR / "publication_readiness.md": (
+        "External actions",
+        "Cross-Forge/Advisor sign-off",
+        "CITATION.cff",
+        "112 pages",
+        "DOI",
+    ),
+    PROJECT_ROOT / "CITATION.cff": (
+        "cff-version: 1.2.0",
+        "type: report",
+        "license: MIT",
+        "https://orcid.org/0000-0001-6232-9096",
+    ),
     PROJECT_ROOT / "release" / "README.md": (
         "112-page",
         "visual_abstract_count: 4",
+        "CITATION.cff",
+        "publication_readiness.md",
     ),
 }
 
@@ -110,6 +131,8 @@ STALE_PHRASES = (
     "Three-panel graphical abstract",
     "37 body figures plus cover",
     "37 figures",
+    "30-node capability",
+    "30 capability nodes",
 )
 
 
