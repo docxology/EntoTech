@@ -1,0 +1,17 @@
+{
+  "artifact": "release/EntoTech-manuscript.pdf",
+  "body_figure_count": 37,
+  "build_commands": [
+    "uv run python scripts/render_figures.py",
+    "uv run python scripts/validate_figures.py",
+    "uv run python scripts/generate_manuscript_variables.py",
+    "uv run python scripts/build_manuscript.py"
+  ],
+  "generated_utc": "2026-12-09T17:07:17+00:00",
+  "manuscript_markdown_sha256": "d3da8afd875ba27af98bab43b67d1e83b599851ab1f0d0f1b1e394f948dddb11",
+  "page_count": 108,
+  "pdf_sha256": "f897a34b2c90b173643bf17750354d8d67d4cbadae8b1999218531a580cc4633",
+  "pdf_size_bytes": 7175831,
+  "source_head": "c95829a821efb4d9a8c0756e01b6155b9a1784bd",
+  "title": "Entomology Technology (EntoTech): A Quantitative Cross-Sector Analysis and Business-Diligence Framework"
+}

@@ -25,6 +25,7 @@ the project guide treats script names and invocation shapes as public interfaces
 | `validate_figures.py` | `entotech.figure_validation.build_figure_manifest` | Writes `figure_manifest.json`, contact sheets, `figure_audit.md`. |
 | `generate_manuscript_variables.py` | `entotech.manuscript_variables` (`build_variables`, `to_markdown`), `entotech.figures.list_of_figures_markdown` | Writes `docs/manuscript/_generated/variables.{json,md}` + `list_of_figures.md`; the single source of truth for manuscript numbers. |
 | `build_manuscript.py` | `entotech.manuscript_build.render` | Assembles `output/manuscript.md`; renders HTML/PDF via pandoc when available. |
+| `package_release.py` | `entotech.figures`, `entotech.manuscript_build`, `entotech.project_paths` | Copies the reviewed PDF to tracked `release/` with `manifest.json` and `SHA256SUMS`; refuses when the PDF is absent. |
 | `audit_rendered_outputs.py` | `entotech.render_audit.audit` | Release gate for render hygiene (`--check`). |
 | `audit_documentation_contracts.py` | `entotech.documentation_contracts.build_report` | Release gate for docs/method/figure traceability (`--check`). |
 | `sync_readme_provenance.py` | `entotech.provenance`, `entotech.visualization_scholarship`, `entotech.corpus` | Rewrites the README provenance/scholarship label spans; `--check` fails on staleness. |

@@ -26,6 +26,7 @@ REQUIRED_DOCS = (
     DOCS_DIR / "visualization_guide.md",
     DOCS_DIR / "market_research_dossier.md",
     DOCS_DIR / "market_source_reconciliation.md",
+    PROJECT_ROOT / "release" / "README.md",
 )
 
 REQUIRED_TERMS: dict[Path, tuple[str, ...]] = {
@@ -34,12 +35,15 @@ REQUIRED_TERMS: dict[Path, tuple[str, ...]] = {
         "audit_rendered_outputs.py",
         "audit_documentation_contracts.py",
         "data/methodology.yaml",
+        "scripts/package_release.py",
     ),
     PROJECT_ROOT / "README.md": (
         "scripts/validate_figures.py",
         "scripts/audit_documentation_contracts.py",
         "data/visualization_scholarship.yaml",
         "audit_rendered_outputs.py",
+        "scripts/package_release.py",
+        "release/SHA256SUMS",
     ),
     DOCS_DIR / "architecture.md": (
         "validate_figures.py",
@@ -54,6 +58,8 @@ REQUIRED_TERMS: dict[Path, tuple[str, ...]] = {
         "figure_manifest.json",
         "visualization_scholarship.yaml",
         "FACT/ESTIMATE/MODEL",
+        "scripts/package_release.py",
+        "release/SHA256SUMS",
     ),
     DOCS_DIR / "testing_philosophy.md": (
         "audit_documentation_contracts.py",
