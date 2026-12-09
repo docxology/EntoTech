@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 from typing import Any
@@ -76,6 +77,32 @@ def _image_stats(path: Path) -> tuple[int, int, float]:
     image = mpimg.imread(path)
     height, width = image.shape[:2]
     return int(width), int(height), float(np.nanstd(image))
+
+
+def _png_fingerprint_matches(path: Path, layout: dict[str, Any]) -> bool:
+    """Return whether a layout sidecar's fingerprint matches the current PNG."""
+    if not path.exists():
+        return False
+    expected_size = layout.get("png_size_bytes")
+    expected_sha256 = layout.get("png_sha256")
+    if (
+        isinstance(expected_size, bool)
+        or not isinstance(expected_size, int)
+        or not isinstance(expected_sha256, str)
+    ):
+        return False
+    png_bytes = path.read_bytes()
+    if len(png_bytes) != expected_size:
+        return False
+    return hashlib.sha256(png_bytes).hexdigest() == expected_sha256
+
+
+def _layout_readability(path: Path) -> dict[str, Any]:
+    """Load a layout sidecar and bind it to the PNG it describes."""
+    layout = figure_quality.layout_readability(path)
+    if not layout.get("exists"):
+        return layout
+    return {**layout, "png_fingerprint_valid": _png_fingerprint_matches(path, layout)}
 
 
 def _contact_sheets(fig_dir: Path, review_dir: Path, rows: list[dict[str, Any]]) -> list[str]:
@@ -155,7 +182,8 @@ def _rubric_for_row(row: dict[str, Any], *, min_width: int, min_height: int) -> 
             and row["review_focus"] == brief["review_focus"]
         ),
         "layout_readability": _status(
-            row["layout_readability"]["exists"]
+            row["layout_readability"].get("png_fingerprint_valid") is True
+            and row["layout_readability"]["exists"]
             and row["layout_readability"]["text_count"] > 0
             and row["layout_readability"]["min_body_font_size"] >= 8.0
             and row["layout_readability"]["clipped_text_count"] <= MAX_CLIPPED_TEXT
@@ -311,7 +339,7 @@ def build_figure_manifest(
             "height": height,
             "file_size_bytes": path.stat().st_size if path.exists() else 0,
             "pixel_stddev": round(std, 6),
-            "layout_readability": figure_quality.layout_readability(path),
+            "layout_readability": _layout_readability(path),
             **provenance,
             **method_payload,
             "checks": checks,

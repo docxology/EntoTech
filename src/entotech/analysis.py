@@ -121,6 +121,15 @@ def sector_risk_return(
     return out
 
 
+def _validate_nonnegative_finite(values: dict[str, float], *, function: str, name: str) -> None:
+    """Fail closed on negative or non-finite mapping entries, naming key and value."""
+    for key, value in values.items():
+        if not math.isfinite(value) or value < 0.0:
+            raise ValueError(
+                f"{function}: {name}[{key!r}] must be finite and non-negative, got {value!r}"
+            )
+
+
 def _water_fill_cap(weights: dict[str, float], max_weight: float) -> dict[str, float]:
     """Cap each weight at ``max_weight`` and redistribute the excess proportionally.
 
@@ -130,6 +139,11 @@ def _water_fill_cap(weights: dict[str, float], max_weight: float) -> dict[str, f
     sums to 1. Requires ``max_weight >= 1/N`` (else no feasible capped allocation
     sums to 1).
     """
+    if not math.isfinite(max_weight) or not (0.0 < max_weight <= 1.0):
+        raise ValueError(
+            f"_water_fill_cap: max_weight must be finite and in (0, 1], got {max_weight!r}"
+        )
+    _validate_nonnegative_finite(weights, function="_water_fill_cap", name="weights")
     n = len(weights)
     if n == 0:
         return {}
@@ -704,6 +718,8 @@ def portfolio_risk(weights: dict[str, float], risks: dict[str, float], *, rho: f
     """
     if not 0.0 <= rho <= 1.0:
         raise ValueError(f"rho must be in [0, 1], got {rho}")
+    _validate_nonnegative_finite(weights, function="portfolio_risk", name="weights")
+    _validate_nonnegative_finite(risks, function="portfolio_risk", name="risks")
     keys = list(weights)
     var = 0.0
     for i in keys:
@@ -1262,6 +1278,13 @@ _FIGURE_DATA_INPUT_OVERRIDES = {
         "data/sectors.yaml",
         "data/methodology.yaml",
     ),
+    "fig_biomimetic_transfer": (
+        "data/biomimetics.yaml",
+        "data/tech_tree.yaml",
+        "data/evidence_register.yaml",
+        "data/methodology.yaml",
+    ),
+    "fig_physical_scaling_bounds": ("data/biomimetics.yaml", "data/methodology.yaml"),
 }
 
 _ROLE_CHANNELS = {

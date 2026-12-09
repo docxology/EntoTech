@@ -36,7 +36,7 @@ methodologies are paywalled and unauditable. Honest practice is therefore to:
 | Edible-insect consumers worldwide | **≥ 2 billion** people; 1,900+ species | FAO Forestry Paper 171 (2013) | HIGH |
 | Maggot debridement therapy (MDT) | **USD 14–16 M** (2024–25), 8.6–10.3% CAGR | Mordor ($15.5 M, 2025); Grand View ($14.3 M, 2024) | MED-HIGH |
 | Total global silk market | **USD ~21–24 B** (2024–25), 7–9% CAGR | Fortune Business Insights ($24.09 B, 2025, 9.2%) | HIGH (fetched) |
-| Biomedical silk fibroin | **a few-hundred-$M market** (~$300–490 M), ~11–12% CAGR | DataIntelo (single vendor; figure varies across fetches) | MED (single dynamic vendor) |
+| Biomedical silk fibroin | **tens of millions** (live 54.0M 2025), 14.0% CAGR; older ~318–488M editions unverified | DataIntelo (single vendor; dynamic editions) | LOW (single dynamic vendor) |
 | Vector control market (total) | **USD 21.72 B** (2024) → 29.80 B (2029), 6.5% | MarketsandMarkets (fetched) | HIGH |
 | Termite control market | **USD 5.89 B** (2025) → 8.54 B (2031), 6.39% | Mordor (fetched); US damage ~$5 B/yr (EPA) | MED-HIGH |
 | Pest control services (incumbent scale) | Rollins FY2025 revenue **USD 3.761 B**; termite/ancillary **USD 781.5 M** | Rollins Inc. FY2025 Form 10-K (fetched) | HIGH |
@@ -68,8 +68,8 @@ methodologies are paywalled and unauditable. Honest practice is therefore to:
 - **Verdict:** sector $2,500 M ESTIMATE; CAGR moderated toward 5–8% range; Fermi fee-addressable model FACT-anchored to the IPBES dependence bounds (the deficit and fee-capture factors remain ESTIMATE).
 
 ### Sericulture & silk biomaterials
-- Total silk ~$21–24 B (Fortune, fetched). Technical/biomedical is a SUBSET. Biomedical fibroin ~$300 M (DataIntelo) — **seed value of $1,800 M was ~6× too high → corrected to 300, ESTIMATE** (single-vendor syndicated figure, so not FACT-grade per the "sourced ≠ FACT" rule). Recombinant silk $0.4–2.4 B (60× vendor spread; Reanin $9.6 B discarded). Players: Spiber, AMSilk, Bolt Threads, Kraig.
-- **Verdict:** biomedical_fibroin corrected to 300 (ESTIMATE); sector source clarified as technical+biomedical+recombinant subset of the ~$21 B silk market.
+- Total silk ~$21–24 B (Fortune, fetched). Technical/biomedical is a SUBSET. Biomedical fibroin: DataIntelo's live page reports **54.0M (2025) → 200.19M (2035), 14.0%**, while older ~318–488M editions are unopenable and have no Wayback capture. The allocation is **60 (ESTIMATE, low confidence)**; the **seed value of $1,800 M** and the older few-hundred-$M figures are not promoted (single-vendor dynamic editions, so not FACT-grade per the "sourced ≠ FACT" rule). Recombinant silk $0.4–2.4 B (60× vendor spread; Reanin $9.6 B discarded). Players: Spiber, AMSilk, Bolt Threads, Kraig.
+- **Verdict:** biomedical_fibroin corrected to 60 (ESTIMATE, low confidence) after the 2026-12-09 live page re-based to 54.0M/2025; sector source clarified as technical+biomedical+recombinant subset of the ~$21 B silk market.
 
 ### Insect-derived biomaterials & chemicals
 - Total chitosan: $2–3 B (narrow product scope: IMARC/VMR/MRF) to $15–19 B (broad: GVR/Precedence). **~All crustacean-derived today**; insect-chitin is **pre-commercial** (academic only: MDPI, Nature Sci Reports). BSF lipids/lauric acid: no standalone $ figure — sits inside the BSF market; LA = 28–50% of BSF lipids (MDPI).
@@ -542,3 +542,27 @@ evidence-register/reference records + tests; no vendor figure was promoted to FA
 Still genuinely open (kept honest): a defatted insect-meal spot-price index, a China
 insect-feed market size, and plant-level utilization beyond the partial InnovaFeed /
 Tebrio / Aspire records now in the register.
+
+## Vendor-source reconciliation (2026-12-09)
+
+A dedicated pass re-fetched the external-publisher pages behind 15 citation
+keys, falling back to Wayback captures where the live page returned HTTP 403.
+The full register
+is [`market_source_reconciliation.md`](market_source_reconciliation.md)
+(`docs/market_source_reconciliation.md`); its machine-readable rows live in
+`data/source_reconciliation.yaml`.
+
+On 2026-12-09 the access mix was **9 accessible, 5 blocked, 1 partial**, so the
+register reports `unresolved_count = 6` (blocked plus partial) even though every
+blocked row was reconciled against an archived capture. Fourteen claims kept
+their market value unchanged; six required a source-string or reference-text
+correction, and FIBROIN additionally lowered its low-confidence biomedical-fibroin
+allocation 300→60. The material edition drift: DataIntelo silk fibroin re-based
+to 2025–2035 at USD
+54.0M (2025) → 200.19M (2035), an order of magnitude below the previously cited
+320–490M; Precedence chitosan shows a broad 19.15B (2025) → 116.19B (2035) market
+with the narrow 2–3B cluster absent; Mordor maggot debridement moved to the
+2026–2031 edition (15.51M 2025 → 25.47M 2031, 8.62%) from the superseded
+23.5M/2030 endpoint; and Precedence smart pest monitoring moved to 960.06M (2025)
+→ 1.631B (2034), 6.07%, from the superseded 905.5M/2024 archive. No vendor
+figure was promoted to FACT.

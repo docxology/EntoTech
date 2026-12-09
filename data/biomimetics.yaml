@@ -1,0 +1,360 @@
+# Biomimetic principles register: morphology-to-capability transfer claims.
+# Each physical bound names a Lean theorem and carries a provenance-tagged
+# exponent; each principle records organisms, Tech-Tree links, formal bounds,
+# reference keys, and the diligence gate that keeps the transfer honest.
+meta:
+  note: >-
+    Six morphology-to-capability principles tied to the morphology block of the
+    Tech Tree. Exponents tagged FACT are exact algebra proved in
+    EntoTechFormal/PhysicalBounds.lean; exponents tagged ESTIMATE are empirical
+    fits or heuristics and say so in the source string. A principle is a research
+    transfer hypothesis, not a measured product or market claim.
+
+physical_bounds:
+  - id: area_scaling
+    name: "Area scaling"
+    quantity: scaling_exponent
+    exponent:
+      value: 2
+      source: "Euclidean similarity theorem area_scaling: area scales as L^2 exactly; algebraic geometry, not an empirical organism measurement."
+      confidence: high
+      tag: FACT
+    theorem: area_scaling
+    interpretation: "Euclidean similarity: area grows with the square of a length factor."
+
+  - id: volume_scaling
+    name: "Volume scaling"
+    quantity: scaling_exponent
+    exponent:
+      value: 3
+      source: "Euclidean similarity theorem volume_scaling: volume scales as L^3 exactly; algebraic geometry, not an empirical organism measurement."
+      confidence: high
+      tag: FACT
+    theorem: volume_scaling
+    interpretation: "Euclidean similarity: volume grows with the cube of a length factor."
+
+  - id: strength_scaling
+    name: "Strength scaling"
+    quantity: scaling_exponent
+    exponent:
+      value: 2
+      source: "Fixed-stress cross-section theorem strength_scaling: load capacity scales as L^2 at constant stress exactly; no measured material strength is asserted."
+      confidence: high
+      tag: FACT
+    theorem: strength_scaling
+    interpretation: "Cross-section load capacity under geometric similarity."
+
+  - id: bending_stiffness_scaling
+    name: "Bending-stiffness scaling"
+    quantity: scaling_exponent
+    exponent:
+      value: 4
+      source: "Second-moment theorem bending_stiffness_scaling: bending stiffness scales as L^4 at fixed modulus exactly; algebraic beam theory, not an empirical measurement."
+      confidence: high
+      tag: FACT
+    theorem: bending_stiffness_scaling
+    interpretation: "Second moment of area gives the fourth-power length scaling."
+
+  - id: metabolic_power_scaling
+    name: "Metabolic-power scaling"
+    quantity: scaling_exponent
+    exponent:
+      value: 3
+      source: "Constant-specific-rate theorem metabolic_power_scaling: power scales with volume, hence L^3, exactly; the constant-rate assumption is not measured here."
+      confidence: high
+      tag: FACT
+    theorem: metabolic_power_scaling
+    interpretation: "Volume/mass-based power at constant specific rate."
+
+  - id: flight_power_exponent
+    name: "Flight power exponent"
+    quantity: scaling_exponent
+    exponent:
+      value: 3.5
+      source: "THOMPSON-1917 heuristic: flight power demand scales as L^3.5 against muscle supply L^3; empirical heuristic, while theorem flight_power_exponent_gap proves only the 1/2 residual."
+      confidence: low
+      tag: ESTIMATE
+    theorem: flight_power_exponent_gap
+    interpretation: "Thompson 1917 heuristic; the Lean theorem proves only the 1/2 residual over the mass exponent."
+
+  - id: muscle_power_exponent
+    name: "Muscle power exponent"
+    quantity: scaling_exponent
+    exponent:
+      value: 3
+      source: "THOMPSON-1917 heuristic: available muscle power scales as L^3 at constant frequency and specific power; empirical assumption, while theorem flight_power_per_mass_gap proves the residual is positive."
+      confidence: low
+      tag: ESTIMATE
+    theorem: flight_power_per_mass_gap
+    interpretation: "Thompson 1917; constant frequency/specific-power interpretation."
+
+  - id: hexagon_interior_angle
+    name: "Hexagon interior angle"
+    quantity: angle_degrees
+    exponent:
+      value: 120
+      source: "Euclidean polygon theorem hexagon_interior_angle: ((6-2)*180)/6 = 120 degrees exactly; algebraic geometry, not a measured comb angle."
+      confidence: high
+      tag: FACT
+    theorem: hexagon_interior_angle
+    interpretation: "Regular hexagon interior angle."
+
+  - id: plateau_triple_junction
+    name: "Plateau triple junction"
+    quantity: angle_degrees
+    exponent:
+      value: 120
+      source: "Plateau equilibrium theorem plateau_triple_junction: three equal-tension films meet at 120 degrees exactly; equilibrium geometry, not a measured comb junction."
+      confidence: high
+      tag: FACT
+    theorem: plateau_triple_junction
+    interpretation: "Equal-tension film equilibrium."
+
+  - id: rhombic_half_angle_cos_sq
+    name: "Rhombic half-angle cosine squared"
+    quantity: cosine_ratio
+    exponent:
+      value: 0.333333
+      source: "Thompson 1917 rhombic-cell closure theorem rhombic_cell_closure_cos_sq: cos^2(theta) = 1/3 for the HALF-angle theta; exact algebraic identity, not the cosine of the rhombus interior angle."
+      confidence: high
+      tag: FACT
+    theorem: rhombic_cell_closure_cos_sq
+    interpretation: "HALF-angle theta, cos^2(theta)=1/3, theta ~ 54.7 degrees."
+
+  - id: rhombic_interior_obtuse_cos
+    name: "Rhombic obtuse interior cosine"
+    quantity: cosine_ratio
+    exponent:
+      value: -0.333333
+      source: "Maraldi/Thompson rhombus theorem rhombic_interior_obtuse_cos: cos(2theta) = 2cos^2(theta)-1 = -1/3, so the obtuse interior angle is ~109.47 degrees; exact algebra from the half-angle, not a measurement."
+      confidence: high
+      tag: FACT
+    theorem: rhombic_interior_obtuse_cos
+    interpretation: "Maraldi obtuse angle 2theta ~ 109.47 degrees."
+
+  - id: rhombic_interior_acute_cos
+    name: "Rhombic acute interior cosine"
+    quantity: cosine_ratio
+    exponent:
+      value: 0.333333
+      source: "Rhombus supplement theorem rhombic_interior_acute_cos: the acute interior cosine is +1/3 for the supplementary angle pi-2theta; exact algebra, distinct from the half-angle identity by sign convention."
+      confidence: high
+      tag: FACT
+    theorem: rhombic_interior_acute_cos
+    interpretation: "Acute interior angle pi-2theta, cos = +1/3."
+
+  - id: q10_insect_mode
+    name: "Insect Q10 mode"
+    quantity: dimensionless_ratio
+    exponent:
+      value: 2.5
+      source: "NESPOLO-2003 empirical insect Q10 mode ~2.5, range 2-3; theorem q10_power_monotone proves only that unit-or-greater bases keep powers at least one, not the magnitude."
+      confidence: medium
+      tag: ESTIMATE
+    theorem: q10_power_monotone
+    interpretation: "Empirical insect Q10 mode ~2.5, range 2-3; the theorem proves only monotone powers."
+
+  - id: tracheal_volume_exponent
+    name: "Tracheal volume exponent"
+    quantity: scaling_exponent
+    exponent:
+      value: 1.29
+      source: "KAISER-2007 empirical beetle tracheal volume vs body mass exponent 1.29 in four species; empirical fit, while theorem volume_scaling proves only the geometric cube law."
+      confidence: medium
+      tag: ESTIMATE
+    theorem: volume_scaling
+    interpretation: "Kaiser 2007 beetle tracheal volume vs mass; empirical, four species."
+
+  - id: resting_metabolic_exponent
+    name: "Resting metabolic exponent"
+    quantity: scaling_exponent
+    exponent:
+      value: 0.66
+      source: "NIVEN-SCHARLEMANN-2005 empirical resting metabolic rate vs body mass exponent 0.66; empirical fit, while theorem metabolic_power_scaling proves only the constant-specific-rate cube law."
+      confidence: medium
+      tag: ESTIMATE
+    theorem: metabolic_power_scaling
+    interpretation: "Niven & Scharlemann 2005 RMR; empirical."
+
+  - id: flight_metabolic_exponent
+    name: "Flight metabolic exponent"
+    quantity: scaling_exponent
+    exponent:
+      value: 0.86
+      source: "NIVEN-SCHARLEMANN-2005 split fit and DARVEAU-2024 review: flight metabolic rate exponent 0.86; empirical estimate, while theorem metabolic_power_scaling proves only the constant-specific-rate cube law."
+      confidence: medium
+      tag: ESTIMATE
+    theorem: metabolic_power_scaling
+    interpretation: "Niven/Scharlemann split fit and Darveau review; empirical."
+
+principles:
+  - id: wasp_comb_cellular_architecture
+    name: "Social-wasp comb cellular architecture"
+    morphology_layer: cellular_architecture
+    organisms: ["Polistes dominula", "Polistes wattii", "Apis mellifera ligustica"]
+    capability_ids: [bioinspired_cellular_structures]
+    sector_ids: [farming_infrastructure, insect_biomaterials]
+    formal_bound_ids:
+      - hexagon_interior_angle
+      - plateau_triple_junction
+      - rhombic_half_angle_cos_sq
+      - rhombic_interior_obtuse_cos
+    evidence_keys:
+      - KARSAI-PENZES-1993
+      - KRISHNA-WASP-DEFECTS-2022
+      - SMITH-HONEYCOMB-2021
+      - KARSAI-PENZES-2000
+      - KARIHALOO-2013
+      - THOMPSON-1917
+    transfer_status: research
+    claim: >-
+      Hexagonal packing and 5-7 disclination pairs are observed in social-wasp
+      combs; ideal geometry minimizes wall material, but real combs are rounded
+      and the "pulp economy" result is a model/geometric argument, not a
+      measured material budget.
+    diligence_gate: >-
+      Do not attribute 5-7 disclinations to Smith 2021; do not equate the
+      half-angle cosine with the rhombus interior angle.
+    cheap_test: >-
+      3D-scan a comb sample and compare wall material per cell against a flat
+      hex-core panel at equal stiffness.
+    figure_note: >-
+      Show ideal hexagons against a measured rounded comb; label disclination
+      pairs as observations and keep the material-economy claim model-labelled.
+
+  - id: termite_mound_passive_ventilation
+    name: "Termite-mound passive ventilation"
+    morphology_layer: porous_architecture
+    organisms: ["Odontotermes obesus", "Macrotermes michaelseni"]
+    capability_ids: [passive_ventilation_architecture]
+    sector_ids: [farming_infrastructure]
+    formal_bound_ids: [area_scaling, volume_scaling]
+    evidence_keys:
+      - KING-OCKO-MAHADEVAN-2015
+      - OCKO-SOLAR-TERMITE-2017
+      - OCKO-TERMITE-MORPHOGENESIS-2019
+    transfer_status: research
+    claim: >-
+      Mound ventilation is reversing closed convection driven by diurnal
+      temperature oscillations, not a steady thermosiphon; the 2019 paper is a
+      morphogenesis model, not a new ventilation measurement.
+    diligence_gate: >-
+      Passive-HVAC transfer is inspiration from measured mound physics, not
+      measured building performance.
+    cheap_test: >-
+      Bench-test a fluted chimney against a sealed control over a diurnal cycle;
+      measure CO2 flush and fan energy.
+    figure_note: >-
+      Draw the diurnal reversing-flow cycle rather than a steady thermosiphon;
+      separate the 2015/2017 measurements from the 2019 morphogenesis model.
+
+  - id: butterfly_wing_pigment_patterning
+    name: "Butterfly wing pigment patterning"
+    morphology_layer: developmental_patterning
+    organisms: ["Papilio dardanus"]
+    capability_ids: [developmental_morphogenesis_modeling]
+    sector_ids: [insect_pharma]
+    formal_bound_ids: [area_scaling]
+    evidence_keys:
+      - SEKIMURA-PAPILIO-2000
+      - MADZVAMUSE-PAPILIO-2002
+      - TIMMERMANS-MIMICRY-2014
+      - THOMPSON-PAPILIO-DIVERSITY-2014
+    transfer_status: research
+    claim: >-
+      Isotropic Gierer-Meinhardt reaction-diffusion on a realistic wing domain
+      reproduces many pigment patterns; the 2014 papers are genetics and
+      phenotype documentation, not model tests.
+    diligence_gate: >-
+      Do not call the model anisotropic; P. dardanus patterns are pigment-based,
+      not a structural-color system.
+    cheap_test: >-
+      Rerun the published model on a scanned wing domain and compare predicted
+      pattern landmarks against museum phenotype landmarks.
+    figure_note: >-
+      Pair isotropic model output on a scanned wing with museum phenotypes;
+      annotate the model as isotropic and the 2014 sources as genetics/phenotype.
+
+  - id: silk_beta_sheet_nanoconfinement
+    name: "Silk beta-sheet nanoconfinement"
+    morphology_layer: nanomechanics
+    organisms: ["Nephila clavipes", "Bombyx mori"]
+    capability_ids: [silk_chitin_nanomechanics]
+    sector_ids: [sericulture_biomaterials, insect_biomaterials]
+    formal_bound_ids: [strength_scaling, bending_stiffness_scaling]
+    evidence_keys:
+      - ACKBAROW-HIERARCHICAL-BELL-2007
+      - KETEN-BUEHLER-HBOND-2008
+      - KETEN-NANOCONFINEMENT-2010
+      - KETEN-SILK-ASSEMBLIES-2010
+      - ACKBAROW-BLUNTING-2009
+      - GIESA-SILK-FIBRILS-2011
+    transfer_status: research
+    claim: >-
+      Beta-sheet nanocrystals confined to a few nanometers are modeled as
+      stiffer, stronger, and tougher, with at most 3-4 hydrogen bonds breaking
+      concurrently; flaw tolerance and blunting come from related protein-network
+      work, not from the 2008/2010 silk papers.
+    diligence_gate: >-
+      No chitin nanomechanics is supported by this corpus; do not attach the
+      blunting result to the wrong papers.
+    cheap_test: >-
+      Compare measured silk strength and toughness against a confined beta-sheet
+      model at 2-5 nm crystal thickness.
+    figure_note: >-
+      Plot strength/toughness against beta-sheet crystal thickness; label
+      nanoconfinement as a model result and blunting as related-network evidence.
+
+  - id: drosophila_tissue_morphogenesis
+    name: "Drosophila tissue morphogenesis"
+    morphology_layer: tissue_mechanics
+    organisms: ["Drosophila melanogaster"]
+    capability_ids: [developmental_morphogenesis_modeling]
+    sector_ids: [insect_pharma]
+    formal_bound_ids: [area_scaling, volume_scaling]
+    evidence_keys:
+      - STREICHAN-MORPHOGENETIC-FLOW-2018
+      - HE-VENTRAL-FURROW-2014
+      - BI-VERTEX-RIGIDITY-2015
+      - BI-MOTILITY-JAMMING-2016
+    transfer_status: research
+    claim: >-
+      Myosin anisotropy predicts global morphogenetic flow; apical constriction
+      drives viscous flow during ventral-furrow lengthening; vertex models show
+      density-independent rigidity, glass, and jamming transitions.
+    diligence_gate: >-
+      He 2014 does not explain completed invagination, and
+      "bi-vertex-glass-jamming" is a model identifier, not a paper or theorem.
+    cheap_test: >-
+      Perturb myosin anisotropy in a vertex/active-gel model and compare the
+      predicted flow field against explant tracking.
+    figure_note: >-
+      Overlay predicted flow from myosin anisotropy on measured tissue flow;
+      label the vertex-model phase diagram as a model result.
+
+  - id: tracheal_oxygen_scaling
+    name: "Tracheal oxygen scaling"
+    morphology_layer: respiratory_scaling
+    organisms: ["beetles (Kaiser 2007)"]
+    capability_ids: [morphological_characterization, passive_ventilation_architecture]
+    sector_ids: [farming_infrastructure]
+    formal_bound_ids: [volume_scaling, metabolic_power_scaling]
+    evidence_keys:
+      - HARRISON-2010
+      - KAISER-2007
+      - NIVEN-SCHARLEMANN-2005
+      - DARVEAU-2024
+    transfer_status: research
+    claim: >-
+      Tracheal volume scales as body mass^1.29 and tracheal area outgrows leg
+      orifice area (M^1.02 vs M^0.77), supporting an oxygen-delivery constraint;
+      the historical oxygen-size link remains a hypothesis.
+    diligence_gate: >-
+      The tracheal fit covers four beetle species; do not state a universal
+      oxygen limit or turn it into a market claim.
+    cheap_test: >-
+      Measure oxygen delivery against rearing density and find where growth or
+      survival departs from the baseline.
+    figure_note: >-
+      Log-log plot of tracheal volume and area against body mass for the four
+      beetle species; annotate the species count and the oxygen-limit hypothesis.

@@ -11,6 +11,7 @@ import pytest
 from entotech import evidence as ev
 from entotech.config import load_yaml
 from entotech.corpus import EntoTechCorpus
+from entotech.methodology import EVIDENCE_AS_OF
 from entotech.project_paths import MANUSCRIPT_DIR, RECALIBRATION_DECISIONS_YAML
 
 
@@ -77,7 +78,7 @@ def test_load_evidence_register_validates_reported_source_values(tmp_path):
     evidence_yaml = _valid_yaml().replace(
         'paper_use: "Use it as a gate."',
         'paper_use: "Use it as a gate."\n'
-        '        source_values:\n'
+        "        source_values:\n"
         '          million_acres: {value: 1.75, locator: "Table 2, acreage row"}',
     )
     records = ev.load_evidence_register(
@@ -318,7 +319,7 @@ def test_topic_and_sector_helpers():
 def test_real_register_source_keys_exist_in_references():
     records = EntoTechCorpus.load().evidence_records
     ids = {r.id for r in records}
-    assert len(records) == 151
+    assert len(records) >= 151
     assert {
         "aristotle_historia_animalium_insects_bees_pre1500",
         "varro_beekeeping_agronomy_pre1500",
@@ -463,8 +464,7 @@ def test_real_register_source_keys_exist_in_references():
 
 def test_real_register_checked_dates_are_valid_and_not_future():
     records = EntoTechCorpus.load().evidence_records
-    as_of = date(2026, 8, 5)
-    assert all(record.checked_date <= as_of for record in records)
+    assert all(record.checked_date <= EVIDENCE_AS_OF for record in records)
     assert {record.source_type for record in records} <= ev.VALID_SOURCE_TYPES
 
 

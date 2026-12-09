@@ -85,6 +85,15 @@ def test_claims_loaded(corpus):
     assert "fastest_growing_sector" in ids
 
 
+def test_biomimetics_and_source_reconciliation_registers(corpus):
+    assert len(corpus.biomimetics.principles) == 6
+    assert len(corpus.biomimetics.physical_bounds) == 16
+    assert corpus.source_reconciliation_summary()["total"] == 15
+    for principle in corpus.biomimetics.principles:
+        for capability_id in principle.capability_ids:
+            assert capability_id in corpus.tech_tree
+
+
 def test_frontier_sectors_present(corpus):
     frontier = corpus.frontier_sectors()
     ids = {s.id for s in frontier}

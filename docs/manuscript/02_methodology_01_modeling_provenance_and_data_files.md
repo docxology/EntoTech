@@ -55,7 +55,7 @@ and FAO consumer counts. **Vendor market-research figures stay ESTIMATE on purpo
 — even when sourced — because the firms disagree 5–15× and their methodologies are
 unauditable; a sourced *range* is honest, a sourced *fact* would not be. (Two seed
 values that were materially wrong were corrected this pass: biomedical fibroin
-$1.8B→$0.3B; maggot therapy $0.25B→$0.015B.) The document states this openly rather
+$1.8B→$0.06B; maggot therapy $0.25B→$0.015B.) The document states this openly rather
 than dressing triangulated numbers as facts; the provenance figure below renders
 the live mix.
 

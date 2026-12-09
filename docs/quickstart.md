@@ -10,10 +10,11 @@ The rendered-output audit checks the actual HTML.
 ```bash
 uv sync                                                   # install deps
 uv run python scripts/build_corpus.py                     # load + summarize the corpus
-uv run python scripts/render_figures.py                   # write cover + 35 body figures to output/figures/
+uv run python scripts/render_figures.py                   # write cover + 37 body figures to output/figures/
 uv run python scripts/validate_figures.py                 # write figure_manifest.json + contact sheets
 uv run python scripts/generate_manuscript_variables.py    # derive manuscript numbers + List of Figures
 uv run python scripts/build_manuscript.py                 # assemble output/manuscript.{md,html,pdf}
+uv run python scripts/package_release.py                  # copy reviewed PDF to release/ + checksums + manifest
 uv run python scripts/audit_rendered_outputs.py --check   # reject raw tokens / render-hostile prose
 uv run python scripts/audit_documentation_contracts.py --check
 uv run pytest --cov=src/entotech --cov-fail-under=90      # real-input suite and coverage
@@ -26,6 +27,23 @@ formal core.
 > sidecars that `render_figures.py` writes. Run render before validate — validating
 > stale PNGs without first re-rendering marks every figure's layout rubric as
 > missing and can produce spurious failures.
+
+## Tracked release PDF
+
+`output/` is disposable; `release/` is the reviewed publication handoff. After
+the build and audits pass, `scripts/package_release.py` copies
+`output/manuscript.pdf` to `release/EntoTech-manuscript.pdf`, writes
+`release/manifest.json` (checksum, size, pages, figure count, source HEAD, build
+commands), and refreshes `release/SHA256SUMS`. Verify the tracked bundle with:
+
+```bash
+cd release
+shasum -a 256 -c SHA256SUMS
+jq . manifest.json
+```
+
+Commit the PDF, manifest, and checksum file together. `release/README.md`
+records the regeneration contract.
 
 ## Template sidecar
 
@@ -64,9 +82,13 @@ headline tables bound to the engine so prose numbers cannot silently drift.
 - `src/entotech/` — calculations only (no hardcoded domain numbers; a test guards this).
 - `scripts/` — thin I/O orchestrators (corpus build, variables, figures, manuscript).
 - `docs/manuscript/` — modular sections (`NN_*.md`) + `_generated/` derived artifacts.
-- `output/figures/` — cover + 35 deterministic body PNGs; `output/manuscript.{md,html,pdf}` — the built document.
+- `output/figures/` — cover + 37 deterministic body PNGs; `output/manuscript.{md,html,pdf}` — the disposable built document.
+- `release/` — tracked publication PDF, checksum file, provenance manifest, and regeneration notes.
 - `data/visualization_scholarship.yaml` — source-backed FACT/ESTIMATE/MODEL disclosure guidance for the visualization audit.
+- `data/biomimetics.yaml` — morphology→capability principles and physical bounds bound to named Lean theorems.
+- `data/source_reconciliation.yaml` — advisory vendor-source access/edition ledger; it never promotes a vendor figure to FACT.
 - `docs/market_research_dossier.md` — sourcing dossier with triangulation + honest gaps.
+- `docs/market_source_reconciliation.md` — human-readable companion to the reconciliation ledger.
 
 See [architecture.md](architecture.md) for the module/data-flow map and
 [testing_philosophy.md](testing_philosophy.md) for the real-input testing posture.

@@ -9,7 +9,7 @@ biomaterial.
 
 | | |
 | --- | --- |
-| **Subsectors** | biomedical silk fibroin ($0.3B, 12% — DataIntelo $318M 2023 [FIBROIN]; *corrected down from a $1.8B seed that was ~6× too high*) · engineered/recombinant silk ($0.6B, 20% — vendor spread $0.4–2.4B) · technical textile silk ($3.6B, 5%) — *listed slices cover ~$4.5B of the $6.0B scope; the balance is unlisted traditional/raw and broader recombinant scope* |
+| **Subsectors** | biomedical silk fibroin ($0.06B, 14% — DataIntelo live 54.0M 2025 [FIBROIN]; *older 318–488M editions are unverified; corrected down from a $1.8B seed*) · engineered/recombinant silk ($0.6B, 20% — vendor spread $0.4–2.4B) · technical textile silk ($3.6B, 5%) — *listed slices cover ~$4.26B of the $6.0B scope; the balance is unlisted traditional/raw and broader recombinant scope* |
 | **Business models** | biomedical fibroin supply · engineered-protein licensing · cosmetic ingredient · textile |
 | **Drivers** | biocompatible-material demand · petrochemical-textile substitution · regenerative medicine |
 | **Key risks** | recombinant scale-up cost · synthetic competition · labor-intensive traditional silk |

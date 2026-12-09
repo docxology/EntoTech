@@ -56,7 +56,7 @@ is and is *not*: the composite risk is a **deterministic quality score** (a blen
 maturity (9−TRL)/8 and provenance confidence), **not a return volatility**. It has no
 variance, so the Markowitz diversification formula does **not** apply — splitting
 capital across two equally-immature sectors does not reduce maturity risk, and a
-"diversified" √Σwᵢ²riskᵢ² bound here would be a category error (a meaningless artifact
+"diversified" sqrtΣwᵢ²riskᵢ² bound here would be a category error (a meaningless artifact
 of squaring weights, not real risk reduction). The only meaningful aggregation of a
 quality score is its capital-weighted average. The *genuine* diversification bracket —
 where there is real CAGR variance to diversify — is the Monte-Carlo vs scenario-fan

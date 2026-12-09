@@ -12,6 +12,28 @@ from entotech.project_paths import PROJECT_ROOT
 LEAN_SOURCES = (
     PROJECT_ROOT / "EntoTechFormal.lean",
     PROJECT_ROOT / "EntoTechFormal" / "Core.lean",
+    PROJECT_ROOT / "EntoTechFormal" / "PhysicalBounds.lean",
+)
+
+PHYSICAL_BOUND_THEOREMS = (
+    "area_scaling",
+    "volume_scaling",
+    "strength_scaling",
+    "bending_stiffness_scaling",
+    "metabolic_power_scaling",
+    "square_cube_gap",
+    "flight_power_exponent_gap",
+    "flight_power_per_mass_gap",
+    "plateau_triple_junction",
+    "hexagon_interior_angle",
+    "rhombic_cell_closure_cos_sq",
+    "rhombic_cell_closure_sin_sq",
+    "rhombic_cell_closure_tan_sq",
+    "rhombic_interior_obtuse_cos",
+    "rhombic_interior_acute_cos",
+    "q10_power_monotone",
+    "bilayer_bending_energy_nonnegative",
+    "bilayer_curvature_square",
 )
 
 
@@ -41,3 +63,9 @@ def test_lean_formal_core_has_no_unproven_markers_or_axioms():
         assert "sorry" not in text
         assert "\naxiom " not in text
         assert "\nopaque " not in text
+
+
+def test_physical_bounds_declares_documented_theorems():
+    text = (PROJECT_ROOT / "EntoTechFormal" / "PhysicalBounds.lean").read_text(encoding="utf-8")
+    missing = [name for name in PHYSICAL_BOUND_THEOREMS if f"theorem {name}" not in text]
+    assert not missing, f"Missing PhysicalBounds theorem declarations: {missing}"

@@ -4,9 +4,9 @@
   external Cross-Forge/Advisor sign-off, which cannot be truthfully completed
   inside this workspace.
 - **Owner:** DAF
-- **Last reviewed:** 2026-08-05 (round 4 hostile re-scan; round 5 deepest
-  review + internet-research refresh — code robustness, test depth, doc/citation
-  accuracy, and a verified-current evidence dossier)
+- **Last reviewed:** 2026-12-09 (round 6 morphology, physical bounds, and
+  vendor-source reconciliation; round 5 deepest review + internet-research
+  refresh; round 4 hostile re-scan)
 
 This is the human-readable companion to `tasks.yaml`. On 2026-08-05 a fresh
 8-axis hostile re-scan was run over the tree (numerical engines, data/model
@@ -14,6 +14,65 @@ loaders, figure pipeline, scripts, docs/prose, tests, Lean core, release
 sequence). The full gate was executed and every validated finding was
 implemented and verified below. This pass also found and fixed a red release
 gate that the previous round's "release-ready" claim had missed.
+
+On 2026-12-09 a sixth pass added the bio-inspired morphology layer, the Lean
+physical-bounds module, two figures, and the vendor-source reconciliation
+ledger, then hardened the numeric engines and loaders fail-closed. The release
+status is unchanged — **LOCAL ENGINEERING CLOSED** — and the only open item
+remains the external Cross-Forge/Advisor sign-off.
+
+## Completed — Round 6 (2026-12-09) morphology, physical bounds, and source reconciliation
+
+The sixth pass added a bio-inspired capability layer and reconciled every vendor
+market claim the corpus cites, without promoting a single vendor figure. The
+release is still **LOCAL ENGINEERING CLOSED**; the external sign-off remains the
+only open item.
+
+- **Lean physical bounds (`EntoTechFormal/PhysicalBounds.lean`, new).** 16 proved
+  identities — Euclidean area/volume scaling, constant-stress strength, beam
+  bending stiffness, the square–cube gap, the Thompson flight-power residual,
+  hexagon 120° and Plateau triple-junction arithmetic, the Q10 monotonicity
+  lemma, and bilayer bending/curvature identities — plus the rhombic half-angle
+  correction (`cos²θ = 1/3`, `sin²θ = 2/3`, `tan²θ = 2`) and the distinct
+  obtuse/acute interior-angle cosines (`−1/3` / `+1/3`). The module proves
+  geometry and algebra only; empirical exponents stay in YAML as ESTIMATE.
+- **Tech Tree (6 new nodes).** `morphological_characterization`,
+  `bioinspired_cellular_structures`, `passive_ventilation_architecture`,
+  `structural_color_photonic`, `silk_chitin_nanomechanics`, and
+  `developmental_morphogenesis_modeling` join the tree: now **36 nodes / 49
+  edges / depth 7**, with the bio-inspired block grouped by epistemic status
+  rather than product line.
+- **Biomimetics register (`data/biomimetics.yaml`, new + loader).** Six
+  morphology→capability principles (wasp comb, termite-mound ventilation,
+  butterfly pigment patterning, silk β-sheet nanoconfinement, Drosophila
+  morphogenesis, tracheal oxygen scaling) and 16 physical bounds. The loader
+  binds theorem names to the Lean module, capability/sector links to the Tech
+  Tree and sectors, and evidence keys to the evidence register; evidence now
+  totals **182 records**.
+- **Two new body figures (36–37).** `biomimetic_transfer` ranks the six
+  principles by minimum linked capability TRL with evidence/sector annotations;
+  `physical_scaling_bounds` separates exact scaling/angle identities from
+  empirical exponents. The registry is now **37 body figures plus cover**, and
+  the figure contract, footer provenance, and sidecar `png_sha256` binding were
+  extended to both.
+- **Source reconciliation ledger (`data/source_reconciliation.yaml`, new +
+  loader + `docs/market_source_reconciliation.md`).** 15 citation keys / 16
+  URLs re-checked live and via Wayback on 2026-12-09: **9 accessible, 5 blocked,
+  1 partial**. Corrections applied to FIBROIN, CHITOSAN, MDT, SMART-PEST, and
+  BSF-CAPACITY (plus the POLLINATION-MKT base year). No vendor value was
+  promoted to FACT and no market value changed.
+- **Fail-closed hardening (9 review findings).** Numeric-domain guards across
+  analysis/business-plan/projection/simulation, plus loader and figure-sidecar
+  hardening (duplicate IDs, dangling capability/sector/evidence links, missing
+  Lean theorem names, URL/date/schema negatives, and PNG↔sidecar fingerprint
+  mismatches).
+- **Tests.** New `tests/test_biomimetics.py`, `tests/test_source_reconciliation.py`,
+  `tests/test_numeric_guards.py`, and `tests/test_loader_hardening.py` cover
+  real registers, negative schema cases, theorem-name binding, and sidecar
+  fingerprints; existing figure/manuscript/corpus tests were extended.
+- **Manuscript.** New §5.6–5.9 (`05_tech_tree_01_bioinspired_capabilities.md`),
+  §9.8 vendor-source reconciliation, and §10.7
+  (`10_frontier_technologies_01_synthetic_morphology.md`).
 
 ## Completed — Round 5 (2026-08-05) deepest review + improvement pass
 
@@ -181,7 +240,7 @@ snapshot anchored to `EVIDENCE_AS_OF`; figure-registry sync guard; figure
 byte-reproducibility test; stale `.layout.json` cleanup with suffix-replacement
 naming; manifest failing on stale/orphaned layout sidecars with graceful
 malformed-sidecar degradation; full-tree `mypy src scripts tests` green (58
-files); the released 35 body figures + cover with captioned registry; and the
+files); the released 37 body figures + cover with captioned registry; and the
 two release-gate audits (`audit_rendered_outputs.py --check`,
 `audit_documentation_contracts.py --check`) that reject render-hostile prose,
 stale phrases, and method/figure traceability drift. Those gates were re-run

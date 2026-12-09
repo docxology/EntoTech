@@ -8,8 +8,8 @@ meta:
     policy, and evidence thresholds do not live as hidden Python literals.
 
 as_of:
-  value: "2026-08-05"
-  source: "EntoTech reproducibility snapshot date: anchors the evidence-quality audit and generated evidence_quality_as_of label so a dated bundle is reproducible"
+  value: "2026-12-09"
+  source: "EntoTech reproducibility snapshot date (2026-12-09 morphology, source-reconciliation, and physical-bounds refresh): anchors the evidence-quality audit and generated evidence_quality_as_of label so a dated bundle is reproducible"
   confidence: high
   tag: MODEL
 

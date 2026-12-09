@@ -11,6 +11,7 @@ from collections import Counter
 from typing import TypedDict
 
 from entotech import analysis as an
+from entotech import biomimetics as bm
 from entotech import business_plan as bp
 from entotech import figures
 from entotech import learning_curve as lc
@@ -192,6 +193,8 @@ def build_variables(corpus: EntoTechCorpus) -> dict:
     plan_by_id = {plan.id: plan for plan in plans}
     best_irr_plan = max(plans, key=lambda plan: plan.irr())
     feed_plan = plan_by_id["bsf_feed_plant"]
+    biomimetic_summary = corpus.biomimetic_summary()
+    source_reconciliation_summary = corpus.source_reconciliation_summary()
     return {
         "sector_count": len(corpus.sectors),
         "frontier_sector_count": len(corpus.frontier_sectors()),
@@ -259,6 +262,51 @@ def build_variables(corpus: EntoTechCorpus) -> dict:
         "tech_tree_nodes": corpus.tech_tree.number_of_nodes(),
         "tech_tree_edges": corpus.tech_tree.number_of_edges(),
         "tech_tree_critical_depth": tt.longest_chain_length(corpus.tech_tree),
+        "biomimetics_principle_count": biomimetic_summary["principle_count"],
+        "biomimetics_physical_bound_count": biomimetic_summary["bound_count"],
+        "biomimetics_capability_count": biomimetic_summary["capability_count"],
+        "biomimetics_sector_count": biomimetic_summary["sector_count"],
+        "biomimetics_min_capability_trl": biomimetic_summary["min_capability_trl"],
+        "biomimetics_transfer_status_counts": biomimetic_summary["transfer_status_counts"],
+        "biomimetics_principles": [
+            {
+                "id": principle.id,
+                "name": principle.name,
+                "morphology_layer": principle.morphology_layer,
+                "transfer_status": principle.transfer_status,
+                "min_trl": min(
+                    corpus.tech_tree.nodes[capability_id]["trl"]
+                    for capability_id in principle.capability_ids
+                ),
+                "capability_ids": list(principle.capability_ids),
+                "sector_ids": list(principle.sector_ids),
+                "evidence_keys": list(principle.evidence_keys),
+                "evidence_count": len(principle.evidence_keys),
+                "sector_count": len(principle.sector_ids),
+                "bound_count": len(principle.formal_bound_ids),
+            }
+            for principle in corpus.biomimetics.principles
+        ],
+        "biomimetics_physical_bound_rows": bm.physical_bound_rows(corpus.biomimetics),
+        "source_reconciliation_total": source_reconciliation_summary["total"],
+        "source_reconciliation_accessible_count": source_reconciliation_summary["accessible_count"],
+        "source_reconciliation_unresolved_count": source_reconciliation_summary["unresolved_count"],
+        "source_reconciliation_status_counts": source_reconciliation_summary["status_counts"],
+        "source_reconciliation_publisher_count": source_reconciliation_summary["publisher_count"],
+        "source_reconciliation_rows": [
+            {
+                "citation_key": advisory.citation_key,
+                "publisher": advisory.publisher,
+                "report_title": advisory.report_title,
+                "edition": advisory.edition,
+                "claim_summary": advisory.claim_summary,
+                "claim_kind": advisory.claim_kind,
+                "access_status": advisory.access_status,
+                "http_status": advisory.http_status,
+                "reconciliation": advisory.reconciliation,
+            }
+            for advisory in corpus.source_reconciliation.advisories
+        ],
         "horizon_years": HORIZON_YEARS,
         "fermi_feed_point_musd": round(feed.estimate(), 0),
         "fermi_feed_point_busd": round(feed.estimate() / 1000, 1),
@@ -643,6 +691,9 @@ def to_markdown(v: dict) -> str:
         "top_growth_share",
         "overlap_scenario_rows",
         "portfolio_sensitivity_rows",
+        "biomimetics_principles",
+        "biomimetics_physical_bound_rows",
+        "source_reconciliation_rows",
     }
     for k, val in v.items():
         if k in _scalar_skip:
