@@ -16,6 +16,16 @@ The 37 numbered body figures render to `output/figures/` and are catalogued in
 the generated [`list_of_figures.md`](_generated/list_of_figures.md). The reviewed
 publication target is a 112-page PDF.
 
+## Publication packet
+
+The native edition's local publication packet is audited by
+[`scripts/audit_publication_readiness.py`](../../scripts/audit_publication_readiness.py),
+which reports local readiness separately from the external actions. Citation
+metadata lives in [`CITATION.cff`](../../CITATION.cff), and the handoff record is
+[`docs/publication_readiness.md`](../publication_readiness.md). External
+Cross-Forge/Advisor sign-off and DOI assignment remain pending and are not
+claimed here.
+
 ## Usage
 
 Run the [standalone build](../quickstart.md#standalone-build) to assemble these

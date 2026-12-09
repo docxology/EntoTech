@@ -5,7 +5,7 @@ Directory `entotech` inside the `entotech/src` tree of EntoTech.
 Part of the `entotech/src` EntoTech project.
 
 ## Contents
-Files: `AGENTS.md`, `README.md`, `__init__.py`, `analysis.py`, `biomimetics.py`, `business_plan.py`, `claims.py`, `config.py`, `corpus.py`, `documentation_contracts.py`, `evidence.py`, `fermi.py`, `figure_quality.py`, `figure_validation.py`, `figures.py`, `learning_curve.py`, `manuscript_build.py`, `manuscript_variables.py`, `methodology.py`, `milestones.py`, `project_paths.py`, `projections.py`, `provenance.py`, `recalibration.py`, `render_audit.py`, `sectors.py`, `simulation.py`, `source_reconciliation.py`, `tech_tree.py`, `visual_abstracts.py`, `visualization_scholarship.py`
+Files: `AGENTS.md`, `README.md`, `__init__.py`, `analysis.py`, `biomimetics.py`, `business_plan.py`, `claims.py`, `config.py`, `corpus.py`, `documentation_contracts.py`, `evidence.py`, `fermi.py`, `figure_quality.py`, `figure_validation.py`, `figures.py`, `learning_curve.py`, `manuscript_build.py`, `manuscript_variables.py`, `methodology.py`, `milestones.py`, `project_paths.py`, `projections.py`, `provenance.py`, `publication_audit.py`, `recalibration.py`, `render_audit.py`, `sectors.py`, `simulation.py`, `source_reconciliation.py`, `tech_tree.py`, `visual_abstracts.py`, `visualization_scholarship.py`
 
 ## Register loaders
 
@@ -37,6 +37,20 @@ Files: `AGENTS.md`, `README.md`, `__init__.py`, `analysis.py`, `biomimetics.py`,
   `render_visual_abstracts(corpus, out_dir)` writes 16:9 PNGs plus
   `.layout.json` readability sidecars to `output/abstracts/`
   (`project_paths.ABSTRACTS_DIR`).
+
+## Publication readiness
+
+- `publication_audit.py` — `audit_publication()` returns a
+  `PublicationAuditReport` that separates two kinds of result. `findings` are
+  local, in-repository defects (citation/manifest identity drift, a stale release
+  checksum, a PDF that does not carry the manuscript title) and `local_ready` is
+  true exactly when they are empty. `external_actions` are steps that cannot be
+  completed inside the checkout — Cross-Forge/Advisor sign-off, DOI assignment,
+  archive deposit, and Template edition validation — and are never counted as
+  local failures. Optional `pdfinfo` / `pdftotext` checks are recorded and
+  skipped, not failed, when those tools are absent. The report covers
+  `CITATION.cff`, `docs/manuscript/config.yaml`, `pyproject.toml`, the release
+  manifest and checksums, and the release PDF's front matter.
 
 ## Usage
 - See `../../README.md` for how this directory is produced and used.

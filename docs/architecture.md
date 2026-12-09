@@ -66,6 +66,7 @@ size, pages, figure count, source HEAD, build commands) and `SHA256SUMS`.
 | `evidence.py` | Diligence evidence-register loader: source-strength ranking, freshness cutoff, and fail-closed schema/key validation. |
 | `methodology.py` | Loader for `data/methodology.yaml` methodology constants, source-freshness/ERA bands, and audit thresholds. |
 | `figure_quality.py` | Layout-readability metrics (font size, clipped/overlapping text) for rendered figures. |
+| `publication_audit.py` | Publication-readiness audit that separates in-repository findings (citation metadata, manifest, checksums, PDF front matter) from external actions (Cross-Forge/Advisor sign-off, DOI assignment, archive deposit, Template edition validation); `local_ready` is true exactly when the local findings are empty. |
 
 ## Bio-inspired and reconciliation registers
 
@@ -92,6 +93,7 @@ vendor figure to FACT.
 | `validate_figures.py` | Validate rendered PNGs against the registry and write `output/figures/figure_manifest.json`, contact sheets, and the figure audit report. |
 | `audit_rendered_outputs.py` | Rendered output audits reject raw placeholders, raw pipe tokens, and prose patterns that break HTML/PDF output. |
 | `audit_documentation_contracts.py` | Release gate for required docs, stale phrases, generated method variables, rendered method-grounding prose, and manifest traceability. |
+| `audit_publication_readiness.py` | Release gate for the publication packet: prints the report, and `--check` exits nonzero only on local findings; external actions are listed separately and never counted as local failures. |
 | `z_generate_manuscript_variables.py` | Template-pipeline hydration hook: mirrors the resolved manuscript into `output/manuscript/` for the sibling template renderer (invoked by exact name by the template engine). |
 | `build_manuscript.py` | Assemble + render the document (below). |
 | `package_release.py` | Copy the reviewed `output/manuscript.pdf` into tracked `release/`, then write `manifest.json` and `SHA256SUMS`; refuses when the PDF is absent. |

@@ -5,8 +5,15 @@ directory is tracked. The only binary here is the built manuscript PDF, a
 112-page release whose front matter carries the cover graphical abstract and
 four full-page visual abstracts on pages 2–5. The JSON manifest records the PDF
 checksum, byte size, page count, body-figure count, `visual_abstract_count: 4`
-(for the front-matter abstracts, alongside the 37 numbered body figures), source
-HEAD, and the exact build commands.
+(for the front-matter abstracts, alongside the 37 numbered body figures),
+manuscript version, DOI state, citation file (`CITATION.cff`), source HEAD, and
+the exact build commands.
+
+Citation metadata lives in [`CITATION.cff`](../CITATION.cff). The handoff record
+is [`docs/publication_readiness.md`](../docs/publication_readiness.md): it states
+that the local publication packet is ready while Cross-Forge/Advisor sign-off, DOI
+assignment, and archive deposit remain pending external actions. This directory
+does not assert that those external steps are complete.
 
 ## Verify
 

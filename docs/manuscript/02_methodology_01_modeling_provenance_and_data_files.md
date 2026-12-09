@@ -66,7 +66,7 @@ the live mix.
 | File | Holds |
 | --- | --- |
 | `sectors.yaml` | 12 sectors × subsectors: market, CAGR, TRL, players, business models, drivers, risks |
-| `tech_tree.yaml` | 30 capability nodes + dependency edges (a DAG) |
+| `tech_tree.yaml` | 36 capability nodes + dependency edges (a DAG) |
 | `fermi_models.yaml` | Factor-decomposed Fermi estimates with low/mid/high bands |
 | `projections.yaml` | Per-sector TAM/SAM/SOM, logistic-adoption knobs, scenario multipliers |
 | `business_plans.yaml` | Archetypal unit-economics + cash-flow series |

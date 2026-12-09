@@ -69,6 +69,9 @@ def main() -> int:
     manifest = {
         "artifact": release_pdf.relative_to(PROJECT_ROOT).as_posix(),
         "title": paper_metadata()["title"],
+        "manuscript_version": paper_metadata()["version"],
+        "doi": paper_metadata()["doi"],
+        "citation_file": "CITATION.cff",
         "source_head": _source_head(),
         "generated_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),  # noqa: UP017
         "pdf_sha256": pdf_sha256,

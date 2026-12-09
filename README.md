@@ -243,13 +243,17 @@ uv run mypy src scripts tests
 lake build
 uv run python scripts/audit_rendered_outputs.py --check
 uv run python scripts/audit_documentation_contracts.py --check
+uv run python scripts/audit_publication_readiness.py --check
 uv run python scripts/validate_figures.py
 ```
 
-The latest verified pass reported **92.84%** coverage across 5,918 statements,
-a clean `mypy` run over 75 files, clean Ruff checks, a 5-job Lean build, 38 valid
-figure entries, and zero findings from both audits. The release manifest is the
-authoritative record of the published artifact.
+The latest verified pass reported **91.80%** coverage across 6,272 statements,
+a clean `mypy` run over 78 files, clean Ruff checks, a 5-job Lean build, 38 valid
+figure entries, zero findings from the rendered-output and documentation audits,
+and a publication audit with `local_ready: true` and zero local findings at the
+2026-12-09 release pass. That audit reports external actions separately; see
+[Publication readiness](docs/publication_readiness.md). The release manifest is
+the authoritative record of the published artifact.
 
 ## Documentation
 
@@ -262,6 +266,7 @@ authoritative record of the published artifact.
 | [Visualization guide](docs/visualization_guide.md) | Figure roles, cover and visual-abstract front matter, captions, layout rubric, provenance footers |
 | [Market research dossier](docs/market_research_dossier.md) | Triangulation, vendor spreads, and sourced anchors |
 | [Source reconciliation](docs/market_source_reconciliation.md) | 15-key / 16-URL vendor edition and access ledger |
+| [Publication readiness](docs/publication_readiness.md) | Local packet status, local gate results, and the external actions that remain |
 | [Manuscript status](docs/manuscript/MANUSCRIPT_STATUS.md) | Edition readiness and retained limits |
 
 ## Contributing
@@ -278,7 +283,13 @@ authoritative record of the published artifact.
 
 ## Citation and license
 
-If you use this framework, cite the PDF and this repository. The DOI is forthcoming.
+If you use this framework, cite the PDF and this repository. Citation metadata for
+manuscript version **0.1.0** is in [CITATION.cff](CITATION.cff). The DOI is
+forthcoming and not yet assigned. The local publication packet is ready: the
+publication audit reports `local_ready: true` with zero local findings, while
+Cross-Forge/Advisor sign-off, DOI assignment, and archive deposit remain external
+actions, tracked in [Publication readiness](docs/publication_readiness.md).
+
 Code and data are released under the MIT license; third-party source quotations
 retain their original terms. See [LICENSE](LICENSE) and
 [release/README.md](release/README.md).
