@@ -52,7 +52,7 @@ only open item.
 - **Two new body figures (36–37).** `biomimetic_transfer` ranks the six
   principles by minimum linked capability TRL with evidence/sector annotations;
   `physical_scaling_bounds` separates exact scaling/angle identities from
-  empirical exponents. The registry is now **37 body figures plus cover**, and
+  empirical exponents. The registry is now **37 body figures plus cover and four full-page visual abstracts**, and
   the figure contract, footer provenance, and sidecar `png_sha256` binding were
   extended to both.
 - **Source reconciliation ledger (`data/source_reconciliation.yaml`, new +

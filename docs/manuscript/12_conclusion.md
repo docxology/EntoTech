@@ -78,8 +78,13 @@ comparison that turns the independence caveat into a computed scenario pair, plu
 register whose dimensionless scaling identities are Lean-checked while its empirical
 coefficients stay provenance-tagged
 ([bio-inspired capabilities](05_tech_tree_01_bioinspired_capabilities.md#sec-05-6)).
-Every method is tested against hand-checked properties; 37 figures render deterministically
-from the data (including a provenance dashboard of the live FACT/ESTIMATE/MODEL mix).
+Every method is tested against hand-checked properties. The PDF opens with a single
+cover graphical abstract on page 1, followed by four full-page visual abstracts on
+PDF pages 2–5, then Contents; the 37 numbered body figures follow, and all render
+deterministically from the data (including a provenance dashboard of the live
+FACT/ESTIMATE/MODEL mix). The cover and body figures write to `output/figures/`,
+the front-matter abstracts to `output/abstracts/`, and the reviewed release is a
+112-page PDF.
 
 Because every number lives in provenance-tagged YAML and every calculation is
 tested, this is a **falsifiable, re-runnable instrument**, not a static report. The

@@ -22,8 +22,20 @@
   fibroin, chitosan, maggot, smart-pest, and BSF-CAPACITY corrections. No vendor
   figure was promoted to FACT.
 
+## Front matter and publication target
+
+- **Cover:** the PDF opens on a redesigned cover carrying the cover graphical
+  abstract.
+- **Visual abstracts:** four full-page visual abstracts occupy PDF pages 2–5,
+  immediately after the cover and before the Contents. They are front matter,
+  not numbered body figures, and their images render to `output/abstracts/`.
+- **Body figures:** 37 numbered body figures follow in the manuscript body; the
+  generated List of Figures numbers these only.
+- **Publication target:** the assembled manuscript is a 112-page PDF.
+
 ## Edition checks
 
-The standalone build produces the native PDF and HTML under the project’s
-release gates. The separate Template edition awaits evidence reconciliation
-for numeric references and source annotations. [Build instructions](../quickstart.md)
+The standalone build produces the native PDF (112 pages at the reviewed target)
+and HTML under the project’s release gates. The separate Template edition awaits
+evidence reconciliation for numeric references and source annotations.
+[Build instructions](../quickstart.md)

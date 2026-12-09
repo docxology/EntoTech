@@ -31,11 +31,14 @@ REQUIRED_DOCS = (
 
 REQUIRED_TERMS: dict[Path, tuple[str, ...]] = {
     PROJECT_ROOT / "AGENTS.md": (
-        "37 body figures plus cover",
+        "37 body figures, four full-page visual abstracts, plus cover",
         "audit_rendered_outputs.py",
         "audit_documentation_contracts.py",
         "data/methodology.yaml",
         "scripts/package_release.py",
+        "four full-page visual abstracts",
+        "output/abstracts/",
+        "112-page",
     ),
     PROJECT_ROOT / "README.md": (
         "scripts/validate_figures.py",
@@ -44,6 +47,8 @@ REQUIRED_TERMS: dict[Path, tuple[str, ...]] = {
         "audit_rendered_outputs.py",
         "scripts/package_release.py",
         "release/SHA256SUMS",
+        "112-page PDF",
+        "output/abstracts/",
     ),
     DOCS_DIR / "architecture.md": (
         "validate_figures.py",
@@ -86,6 +91,10 @@ REQUIRED_TERMS: dict[Path, tuple[str, ...]] = {
         "ESTIMATE",
         "Honest gaps",
     ),
+    PROJECT_ROOT / "release" / "README.md": (
+        "112-page",
+        "visual_abstract_count: 4",
+    ),
 }
 
 STALE_PHRASES = (
@@ -97,6 +106,10 @@ STALE_PHRASES = (
     "Methods-to-figure decision map",
     "2 frontier sectors",
     "35 body figures",
+    "108-page PDF",
+    "Three-panel graphical abstract",
+    "37 body figures plus cover",
+    "37 figures",
 )
 
 

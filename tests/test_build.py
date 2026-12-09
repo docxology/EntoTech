@@ -8,6 +8,7 @@ from pathlib import Path
 from entotech import manuscript_build
 from entotech.corpus import EntoTechCorpus
 from entotech.manuscript_variables import build_variables
+from entotech.visual_abstracts import VISUAL_ABSTRACT_ENTRIES
 
 
 def _load_render_figures():
@@ -109,6 +110,50 @@ def test_cover_metadata_links_are_rendered_for_html_and_pdf():
         r"{daniel@activeinference.institute}"
     ) in tex
     assert r"\href{https://doi.org/}{forthcoming}" in tex
+
+
+def test_cover_captions_describe_mixed_provenance_without_panel_count():
+    mod = _load_build()
+    for caption in (mod._cover_block(), mod._cover_html(), mod._cover_tex()):
+        assert "three-panel" not in caption.lower()
+        assert "Mixed-provenance synthesis" in caption
+
+
+def test_cover_tex_keeps_cover_image_after_caption_reword():
+    mod = _load_build()
+    tex = mod._cover_tex()
+    assert "three-panel" not in tex.lower()
+    assert r"\includegraphics" in tex
+    assert "figures/00_graphical_abstract.png" in tex
+
+
+def test_visual_abstracts_tex_emits_four_full_page_blocks_in_page_order():
+    mod = _load_build()
+    tex = mod._visual_abstracts_tex()
+    entries = sorted(VISUAL_ABSTRACT_ENTRIES, key=lambda entry: entry.page)
+
+    assert [entry.page for entry in entries] == [2, 3, 4, 5]
+    assert tex.startswith("\\newpage")
+    assert tex.count("\\newpage") == 5
+    image_lines = [line for line in tex.splitlines() if "\\includegraphics" in line]
+    assert len(image_lines) == 4
+    assert all(
+        "[width=\\textwidth,height=0.78\\textheight,keepaspectratio]" in line
+        for line in image_lines
+    )
+    positions = [tex.index(f"abstracts/{entry.filename}") for entry in entries]
+    assert positions == sorted(positions)
+    assert tex.count("Visual abstract") == 4
+    for index, entry in enumerate(entries, start=1):
+        assert f"Visual abstract {index} of 4" in tex
+        assert entry.title in tex
+
+    # The fourth block must close with its own page break so pandoc's table of
+    # contents starts on a fresh page (page 6) rather than the tail of page 5.
+    assert tex.rstrip().endswith("\\newpage")
+    trailer = tex.rsplit("\\end{center}", 1)[1].strip()
+    assert trailer == "\\newpage"
+    assert tex.rindex("\\newpage") > tex.rindex("\\end{center}")
 
 
 def test_manual_contents_excludes_cover_and_keeps_single_top_level_entries():

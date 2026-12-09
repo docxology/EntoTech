@@ -1,9 +1,12 @@
 # Release artifacts
 
 `release/` holds the reviewed publication snapshot. Unlike `output/`, this
-directory is tracked. The only binary here is the built manuscript PDF; the
-JSON manifest records the PDF checksum, byte size, page count, body-figure
-count, source HEAD, and the exact build commands.
+directory is tracked. The only binary here is the built manuscript PDF, a
+112-page release whose front matter carries the cover graphical abstract and
+four full-page visual abstracts on pages 2–5. The JSON manifest records the PDF
+checksum, byte size, page count, body-figure count, `visual_abstract_count: 4`
+(for the front-matter abstracts, alongside the 37 numbered body figures), source
+HEAD, and the exact build commands.
 
 ## Verify
 
@@ -32,7 +35,8 @@ files together after a review.
 
 ## Scope
 
-`output/` remains disposable and is never committed. This directory is the
+`output/` remains disposable and is never committed; both `output/figures/` and
+`output/abstracts/` are regenerated render targets. This directory is the
 explicit exception for a publication handoff; it is not a second source of
 truth. Every number in the PDF still traces to `data/*.yaml`, and every method
 claim still traces to the engine and its tests.
