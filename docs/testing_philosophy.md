@@ -22,10 +22,13 @@ follows nine rules.
    already-drifted payback cell during review. Because §3.1 and §8.1 are now
    auto-generated `{{table:…}}` includes and the headline numbers are `{{variable}}`
    placeholders, the consistency tests parse the *assembled* manuscript (and the
-   build fails loud on any unresolved placeholder). `tests/test_figures.py` binds the
-   figure registry to `render_all()` so the 37 body figures and captions stay in
-   lockstep, and `tests/test_build.py` exercises the assembly/templating pipeline
-   end to end.
+   build fails loud on any unresolved placeholder). `tests/test_figures.py` binds
+   the registry of 37 body figures to `render_all()` so captions stay in lockstep, and
+   `tests/test_build.py` exercises the assembly/templating pipeline end to end.
+   `tests/test_visual_abstracts.py` binds the four front-matter visual abstracts on
+   PDF pages 2–5 to their data builders and layout contract: each full-page
+   abstract is drawn from the live corpus and checked for no clipped text, no
+   overlaps, and a 9-point minimum body font.
 
 5. **Traceability is audited as data.** `analysis.method_validation_matrix()` and
    `analysis.method_lane_coverage_summary()` bind each figure lane to engine

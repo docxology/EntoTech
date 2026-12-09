@@ -41,6 +41,7 @@ from entotech.figures import (
     link_figure_references,
 )
 from entotech.project_paths import MANUSCRIPT_DIR, OUTPUT_DIR
+from entotech.visual_abstracts import VISUAL_ABSTRACT_ENTRIES
 
 GENERATED = MANUSCRIPT_DIR / "_generated"
 OUT_DIR = OUTPUT_DIR
@@ -546,8 +547,8 @@ def _cover_block() -> str:
         [
             figure_image_markdown(COVER_FIGURE_ENTRY),
             "",
-            "*Cover graphical abstract. Three-panel synthesis of corpus scale, market "
-            "range, provenance mix, and method coverage.*",
+            "*Cover graphical abstract. Mixed-provenance synthesis of corpus scale, "
+            "market range, provenance mix, and method coverage.*",
         ]
     )
     return "\n".join(lines)
@@ -641,7 +642,7 @@ def _cover_html() -> str:
             f'<img class="cover-abstract" src="figures/{COVER_FIGURE_ENTRY.filename}" '
             f'alt="{html_escape(COVER_FIGURE_ENTRY.alt_text)}">',
             '<p class="cover-caption">Cover graphical abstract. '
-            "Data-driven synthesis of corpus scale, "
+            "Mixed-provenance synthesis of corpus scale, "
             "evidence flow, market range, provenance mix, and decision surfaces.</p>",
             "</section>",
         ]
@@ -726,12 +727,45 @@ def _cover_tex() -> str:
             r"\vspace{0.8em}",
             r"\makebox[\textwidth][c]{\includegraphics[width=1.12\textwidth,height=0.62\textheight,keepaspectratio]{figures/00_graphical_abstract.png}}",
             r"\vspace{0.6em}",
-            r"{\small Cover graphical abstract. Data-driven synthesis of corpus scale, "
+            r"{\small Cover graphical abstract. Mixed-provenance synthesis of corpus scale, "
             r"evidence flow, market range, provenance mix, and decision surfaces.\par}",
             r"\end{center}",
             r"\end{titlepage}",
         ]
     )
+
+
+def _visual_abstracts_tex() -> str:
+    """Four full-page visual abstracts, one per page, in registry page order.
+
+    Each block starts with ``\newpage`` so the abstract pages follow the title page
+    and precede the table of contents and body supplied by pandoc. A trailing
+    ``\newpage`` ends the fourth block so pandoc's table of contents starts on a
+    fresh page instead of the bottom of the last abstract page.
+    """
+    entries = sorted(VISUAL_ABSTRACT_ENTRIES, key=lambda entry: entry.page)
+    total = len(entries)
+    blocks: list[str] = []
+    for index, entry in enumerate(entries, start=1):
+        blocks.extend(
+            [
+                r"\newpage",
+                r"\begin{center}",
+                rf"{{\small Visual abstract {index} of {total}\par}}",
+                r"\vspace{0.5em}",
+                rf"{{\Large\bfseries {_latex_escape(entry.title)}\par}}",
+                r"\vspace{1em}",
+                rf"\includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]"
+                rf"{{abstracts/{entry.filename}}}",
+                r"\vspace{0.75em}",
+                rf"{{\small {_latex_escape(entry.caption)}\par}}",
+                r"\end{center}",
+            ]
+        )
+    # Five breaks total: one leading each of the four blocks plus this trailing one,
+    # which keeps the table of contents off the tail of visual-abstract page 5.
+    blocks.append(r"\newpage")
+    return "\n".join(blocks)
 
 
 # -------------------------------------------------------------------------- render
@@ -812,7 +846,7 @@ def render() -> int:
         pdf_src = OUT_DIR / ".manuscript_pdf.md"
         pdf_src.write_text(pdf_text, encoding="utf-8")
         pdf_cover = OUT_DIR / ".manuscript_cover.tex"
-        pdf_cover.write_text(_cover_tex(), encoding="utf-8")
+        pdf_cover.write_text(_cover_tex() + "\n" + _visual_abstracts_tex(), encoding="utf-8")
         header_tex = (
             r"\usepackage{hyperref}"
             "\n"

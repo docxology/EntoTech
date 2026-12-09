@@ -13,6 +13,7 @@ PROJECT_ROOT: Path = Path(__file__).resolve().parents[2]
 DATA_DIR: Path = PROJECT_ROOT / "data"
 OUTPUT_DIR: Path = PROJECT_ROOT / "output"
 FIGURES_DIR: Path = OUTPUT_DIR / "figures"
+ABSTRACTS_DIR: Path = OUTPUT_DIR / "abstracts"
 RELEASE_DIR: Path = PROJECT_ROOT / "release"
 MANUSCRIPT_DIR: Path = PROJECT_ROOT / "docs" / "manuscript"
 
@@ -37,3 +38,4 @@ SOURCE_RECONCILIATION_YAML: Path = DATA_DIR / "source_reconciliation.yaml"
 def ensure_output_dirs() -> None:
     """Create output directories if absent (idempotent)."""
     FIGURES_DIR.mkdir(parents=True, exist_ok=True)
+    ABSTRACTS_DIR.mkdir(parents=True, exist_ok=True)

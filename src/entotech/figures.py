@@ -1413,12 +1413,18 @@ COVER_FIGURE_ENTRY = FigureEntry(
     number=0,
     slug="00_graphical_abstract",
     caption=(
-        "Three-panel graphical abstract summarizing the EntoTech corpus: sector count, "
-        "aggregate market scale, provenance mix, and figure/method coverage."
+        "Cover infographic synthesizing the EntoTech corpus: four headline KPI blocks "
+        f"(net {BASE_YEAR} market, {HORIZON_YEAR} base case, {HORIZON_YEAR} TAM cap, "
+        "evidence volume), one evidence-to-models-to-decisions chain, and a compact "
+        f"provenance strip. It fronts the {len(FIGURE_ENTRIES)} body figures and four "
+        "full-page visual abstracts."
     ),
     alt_text=(
-        "Graphical abstract with corpus scale, 2024 and 2035 market totals, "
-        "FACT/ESTIMATE/MODEL provenance share, and the 37-figure method coverage."
+        "Cover infographic with four KPI blocks "
+        f"(net {BASE_YEAR} market, {HORIZON_YEAR} base case, {HORIZON_YEAR} TAM cap, "
+        "evidence records), an evidence-to-models-to-decisions flow, a "
+        "FACT/ESTIMATE/MODEL provenance strip, and a marker for four visual "
+        f"abstracts inside; {len(FIGURE_ENTRIES)} body figures follow."
     ),
     section="Cover",
     role="executive_synthesis",
@@ -1635,8 +1641,8 @@ def _draw_cover_insect(ax: Any, motif: CoverInsectMotif, *, alpha: float = 0.9) 
                     facecolor="white",
                     edgecolor=motif.color,
                     linewidth=1.1,
-                    alpha=0.58,
-                    zorder=2.8,
+                    alpha=0.32 * alpha,
+                    zorder=1.3,
                 )
             )
     ax.add_patch(
@@ -1649,7 +1655,7 @@ def _draw_cover_insect(ax: Any, motif: CoverInsectMotif, *, alpha: float = 0.9) 
             edgecolor=motif.color,
             linewidth=1.0,
             alpha=alpha,
-            zorder=3.0,
+            zorder=1.5,
         )
     )
     ax.add_patch(
@@ -1662,7 +1668,7 @@ def _draw_cover_insect(ax: Any, motif: CoverInsectMotif, *, alpha: float = 0.9) 
             edgecolor=motif.color,
             linewidth=1.0,
             alpha=alpha,
-            zorder=3.0,
+            zorder=1.5,
         )
     )
     for offset in (-0.45, 0.0, 0.45):
@@ -1696,7 +1702,7 @@ def _draw_cover_insect(ax: Any, motif: CoverInsectMotif, *, alpha: float = 0.9) 
                 linewidth=1.0 * motif.scale,
                 alpha=alpha,
                 solid_capstyle="round",
-                zorder=2.9,
+                zorder=1.4,
             )
     for side in (-1, 1):
         antenna = _rotated_point(
@@ -1720,9 +1726,9 @@ def _draw_cover_insect(ax: Any, motif: CoverInsectMotif, *, alpha: float = 0.9) 
         [tail[1], motif.y],
         color="white",
         linewidth=0.9 * motif.scale,
-        alpha=0.5,
+        alpha=0.4 * alpha,
         solid_capstyle="round",
-        zorder=3.1,
+        zorder=1.6,
     )
 
 
@@ -1730,381 +1736,507 @@ def _draw_cover_insect(ax: Any, motif: CoverInsectMotif, *, alpha: float = 0.9) 
 # Public figure functions.
 # --------------------------------------------------------------------------- #
 def fig_graphical_abstract(corpus: EntoTechCorpus, path: Path) -> Path:
-    """Cover-only graphical abstract summarizing corpus scale and audit posture."""
+    """Cover infographic: four headline KPIs over one evidence-to-decision chain."""
     bd = corpus.provenance_breakdown()
-    fig, ax = plt.subplots(figsize=(18, 10))
-    fig.patch.set_facecolor("#f6f8f4")
-    fig.subplots_adjust(left=0.025, right=0.975, top=0.965, bottom=0.035)
-    ax.set_xlim(0, 1)
-    ax.set_ylim(0, 1)
-    ax.axis("off")
-    ax.set_facecolor("#f6f8f4")
-    ax.add_patch(Rectangle((0.0, 0.78), 1.0, 0.22, facecolor="#173d36", edgecolor="none"))
-    ax.add_patch(Rectangle((0.0, 0.758), 1.0, 0.022, facecolor=C_NEUTRAL_GREEN, edgecolor="none"))
-    ax.text(
-        0.055,
-        0.935,
-        "Entomology Technology (EntoTech)",
-        ha="left",
-        va="center",
-        fontsize=36,
-        fontweight="bold",
-        color="white",
-    )
-    ax.text(
-        0.055,
-        0.885,
-        (
-            "A configurable, evidence-registered framework for cross-sector "
-            "insect technology diligence"
-        ),
-        ha="left",
-        va="center",
-        fontsize=17,
-        color="#dceee6",
-    )
-    ax.text(
-        0.945,
-        0.925,
-        "Evidence -> Models -> Decisions",
-        ha="right",
-        va="center",
-        fontsize=16,
-        fontweight="bold",
-        color="#f3d39b",
-    )
-    ax.text(
-        0.945,
-        0.885,
-        "all headline values generated from data/*.yaml",
-        ha="right",
-        va="center",
-        fontsize=12,
-        color="#dceee6",
-        style="italic",
-    )
-    for motif in _cover_insect_motifs(corpus)[:10]:
-        _draw_cover_insect(ax, motif)
-
-    def panel(
-        x: float,
-        y: float,
-        w: float,
-        h: float,
-        title: str,
-        edge: str,
-        fill: str,
-    ) -> None:
-        ax.add_patch(
-            FancyBboxPatch(
-                (x, y),
-                w,
-                h,
-                boxstyle="round,pad=0.014,rounding_size=0.025",
-                linewidth=2.2,
-                edgecolor=edge,
-                facecolor=fill,
-                zorder=1,
-            )
-        )
-        ax.add_patch(
-            FancyBboxPatch(
-                (x + 0.013, y + h - 0.092),
-                w - 0.026,
-                0.066,
-                boxstyle="round,pad=0.007,rounding_size=0.014",
-                linewidth=0,
-                facecolor=edge,
-                alpha=0.12,
-                zorder=1.1,
-            )
-        )
-        ax.text(
-            x + 0.03,
-            y + h - 0.05,
-            title,
-            ha="left",
-            va="center",
-            fontsize=17,
-            fontweight="bold",
-            color=edge,
-            zorder=3,
-        )
-
-    panel(0.055, 0.29, 0.25, 0.42, "1. Evidence Register", C_NEUTRAL_GREEN, "#f3fbf5")
-    panel(0.375, 0.26, 0.25, 0.45, "2. Capability Core", C_ACCENT, "#fff8ef")
-    panel(0.695, 0.29, 0.25, 0.42, "3. Decision Outputs", C_ESTABLISHED, "#f2f7fc")
-
+    tam = an.aggregate_vs_tam(corpus)
     source_counts = Counter(
         record.source_type.replace("_", " ") for record in corpus.evidence_records
     )
     official = source_counts.get("official", 0)
     peer_reviewed = source_counts.get("peer reviewed", 0)
-    primary_source = source_counts.get("primary source", 0)
+    official_or_peer = official + peer_reviewed
     fact_records = sum(1 for record in corpus.evidence_records if record.tag == "FACT")
     estimate_records = sum(1 for record in corpus.evidence_records if record.tag == "ESTIMATE")
-    pre1500_records = [
-        record
-        for record in corpus.evidence_records
-        if record.topic == "premodern_entotech_history"
-        and isinstance(record.value, (int, float))
-        and record.value < 1500
-    ]
     latest_check = max(record.checked_date for record in corpus.evidence_records)
-    anchor_boxes = [
-        ("records", len(corpus.evidence_records), C_NEUTRAL_GREEN),
-        ("FACT", fact_records, C_NEUTRAL_GREEN),
-        ("ESTIMATE", estimate_records, C_ACCENT),
-        ("official", official, C_ESTABLISHED),
-        ("peer-reviewed", peer_reviewed, "#7b3294"),
-        ("pre-1500 texts", len(pre1500_records), C_NEUTRAL_DARK),
-    ]
-    for idx, (label, anchor_value, color) in enumerate(anchor_boxes):
-        col, row = idx % 2, idx // 2
-        x = 0.08 + col * 0.105
-        y = 0.535 - row * 0.095
-        ax.add_patch(
-            FancyBboxPatch(
-                (x, y),
-                0.095,
-                0.078,
-                boxstyle="round,pad=0.01,rounding_size=0.012",
-                linewidth=1.5,
-                edgecolor=color,
-                facecolor="white",
-            )
-        )
-        ax.text(
-            x + 0.0475,
-            y + 0.047,
-            f"{anchor_value}",
-            ha="center",
-            va="center",
-            fontsize=19,
-            fontweight="bold",
-            color=color,
-        )
-        ax.text(
-            x + 0.0475,
-            y + 0.018,
-            label.upper(),
-            ha="center",
-            va="center",
-            fontsize=10,
-            fontweight="bold",
-        )
-    ax.text(
-        0.18,
-        0.318,
-        (
-            f"latest checked {latest_check.isoformat()}\n"
-            f"{primary_source} primary-source rows; source keys retained in manifest"
-        ),
-        ha="center",
-        va="center",
-        fontsize=9.2,
-        color=C_NEUTRAL_DARK,
-    )
+    frontier_count = len(corpus.frontier_sectors())
+    frontier_unit = "sector" if frontier_count == 1 else "sectors"
+    breach_count = len(tam.breaches)
+    breach_unit = "breach" if breach_count == 1 else "breaches"
+    figure_count = len(FIGURE_ENTRIES)
+    source_key_count = len(corpus_source_keys(corpus))
+    # Fixed document structure: the cover fronts four full-page visual abstracts.
+    visual_abstract_count = 4
+    n_nodes = corpus.tech_tree.number_of_nodes()
+    n_edges = corpus.tech_tree.number_of_edges()
+    fact_share = bd.get("FACT", 0.0) * 100
+    estimate_share = bd.get("ESTIMATE", 0.0) * 100
+    model_share = bd.get("MODEL", 0.0) * 100
 
-    engine_tiles = [
-        ("Feedstock\nsubstrate", 0.397, 0.535, C_NEUTRAL_GREEN),
-        ("Automation\n+ CV", 0.505, 0.535, C_ESTABLISHED),
-        ("Bioprocessing\n+ products", 0.397, 0.365, "#7b3294"),
-        ("Governance\n+ tests", 0.505, 0.365, C_ACCENT),
-    ]
-    for label, x, y, color in engine_tiles:
-        ax.add_patch(
-            FancyBboxPatch(
-                (x, y),
-                0.093,
-                0.065,
-                boxstyle="round,pad=0.012,rounding_size=0.012",
-                linewidth=1.6,
-                edgecolor=color,
-                facecolor="white",
-            )
+    ink = "#18332c"
+    muted = "#5d6f68"
+    page = "#f4f7f2"
+    header = "#143a33"
+    card_edge = "#d8e2db"
+    header_bottom = 0.79
+
+    fig, ax = plt.subplots(figsize=(18, 10.125))
+    fig.set_layout_engine("none")
+    fig.patch.set_facecolor(page)
+    fig.subplots_adjust(left=0.0, right=1.0, top=1.0, bottom=0.0)
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1)
+    ax.axis("off")
+    ax.add_patch(Rectangle((0.0, 0.0), 1.0, 1.0, facecolor=page, edgecolor="none", zorder=0))
+
+    # Dark header: title, framing line, and the "inside" marker.
+    ax.add_patch(
+        Rectangle(
+            (0.0, header_bottom),
+            1.0,
+            1.0 - header_bottom,
+            facecolor=header,
+            edgecolor="none",
+            zorder=1,
         )
-        ax.plot([x + 0.0465, 0.5], [y + 0.033, 0.507], color=color, linewidth=1.2, alpha=0.55)
-        ax.text(
-            x + 0.0465,
-            y + 0.033,
-            label,
-            ha="center",
-            va="center",
-            fontsize=9.6,
-            fontweight="bold",
-            color=color,
+    )
+    ax.add_patch(
+        Rectangle(
+            (0.0, header_bottom - 0.006),
+            1.0,
+            0.006,
+            facecolor=C_ACCENT,
+            edgecolor="none",
+            zorder=2,
         )
+    )
+    # Motif texture belongs to the dark header band; the cards stay clean.
+    for motif in _cover_insect_motifs(corpus):
+        if motif.y >= header_bottom:
+            _draw_cover_insect(ax, motif, alpha=0.18)
+    ax.text(
+        0.04,
+        0.970,
+        "ENTOTECH  ·  COVER GRAPHICAL ABSTRACT",
+        ha="left",
+        va="center",
+        fontsize=12,
+        fontweight="bold",
+        color="#8fd0b6",
+        zorder=6,
+    )
+    ax.text(
+        0.04,
+        0.900,
+        "EntoTech",
+        ha="left",
+        va="center",
+        fontsize=56,
+        fontweight="bold",
+        color="white",
+        zorder=6,
+    )
+    ax.text(
+        0.04,
+        0.820,
+        "Evidence-registered insect technology diligence",
+        ha="left",
+        va="center",
+        fontsize=21,
+        color="#dceee6",
+        zorder=6,
+    )
+    badge_x, badge_y, badge_w, badge_h = 0.735, 0.845, 0.225, 0.110
     ax.add_patch(
         FancyBboxPatch(
-            (0.445, 0.455),
-            0.11,
-            0.105,
-            boxstyle="round,pad=0.02,rounding_size=0.08",
-            linewidth=2,
-            edgecolor=C_ACCENT,
-            facecolor="white",
+            (badge_x, badge_y),
+            badge_w,
+            badge_h,
+            boxstyle="round,pad=0.008,rounding_size=0.018",
+            facecolor=C_ACCENT,
+            edgecolor="none",
+            zorder=5,
         )
     )
     ax.text(
-        0.5,
-        0.518,
-        "MASS REARING",
+        badge_x + badge_w / 2,
+        0.912,
+        f"{visual_abstract_count} visual abstracts inside",
         ha="center",
         va="center",
-        fontsize=16,
+        fontsize=14,
         fontweight="bold",
-        color=C_NEUTRAL_DARK,
+        color="white",
+        zorder=6,
     )
     ax.text(
-        0.5,
-        0.485,
-        (
-            f"{len(corpus.sectors)} sectors / "
-            f"{corpus.tech_tree.number_of_nodes()} nodes / "
-            f"{corpus.tech_tree.number_of_edges()} links"
-        ),
+        badge_x + badge_w / 2,
+        0.870,
+        "full-page syntheses follow the cover",
         ha="center",
         va="center",
-        fontsize=10,
-        fontweight="bold",
+        fontsize=12,
+        color="#fff1e3",
+        zorder=6,
     )
 
-    decision_tiles = [
-        ("2024 net", _fmt_b(corpus.net_total_market_2024()), C_NEUTRAL_DARK),
-        ("2035 base", _fmt_b(corpus.total_market_2035_base()), C_ESTABLISHED),
+    def card(
+        x: float,
+        y: float,
+        w: float,
+        h: float,
+        *,
+        face: str = "white",
+        edge: str = card_edge,
+        accent: str | None = None,
+    ) -> None:
+        ax.add_patch(
+            FancyBboxPatch(
+                (x + 0.003, y - 0.006),
+                w,
+                h,
+                boxstyle="round,pad=0.008,rounding_size=0.016",
+                linewidth=0,
+                facecolor="#dbe4dd",
+                alpha=0.35,
+                zorder=1,
+            )
+        )
+        ax.add_patch(
+            FancyBboxPatch(
+                (x, y),
+                w,
+                h,
+                boxstyle="round,pad=0.008,rounding_size=0.016",
+                linewidth=1.3,
+                edgecolor=edge,
+                facecolor=face,
+                zorder=2,
+            )
+        )
+        if accent is not None:
+            ax.add_patch(
+                Rectangle(
+                    (x + 0.014, y + h - 0.007),
+                    w - 0.028,
+                    0.005,
+                    facecolor=accent,
+                    edgecolor="none",
+                    zorder=3,
+                )
+            )
+
+    kpi_y, kpi_w, kpi_h, kpi_gap = 0.594, 0.218, 0.170, 0.016
+    kpis = (
         (
-            "2035 TAM cap",
-            _fmt_b(an.aggregate_vs_tam(corpus).tam_capped_total_musd),
+            f"{BASE_YEAR} NET MARKET",
+            _fmt_b(corpus.net_total_market_2024()),
+            "net of sector overlap",
+            C_NEUTRAL_DARK,
+        ),
+        (
+            f"{HORIZON_YEAR} BASE CASE",
+            _fmt_b(corpus.total_market_2035_base()),
+            "uncapped CAGR projection",
+            C_ESTABLISHED,
+        ),
+        (
+            f"{HORIZON_YEAR} TAM CAP",
+            _fmt_b(tam.tam_capped_total_musd),
+            f"{breach_count} above TAM ceiling",
             C_NEUTRAL_GREEN,
         ),
-        ("body figures", f"{len(FIGURE_ENTRIES)}", "#7b3294"),
-    ]
-    for idx, (label, decision_value, color) in enumerate(decision_tiles):
-        col, row = idx % 2, idx // 2
-        x = 0.73 + col * 0.11
-        y = 0.525 - row * 0.096
-        ax.add_patch(
-            FancyBboxPatch(
-                (x, y),
-                0.1,
-                0.075,
-                boxstyle="round,pad=0.012,rounding_size=0.012",
-                linewidth=1.5,
-                edgecolor=color,
-                facecolor="white",
-            )
+        (
+            "EVIDENCE RECORDS",
+            f"{len(corpus.evidence_records)}",
+            f"{fact_records} FACT · {estimate_records} ESTIMATE",
+            "#7b3294",
+        ),
+    )
+    for idx, (label, value, context, color) in enumerate(kpis):
+        x = 0.04 + idx * (kpi_w + kpi_gap)
+        card(x, kpi_y, kpi_w, kpi_h, accent=color)
+        ax.text(
+            x + 0.022,
+            kpi_y + kpi_h - 0.031,
+            label,
+            ha="left",
+            va="center",
+            fontsize=13,
+            fontweight="bold",
+            color=color,
+            zorder=4,
         )
         ax.text(
-            x + 0.05,
-            y + 0.047,
-            decision_value,
+            x + 0.022,
+            kpi_y + 0.088,
+            value,
+            ha="left",
+            va="center",
+            fontsize=40,
+            fontweight="bold",
+            color=ink,
+            zorder=4,
+        )
+        ax.text(
+            x + 0.022,
+            kpi_y + 0.026,
+            context,
+            ha="left",
+            va="center",
+            fontsize=13,
+            color=muted,
+            zorder=4,
+        )
+
+    ax.text(
+        0.04,
+        0.566,
+        "THE EVIDENCE-TO-DECISION CHAIN",
+        ha="left",
+        va="center",
+        fontsize=12,
+        fontweight="bold",
+        color="#36534a",
+    )
+    ax.text(
+        0.96,
+        0.566,
+        "one auditable path from source rows to gated review",
+        ha="right",
+        va="center",
+        fontsize=12,
+        color=muted,
+    )
+
+    def stage_card(
+        x: float,
+        number: str,
+        label: str,
+        value: str,
+        details: Sequence[str],
+        color: str,
+        fill: str,
+    ) -> None:
+        y, w, h = 0.300, 0.2833, 0.245
+        card(x, y, w, h, face=fill, accent=color)
+        ax.text(
+            x + 0.030,
+            0.518,
+            number,
+            ha="left",
+            va="center",
+            fontsize=15,
+            fontweight="bold",
+            color=color,
+            zorder=4,
+        )
+        ax.text(
+            x + 0.078,
+            0.518,
+            label,
+            ha="left",
+            va="center",
+            fontsize=15,
+            fontweight="bold",
+            color=ink,
+            zorder=4,
+        )
+        ax.text(
+            x + 0.030,
+            0.466,
+            value,
+            ha="left",
+            va="center",
+            fontsize=28,
+            fontweight="bold",
+            color=ink,
+            zorder=4,
+        )
+        ax.plot(
+            [x + 0.030, x + w - 0.030],
+            [0.433, 0.433],
+            color=card_edge,
+            linewidth=1.4,
+            zorder=3,
+        )
+        for idx, detail in enumerate(details):
+            ax.text(
+                x + 0.030,
+                0.401 - idx * 0.037,
+                detail,
+                ha="left",
+                va="center",
+                fontsize=14,
+                color=muted,
+                zorder=4,
+            )
+
+    stages = (
+        (
+            "01",
+            "EVIDENCE",
+            f"{len(corpus.evidence_records)} records",
+            (
+                f"{fact_records} FACT · {estimate_records} ESTIMATE",
+                f"{official_or_peer} official or peer-reviewed",
+                f"checked through {latest_check.isoformat()}",
+            ),
+            C_NEUTRAL_GREEN,
+            "#f6fbf7",
+        ),
+        (
+            "02",
+            "MODELS",
+            f"{len(corpus.sectors)} sectors",
+            (
+                f"{n_nodes} tech-tree nodes · {n_edges} links",
+                f"{frontier_count} frontier {frontier_unit}",
+                f"{_fmt_pct(fact_share, 1)} FACT-tagged metrics",
+            ),
+            C_ESTABLISHED,
+            "#f4f8fc",
+        ),
+        (
+            "03",
+            "DECISIONS",
+            f"{figure_count} figures",
+            (
+                f"{breach_count} TAM-ceiling {breach_unit} flagged",
+                f"{_fmt_b(tam.tam_capped_total_musd)} TAM-capped {HORIZON_YEAR} total",
+                "every mark bound to corpus data",
+            ),
+            "#7b3294",
+            "#faf6fc",
+        ),
+    )
+    stage_origins = (0.04, 0.3583, 0.6766)
+    for x, (number, label, value, details, color, fill) in zip(stage_origins, stages, strict=True):
+        stage_card(x, number, label, value, details, color, fill)
+    for x0, x1 in ((0.3233, 0.3583), (0.6416, 0.6766)):
+        ax.add_patch(
+            FancyArrowPatch(
+                (x0 + 0.003, 0.4225),
+                (x1 - 0.003, 0.4225),
+                arrowstyle="-|>",
+                mutation_scale=30,
+                linewidth=3.0,
+                color="#57776b",
+                zorder=3,
+            )
+        )
+
+    strip_x, strip_y, strip_w, strip_h = 0.04, 0.155, 0.92, 0.108
+    ax.add_patch(
+        FancyBboxPatch(
+            (strip_x, strip_y),
+            strip_w,
+            strip_h,
+            boxstyle="round,pad=0.008,rounding_size=0.018",
+            facecolor="#e9efe9",
+            edgecolor="#d3ddd5",
+            linewidth=1.2,
+            zorder=2,
+        )
+    )
+    ax.text(
+        strip_x + 0.022,
+        0.233,
+        "PROVENANCE MIX",
+        ha="left",
+        va="center",
+        fontsize=12,
+        fontweight="bold",
+        color=ink,
+    )
+    ax.text(
+        strip_x + 0.022,
+        0.194,
+        "share of sector metrics",
+        ha="left",
+        va="center",
+        fontsize=12,
+        color=muted,
+    )
+    provenance_stats = (
+        ("FACT", fact_share, C_NEUTRAL_GREEN, 0.270),
+        ("ESTIMATE", estimate_share, C_ACCENT, 0.385),
+        ("MODEL", model_share, "#7b3294", 0.500),
+    )
+    for label, share, color, cx in provenance_stats:
+        ax.text(
+            cx,
+            0.230,
+            _fmt_pct(share, 1),
             ha="center",
             va="center",
-            fontsize=17,
+            fontsize=22,
             fontweight="bold",
             color=color,
         )
         ax.text(
-            x + 0.05,
-            y + 0.02,
-            label.upper(),
-            ha="center",
-            va="center",
-            fontsize=10,
-            fontweight="bold",
-        )
-    ax.text(
-        0.82,
-        0.335,
-        (
-            f"{len(corpus.frontier_sectors())} frontier sector;\n"
-            f"{_fmt_pct(bd.get('FACT', 0.0) * 100, 1)} FACT sector metrics;\n"
-            "review in figures + tests"
-        ),
-        ha="center",
-        va="center",
-        fontsize=10.2,
-        color=C_NEUTRAL_DARK,
-    )
-
-    for x0, x1, y, label in [
-        (0.305, 0.375, 0.54, "source\nchecks"),
-        (0.625, 0.695, 0.54, "ranked\ndecisions"),
-    ]:
-        ax.add_patch(
-            FancyArrowPatch(
-                (x0, y),
-                (x1, y),
-                arrowstyle="-|>",
-                mutation_scale=22,
-                linewidth=2.2,
-                color=C_NEUTRAL_GREEN if x0 < 0.4 else C_ESTABLISHED,
-            )
-        )
-        ax.text(
-            (x0 + x1) / 2,
-            y + 0.035,
+            cx,
+            0.191,
             label,
-            ha="center",
-            va="center",
-            fontsize=9.8,
-            fontweight="bold",
-        )
-
-    ribbon_x, ribbon_y, ribbon_w, ribbon_h = 0.07, 0.105, 0.86, 0.125
-    ax.add_patch(
-        FancyBboxPatch(
-            (ribbon_x, ribbon_y),
-            ribbon_w,
-            ribbon_h,
-            boxstyle="round,pad=0.012,rounding_size=0.02",
-            linewidth=1.4,
-            edgecolor="#bbbbbb",
-            facecolor="#fbfbfb",
-        )
-    )
-    ax.text(
-        0.5,
-        ribbon_y + ribbon_h - 0.025,
-        "MANUSCRIPT ARCHITECTURE",
-        ha="center",
-        va="top",
-        fontsize=13,
-        fontweight="bold",
-        color=C_NEUTRAL_DARK,
-    )
-    section_lanes = [
-        ("1-4", "sources, sectors,\nlandscape", C_NEUTRAL_GREEN),
-        ("5-7", "capabilities, Fermi,\nprojections", C_ACCENT),
-        ("8-10", "unit economics,\nrisk, frontier gates", C_ESTABLISHED),
-        ("11-13", "portfolio,\nconclusion, glossary", "#7b3294"),
-    ]
-    for idx, (section_range, label, color) in enumerate(section_lanes):
-        x = 0.095 + idx * 0.207
-        ax.add_patch(
-            Rectangle((x, 0.125), 0.19, 0.054, facecolor=color, edgecolor="white", linewidth=1.2)
-        )
-        ax.text(
-            x + 0.032,
-            0.152,
-            section_range,
             ha="center",
             va="center",
             fontsize=12,
-            color="white",
             fontweight="bold",
+            color=color,
         )
-        ax.text(
-            x + 0.11,
-            0.152,
-            label,
-            ha="center",
-            va="center",
-            fontsize=9.0,
-            color="white",
-            fontweight="bold",
-        )
+    ax.plot(
+        [0.575, 0.575],
+        [strip_y + 0.020, strip_y + strip_h - 0.020],
+        color="#c5d1c8",
+        linewidth=1.2,
+    )
+    ax.text(
+        0.660,
+        0.230,
+        f"{source_key_count}",
+        ha="center",
+        va="center",
+        fontsize=22,
+        fontweight="bold",
+        color=ink,
+    )
+    ax.text(
+        0.660,
+        0.191,
+        "source keys",
+        ha="center",
+        va="center",
+        fontsize=12,
+        color=muted,
+    )
+    ax.text(
+        0.845,
+        0.230,
+        latest_check.isoformat(),
+        ha="center",
+        va="center",
+        fontsize=17,
+        fontweight="bold",
+        color=ink,
+    )
+    ax.text(
+        0.845,
+        0.191,
+        "latest source check",
+        ha="center",
+        va="center",
+        fontsize=12,
+        color=muted,
+    )
+
+    ax.text(
+        0.04,
+        0.095,
+        f"{figure_count} body figures follow",
+        ha="left",
+        va="center",
+        fontsize=12,
+        fontweight="bold",
+        color="#36534a",
+    )
+    ax.text(
+        0.96,
+        0.095,
+        "every value generated from data/*.yaml",
+        ha="right",
+        va="center",
+        fontsize=12,
+        color=muted,
+    )
     return _save(fig, path)
 
 

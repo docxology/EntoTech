@@ -5,7 +5,7 @@ capabilities built on or around insects: sectors, a capability **Tech Tree**, **
 estimation**, **market projections**, **business plans**, and a modular due-diligence
 manuscript.
 
-[**Open the rendered 108-page PDF**](release/EntoTech-manuscript.pdf) ·
+[**Open the rendered 112-page PDF**](release/EntoTech-manuscript.pdf) ·
 [Release manifest](release/manifest.json) · [SHA-256 checksums](release/SHA256SUMS) ·
 [Quickstart](docs/quickstart.md) · [Architecture](docs/architecture.md)
 
@@ -31,8 +31,8 @@ manuscript.
 | Capability graph | 36 Tech-Tree nodes, 49 prerequisite edges, critical depth 7 |
 | Bio-inspired layer | 6 morphology-to-capability principles; 16 physical bounds bound to Lean theorem names |
 | Formal core | 18 core-Lean theorems in `EntoTechFormal/PhysicalBounds.lean` |
-| Visuals | 37 body figures + cover graphical abstract; every figure carries a provenance footer |
-| Publication | 108-page PDF, 37 body figures, PDF metadata, hyperlinked outline, tracked release checksum |
+| Visuals | 37 body figures, one cover graphical abstract, and four full-page visual abstracts; every figure carries a provenance footer |
+| Publication | 112-page PDF, 37 body figures, four full-page visual abstracts, PDF metadata, hyperlinked outline, tracked release checksum |
 | Vendor reconciliation | 15 citation keys / 16 URLs: 9 accessible, 5 blocked and reconciled via archive, 1 partial |
 | Evidence | 182 provenance-tagged evidence records + a separate advisory disposition ledger |
 
@@ -67,7 +67,7 @@ flowchart LR
 
   A --> G
   A --> V
-  G --> P["37 body figures + cover"]
+  G --> P["37 body figures + cover + 4 full-page visual abstracts"]
   V --> D["modular manuscript"]
   P --> D
   D --> O["output/manuscript.pdf"]
@@ -114,7 +114,7 @@ such as XeLaTeX.
 ```bash
 uv sync
 uv run python scripts/build_corpus.py                  # load + summarize the corpus
-uv run python scripts/render_figures.py                # cover + 37 body figures -> output/figures/
+uv run python scripts/render_figures.py                # cover + 37 body figures -> output/figures/, four visual abstracts -> output/abstracts/
 uv run python scripts/validate_figures.py              # manifest, contact sheets, layout rubric
 uv run python scripts/generate_manuscript_variables.py # derive numbers + List of Figures
 uv run python scripts/build_manuscript.py              # markdown + self-contained HTML + PDF
@@ -125,7 +125,8 @@ uv run pytest --cov=src/entotech --cov-fail-under=90
 lake build                                              # pinned Lean toolchain
 ```
 
-`output/` is disposable. The reviewed publication copy is
+`output/` is disposable, including `output/figures/` and `output/abstracts/`. The
+reviewed publication copy is
 [`release/EntoTech-manuscript.pdf`](release/EntoTech-manuscript.pdf), with
 [`SHA256SUMS`](release/SHA256SUMS) and [`manifest.json`](release/manifest.json).
 Verify it from a checkout:
@@ -153,6 +154,7 @@ src/entotech/            calculations only; no hardcoded domain numbers
 scripts/                 thin I/O orchestrators (build, render, audit, package)
 docs/manuscript/         modular manuscript sections + generated variables
 docs/                    architecture, quickstart, methods, testing, visualization
+output/                  disposable build products: figures/, abstracts/, manuscript.*
 release/                 tracked PDF + checksums + manifest (the publication handoff)
 tests/                   real-input tests, edge cases, and release-artifact checks
 ```
@@ -164,8 +166,8 @@ tests/                   real-input tests, edge cases, and release-artifact chec
 | Structure | `tech_tree.py`, `biomimetics.py` | DAG metrics, capability leverage, morphology transfer, formal-bound validation |
 | Evidence | `evidence.py`, `source_reconciliation.py`, `methodology.py`, `visualization_scholarship.py` | source strength, freshness, edition disposition, visualization scholarship |
 | Analysis | `analysis.py`, `simulation.py` | portfolio construction, Monte Carlo diagnostics, aggregate scenarios |
-| Visuals | `figures.py`, `figure_quality.py` | 37 captioned figures, layout-readability checks, provenance footers |
-| Publication | `manuscript_variables.py`, `manuscript_build.py`, `project_paths.py` | generated variables, tables, PDF/HTML assembly, canonical paths |
+| Visuals | `figures.py`, `visual_abstracts.py`, `figure_quality.py` | 37 captioned body figures + cover, four full-page visual abstracts, layout-readability checks, provenance footers |
+| Publication | `manuscript_variables.py`, `manuscript_build.py`, `project_paths.py` | generated variables, tables, front-matter abstracts, PDF/HTML assembly, canonical paths |
 
 ## The data contract
 
@@ -208,7 +210,21 @@ thresholds) live in `data/methodology.yaml` with the same provenance shape.
 - **Risk + diligence** — regulatory, price-parity, capex, and live-product gates,
   plus the vendor-source reconciliation ledger.
 - **Visualizations** — 37 body figures with captions, alt text, method metadata,
-  layout rubrics, and provenance footers.
+  layout rubrics, and provenance footers, plus a cover graphical abstract and four
+  full-page visual abstracts.
+
+### Visual abstracts
+
+The release opens with a redesigned cover graphical abstract on page 1, followed by
+four full-page visual abstracts on PDF pages 2–5. Page 2 is the market landscape
+(ranked sector bars with CAGR/TRL annotations plus gross, net, 2035, and TAM KPIs);
+page 3 is the capability core (layer counts, critical chain, mass-rearing reach, and
+the bio-inspired layer); page 4 is evidence and uncertainty (provenance and
+source-type mix, the Fermi feed-protein band, Monte Carlo precision, and the
+vendor reconciliation status); page 5 is the decision surface (risk/return scatter,
+portfolio weights, and business-plan NPV/IRR). The abstracts are rendered by
+`visual_abstracts.py` into `output/abstracts/`, every value is corpus-derived, and
+Contents begins after them. The release edition is 112 pages.
 
 The rhombic bound is deliberately precise: Thompson's relation is a **half-angle**
 statement, `cos(theta) = 1/sqrt(3)` (`cos^2(theta) = 1/3`); the rhombus interior
@@ -230,8 +246,8 @@ uv run python scripts/audit_documentation_contracts.py --check
 uv run python scripts/validate_figures.py
 ```
 
-The latest verified pass reported **92.49%** coverage across 5,522 statements,
-a clean `mypy` run over 73 files, clean Ruff checks, a 5-job Lean build, 38 valid
+The latest verified pass reported **92.84%** coverage across 5,918 statements,
+a clean `mypy` run over 75 files, clean Ruff checks, a 5-job Lean build, 38 valid
 figure entries, and zero findings from both audits. The release manifest is the
 authoritative record of the published artifact.
 
@@ -243,7 +259,7 @@ authoritative record of the published artifact.
 | [Architecture](docs/architecture.md) | Data flow, modules, build passes, audit design |
 | [Formal methods](docs/formal_methods.md) | Lean core, physical bounds, proof limits |
 | [Testing philosophy](docs/testing_philosophy.md) | Real-input tests, edge cases, mutation-resistant assertions |
-| [Visualization guide](docs/visualization_guide.md) | Figure roles, captions, layout rubric, provenance footers |
+| [Visualization guide](docs/visualization_guide.md) | Figure roles, cover and visual-abstract front matter, captions, layout rubric, provenance footers |
 | [Market research dossier](docs/market_research_dossier.md) | Triangulation, vendor spreads, and sourced anchors |
 | [Source reconciliation](docs/market_source_reconciliation.md) | 15-key / 16-URL vendor edition and access ledger |
 | [Manuscript status](docs/manuscript/MANUSCRIPT_STATUS.md) | Edition readiness and retained limits |

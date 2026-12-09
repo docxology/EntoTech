@@ -10,9 +10,15 @@ carry provenance, and survive both HTML and PDF rendering.
   registry, and the cover-only `COVER_FIGURE_ENTRY`. Each registry row carries a
   decision question, insight title, data relationship, interpretation risk, and
   review focus in addition to caption, section, role, and renderer key.
-- The numbered body contract is 37 figures. `scripts/render_figures.py` writes
-  `00_graphical_abstract.png` plus those 37 body PNGs and removes stale top-level
-  PNGs not listed by `expected_figure_filenames()`.
+- The numbered body contract is 37 body figures, plus the cover graphical abstract
+  and four full-page visual abstracts. `scripts/render_figures.py` writes
+  `00_graphical_abstract.png` and those 37 body PNGs to `output/figures/`, writes
+  the four front-matter abstracts to `output/abstracts/`, and removes stale PNGs
+  and layout sidecars from both directories.
+- `src/entotech/visual_abstracts.py` owns `VISUAL_ABSTRACT_ENTRIES`, the frozen
+  four-entry registry for PDF pages 2–5, plus the corpus-bound data builders and
+  16:9 dashboard renderers behind `render_visual_abstracts()`. Each entry carries
+  page, slug, title, caption, alt text, and renderer key.
 - Figure 36 (`biomimetic_transfer`) ranks the six morphology principles by the
   minimum linked capability TRL, with evidence and sector annotations beside each
   principle: it reads as a capability bet, not a market size. Figure 37
@@ -36,6 +42,34 @@ carry provenance, and survive both HTML and PDF rendering.
 - `scripts/audit_documentation_contracts.py --check` is the release gate that
   verifies docs, rendered method-grounding prose, generated variables, and manifest
   metadata agree with the live analysis contract.
+
+## Cover And Visual Abstracts
+
+The release front matter is a first-class evidence surface. PDF order is: cover
+graphical abstract (page 1), the four full-page visual abstracts (pages 2–5), then
+Contents. The tracked release edition is 112 pages.
+
+- **Cover graphical abstract.** A 16:9 infographic with a dark header, three or
+  four large KPI blocks, one evidence → models → decisions flow, a compact
+  provenance strip, and a marker that four visual abstracts follow. A subtle
+  insect-motif layer keeps the entomology identity without crowding the data. Every
+  value comes from the corpus and analysis, and the cover stays legible at
+  `1.12\textwidth` by `0.62\textheight`.
+- **Page 2 — market landscape.** Ranked 12-sector market bars with CAGR and TRL
+  annotations, plus gross market, net overlap-adjusted market, 2035, and TAM KPIs.
+- **Page 3 — capability core.** Capability-layer counts, the critical chain,
+  mass-rearing reach across sectors, and the bio-inspired morphology layer.
+- **Page 4 — evidence and uncertainty.** Provenance and source-type mix, the Fermi
+  feed-protein band, Monte Carlo precision, and the 9 accessible / 5 blocked /
+  1 partial vendor reconciliation status.
+- **Page 5 — decision surface.** Risk/return scatter, portfolio weights, and
+  business-plan NPV/IRR, framed as decision surfaces rather than a single score.
+
+`visual_abstracts.render_visual_abstracts(corpus, out_dir)` writes the four 16:9
+PNGs and their `*.layout.json` readability sidecars to `output/abstracts/`;
+`output/` remains disposable. The abstracts obey the same contract as body figures:
+corpus-derived values, the shared provenance footer stamped by `_save`, caption and
+alt text in the registry, and layout sidecars with no clipped or overlapping text.
 
 ## Roles
 

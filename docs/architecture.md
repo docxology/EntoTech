@@ -19,17 +19,24 @@ data/*.yaml ──► config.load_yaml (duplicate-key + top-level validation)
                               │
             ┌─────────────────┼───────────────────────────┐
             ▼                 ▼                           ▼
-       analysis.py        figures.py            scripts/generate_manuscript_variables.py
-   (portfolio methods)   (37 figures)        (variables.json + List of Figures)
+       analysis.py   figures.py + visual_abstracts.py  scripts/generate_manuscript_variables.py
+   (portfolio methods) (37 body figures + cover;      (variables.json + List of Figures)
+                        4 full-page abstracts)
+            │                 │
+            │                 ├──► output/figures/ (cover + 37 body PNGs)
+            │                 └──► output/abstracts/ (4 full-page PNGs)
                                                           │
                                                           ▼
                                           docs/manuscript/*.md ──► scripts/build_manuscript.py
-                                                          ──► output/manuscript.{md,html,pdf}
+                                                          ──► cover + 4 abstracts + body ──► output/manuscript.{md,html,pdf} (112 pages)
                                                           ──► scripts/package_release.py
                                                           ──► release/EntoTech-manuscript.pdf
 ```
 
-`output/` is disposable. The reviewed publication copy is the tracked
+`output/` is disposable, including `output/figures/` and `output/abstracts/`. The
+assembled edition opens with the cover graphical abstract and the four full-page
+visual abstracts (PDF pages 1–5), then Contents; the tracked release edition is
+112 pages. The reviewed publication copy is the tracked
 `release/EntoTech-manuscript.pdf`, accompanied by `manifest.json` (checksum,
 size, pages, figure count, source HEAD, build commands) and `SHA256SUMS`.
 
@@ -54,6 +61,7 @@ size, pages, figure count, source HEAD, build commands) and `SHA256SUMS`.
 | `analysis.py` | Risk/return, risk-floor + max-weight water-filling allocation, expected returns, fixed-reference attractiveness, growth contribution, aggregate MC (independent + comonotonic), correlation widening, market-HHI vs `portfolio_concentration`, composite-risk frontier, `portfolio_ranking_sensitivity` across four configured policy axes, `aggregate_vs_tam` (uncapped vs TAM-capped + breach list), `scenario_expected_value` (probability-weighted EV), and the audited `analysis.method_validation_matrix()` / `analysis.method_lane_coverage_summary()` traceability contract. |
 | `corpus.py` | Integrates all of the above; validates every cross-reference and claim derivation; gross + scenario-surfaced `net_total_market_2024` (pairwise deductions, higher-order addbacks, raw/clamped values, and clamp status) from `sector_overlap.yaml`; carries scenario probabilities. |
 | `figures.py` | Cover + 37 big/bold body figures from structured specs (RankedBar/MCDistribution/ScenarioFan/Waterfall) plus Monte Carlo and evidence-quality audits + the `FIGURE_CAPTIONS` / `FIGURE_ENTRIES` registries + List of Figures. |
+| `visual_abstracts.py` | Four full-page visual abstracts for PDF pages 2–5: a frozen `VISUAL_ABSTRACT_ENTRIES` registry, corpus-bound row/summary builders, and 16:9 dashboard renderers that write PNGs and layout sidecars to `output/abstracts/`. |
 | `visualization_scholarship.py` | Fail-closed loader for `data/visualization_scholarship.yaml`, which backs the statistical-visualization audit summaries. |
 | `evidence.py` | Diligence evidence-register loader: source-strength ranking, freshness cutoff, and fail-closed schema/key validation. |
 | `methodology.py` | Loader for `data/methodology.yaml` methodology constants, source-freshness/ERA bands, and audit thresholds. |
@@ -80,7 +88,7 @@ vendor figure to FACT.
 | `_bootstrap.py` | `sys.path` setup so `import entotech` resolves when scripts run standalone. |
 | `build_corpus.py` | Load + cross-validate the corpus; print a summary. |
 | `generate_manuscript_variables.py` | Derive every headline number from the corpus and write `docs/manuscript/_generated/variables.{json,md}` + `list_of_figures.md`. The **single source of truth** for manuscript numbers. |
-| `render_figures.py` | Render the graphical abstract and all 37 body figures to `output/figures/`, removing stale top-level PNGs. |
+| `render_figures.py` | Render the cover graphical abstract and all 37 body figures to `output/figures/`, render the four full-page visual abstracts to `output/abstracts/`, and remove stale PNGs and layout sidecars from both directories. |
 | `validate_figures.py` | Validate rendered PNGs against the registry and write `output/figures/figure_manifest.json`, contact sheets, and the figure audit report. |
 | `audit_rendered_outputs.py` | Rendered output audits reject raw placeholders, raw pipe tokens, and prose patterns that break HTML/PDF output. |
 | `audit_documentation_contracts.py` | Release gate for required docs, stale phrases, generated method variables, rendered method-grounding prose, and manifest traceability. |
@@ -101,8 +109,9 @@ manuscript can never carry a stale or hand-typed number:
 4. **Link rewriting** — inter-section links (`09_risk_and_diligence.md` → `#sec-09`)
    become in-document anchors via injected section ids, so every cross-reference
    resolves in the single combined document.
-5. **Layout** — compact, small-margin, **red-hyperlink**, self-contained HTML (CSS)
-   and PDF (`extarticle` 9pt, 0.55in margins, `colorlinks`).
+5. **Layout** — the cover and four full-page visual abstracts form the front matter
+   (pages 1–5), then a compact, small-margin, **red-hyperlink**, self-contained HTML
+   (CSS) and PDF (`extarticle` 9pt, 0.55in margins, `colorlinks`).
 
 The build is exercised by `tests/test_build.py`, and the resolved tables are bound to
 the engine by `tests/test_manuscript_consistency.py` (which parses the *assembled*

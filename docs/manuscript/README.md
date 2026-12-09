@@ -7,6 +7,15 @@ Part of the `entotech` EntoTech project.
 ## Contents
 Files: `00_executive_summary.md`, `01_introduction.md`, `02_methodology.md`, `02_methodology_01_modeling_provenance_and_data_files.md`, `02_methodology_02_engines_testing_analytics_and_invariants.md`, `03_sector_landscape.md`, `04_sector_deep_dives.md`, `04_sector_deep_dives_01_feed_food_biocontrol_pollination.md`, `04_sector_deep_dives_02_silk_biomaterials_pharma_vector.md`, `04_sector_deep_dives_03_apiculture_infrastructure_pest_frontier.md`, `05_tech_tree.md`, `05_tech_tree_01_bioinspired_capabilities.md`, `06_fermi_estimation.md`, `07_market_projections.md`, `07_market_projections_01_reading_aggregate_scenarios_and_tam.md`, `07_market_projections_02_uncertainty_logistic_expected_value_and_saturation.md`, `08_business_plans.md`, `09_risk_and_diligence.md`, `10_frontier_technologies.md`, `10_frontier_technologies_01_synthetic_morphology.md`, `11_portfolio_and_capital_allocation.md`, `12_conclusion.md`, `13_glossary.md`, `99_references.md`, `AGENTS.md`, `README.md`, `config.yaml`
 
+## Front matter and figures
+
+The PDF opens with a redesigned cover carrying a graphical abstract. Four
+full-page visual abstracts follow on PDF pages 2–5, before the Contents; they are
+front matter rather than numbered body figures and render to `output/abstracts/`.
+The 37 numbered body figures render to `output/figures/` and are catalogued in
+the generated [`list_of_figures.md`](_generated/list_of_figures.md). The reviewed
+publication target is a 112-page PDF.
+
 ## Usage
 
 Run the [standalone build](../quickstart.md#standalone-build) to assemble these

@@ -77,11 +77,14 @@ test-covered calculations.
    comparison (the independence caveat turned into a computed scenario pair —
    [portfolio and capital allocation](11_portfolio_and_capital_allocation.md#sec-11)
    and [cross-cutting methods](02_methodology_02_engines_testing_analytics_and_invariants.md#sec-02-5)).
-5. **Big, bold, reproducible visuals** — 37 figures generated deterministically
-   from the data (all embedded with numbered captions; see the generated
-   List of Figures), including a provenance
-   dashboard (Figure 18) showing the live FACT/ESTIMATE/MODEL mix and per-sector
-   confidence.
+5. **Big, bold, reproducible visuals** — a single cover graphical abstract on
+   page 1, four full-page visual abstracts on PDF pages 2–5, then Contents,
+   followed by 37 numbered body figures generated deterministically from the data
+   (all embedded with numbered captions; see the generated List of Figures),
+   including a provenance dashboard (Figure 18) showing the live
+   FACT/ESTIMATE/MODEL mix and per-sector confidence. The cover and 37 body figures
+   render to `output/figures/`, the four front-matter abstracts to
+   `output/abstracts/`, and the assembled release is a 112-page PDF.
 6. **A bio-inspired capability layer and physical-bounds register.** Six
    morphology-to-capability principles — wasp comb geometry, termite-mound
    ventilation, butterfly wing pigment patterning, silk beta-sheet nanoconfinement,

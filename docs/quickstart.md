@@ -5,12 +5,14 @@
 From the EntoTech checkout, install the project’s pinned Python 3.15 and uv. The native
 builder writes `output/manuscript.md`, adds `output/manuscript.html` when
 Pandoc is installed, and uses a LaTeX engine for `output/manuscript.pdf`.
-The rendered-output audit checks the actual HTML.
+The rendered-output audit checks the actual HTML. The bound edition opens with the
+cover graphical abstract on page 1 and four full-page visual abstracts on PDF pages
+2–5, then Contents; the tracked release edition is 112 pages.
 
 ```bash
 uv sync                                                   # install deps
 uv run python scripts/build_corpus.py                     # load + summarize the corpus
-uv run python scripts/render_figures.py                   # write cover + 37 body figures to output/figures/
+uv run python scripts/render_figures.py                   # write cover + 37 body figures to output/figures/, four visual abstracts to output/abstracts/
 uv run python scripts/validate_figures.py                 # write figure_manifest.json + contact sheets
 uv run python scripts/generate_manuscript_variables.py    # derive manuscript numbers + List of Figures
 uv run python scripts/build_manuscript.py                 # assemble output/manuscript.{md,html,pdf}
@@ -82,7 +84,7 @@ headline tables bound to the engine so prose numbers cannot silently drift.
 - `src/entotech/` — calculations only (no hardcoded domain numbers; a test guards this).
 - `scripts/` — thin I/O orchestrators (corpus build, variables, figures, manuscript).
 - `docs/manuscript/` — modular sections (`NN_*.md`) + `_generated/` derived artifacts.
-- `output/figures/` — cover + 37 deterministic body PNGs; `output/manuscript.{md,html,pdf}` — the disposable built document.
+- `output/figures/` — cover + 37 deterministic body PNGs; `output/abstracts/` — four full-page visual abstracts for PDF pages 2–5; `output/manuscript.{md,html,pdf}` — the disposable built document.
 - `release/` — tracked publication PDF, checksum file, provenance manifest, and regeneration notes.
 - `data/visualization_scholarship.yaml` — source-backed FACT/ESTIMATE/MODEL disclosure guidance for the visualization audit.
 - `data/biomimetics.yaml` — morphology→capability principles and physical bounds bound to named Lean theorems.
