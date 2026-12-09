@@ -20,6 +20,7 @@ import _bootstrap  # noqa: F401  (sys.path setup)
 from entotech.figures import expected_figure_filenames
 from entotech.manuscript_build import paper_metadata
 from entotech.project_paths import OUTPUT_DIR, PROJECT_ROOT, RELEASE_DIR
+from entotech.visual_abstracts import expected_visual_abstract_filenames
 
 
 def _sha256(path: Path) -> str:
@@ -74,6 +75,7 @@ def main() -> int:
         "pdf_size_bytes": release_pdf.stat().st_size,
         "page_count": _page_count(release_pdf),
         "body_figure_count": len(expected_figure_filenames()) - 1,
+        "visual_abstract_count": len(expected_visual_abstract_filenames()),
         "manuscript_markdown_sha256": (
             _sha256(source_markdown) if source_markdown.is_file() else None
         ),
