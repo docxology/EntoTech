@@ -6,6 +6,8 @@ import sys
 from pathlib import Path
 
 from entotech import manuscript_build
+from entotech.corpus import EntoTechCorpus
+from entotech.manuscript_variables import build_variables
 
 
 def _load_render_figures():
@@ -160,6 +162,17 @@ def test_template_assembly_keeps_exact_targets_and_uses_rendered_heading_numbers
     for edition in (native, template):
         targets = set(re.findall(r"\{#(sec-[a-z0-9-]+)\}", edition))
         assert set(re.findall(r"\]\(#(sec-[a-z0-9-]+)\)", edition)) <= targets
+
+
+def test_register_tables_expand_with_principle_and_source_rows():
+    raw_nested = build_variables(EntoTechCorpus.load())
+    out = manuscript_build._expand_tables(
+        "{{table:biomimetics}}\n{{table:source_reconciliation}}", raw_nested
+    )
+    assert "Social-wasp comb cellular architecture" in out
+    assert "KARSAI-PENZES-1993" in out
+    assert "FEED-MARKET" in out
+    assert "{{table:" not in out
 
 
 def test_historical_source_tables_order_pre1900_citations_by_date():

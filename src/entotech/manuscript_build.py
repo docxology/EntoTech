@@ -195,6 +195,43 @@ def _md_cell(value: object) -> str:
     return str(value).replace("\n", " ").replace("|", "\\|")
 
 
+def _biomimetics_table(raw: dict) -> str:
+    """The morphology-to-capability transfer table, generated from the register."""
+    head = (
+        "| Principle | Layer | Capabilities | Sectors | Formal bounds | Evidence keys "
+        "| Status | Min TRL |\n"
+        "| --- | --- | --- | --- | ---: | --- | --- | ---: |"
+    )
+    rows = [
+        f"| {_md_cell(row['name'])} | {_md_cell(row['morphology_layer'])} "
+        f"| {_md_cell(', '.join(row['capability_ids']))} "
+        f"| {_md_cell(', '.join(row['sector_ids']))} "
+        f"| {row['bound_count']} | {_md_cell(', '.join(row['evidence_keys']))} "
+        f"| {_md_cell(row['transfer_status'])} | {row['min_trl']} |"
+        for row in raw["biomimetics_principles"]
+    ]
+    return "\n".join([head, *rows])
+
+
+def _source_reconciliation_table(raw: dict) -> str:
+    """The external-claim reconciliation table, generated from the register."""
+    head = (
+        "| Citation key | Publisher | Edition | Claim | Access | Disposition |\n"
+        "| --- | --- | --- | --- | --- | --- |"
+    )
+    rows = []
+    for row in raw["source_reconciliation_rows"]:
+        access = row["access_status"]
+        if row.get("http_status") is not None:
+            access = f"{access} ({row['http_status']})"
+        rows.append(
+            f"| {_md_cell(row['citation_key'])} | {_md_cell(row['publisher'])} "
+            f"| {_md_cell(row['edition'])} | {_md_cell(row['claim_summary'])} "
+            f"| {_md_cell(access)} | {_md_cell(row['reconciliation'])} |"
+        )
+    return "\n".join([head, *rows])
+
+
 def _historical_source_table(raw: dict) -> str:
     head = (
         "| Date | Citation | Historical function | EntoTech reading |\n| ---: | --- | --- | --- |"
@@ -230,6 +267,12 @@ def _expand_tables(text: str, raw_nested: dict) -> str:
     text = text.replace("{{table:sector_depth}}", _sector_depth_table(raw_nested))
     text = text.replace("{{table:overlap_scenarios}}", _overlap_scenario_table(raw_nested))
     text = text.replace("{{table:portfolio_sensitivity}}", _portfolio_sensitivity_table(raw_nested))
+    if "{{table:biomimetics}}" in text:
+        text = text.replace("{{table:biomimetics}}", _biomimetics_table(raw_nested))
+    if "{{table:source_reconciliation}}" in text:
+        text = text.replace(
+            "{{table:source_reconciliation}}", _source_reconciliation_table(raw_nested)
+        )
     text = text.replace("{{table:historical_sources}}", _historical_source_table(raw_nested))
     text = text.replace(
         "{{table:historical_source_eras}}", _historical_source_era_table(raw_nested)

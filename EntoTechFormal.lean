@@ -4,3 +4,4 @@ Released under MIT license as described in the file LICENSE.
 Authors: Daniel Ari Friedman
 -/
 import EntoTechFormal.Core
+import EntoTechFormal.PhysicalBounds

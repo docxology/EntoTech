@@ -8,6 +8,7 @@ for the numerical stability of its mean and quantiles.
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 from statistics import NormalDist
 from typing import Any, cast
@@ -47,6 +48,15 @@ def sample_uniforms(
     raise ValueError("method must be 'random' or 'latin_hypercube'")
 
 
+def _validate_triangular_band(low: float, mid: float, high: float, *, function: str) -> None:
+    """Fail closed on non-finite or inverted triangular bounds (shared by both entry points)."""
+    for name, value in (("low", low), ("mid", mid), ("high", high)):
+        if not math.isfinite(value):
+            raise ValueError(f"{function}: {name} must be finite, got {value!r}")
+    if not (low <= mid <= high):
+        raise ValueError(f"triangular band must satisfy low<=mid<=high, got ({low}, {mid}, {high})")
+
+
 def triangular_ppf(u: np.ndarray, low: float, mid: float, high: float) -> np.ndarray:
     """Inverse CDF (quantile function) of a triangular(low, mid, high) distribution.
 
@@ -55,8 +65,7 @@ def triangular_ppf(u: np.ndarray, low: float, mid: float, high: float) -> np.nda
     ``fermi`` so every Monte-Carlo consumer (Fermi models, aggregate projection)
     samples from one shared implementation instead of a private cross-module name.
     """
-    if not (low <= mid <= high):
-        raise ValueError(f"triangular band must satisfy low<=mid<=high, got ({low}, {mid}, {high})")
+    _validate_triangular_band(low, mid, high, function="triangular_ppf")
     span = high - low
     if span <= 0:
         return np.full_like(u, low, dtype=float)
@@ -87,8 +96,7 @@ def sample_triangular(
     """
     if n < 1:
         raise ValueError("n must be >= 1")
-    if not (low <= mid <= high):
-        raise ValueError(f"triangular band must satisfy low<=mid<=high, got ({low}, {mid}, {high})")
+    _validate_triangular_band(low, mid, high, function="sample_triangular")
     if low == high:
         return np.full(n, mid, dtype=float)
     if shared_u is not None:

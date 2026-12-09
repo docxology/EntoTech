@@ -30,13 +30,16 @@ with the same provenance shape.
   Tech-Tree capability IDs, source keys, confidence, tag, checked date, and URL.
 - A metric without provenance **fails to load** (fail-closed parser in
   `src/entotech/provenance.py`). Keep it that way.
+- The morphology/physical-bounds register lives in `data/biomimetics.yaml`; its
+  Lean theorem names must exist in `EntoTechFormal/PhysicalBounds.lean`, and
+  `data/source_reconciliation.yaml` is a disposition ledger, not a market input.
 
 ## Build & verify
 
 ```bash
 uv sync
 uv run python scripts/build_corpus.py                  # load + summarize corpus
-uv run python scripts/render_figures.py                # 35 body figures plus cover graphical abstract
+uv run python scripts/render_figures.py                # 37 body figures plus cover graphical abstract
 uv run python scripts/validate_figures.py              # manifest + audit report + contact sheets
 uv run python scripts/generate_manuscript_variables.py # derive numbers + List of Figures
 uv run python scripts/build_manuscript.py              # native manuscript (Pandoc and LaTeX for the full edition)

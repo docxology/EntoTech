@@ -3169,3 +3169,519 @@ evidence:
     paper_use: >-
       Quantified genetics upside plus a genetic-diversity risk; supports the
       genetics_breeding TRL reasoning without inventing a market number.
+  - id: karsai_penzes_wasp_comb_stigmergy_1993
+    topic: biomimetic_cellular_architecture
+    sector_ids: [farming_infrastructure, insect_biomaterials]
+    capability_ids: [bioinspired_cellular_structures]
+    statement: >-
+      Karsai and Penzes model comb building in social wasps as a stigmergic
+      self-organization process; the reported wall/cell ratio falls from 6 toward
+      3, and no 5-7 disclinations are reported.
+    source_key: KARSAI-PENZES-1993
+    source_url: https://doi.org/10.1006/jtbi.1993.1070
+    source_type: peer_reviewed
+    confidence: medium
+    tag: ESTIMATE
+    checked_date: "2026-12-09"
+    paper_use: >-
+      Supports the comb-geometry principle as a model result; do not cite it for
+      disclinations or as a measured material budget.
+  - id: krishna_wasp_nest_disclinations_2022
+    topic: biomimetic_cellular_architecture
+    sector_ids: [farming_infrastructure, insect_biomaterials]
+    capability_ids: [bioinspired_cellular_structures]
+    statement: >-
+      Krishna, Gopinath, and Bhattacharjee report pentagon-heptagon disclination
+      pairs and Stone-Wales quadrupoles in Polistes wattii nests.
+    source_key: KRISHNA-WASP-DEFECTS-2022
+    source_url: https://doi.org/10.1038/s41598-022-16836-6
+    source_type: peer_reviewed
+    confidence: high
+    tag: FACT
+    checked_date: "2026-12-09"
+    paper_use: >-
+      This is the disclination-pair evidence for the wasp-comb principle; Smith
+      2021 concerns 5- or 7-sided cells, not disclination pairs.
+  - id: smith_honeycomb_imperfections_2021
+    topic: biomimetic_cellular_architecture
+    sector_ids: [farming_infrastructure, insect_biomaterials]
+    capability_ids: [bioinspired_cellular_structures]
+    statement: >-
+      Smith, Napp, and Petersen report 4.4% non-hexagonal honeycomb cells, of
+      which 92.7% are 5- or 7-sided; the paper does not derive cos theta.
+    source_key: SMITH-HONEYCOMB-2021
+    source_url: https://doi.org/10.1073/pnas.2103605118
+    source_type: peer_reviewed
+    confidence: high
+    tag: FACT
+    checked_date: "2026-12-09"
+    paper_use: >-
+      Use for imperfect hexagon statistics and construction rules; do not
+      attribute disclination pairs or a cosine derivation to this paper.
+  - id: karsai_penzes_polistes_cell_rules_2000
+    topic: biomimetic_cellular_architecture
+    sector_ids: [farming_infrastructure, insect_biomaterials]
+    capability_ids: [bioinspired_cellular_structures]
+    statement: >-
+      A modeling study of cell initiation in Polistes dominulus argues that wasps
+      optimize cell arrangement, not material usage.
+    source_key: KARSAI-PENZES-2000
+    source_url: https://doi.org/10.1093/beheco/11.4.387
+    source_type: peer_reviewed
+    confidence: medium
+    tag: ESTIMATE
+    checked_date: "2026-12-09"
+    paper_use: >-
+      Keep the pulp-economy claim labelled as an optimization argument; it is
+      not a measured material budget.
+  - id: karihaloo_rounded_hexagon_combs_2013
+    topic: biomimetic_cellular_architecture
+    sector_ids: [farming_infrastructure, insect_biomaterials]
+    capability_ids: [bioinspired_cellular_structures]
+    statement: >-
+      Karihaloo, Zhang, and Wang model how circular honeybee cells transform into
+      rounded hexagons.
+    source_key: KARIHALOO-2013
+    source_url: https://doi.org/10.1098/rsif.2013.0299
+    source_type: peer_reviewed
+    confidence: medium
+    tag: ESTIMATE
+    checked_date: "2026-12-09"
+    paper_use: >-
+      Supports the rounded-comb correction to ideal hexagonal geometry; it is a
+      mechanics model, not a wall-material measurement.
+  - id: thompson_growth_and_form_scaling_1917
+    topic: biomimetic_scaling_geometry
+    sector_ids: [insect_biomaterials]
+    capability_ids: [morphological_characterization]
+    statement: >-
+      Thompson's On Growth and Form gives the flight-power L^3.5 versus muscle
+      L^3 scaling as a heuristic under geometric-similarity assumptions, and
+      states cos theta = 1/sqrt(3) for the half-angle with rhombus interior
+      obtuse cosine -1/3.
+    source_key: THOMPSON-1917
+    source_url: https://archive.org/details/ongrowthform1917thom
+    source_type: primary_source
+    confidence: medium
+    tag: ESTIMATE
+    checked_date: "2026-12-09"
+    paper_use: >-
+      Use for the scaling heuristic and the half-angle/interior-angle
+      distinction; the 3.5 exponent remains an estimate, not a theorem.
+  - id: king_ocko_mahadevan_termite_ventilation_2015
+    topic: biomimetic_passive_ventilation
+    sector_ids: [farming_infrastructure]
+    capability_ids: [passive_ventilation_architecture]
+    statement: >-
+      King, Ocko, and Mahadevan show that Odontotermes obesus mounds harness
+      diurnal temperature oscillations for ventilation by reversing closed
+      convection, not by a steady thermosiphon.
+    source_key: KING-OCKO-MAHADEVAN-2015
+    source_url: https://doi.org/10.1073/pnas.1423242112
+    source_type: peer_reviewed
+    confidence: high
+    tag: FACT
+    checked_date: "2026-12-09"
+    paper_use: >-
+      This is the measured mound-ventilation mechanism for the principle; a
+      building transfer remains inspiration, not measured HVAC performance.
+  - id: ocko_solar_termite_ventilation_2017
+    topic: biomimetic_passive_ventilation
+    sector_ids: [farming_infrastructure]
+    capability_ids: [passive_ventilation_architecture]
+    statement: >-
+      Ocko and coauthors describe solar-powered ventilation of African termite
+      mounds in Macrotermes michaelseni.
+    source_key: OCKO-SOLAR-TERMITE-2017
+    source_url: https://doi.org/10.1242/jeb.160895
+    source_type: peer_reviewed
+    confidence: high
+    tag: FACT
+    checked_date: "2026-12-09"
+    paper_use: >-
+      Extends the mound-ventilation evidence to a second species; do not convert
+      it into a steady-thermosiphon or building-performance claim.
+  - id: ocko_termite_mound_morphogenesis_2019
+    topic: biomimetic_passive_ventilation
+    sector_ids: [farming_infrastructure]
+    capability_ids: [passive_ventilation_architecture]
+    statement: >-
+      Ocko, Heyde, and Mahadevan present a model of termite-mound morphogenesis;
+      it is a model paper, not a new ventilation measurement.
+    source_key: OCKO-TERMITE-MORPHOGENESIS-2019
+    source_url: https://doi.org/10.1073/pnas.1818759116
+    source_type: peer_reviewed
+    confidence: medium
+    tag: ESTIMATE
+    checked_date: "2026-12-09"
+    paper_use: >-
+      Use as a morphogenesis model only; do not present it as independent
+      ventilation evidence.
+  - id: sekimura_papilio_reaction_diffusion_2000
+    topic: biomimetic_developmental_patterning
+    sector_ids: [insect_pharma]
+    capability_ids: [developmental_morphogenesis_modeling]
+    statement: >-
+      Sekimura, Madzvamuse, Wathen, and Maini model color-pattern formation in
+      the Papilio dardanus wing with an isotropic Gierer-Meinhardt system on a
+      realistic wing domain.
+    source_key: SEKIMURA-PAPILIO-2000
+    source_url: https://doi.org/10.1098/rspb.2000.1081
+    source_type: peer_reviewed
+    confidence: medium
+    tag: ESTIMATE
+    checked_date: "2026-12-09"
+    paper_use: >-
+      Supports the pigment-patterning principle as an isotropic model result;
+      keep the model labelled isotropic and wing pigment-based.
+  - id: madzvamuse_papilio_predictive_model_2002
+    topic: biomimetic_developmental_patterning
+    sector_ids: [insect_pharma]
+    capability_ids: [developmental_morphogenesis_modeling]
+    statement: >-
+      Madzvamuse, Maini, Wathen, and Sekimura present a predictive
+      reaction-diffusion model for color-pattern formation in the Papilio
+      dardanus wing.
+    source_key: MADZVAMUSE-PAPILIO-2002
+    source_url: https://doi.org/10.32917/hmj/1151007561
+    source_type: peer_reviewed
+    confidence: medium
+    tag: ESTIMATE
+    checked_date: "2026-12-09"
+    paper_use: >-
+      Model-testing context for the wing-patterning principle; it does not make
+      the model anisotropic or structural-color based.
+  - id: timmermans_papilio_mimicry_genomics_2014
+    topic: biomimetic_developmental_patterning
+    sector_ids: [insect_pharma]
+    capability_ids: [developmental_morphogenesis_modeling]
+    statement: >-
+      Timmermans and coauthors report comparative genomics of the mimicry switch
+      in Papilio dardanus; the paper is genetics, not a patterning model test.
+    source_key: TIMMERMANS-MIMICRY-2014
+    source_url: https://doi.org/10.1098/rspb.2014.0465
+    source_type: peer_reviewed
+    confidence: high
+    tag: FACT
+    checked_date: "2026-12-09"
+    paper_use: >-
+      Use for the genetic basis of mimicry; do not cite it as a test of the
+      reaction-diffusion model.
+  - id: thompson_papilio_phenotype_diversity_2014
+    topic: biomimetic_developmental_patterning
+    sector_ids: [insect_pharma]
+    capability_ids: [developmental_morphogenesis_modeling]
+    statement: >-
+      Thompson and Timmermans characterize the phenotypic diversity of Papilio
+      dardanus wing patterns using an extensive museum collection; the paper is
+      phenotype documentation, not a model test.
+    source_key: THOMPSON-PAPILIO-DIVERSITY-2014
+    source_url: https://doi.org/10.1371/journal.pone.0096815
+    source_type: peer_reviewed
+    confidence: high
+    tag: FACT
+    checked_date: "2026-12-09"
+    paper_use: >-
+      Provides the phenotype landmark set for a model comparison; it is not
+      itself a reaction-diffusion result.
+  - id: streichan_morphogenetic_flow_myosin_2018
+    topic: biomimetic_tissue_morphogenesis
+    sector_ids: [insect_pharma]
+    capability_ids: [developmental_morphogenesis_modeling]
+    statement: >-
+      Streichan, Lefebvre, Noll, Wieschaus, and Shraiman show that global
+      morphogenetic flow is accurately predicted by the spatial distribution of
+      myosin motors.
+    source_key: STREICHAN-MORPHOGENETIC-FLOW-2018
+    source_url: https://doi.org/10.7554/eLife.27454
+    source_type: peer_reviewed
+    confidence: high
+    tag: FACT
+    checked_date: "2026-12-09"
+    paper_use: >-
+      Supports the myosin-anisotropy-to-flow claim in Drosophila; keep the
+      prediction framed as a measured model comparison.
+  - id: he_ventral_furrow_apical_constriction_2014
+    topic: biomimetic_tissue_morphogenesis
+    sector_ids: [insect_pharma]
+    capability_ids: [developmental_morphogenesis_modeling]
+    statement: >-
+      He, Doubrovinski, Polyakov, and Wieschaus show that apical constriction
+      drives tissue-scale hydrodynamic flow during cell elongation, accounting
+      for flow during ventral-furrow lengthening rather than completed
+      invagination.
+    source_key: HE-VENTRAL-FURROW-2014
+    source_url: https://doi.org/10.1038/nature13070
+    source_type: peer_reviewed
+    confidence: high
+    tag: FACT
+    checked_date: "2026-12-09"
+    paper_use: >-
+      Use for apical-constriction-driven flow during lengthening; do not claim
+      it explains completed invagination.
+  - id: bi_vertex_rigidity_transition_2015
+    topic: biomimetic_tissue_morphogenesis
+    sector_ids: [insect_pharma]
+    capability_ids: [developmental_morphogenesis_modeling]
+    statement: >-
+      Bi, Lopez, Schwarz, and Manning report a density-independent rigidity
+      transition in biological tissues using a vertex model.
+    source_key: BI-VERTEX-RIGIDITY-2015
+    source_url: https://doi.org/10.1038/nphys3471
+    source_type: peer_reviewed
+    confidence: high
+    tag: FACT
+    checked_date: "2026-12-09"
+    paper_use: >-
+      Supports the vertex-model rigidity result in the tissue-mechanics
+      principle; keep it separate from the jamming model.
+  - id: bi_motility_jamming_transition_2016
+    topic: biomimetic_tissue_morphogenesis
+    sector_ids: [insect_pharma]
+    capability_ids: [developmental_morphogenesis_modeling]
+    statement: >-
+      Bi, Yang, Marchetti, and Manning report motility-driven glass and jamming
+      transitions in biological tissues.
+    source_key: BI-MOTILITY-JAMMING-2016
+    source_url: https://doi.org/10.1103/PhysRevX.6.021011
+    source_type: peer_reviewed
+    confidence: high
+    tag: FACT
+    checked_date: "2026-12-09"
+    paper_use: >-
+      Supports the glass/jamming part of the tissue-mechanics principle; the
+      combined "bi-vertex-glass-jamming" label is a model identifier, not a
+      paper or theorem.
+  - id: ackbarow_hierarchical_bell_fracture_2007
+    topic: biomimetic_silk_nanomechanics
+    sector_ids: [sericulture_biomaterials, insect_biomaterials]
+    capability_ids: [silk_chitin_nanomechanics]
+    statement: >-
+      Ackbarow, Chen, Keten, and Buehler show that hierarchies, multiple energy
+      barriers, and robustness govern the fracture mechanics of alpha-helical
+      and beta-sheet protein domains, using a hierarchical Bell model.
+    source_key: ACKBAROW-HIERARCHICAL-BELL-2007
+    source_url: https://doi.org/10.1073/pnas.0705759104
+    source_type: peer_reviewed
+    confidence: medium
+    tag: ESTIMATE
+    checked_date: "2026-12-09"
+    paper_use: >-
+      Model foundation for hierarchical silk fracture; do not turn the Bell
+      model into a measured silk strength.
+  - id: keten_buehler_hbond_cluster_rupture_2008
+    topic: biomimetic_silk_nanomechanics
+    sector_ids: [sericulture_biomaterials, insect_biomaterials]
+    capability_ids: [silk_chitin_nanomechanics]
+    statement: >-
+      Keten and Buehler show that geometric confinement governs the rupture
+      strength of hydrogen-bond assemblies at a critical length scale, with
+      clusters of at most 3-4 hydrogen bonds breaking concurrently.
+    source_key: KETEN-BUEHLER-HBOND-2008
+    source_url: https://doi.org/10.1021/nl0731670
+    source_type: peer_reviewed
+    confidence: medium
+    tag: ESTIMATE
+    checked_date: "2026-12-09"
+    paper_use: >-
+      Supports the concurrent 3-4 H-bond rupture claim; it is a simulation
+      result, not a direct silk measurement.
+  - id: keten_silk_nanoconfinement_2010
+    topic: biomimetic_silk_nanomechanics
+    sector_ids: [sericulture_biomaterials, insect_biomaterials]
+    capability_ids: [silk_chitin_nanomechanics]
+    statement: >-
+      Keten, Xu, Ihle, and Buehler show that nanoconfinement controls the
+      stiffness, strength, and mechanical toughness of beta-sheet crystals in
+      silk.
+    source_key: KETEN-NANOCONFINEMENT-2010
+    source_url: https://doi.org/10.1038/nmat2704
+    source_type: peer_reviewed
+    confidence: medium
+    tag: ESTIMATE
+    checked_date: "2026-12-09"
+    paper_use: >-
+      Core model evidence for the silk nanoconfinement principle; treat the
+      stiffness/strength/toughness gains as model predictions.
+  - id: keten_spider_silk_assemblies_2010
+    topic: biomimetic_silk_nanomechanics
+    sector_ids: [sericulture_biomaterials, insect_biomaterials]
+    capability_ids: [silk_chitin_nanomechanics]
+    statement: >-
+      Keten and Buehler describe the nanostructure and molecular mechanics of
+      spider dragline silk protein assemblies.
+    source_key: KETEN-SILK-ASSEMBLIES-2010
+    source_url: https://doi.org/10.1098/rsif.2010.0149
+    source_type: peer_reviewed
+    confidence: medium
+    tag: ESTIMATE
+    checked_date: "2026-12-09"
+    paper_use: >-
+      Supports the assembly-scale mechanics context; it does not supply chitin
+      nanomechanics or a measured product performance.
+  - id: ackbarow_alpha_helical_flaw_tolerance_2009
+    topic: biomimetic_silk_nanomechanics
+    sector_ids: [sericulture_biomaterials, insect_biomaterials]
+    capability_ids: [silk_chitin_nanomechanics]
+    statement: >-
+      Ackbarow, Sen, Thaulow, and Buehler show that alpha-helical protein
+      networks are self-protective and flaw-tolerant, with a blunting law
+      C=1.102; the result is not silk-specific.
+    source_key: ACKBAROW-BLUNTING-2009
+    source_url: https://doi.org/10.1371/journal.pone.0006015
+    source_type: peer_reviewed
+    confidence: medium
+    tag: ESTIMATE
+    checked_date: "2026-12-09"
+    paper_use: >-
+      Use for flaw tolerance and blunting from related protein networks; do not
+      attach it to the 2008/2010 silk papers or to chitin.
+  - id: giesa_silk_fibril_nanoconfinement_2011
+    topic: biomimetic_silk_nanomechanics
+    sector_ids: [sericulture_biomaterials, insect_biomaterials]
+    capability_ids: [silk_chitin_nanomechanics]
+    statement: >-
+      Giesa, Arslan, Pugno, and Buehler show that nanoconfinement of spider silk
+      fibrils produces superior strength, extensibility, and toughness.
+    source_key: GIESA-SILK-FIBRILS-2011
+    source_url: https://doi.org/10.1021/nl203108t
+    source_type: peer_reviewed
+    confidence: medium
+    tag: ESTIMATE
+    checked_date: "2026-12-09"
+    paper_use: >-
+      Extends the nanoconfinement model to fibril-scale toughness; keep it
+      distinct from measured silk product claims.
+  - id: harrison_oxygen_insect_body_size_2010
+    topic: biomimetic_respiratory_scaling
+    sector_ids: [farming_infrastructure]
+    capability_ids: [morphological_characterization]
+    statement: >-
+      Harrison, Kaiser, and VandenBrooks review the atmospheric-oxygen-level
+      hypothesis for the evolution of insect body size.
+    source_key: HARRISON-2010
+    source_url: https://doi.org/10.1098/rspb.2010.0001
+    source_type: peer_reviewed
+    confidence: medium
+    tag: ESTIMATE
+    checked_date: "2026-12-09"
+    paper_use: >-
+      Frames the historical oxygen-size link as a hypothesis; do not state a
+      universal oxygen limit.
+  - id: kaiser_tracheal_investment_beetles_2007
+    topic: biomimetic_respiratory_scaling
+    sector_ids: [farming_infrastructure]
+    capability_ids: [morphological_characterization, passive_ventilation_architecture]
+    statement: >-
+      Kaiser and coauthors report increased tracheal investment with beetle
+      size: tracheal volume scales as body mass^1.29 and tracheal area outgrows
+      leg orifice area (M^1.02 vs M^0.77) across four species, supporting an
+      oxygen-limitation hypothesis for insect gigantism.
+    source_key: KAISER-2007
+    source_url: https://doi.org/10.1073/pnas.0611544104
+    source_type: peer_reviewed
+    confidence: high
+    tag: FACT
+    checked_date: "2026-12-09"
+    paper_use: >-
+      Measurement base for the tracheal scaling principle; keep the four-species
+      scope and the oxygen-limitation interpretation explicit.
+  - id: niven_scharlemann_insect_metabolic_scaling_2005
+    topic: biomimetic_respiratory_scaling
+    sector_ids: [farming_infrastructure]
+    capability_ids: [morphological_characterization]
+    statement: >-
+      Niven and Scharlemann test whether insect metabolic rates at rest and
+      during flight scale with body mass, reporting empirical exponents of 0.66
+      at rest and 0.86 in flight.
+    source_key: NIVEN-SCHARLEMANN-2005
+    source_url: https://doi.org/10.1098/rsbl.2005.0311
+    source_type: peer_reviewed
+    confidence: high
+    tag: FACT
+    checked_date: "2026-12-09"
+    paper_use: >-
+      Empirical metabolic exponents for the respiratory-scaling principle; they
+      are fits, not Lean theorems.
+  - id: darveau_insect_flight_energetics_2024
+    topic: biomimetic_respiratory_scaling
+    sector_ids: [farming_infrastructure]
+    capability_ids: [morphological_characterization]
+    statement: >-
+      Darveau reviews insect flight energetics and the evolution of size, form,
+      and function, including the split resting/flight metabolic scaling fits.
+    source_key: DARVEAU-2024
+    source_url: https://doi.org/10.1093/icb/icae028
+    source_type: peer_reviewed
+    confidence: medium
+    tag: ESTIMATE
+    checked_date: "2026-12-09"
+    paper_use: >-
+      Review context for the flight metabolic exponent; do not convert the
+      review into a primary measurement or a market claim.
+  - id: delphibio_public_claim_graph_2026
+    topic: biomimetic_formal_methods
+    sector_ids: [farming_infrastructure]
+    capability_ids: [morphological_characterization]
+    statement: >-
+      Project Delphi's public claim graph contains 4,691 self-published claims;
+      faithfulness scores are self-assessed, not independent validation.
+    source_key: DELPHIBIO-CLAIMS
+    source_url: https://delphibio.org/claims.json
+    source_type: primary_source
+    confidence: low
+    tag: ESTIMATE
+    checked_date: "2026-12-09"
+    paper_use: >-
+      Use as a claim-provenance lead only; self-scored faithfulness is not
+      independent corroboration.
+  - id: leanbio_lean4_library_2026
+    topic: biomimetic_formal_methods
+    sector_ids: [farming_infrastructure, insect_pharma]
+    capability_ids: [morphological_characterization, developmental_morphogenesis_modeling]
+    statement: >-
+      Project Delphi's LeanBio is an Apache-2.0 Lean 4 library pinned to
+      leanprover/lean4:v4.35.0.
+    source_key: LEANBIO
+    source_url: https://github.com/fractastical/leanbio
+    source_type: primary_source
+    confidence: high
+    tag: FACT
+    checked_date: "2026-12-09"
+    paper_use: >-
+      Reference implementation context for formal morphology checks; library
+      existence does not validate any biological claim.
+  - id: morpholib_morphoeval_toolkit_2026
+    topic: biomimetic_formal_methods
+    sector_ids: [insect_biomaterials]
+    capability_ids: [morphological_characterization]
+    statement: >-
+      MorphoLib and its MorphoEval morphology toolkit are distributed under MIT
+      and component licenses; MorphoEval verdicts are LLM-rubric bands, not
+      independent validation.
+    source_key: MORPHOLIB
+    source_url: https://github.com/fractastical/morpholib
+    source_type: primary_source
+    confidence: medium
+    tag: FACT
+    checked_date: "2026-12-09"
+    paper_use: >-
+      Tooling context for morphology characterization; treat rubric-band
+      verdicts as screening aids, not validated measurements.
+  - id: nespolo_cricket_metabolic_q10_2003
+    topic: biomimetic_thermal_scaling
+    sector_ids: [farming_infrastructure]
+    capability_ids: [morphological_characterization]
+    statement: >-
+      Nespolo, Lardies, and Bozinovic quantify intrapopulational variation,
+      repeatability, thermal dependence, and Q10 sensitivity of oxygen
+      consumption in a cricket.
+    source_key: NESPOLO-2003
+    source_url: https://doi.org/10.1242/jeb.00687
+    source_type: peer_reviewed
+    confidence: high
+    tag: FACT
+    checked_date: "2026-12-09"
+    paper_use: >-
+      Empirical Q10 anchor for the thermal-scaling bound; the corpus's ~2.5
+      mode and 2-3 range are estimates, not a proved theorem.

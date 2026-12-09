@@ -21,7 +21,7 @@ the project guide treats script names and invocation shapes as public interfaces
 | Script | Delegates to | Notes |
 | --- | --- | --- |
 | `build_corpus.py` | `entotech.corpus`, `entotech.tech_tree`, `entotech.methodology` | Loads and cross-validates the corpus; prints a summary. |
-| `render_figures.py` | `entotech.figures` (`render_all`, `fig_graphical_abstract`) | Renders 35 body figures plus cover to `output/figures/`; prunes stale PNGs/`.layout.json` sidecars. |
+| `render_figures.py` | `entotech.figures` (`render_all`, `fig_graphical_abstract`) | Renders 37 body figures plus cover to `output/figures/`; prunes stale PNGs/`.layout.json` sidecars. |
 | `validate_figures.py` | `entotech.figure_validation.build_figure_manifest` | Writes `figure_manifest.json`, contact sheets, `figure_audit.md`. |
 | `generate_manuscript_variables.py` | `entotech.manuscript_variables` (`build_variables`, `to_markdown`), `entotech.figures.list_of_figures_markdown` | Writes `docs/manuscript/_generated/variables.{json,md}` + `list_of_figures.md`; the single source of truth for manuscript numbers. |
 | `build_manuscript.py` | `entotech.manuscript_build.render` | Assembles `output/manuscript.md`; renders HTML/PDF via pandoc when available. |

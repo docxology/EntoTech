@@ -155,7 +155,7 @@ honest consequences:
 - **Vendor market sizes for nascent niches disagree 5–15×.** Where firms diverge,
   the source string names the triangulated range rather than a single number, and
   the tag stays ESTIMATE. Two seed values that were materially wrong were corrected
-  this pass (biomedical fibroin $1.8B→$0.3B; maggot-debridement therapy
+  this pass (biomedical fibroin $1.8B→$0.06B; maggot-debridement therapy
   $0.25B→$0.015B).
 - **The framework's primary value is still structural.** It is correct *machinery*
   for turning assumptions into consistent projections and figures; the FACT anchors
@@ -337,3 +337,48 @@ gate has already cleared) and treat any thesis hinging on a *future* approval �
 ruminant PAP, US novel-food, WHO-backed vector-program procurement, gene-drive —
 as carrying binary or step-function regulatory risk that the smooth CAGR
 projections do not show.
+
+## 9.8 Vendor-Source Reconciliation
+
+**Bottom line:** every vendor market claim cited by the corpus was re-checked against
+its live page or a Wayback capture on 2026-12-09; the numbers that changed were
+corrected in the source strings, and **no vendor figure was promoted to FACT**.
+
+The register covers **15 citation keys and 16 URLs** — the 15 `source_url` entries
+plus one `additional_urls` entry for the BIOCONTROL row. Access split on 2026-12-09:
+**9 accessible, 5 blocked, 1 partial**. Blocked is an access status, not an
+unreconciled number: each of the five blocked pages was reconciled against a Wayback
+capture. The single partial row is the SalmonBusiness BSF-CAPACITY article, which
+supports the capacity and finance figures but not the removed Ÿnsect attribution.
+Nine rows required no value change; six required a source-string or reference-text
+correction.
+
+**The 36-advisory receipt caveat.** The research pass that produced this register also
+produced a row-level Template Stage-04 advisory report covering **36 advisories**.
+That receipt is not retained in this repository. Only the 15 citation keys and their
+16 URLs can be reconciled against retained repo artifacts; the remaining advisory
+rows are not reproducible from this repository and are not asserted here.
+
+The material corrections a diligence reader should know about:
+
+- **Medical silk fibroin (DataIntelo).** The live 2025–2035 edition reports
+  **USD 54.0M (2025) → 200.19M (2035), 14.0%** — tens of millions, not the
+  **320–490M** range carried in the draft.
+- **Chitosan (Precedence Research).** The broad **19.15B (2025) → 116.19B (2035),
+  19.76%** figure matches; the **narrow 2–3B product-scope cluster is absent** from
+  the live page and untraceable in the archive.
+- **Maggot debridement (Mordor) and smart pest monitoring (Precedence).** Both
+  citations pointed to **superseded editions**: Mordor's 23.5M/2030 endpoint is
+  replaced by 15.51M (2025) → 25.47M (2031), 8.62%; Precedence's 905.5M/2024 figure
+  is replaced by 960.06M (2025) → 1.631B (2034), 6.07%.
+- **BSF-CAPACITY (SalmonBusiness).** The 2020-11-20 article **never mentions
+  Ÿnsect**; the **>$600M** claim was misattributed and moved to **TechCrunch**
+  (`TECHCRUNCH-YNSECT-2025`), and the 200,000 t/yr and >$600M attribution was removed
+  from the citation.
+
+{{table:source_reconciliation}}
+
+The register is advisory throughout. No vendor market-size, growth-rate, capacity, or
+investment claim was promoted to FACT; every affected number stays ESTIMATE with its
+corrected source string, and the linked investment record keeps its existing
+`ESTIMATE` tag in `data/evidence_register.yaml`.

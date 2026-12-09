@@ -24,7 +24,7 @@ def _nonzero_png(path) -> bool:
 def test_render_all_writes_all_pngs(tmp_path):
     corpus = EntoTechCorpus.load()
     paths = figures.render_all(corpus, tmp_path)
-    assert len(paths) == 35
+    assert len(paths) == 37
     for p in paths:
         assert _nonzero_png(p), f"{p} missing or too small"
 
@@ -230,7 +230,9 @@ def test_evidence_quality_figure_anchors_to_reproducible_snapshot():
     from entotech import analysis as an
     from entotech.methodology import EVIDENCE_AS_OF
 
-    assert EVIDENCE_AS_OF == date(2026, 8, 5)  # the reproducible snapshot anchor (2026-08-05 research refresh)
+    assert EVIDENCE_AS_OF == date(
+        2026, 12, 9
+    )  # the reproducible snapshot anchor (2026-12-09 refresh)
     corpus = EntoTechCorpus.load()
     first = an.evidence_quality_audit(corpus, as_of=EVIDENCE_AS_OF)
     second = an.evidence_quality_audit(corpus, as_of=EVIDENCE_AS_OF)
@@ -646,9 +648,9 @@ def test_time_to_saturation_all_sectors_have_defined_year():
     )
 
 
-def test_figure_captions_keys_35():
-    """FIGURE_CAPTIONS must have exactly 35 entries, keys 1..35."""
-    assert sorted(figures.FIGURE_CAPTIONS) == list(range(1, 36))
+def test_figure_captions_keys_37():
+    """FIGURE_CAPTIONS must have exactly 37 entries, keys 1..37."""
+    assert sorted(figures.FIGURE_CAPTIONS) == list(range(1, 38))
 
 
 # --------------------------------------------------------------------------- #
@@ -908,3 +910,83 @@ def test_grouped_figures_meet_layout_readability(tmp_path):
     for renderer in renderers:
         png = renderer(corpus, tmp_path / f"{renderer.__name__}.png")
         _readable_png(png)
+
+
+# --------------------------------------------------------------------------- #
+# Biomimetics register figures (36-37). The row builders are matplotlib-free so
+# the plotted ranking and exponents can be bound to the live register.
+# --------------------------------------------------------------------------- #
+def test_biomimetic_transfer_rows_are_sorted_by_min_trl():
+    corpus = EntoTechCorpus.load()
+    rows = figures.biomimetic_transfer_rows(corpus)
+    assert len(rows) == 6
+    assert {row["id"] for row in rows} == {p.id for p in corpus.biomimetics.principles}
+    order = [(row["min_trl"], row["name"]) for row in rows]
+    assert order == sorted(order)
+    # The earliest-stage transfer heads the chart: the worklist starts where TRL is lowest.
+    assert rows[0]["min_trl"] == min(row["min_trl"] for row in rows)
+
+
+def test_biomimetic_transfer_min_trl_matches_capability_floor():
+    corpus = EntoTechCorpus.load()
+    rows = figures.biomimetic_transfer_rows(corpus)
+    for row in rows:
+        principle = corpus.biomimetics.principle_by_id(row["id"])
+        capability_trls = [
+            corpus.tech_tree.nodes[capability_id]["trl"]
+            for capability_id in principle.capability_ids
+        ]
+        assert row["min_trl"] == min(capability_trls)
+        # The annotation counts must be the register's own evidence/sector/bound depth.
+        assert row["evidence_count"] == len(principle.evidence_keys)
+        assert row["sector_count"] == len(principle.sector_ids)
+        assert row["bound_count"] == len(principle.formal_bound_ids)
+
+
+def test_physical_scaling_rows_selects_scaling_exponents_only():
+    corpus = EntoTechCorpus.load()
+    rows = figures.physical_scaling_rows(corpus)
+    by_id = {row["id"]: row for row in rows}
+    assert by_id["flight_power_exponent"]["exponent"] == 3.5
+    assert by_id["muscle_power_exponent"]["exponent"] == 3
+    exponents = [row["exponent"] for row in rows]
+    assert exponents == sorted(exponents)
+    scaling_ids = {
+        bound.id
+        for bound in corpus.biomimetics.physical_bounds
+        if bound.quantity == "scaling_exponent"
+    }
+    assert set(by_id) == scaling_ids
+    # Angle and cosine bounds answer a different geometric question: not rescaled in.
+    assert "hexagon_interior_angle" not in by_id
+    assert "rhombic_half_angle_cos_sq" not in by_id
+    # Provenance tags travel with each exponent so the chart cannot launder an
+    # empirical coefficient as a proved identity.
+    assert by_id["flight_power_exponent"]["tag"] == "ESTIMATE"
+    assert by_id["area_scaling"]["tag"] == "FACT"
+
+
+def test_biomimetic_figure_entries_have_editorial_briefs():
+    entries = {entry.number: entry for entry in figures.FIGURE_ENTRIES}
+    expected = {
+        36: "fig_biomimetic_transfer",
+        37: "fig_physical_scaling_bounds",
+    }
+    for number, renderer_key in expected.items():
+        entry = entries[number]
+        assert entry.renderer_key == renderer_key
+        assert entry.role == "capability"
+        assert entry.role in figures._ROLE_INTERPRETATION_RISKS
+        assert entry.role in figures._ROLE_REVIEW_FOCUS
+        assert entry.section == "05 EntoTech Capability Tech Tree"
+        assert entry.slug.startswith(f"{number:02d}_")
+        assert entry.decision_question.endswith("?")
+        assert entry.caption and entry.alt_text
+        for field in (
+            "decision_question",
+            "insight_title",
+            "data_relationship",
+            "interpretation_risk",
+            "review_focus",
+        ):
+            assert entry.editorial_brief[field].strip(), f"Fig {number} missing {field}"

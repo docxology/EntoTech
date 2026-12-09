@@ -30,12 +30,13 @@ plotted values to the engine output — converting the figure oracle from "rende
 succeeded" to "plotted values equal engine output".
 
 The PUBLIC API is stable: ``FIGURE_CAPTIONS`` (caption registry), ``list_of_figures_markdown``,
-``render_all`` (35 PNGs, fixed numbers/filenames), and every individually-named
+``render_all`` (37 PNGs, fixed numbers/filenames), and every individually-named
 ``fig_*`` function remain importable with unchanged signatures.
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -306,8 +307,11 @@ def _save(fig: plt.Figure, path: Path) -> Path:
     """Stamp the provenance footer, write the PNG, and close the figure."""
     fig.text(0.005, 0.004, PROVENANCE_FOOTER, fontsize=8, style="italic", color="#555555")
     path.parent.mkdir(parents=True, exist_ok=True)
-    layout_report = _figure_layout_report(fig)
     fig.savefig(path, bbox_inches="tight")
+    png_bytes = path.read_bytes()
+    layout_report = _figure_layout_report(fig)
+    layout_report["png_sha256"] = hashlib.sha256(png_bytes).hexdigest()
+    layout_report["png_size_bytes"] = len(png_bytes)
     path.with_suffix(".layout.json").write_text(
         json.dumps(layout_report, indent=2) + "\n",
         encoding="utf-8",
@@ -1041,6 +1045,23 @@ FIGURE_CAPTIONS: dict[int, tuple[str, str]] = {
         "kind. It renders a cohort snapshot of who opened, scaled, funded, regulated, "
         "or failed when - a diligence map, not a market claim.",
     ),
+    36: (
+        "36_biomimetic_transfer",
+        "Horizontal bars rank each bio-inspired morphology principle by the lowest TRL "
+        "among the capabilities it links, with evidence-key, sector, and formal-bound "
+        "counts annotated. The wasp-comb, termite-mound, wing-patterning, silk, "
+        "tissue-morphogenesis, and tracheal-scaling principles all attach to "
+        "research-stage capabilities, so the transfer is a diligence worklist rather "
+        "than a market.",
+    ),
+    37: (
+        "37_physical_scaling_bounds",
+        "Horizontal bars compare the scaling exponent attached to each physical bound, "
+        "with the flight-power 3.5 exponent highlighted against the muscle-power 3.0 "
+        "reference. The chart separates exact similarity identities from empirical "
+        "exponents: the 0.5 residual is a formal consequence of the stated model, "
+        "while the coefficients themselves remain sourced estimates.",
+    ),
 }
 
 _FIGURE_SECTIONS: dict[int, str] = {
@@ -1079,6 +1100,8 @@ _FIGURE_SECTIONS: dict[int, str] = {
     33: "02 Methodology — Configurable Data, Tested Engines, and Analytical Invariants",
     34: "09 Risk, Diligence Gates, and Evidence Limits",
     35: "09 Risk, Diligence Gates, and Evidence Limits",
+    36: "05 EntoTech Capability Tech Tree",
+    37: "05 EntoTech Capability Tech Tree",
 }
 
 _FIGURE_ROLES: dict[int, str] = {
@@ -1117,6 +1140,8 @@ _FIGURE_ROLES: dict[int, str] = {
     33: "uncertainty",
     34: "provenance",
     35: "provenance",
+    36: "capability",
+    37: "capability",
 }
 
 _FIGURE_RENDERERS: dict[int, str] = {
@@ -1155,6 +1180,8 @@ _FIGURE_RENDERERS: dict[int, str] = {
     33: "fig_mc_convergence",
     34: "fig_evidence_quality",
     35: "fig_milestone_timeline",
+    36: "fig_biomimetic_transfer",
+    37: "fig_physical_scaling_bounds",
 }
 
 _FIGURE_QUESTIONS: dict[int, str] = {
@@ -1199,6 +1226,8 @@ _FIGURE_QUESTIONS: dict[int, str] = {
         "Which dated 2025-2026 events mark capacity, funding, regulation, and "
         "distress across the sectors?"
     ),
+    36: "Which bio-inspired morphology principles attach to the earliest-stage capabilities?",
+    37: "Which physical bounds are exact scaling identities, and which exponents are empirical?",
 }
 
 _FIGURE_DATA_RELATIONSHIPS: dict[int, str] = {
@@ -1245,6 +1274,13 @@ _FIGURE_DATA_RELATIONSHIPS: dict[int, str] = {
     35: (
         "Dated sector milestone/distress events from the milestone register, "
         "grouped by diligence kind along a 2025-2026 timeline."
+    ),
+    36: (
+        "Morphology-principle comparison linking evidence depth, capability TRL, "
+        "formal bounds, and sector reach."
+    ),
+    37: (
+        "Scaling-exponent comparison separating geometric identities from empirical coefficients."
     ),
 }
 
@@ -1382,7 +1418,7 @@ COVER_FIGURE_ENTRY = FigureEntry(
     ),
     alt_text=(
         "Graphical abstract with corpus scale, 2024 and 2035 market totals, "
-        "FACT/ESTIMATE/MODEL provenance share, and the 34-figure method coverage."
+        "FACT/ESTIMATE/MODEL provenance share, and the 37-figure method coverage."
     ),
     section="Cover",
     role="executive_synthesis",
@@ -1436,6 +1472,8 @@ def figure_provenance_payload(entry: FigureEntry, corpus: EntoTechCorpus) -> dic
             "data/sector_depth.yaml",
             "data/methodology.yaml",
             "data/visualization_scholarship.yaml",
+            "data/biomimetics.yaml",
+            "data/source_reconciliation.yaml",
         ]
     else:
         method_row = next(
@@ -3862,6 +3900,197 @@ def fig_milestone_timeline(corpus: EntoTechCorpus, path: Path) -> Path:
     return _save(fig, path)
 
 
+# --------------------------------------------------------------------------- #
+# Biomimetics register views (figs 36-37). Rows are built WITHOUT matplotlib so
+# a test can bind the plotted values to the live register and Tech Tree.
+# --------------------------------------------------------------------------- #
+_TRANSFER_STATUS_COLORS: dict[str, str] = {
+    "research": C_ACCENT,
+    "pilot": C_BASE,
+    "commercial": C_POSITIVE,
+}
+_TRANSFER_STATUS_ORDER = ("research", "pilot", "commercial")
+
+
+def biomimetic_transfer_rows(corpus: EntoTechCorpus) -> list[dict[str, object]]:
+    """One diligence row per biomimetic principle, ranked by its earliest capability TRL.
+
+    ``min_trl`` is the lowest TRL among the Tech-Tree capabilities the principle
+    links: the transfer is only as mature as its least-ready dependency. A linked
+    capability missing from the Tech Tree, or one without a numeric TRL, raises
+    because silently skipping it would overstate the transfer's readiness.
+    """
+    graph = corpus.tech_tree
+    rows: list[dict[str, object]] = []
+    for principle in corpus.biomimetics.principles:
+        if not principle.capability_ids:
+            raise ValueError(f"biomimetic principle {principle.id!r} links no Tech-Tree capability")
+        capability_trls: list[int | float] = []
+        for capability_id in principle.capability_ids:
+            if capability_id not in graph:
+                raise ValueError(
+                    f"biomimetic principle {principle.id!r} links unknown "
+                    f"capability {capability_id!r}"
+                )
+            trl = graph.nodes[capability_id].get("trl")
+            if isinstance(trl, bool) or not isinstance(trl, (int, float)):
+                raise ValueError(
+                    f"capability {capability_id!r} has no numeric trl for "
+                    f"principle {principle.id!r}"
+                )
+            capability_trls.append(trl)
+        rows.append(
+            {
+                "id": principle.id,
+                "name": principle.name,
+                "morphology_layer": principle.morphology_layer,
+                "transfer_status": principle.transfer_status,
+                "min_trl": min(capability_trls),
+                "evidence_count": len(principle.evidence_keys),
+                "sector_count": len(principle.sector_ids),
+                "bound_count": len(principle.formal_bound_ids),
+                "capability_ids": list(principle.capability_ids),
+            }
+        )
+    rows.sort(key=lambda row: (float(cast(float, row["min_trl"])), str(row["name"])))
+    return rows
+
+
+def physical_scaling_rows(corpus: EntoTechCorpus) -> list[dict[str, object]]:
+    """Scaling-exponent bounds only, ascending by exponent then name.
+
+    Angle and cosine bounds answer a different geometric question and would plot
+    on an incompatible scale, so they are excluded rather than rescaled.
+    """
+    rows: list[dict[str, object]] = []
+    for bound in corpus.biomimetics.physical_bounds:
+        if bound.quantity != "scaling_exponent":
+            continue
+        rows.append(
+            {
+                "id": bound.id,
+                "name": bound.name,
+                "exponent": bound.exponent,
+                "theorem": bound.theorem,
+                "tag": bound.tag,
+                "confidence": bound.confidence,
+            }
+        )
+    rows.sort(key=lambda row: (float(cast(float, row["exponent"])), str(row["name"])))
+    return rows
+
+
+def fig_biomimetic_transfer(corpus: EntoTechCorpus, path: Path) -> Path:
+    """Bar chart ranking bio-inspired morphology principles by lowest linked TRL."""
+    rows = biomimetic_transfer_rows(corpus)
+    values = [float(cast(float, row["min_trl"])) for row in rows]
+    statuses = [str(row["transfer_status"]) for row in rows]
+    colors = [_TRANSFER_STATUS_COLORS.get(status, C_ESTABLISHED) for status in statuses]
+    # ~34 characters per line keeps the two-line labels inside the y-axis gutter.
+    labels = [textwrap.fill(str(row["name"]), 34) for row in rows]
+
+    fig, ax = _styled_ax(
+        figsize=(14, 7.5),
+        title="Bio-Inspired Morphology Principles Attach to Early-Stage Capabilities",
+        xlabel="Lowest linked capability TRL (1 = research → 9 = mature)",
+        title_pad=14,
+    )
+    bars = ax.barh(labels, values, color=colors, edgecolor="black")
+    for bar, row in zip(bars, rows, strict=True):
+        ax.text(
+            bar.get_width() + 0.12,
+            bar.get_y() + bar.get_height() / 2,
+            f"{row['evidence_count']} evidence key"
+            f"{'' if row['evidence_count'] == 1 else 's'} · "
+            f"{row['sector_count']} sector{'' if row['sector_count'] == 1 else 's'} "
+            f"· {row['bound_count']} bound{'' if row['bound_count'] == 1 else 's'}",
+            va="center",
+            fontsize=10,
+        )
+    ax.set_xlim(0, 9)
+    ax.set_xticks(range(0, 10))
+    present = set(statuses)
+    _category_legend(
+        ax,
+        [
+            (_TRANSFER_STATUS_COLORS[status], status)
+            for status in _TRANSFER_STATUS_ORDER
+            if status in present
+        ],
+        loc="lower right",
+    )
+    return _save(fig, path)
+
+
+def fig_physical_scaling_bounds(corpus: EntoTechCorpus, path: Path) -> Path:
+    """Bar chart comparing scaling exponents, separating exact identities from estimates."""
+    rows = physical_scaling_rows(corpus)
+    exponents = [float(cast(float, row["exponent"])) for row in rows]
+    # Flight and muscle are the contested Thompson pair; everything else is a
+    # geometric identity or an empirical fit rendered in the neutral house color.
+    colors = [
+        C_ACCENT
+        if row["id"] == "flight_power_exponent"
+        else C_BASE
+        if row["id"] == "muscle_power_exponent"
+        else C_ESTABLISHED
+        for row in rows
+    ]
+    labels = [str(row["name"]) for row in rows]
+
+    fig, ax = _styled_ax(
+        figsize=(14.5, 8),
+        title="Physical Scaling Bounds: Exact Identities vs Empirical Exponents",
+        xlabel="Scaling exponent k in L^k",
+        title_pad=14,
+    )
+    bars = ax.barh(labels, exponents, color=colors, edgecolor="black")
+    ax.axvline(3, color="#555555", ls="--", lw=1.6)
+    # Theorem names sit in one left-aligned column past the longest bar so the
+    # identifiers never collide with the per-bar "k = ..." value labels.
+    theorem_x = max(exponents) + 0.55
+    for bar, row, exponent in zip(bars, rows, exponents, strict=True):
+        y = bar.get_y() + bar.get_height() / 2
+        ax.text(bar.get_width() + 0.07, y, f"k = {exponent:g}", va="center", fontsize=10)
+        ax.text(
+            theorem_x,
+            y,
+            str(row["theorem"]),
+            va="center",
+            fontsize=9,
+            style="italic",
+            color="#555555",
+        )
+    ax.set_xlim(0, theorem_x + 0.95)
+    # Explicit integer ticks inside the view window: the auto-locator still emits a
+    # tick past the pinned xlim, which would render off the figure and count clipped.
+    ax.set_xticks(range(0, int(np.ceil(theorem_x + 0.95))))
+    # Reserve a header band inside the axes: the residual note and the muscle
+    # reference label live above the bars, never over them or the xlabel.
+    ax.set_ylim(-0.6, len(rows) + 0.15)
+    ax.text(
+        0.01,
+        len(rows) - 0.35,
+        "flight 3.5 − muscle 3 = 0.5 residual (formal given the model)",
+        transform=ax.get_yaxis_transform(),
+        va="bottom",
+        fontsize=10,
+        style="italic",
+        color="#333333",
+    )
+    ax.text(
+        3,
+        len(rows) - 0.35,
+        "muscle-power exponent (3)",
+        ha="center",
+        va="bottom",
+        fontsize=9,
+        color="#555555",
+        bbox={"facecolor": "white", "edgecolor": "none", "pad": 1.5},
+    )
+    return _save(fig, path)
+
+
 def render_all(corpus: EntoTechCorpus, out_dir: Path) -> list[Path]:
     """Render every standard figure; returns the list of written paths."""
     os.environ.setdefault("MPLBACKEND", "Agg")
@@ -3929,4 +4158,7 @@ def render_all(corpus: EntoTechCorpus, out_dir: Path) -> list[Path]:
     paths.append(fig_mc_convergence(corpus, out_dir / "33_mc_convergence.png"))
     paths.append(fig_evidence_quality(corpus, out_dir / "34_evidence_quality.png"))
     paths.append(fig_milestone_timeline(corpus, out_dir / "35_milestone_timeline.png"))
+    # Biomimetics register views: morphology-to-capability transfer + scaling bounds.
+    paths.append(fig_biomimetic_transfer(corpus, out_dir / "36_biomimetic_transfer.png"))
+    paths.append(fig_physical_scaling_bounds(corpus, out_dir / "37_physical_scaling_bounds.png"))
     return paths

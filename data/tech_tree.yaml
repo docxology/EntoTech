@@ -195,3 +195,41 @@ nodes:
     trl: {value: 3, source: "insect cell lines scaled to bioreactor biomass; edible-market economics unproven", confidence: speculative, tag: ESTIMATE}
     depends_on: [mass_rearing, bioprocessing]
     enables: [insect_food]
+
+  # --- Morphology / bio-inspired capabilities (added block) ---
+  - id: morphological_characterization
+    name: "3D morphology & specimen characterization"
+    layer: enabling
+    trl: {value: 6, source: "specimen-validated 3D morphology datasets and Micro-CT scanning workflows established in entomology collections", confidence: medium, tag: ESTIMATE}
+    depends_on: [cv_monitoring]
+    enables: [insect_biomaterials, sericulture_biomaterials, farming_infrastructure]
+  - id: bioinspired_cellular_structures
+    name: "Bio-inspired cellular & honeycomb structures"
+    layer: advanced
+    trl: {value: 3, source: "social-wasp/honeycomb shared-wall geometry described in Karsai & Pénzes 1993, Theraulaz & Bonabeau 1995, Smith et al. 2021; engineering transfer lab-stage", confidence: low, tag: ESTIMATE}
+    depends_on: [morphological_characterization, climate_control]
+    enables: [farming_infrastructure, insect_biomaterials]
+  - id: passive_ventilation_architecture
+    name: "Passive-ventilation mound architecture"
+    layer: advanced
+    trl: {value: 4, source: "termite-mound thermosiphon studies (King, Ocko & Mahadevan 2015; Ocko et al. 2017/2019); building-scale transfer early-stage", confidence: low, tag: ESTIMATE}
+    depends_on: [bioinspired_cellular_structures, climate_control]
+    enables: [farming_infrastructure]
+  - id: structural_color_photonic
+    name: "Structural-color & photonic surfaces (FRONTIER)"
+    layer: frontier
+    trl: {value: 3, source: "Papilio reaction-diffusion wing-patterning work (Sekimura et al. 2000; Madzvamuse et al. 2002; Thompson et al. 2014) plus Morpho photonic surfaces; fabrication lab-stage", confidence: speculative, tag: ESTIMATE}
+    depends_on: [morphological_characterization]
+    enables: [insect_biomaterials, bioluminescent_novelty]
+  - id: silk_chitin_nanomechanics
+    name: "Silk & chitin nanomechanics"
+    layer: advanced
+    trl: {value: 4, source: "Buehler silk beta-sheet nanoconfinement and H-bond cluster modeling; material-scale validation early-stage", confidence: low, tag: ESTIMATE}
+    depends_on: [silk_processing, chitin_extraction]
+    enables: [sericulture_biomaterials, insect_biomaterials]
+  - id: developmental_morphogenesis_modeling
+    name: "Developmental morphogenesis modeling (FRONTIER)"
+    layer: frontier
+    trl: {value: 3, source: "Drosophila active-nematic and vertex-model morphogenesis studies; predictive whole-organ modeling lab-stage", confidence: speculative, tag: ESTIMATE}
+    depends_on: [morphological_characterization, gene_editing]
+    enables: [insect_pharma]

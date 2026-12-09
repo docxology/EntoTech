@@ -358,7 +358,10 @@ def test_r_live_value_mismatch_raises(tmp_path):
             path=path,
             valid_sector_ids={s.id for s in sectors},
             sectors=sectors,
-            references_path=Path(__file__).resolve().parents[1] / "docs" / "manuscript" / "99_references.md",
+            references_path=Path(__file__).resolve().parents[1]
+            / "docs"
+            / "manuscript"
+            / "99_references.md",
         )
 
 

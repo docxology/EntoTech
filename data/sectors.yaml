@@ -96,7 +96,7 @@ sectors:
       Commercial rearing and deployment of managed pollinators — honeybee
       pollination contracts, greenhouse bumblebee (Bombus) colonies, and
       alternative solitary bees (Osmia) for orchard pollination.
-    market_size_2024: {value: 2500, source: "BusinessResearchInsights pollination-services $2.73B (2026) -> $3.88B (2035), 4.02% CAGR; $12B outlier discarded; USDA 2024 US spend >$400M and 2025 almond value $340.67M [POLLINATION-MKT][USDA-POLLINATION-2024][USDA-POLLINATION-2025]", confidence: medium, tag: ESTIMATE}
+    market_size_2024: {value: 2500, source: "BusinessResearchInsights pollination services $2.52B (2024) -> $3.59B (2033), 4.02% CAGR; archive 2025-06-24; live 403; $12B outlier discarded; USDA 2024 US spend >$400M and 2025 almond value $340.67M [POLLINATION-MKT][USDA-POLLINATION-2024][USDA-POLLINATION-2025]", confidence: medium, tag: ESTIMATE}
     cagr: {value: 0.06, source: "recalibrated toward a mature service market: vendor range 4-8% and official US pollination/honey-income operating data support a central 6% case [POLLINATION-MKT][USDA-POLLINATION-2024][USDA-POLLINATION-2025][USDA-HONEY-2025]", confidence: medium, tag: ESTIMATE}
     trl: {value: 9, source: "mature commercial market; USDA almond fee rose from $181/colony in 2024 to $209/colony in 2025 [USDA-POLLINATION-2024][USDA-POLLINATION-2025]", confidence: high, tag: FACT}
     players: ["Koppert", "Biobest", "Adee Honey Farms", "BeeFlow"]
@@ -129,11 +129,12 @@ sectors:
     subsectors:
       - id: biomedical_fibroin
         name: "Biomedical silk fibroin"
-        # CORRECTED 2026-05-29: seed $1,800M was ~6x too high. DataIntelo medical
-        # silk fibroin $318M (2023) -> $879M (2032). (Silk SUTURES are a separate
-        # ~$3-4B surgical-consumables category, not the fibroin biomaterial.)
-        market_size_2024: {value: 300, source: "DataIntelo medical silk fibroin, single vendor (figure varies ~$320-490M across fetches); a few-hundred-$M market, NOT the $1.8B seed [FIBROIN]", confidence: medium, tag: ESTIMATE}
-        cagr: {value: 0.12, source: "DataIntelo medical silk fibroin ~11-12%, single vendor [FIBROIN]", confidence: medium, tag: ESTIMATE}
+        # CORRECTED 2026-12-09: the live DataIntelo page reports 54.0M (2025) ->
+        # 200.19M (2035), 14.0%. The older ~$318-490M editions are unopenable and
+        # have no Wayback capture; this row is a low-confidence allocation for the
+        # biomedical fibroin niche, not the separate ~$3-4B silk-suture category.
+        market_size_2024: {value: 60, source: "DataIntelo current live medical silk fibroin 54.0M (2025); older 318-488M editions are unverified/unopenable; held as a low-confidence 60M allocation for the biomedical fibroin niche, NOT the $1.8B seed and not the silk-suture category [FIBROIN]", confidence: low, tag: ESTIMATE}
+        cagr: {value: 0.14, source: "DataIntelo current live 14.0% (2025-2035), single vendor; older ~11-12% editions are unverified [FIBROIN]", confidence: low, tag: ESTIMATE}
       - id: recombinant_silk
         name: "Engineered / recombinant silk protein"
         market_size_2024: {value: 600, source: "technical-silk allocation; recombinant silk remains early-commercial and not separately reported [SILK][SILK-FIBROIN-TE-2022]", confidence: low, tag: ESTIMATE}
@@ -286,7 +287,7 @@ sectors:
         cagr: {value: 0.35, source: "speculative frontier growth prior; no standalone acoustic/EMF pest-control CAGR found [FTC-ULTRASONIC-2001]", confidence: speculative, tag: ESTIMATE}
       - id: smart_trap_monitoring
         name: "IoT smart-trap pest monitoring"
-        market_size_2024: {value: 900, source: "Precedence smart-pest-monitoring $905.5M (2024); Dataintelo smart-pest-traps $1.2B (2025) @9.8%; lower-cluster point [SMART-PEST]", confidence: medium, tag: ESTIMATE}
+        market_size_2024: {value: 900, source: "Precedence smart-pest-monitoring $960.06M (2025); Dataintelo smart-pest-traps $1.2B (2025) @9.8%; lower-cluster point [SMART-PEST]", confidence: medium, tag: ESTIMATE}
         cagr: {value: 0.19, source: "vendor range 6.07% (Precedence) - 12.6% (Dataintelo); upper end held [SMART-PEST]", confidence: low, tag: ESTIMATE}
       - id: stored_product_protection
         name: "Stored-product & textile pest protection tech"
