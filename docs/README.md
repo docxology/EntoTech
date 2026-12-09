@@ -18,6 +18,8 @@ without promoting any vendor claim to FACT.
 - [Manuscript source](manuscript/README.md) and [edition status](manuscript/MANUSCRIPT_STATUS.md)
 - `EntoTechFormal/` + `EntoTechFormal.lean`, `lakefile.toml` — Lean formalization
 - `scripts/`, `tests/` — thin orchestrators and tests
+- `output/figures/` — the cover graphical abstract and 37 numbered body figures;
+  `output/abstracts/` — four full-page visual abstracts for PDF pages 2–5
 - `docs/` — this hub
 
 ## Run / test (from pyproject.toml)
@@ -43,3 +45,9 @@ The [standalone build](quickstart.md#standalone-build) produces the native
 Markdown, HTML and PDF. The [Template sidecar](quickstart.md#template-sidecar)
 stages the resolved Markdown. A Template edition still needs a pinned render
 and a validation receipt for that staged source.
+
+The reviewed snapshot in [`release/`](../release/README.md) is a 112-page PDF
+whose front matter is explicit: the single cover graphical abstract on page 1,
+four full-page visual abstracts on PDF pages 2–5, then Contents, ahead of the 37
+numbered body figures. The [visualization guide](visualization_guide.md) describes
+the figure, caption, and provenance contract behind that ordering.

@@ -16,6 +16,20 @@ Files: `AGENTS.md`, `README.md`, `biomimetics.yaml`, `business_plans.yaml`, `cla
 - `source_reconciliation.yaml` — advisory vendor-source access/edition ledger
   (15 citation keys). It records dispositions; it never promotes a vendor figure
   to FACT or changes a market value.
+- `visualization_scholarship.yaml` — statistical-visualization source ledger that
+  governs the disclosure contract for the single cover graphical abstract on page
+  1, the four full-page visual abstracts on PDF pages 2–5 ahead of the Contents,
+  and the 37 numbered body figures. It never changes market values, CAGRs, TRLs,
+  or sector priorities.
+
+## Render targets and release
+
+- `output/figures/` — the cover graphical abstract and 37 numbered body figures.
+- `output/abstracts/` — the four full-page visual abstracts for PDF pages 2–5.
+
+The reviewed release in `release/` is a 112-page PDF whose front matter runs
+cover graphical abstract (page 1), four full-page visual abstracts (pages 2–5),
+then Contents, ahead of the 37 numbered body figures.
 
 ## Usage
 - See `../README.md` for how this directory is produced and used.

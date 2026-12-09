@@ -4,8 +4,9 @@ meta:
   as_of: "2026-07-13"
   note: >-
     Sources here govern the statistical disclosure contract used by the current
-    37 body figures plus the cover graphical abstract. They do not update market
-    values, CAGRs, TRLs, or sector-priority data.
+    37 body figures, four full-page visual abstracts, and the cover graphical
+    abstract. They do not update market values, CAGRs, TRLs, or sector-priority
+    data.
 
 sources:
   - key: OWEN-QMC-ERROR-2025
