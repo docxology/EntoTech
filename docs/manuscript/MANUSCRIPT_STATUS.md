@@ -22,6 +22,19 @@
   fibroin, chitosan, maggot, smart-pest, and BSF-CAPACITY corrections. No vendor
   figure was promoted to FACT.
 
+## 2026-12-09 publication readiness
+
+- **Local packet ready:** `scripts/audit_publication_readiness.py --check`
+  reports `local_ready: true` with zero local findings for the 112-page PDF
+  (four front-matter visual abstracts, 37 numbered body figures).
+- **External actions pending:** Cross-Forge/Advisor sign-off, DOI assignment, and
+  archive deposit are not completed and are not claimed. The audit reports them
+  separately from local findings; see
+  [publication readiness](../publication_readiness.md).
+- **Citation metadata:** [`CITATION.cff`](../../CITATION.cff) carries the title,
+  author/ORCID, version 0.1.0, release date 2026-12-09, and license; the release
+  manifest records manuscript version, DOI state, and the citation file.
+
 ## Front matter and publication target
 
 - **Cover:** the PDF opens on a redesigned cover carrying the cover graphical

@@ -35,6 +35,7 @@ uv run pytest              # testpaths = ["tests"]
 - [formal_methods.md](formal_methods.md) — Lean formalization notes
 - [market_research_dossier.md](market_research_dossier.md) — market research grounding
 - [market_source_reconciliation.md](market_source_reconciliation.md) — vendor-source access, edition, and correction ledger
+- [publication_readiness.md](publication_readiness.md) — local packet status, local gate results, and the external actions that remain
 - [quickstart.md](quickstart.md) — getting started
 - [testing_philosophy.md](testing_philosophy.md) — test approach
 - [visualization_guide.md](visualization_guide.md) — figures and visuals
@@ -51,3 +52,9 @@ whose front matter is explicit: the single cover graphical abstract on page 1,
 four full-page visual abstracts on PDF pages 2–5, then Contents, ahead of the 37
 numbered body figures. The [visualization guide](visualization_guide.md) describes
 the figure, caption, and provenance contract behind that ordering.
+
+Citation metadata for the reviewed edition is in
+[`CITATION.cff`](../CITATION.cff) (manuscript version 0.1.0); the DOI is
+forthcoming and not yet assigned. The [publication readiness](publication_readiness.md)
+page records the local packet status and the external sign-off, DOI, and archive
+actions that remain.

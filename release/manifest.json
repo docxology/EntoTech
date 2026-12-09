@@ -7,12 +7,15 @@
     "uv run python scripts/generate_manuscript_variables.py",
     "uv run python scripts/build_manuscript.py"
   ],
-  "generated_utc": "2026-12-09T18:06:00+00:00",
-  "manuscript_markdown_sha256": "3df2bb3e660c0960a569c49ed1cdb0de09f57aeb7e4c0c628b55c9421c519d66",
+  "citation_file": "CITATION.cff",
+  "doi": "forthcoming",
+  "generated_utc": "2026-12-09T21:04:46+00:00",
+  "manuscript_markdown_sha256": "9afef613b07e156a4343de4568a277086c09c6c85b718d52b48655b1fb1f4eb3",
+  "manuscript_version": "0.1.0",
   "page_count": 112,
-  "pdf_sha256": "2daa0c0c9d42e64fa827d4c8480709ccd849e93c6e76a0e7bc1fa65a7c5c2335",
-  "pdf_size_bytes": 8303397,
-  "source_head": "59eac422e99bdad6fde4049eb8ec32d17bf27f2d",
+  "pdf_sha256": "0ea54e8fb15c8b9f3afe44a88fc644248b3a3ec4d61b3443bc7d1b6d9385609b",
+  "pdf_size_bytes": 8303381,
+  "source_head": "7454bc456ca2a923c272af7d78524503165a3d9e",
   "title": "Entomology Technology (EntoTech): A Quantitative Cross-Sector Analysis and Business-Diligence Framework",
   "visual_abstract_count": 4
 }

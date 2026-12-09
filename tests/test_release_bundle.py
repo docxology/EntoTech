@@ -12,6 +12,7 @@ from pathlib import Path
 import pytest
 
 from entotech.figures import expected_figure_filenames
+from entotech.manuscript_build import paper_metadata
 from entotech.project_paths import RELEASE_DIR
 
 
@@ -33,6 +34,10 @@ def test_release_pdf_matches_manifest():
     assert manifest["page_count"] == 112
     assert manifest["body_figure_count"] == len(expected_figure_filenames()) - 1
     assert manifest["visual_abstract_count"] == 4
+    assert manifest["manuscript_version"] == paper_metadata()["version"]
+    assert manifest["doi"] == paper_metadata()["doi"]
+    assert manifest["citation_file"] == "CITATION.cff"
+    assert (RELEASE_DIR.parent / manifest["citation_file"]).is_file()
     assert re.fullmatch(r"[0-9a-f]{40}|unknown", manifest["source_head"])
 
 
