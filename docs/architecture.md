@@ -25,7 +25,13 @@ data/*.yaml ──► config.load_yaml (duplicate-key + top-level validation)
                                                           ▼
                                           docs/manuscript/*.md ──► scripts/build_manuscript.py
                                                           ──► output/manuscript.{md,html,pdf}
+                                                          ──► scripts/package_release.py
+                                                          ──► release/EntoTech-manuscript.pdf
 ```
+
+`output/` is disposable. The reviewed publication copy is the tracked
+`release/EntoTech-manuscript.pdf`, accompanied by `manifest.json` (checksum,
+size, pages, figure count, source HEAD, build commands) and `SHA256SUMS`.
 
 ## Modules (`src/entotech/`)
 
@@ -80,6 +86,7 @@ vendor figure to FACT.
 | `audit_documentation_contracts.py` | Release gate for required docs, stale phrases, generated method variables, rendered method-grounding prose, and manifest traceability. |
 | `z_generate_manuscript_variables.py` | Template-pipeline hydration hook: mirrors the resolved manuscript into `output/manuscript/` for the sibling template renderer (invoked by exact name by the template engine). |
 | `build_manuscript.py` | Assemble + render the document (below). |
+| `package_release.py` | Copy the reviewed `output/manuscript.pdf` into tracked `release/`, then write `manifest.json` and `SHA256SUMS`; refuses when the PDF is absent. |
 
 `build_manuscript.py` is the most-evolved orchestrator. It does five passes so the
 manuscript can never carry a stale or hand-typed number:

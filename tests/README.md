@@ -17,6 +17,8 @@ Files: `AGENTS.md`, `README.md`, `__init__.py`, `test_analysis.py`, `test_biomim
   analysis, business-plan, projection, and simulation engines.
 - `test_loader_hardening.py` — fail-closed loader and figure-sidecar hardening,
   including `png_sha256` fingerprint checks.
+- `test_release_bundle.py` — checks the tracked release PDF against its manifest,
+  byte size, figure count, and `SHA256SUMS` entries.
 
 ## Usage
 - See `../README.md` for how this directory is produced and used.

@@ -674,6 +674,32 @@ def _latex_href(label: str, url: str) -> str:
     return rf"\href{{{_latex_escape(url)}}}{{{_latex_escape(label)}}}"
 
 
+def _pdf_hypersetup() -> str:
+    """PDF metadata and bookmark policy for the XeLaTeX build.
+
+    Pandoc already emits an outline because ``--toc`` enables hyperref
+    bookmarks. These fields add the missing document properties (author,
+    subject, keywords) and make the outline open at depth two.
+    """
+    metadata = paper_metadata()
+    authors = "; ".join(str(author.get("name", "")) for author in _author_metadata())
+    keywords = ", ".join(str(keyword) for keyword in _manuscript_config().get("keywords", []))
+    subject = (
+        "EntoTech cross-sector analysis: sectors, tech tree, Fermi estimation, "
+        "market projections, and business plans"
+    )
+    return (
+        r"\hypersetup{"
+        f"pdftitle={{{_latex_escape(metadata['title'])}}},"
+        f"pdfauthor={{{_latex_escape(authors)}}},"
+        f"pdfsubject={{{_latex_escape(subject)}}},"
+        f"pdfkeywords={{{_latex_escape(keywords)}}},"
+        "bookmarks=true,bookmarksnumbered=true,bookmarksopen=true,"
+        "bookmarksopenlevel=2"
+        r"}"
+    )
+
+
 def _cover_tex() -> str:
     metadata = paper_metadata()
     fields = [
@@ -787,6 +813,12 @@ def render() -> int:
         pdf_src.write_text(pdf_text, encoding="utf-8")
         pdf_cover = OUT_DIR / ".manuscript_cover.tex"
         pdf_cover.write_text(_cover_tex(), encoding="utf-8")
+        header_tex = (
+            r"\usepackage{hyperref}"
+            "\n"
+            r"\setkeys{Gin}{width=\linewidth,keepaspectratio}"
+            "\n" + _pdf_hypersetup()
+        )
         rc = subprocess.run(
             [
                 "pandoc", str(pdf_src), "-o", str(pdf),
@@ -796,7 +828,7 @@ def render() -> int:
                 "-V", "documentclass=extarticle",
                 "-V", "fontsize=9pt",
                 "-V", "geometry:margin=0.55in",
-                "-V", r"header-includes=\setkeys{Gin}{width=\linewidth,keepaspectratio}",
+                "-V", f"header-includes={header_tex}",
                 "-V", "colorlinks=true",
                 "-V", "linkcolor=red",
                 "-V", "urlcolor=red",

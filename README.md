@@ -36,6 +36,7 @@ uv run python scripts/render_figures.py       # write cover + 37 body figures to
 uv run python scripts/validate_figures.py     # write figure_manifest.json + contact sheets
 uv run python scripts/generate_manuscript_variables.py  # derive manuscript numbers + List of Figures
 uv run python scripts/build_manuscript.py     # write the native manuscript and render available formats
+uv run python scripts/package_release.py      # copy the reviewed PDF to release/ with checksums + manifest
 uv run python scripts/audit_rendered_outputs.py --check
 uv run python scripts/audit_documentation_contracts.py --check
 uv run pytest --cov=src/entotech --cov-fail-under=90  # real-input suite and coverage
@@ -44,6 +45,10 @@ uv run pytest --cov=src/entotech --cov-fail-under=90  # real-input suite and cov
 The separate `lake build` check requires the pinned
 [Lean toolchain](docs/formal_methods.md). If using a Template sidecar, follow
 its distinct hydration entry point. [Template sidecar](docs/quickstart.md#template-sidecar)
+
+`output/` is disposable; the reviewed publication PDF is copied to the tracked
+`release/` directory with a SHA-256 checksum and provenance manifest. Verify it
+with `shasum -a 256 -c release/SHA256SUMS`; see [release/README.md](release/README.md).
 
 ## Layout
 
@@ -83,11 +88,12 @@ src/entotech/          Calculations only (no hardcoded numbers)
   evidence.py          Diligence evidence-register loader (source-strength ranking, freshness)
   figure_quality.py    Layout-readability metrics for rendered figures
   visualization_scholarship.py  Statistical-visualization source-ledger loader
-scripts/               Thin orchestrators: build_corpus, generate_manuscript_variables, render_figures, validate_figures, build_manuscript, audit_rendered_outputs, audit_documentation_contracts, sync_readme_provenance (+ _bootstrap path setup; z_generate_manuscript_variables.py is the template-pipeline hydration hook)
+scripts/               Thin orchestrators: build_corpus, generate_manuscript_variables, render_figures, validate_figures, build_manuscript, package_release, audit_rendered_outputs, audit_documentation_contracts, sync_readme_provenance (+ _bootstrap path setup; z_generate_manuscript_variables.py is the template-pipeline hydration hook)
 docs/manuscript/            Modular due-diligence + business-plan markdown (00..13, 99; incl. glossary and the split sections `02_methodology_0*`, `04_sector_deep_dives_0*`, `05_tech_tree_01_bioinspired_capabilities`, `07_market_projections_0*`, `10_frontier_technologies_01_synthetic_morphology`)
   _generated/          variables.{json,md} + list_of_figures.md derived from the corpus
-output/figures/        Generated PNGs (37, captioned)
-output/manuscript.*    Assembled manuscript (markdown + self-contained HTML + PDF)
+output/figures/        Generated PNGs (37, captioned); disposable
+output/manuscript.*    Assembled manuscript (markdown + self-contained HTML + PDF); disposable
+release/               Tracked publication PDF + SHA256SUMS + manifest.json (the reviewed handoff)
 docs/                  quickstart, architecture, testing_philosophy, visualization_guide, formal_methods, market_research_dossier, market_source_reconciliation
 tests/                 Real-input tests against hand-computed values (manuscript tables bound to engine)
 ```
