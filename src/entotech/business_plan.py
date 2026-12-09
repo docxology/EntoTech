@@ -105,8 +105,25 @@ def unit_economics(
     )
 
 
+def _validate_rate(rate: float, *, function: str, name: str = "rate") -> None:
+    """Fail closed on a discount/finance/reinvest rate outside the finite (-1, ∞) domain."""
+    if not math.isfinite(rate) or rate <= -1.0:
+        raise ValueError(f"{function}: {name} must be finite and > -1.0, got {rate!r}")
+
+
+def _validate_cashflows(cashflows: list[float], *, function: str) -> None:
+    """Fail closed on any non-finite cash flow, naming the offending index and value."""
+    for index, cashflow in enumerate(cashflows):
+        if not math.isfinite(cashflow):
+            raise ValueError(
+                f"{function}: cash flow at index {index} must be finite, got {cashflow!r}"
+            )
+
+
 def npv(rate: float, cashflows: list[float]) -> float:
     """Net present value; ``cashflows[0]`` is at t=0 (undiscounted)."""
+    _validate_rate(rate, function="npv")
+    _validate_cashflows(cashflows, function="npv")
     return float(sum(cf / (1.0 + rate) ** t for t, cf in enumerate(cashflows)))
 
 
@@ -119,6 +136,11 @@ def terminal_value(last_cf: float, rate: float, g: float) -> float:
     it is added to the final modelled flow. Requires ``rate > g`` (otherwise the
     perpetuity diverges) — raises ``ValueError``.
     """
+    _validate_rate(rate, function="terminal_value")
+    if not math.isfinite(last_cf):
+        raise ValueError(f"terminal_value: last_cf must be finite, got {last_cf!r}")
+    if not math.isfinite(g):
+        raise ValueError(f"terminal_value: g must be finite, got {g!r}")
     if rate <= g:
         raise ValueError(f"terminal value requires rate > g, got rate={rate}, g={g}")
     return last_cf * (1.0 + g) / (rate - g)
@@ -134,6 +156,9 @@ def mirr(cashflows: list[float], finance_rate: float, reinvest_rate: float) -> f
     the honest companion for double-digit venture IRRs. Returns ``nan`` when there are
     no positive or no negative flows (MIRR undefined).
     """
+    _validate_cashflows(cashflows, function="mirr")
+    _validate_rate(finance_rate, function="mirr", name="finance_rate")
+    _validate_rate(reinvest_rate, function="mirr", name="reinvest_rate")
     n = len(cashflows)
     if n < 2:
         return float("nan")
@@ -152,7 +177,12 @@ def npv_profile(cashflows: list[float], rates: list[float]) -> list[tuple[float,
     Returns ``[(rate, npv), ...]`` in the order of ``rates``. For a conventional
     series this is monotone decreasing in the rate and crosses zero at the IRR.
     """
-    return [(r, npv(r, cashflows)) for r in rates]
+    _validate_cashflows(cashflows, function="npv_profile")
+    out: list[tuple[float, float]] = []
+    for rate in rates:
+        _validate_rate(rate, function="npv_profile")
+        out.append((rate, npv(rate, cashflows)))
+    return out
 
 
 def irr(cashflows: list[float]) -> float:
@@ -219,6 +249,8 @@ def payback_period(cashflows: list[float]) -> float:
 
 def discounted_payback_period(rate: float, cashflows: list[float]) -> float:
     """Payback period computed on present-valued cash flows (see ``payback_period``)."""
+    _validate_rate(rate, function="discounted_payback_period")
+    _validate_cashflows(cashflows, function="discounted_payback_period")
     discounted = [cf / (1.0 + rate) ** t for t, cf in enumerate(cashflows)]
     return payback_period(discounted)
 
@@ -229,6 +261,8 @@ def profitability_index(rate: float, cashflows: list[float]) -> float:
     PV of future flows per unit of initial investment; PI > 1 ⇔ NPV > 0. Returns
     ``nan`` when the initial flow is non-negative (no outlay to index against).
     """
+    _validate_rate(rate, function="profitability_index")
+    _validate_cashflows(cashflows, function="profitability_index")
     if not cashflows or cashflows[0] >= 0:
         return float("nan")
     return 1.0 + npv(rate, cashflows) / (-cashflows[0])
@@ -286,6 +320,11 @@ class BusinessPlan:
         if self.terminal_method != "gordon" or not self.cashflows_musd:
             return list(self.cashflows_musd)
         cf = list(self.cashflows_musd)
+        if cf[-1] <= 0:
+            raise ValueError(
+                "cashflows_with_terminal: Gordon growth requires a positive continuing "
+                f"cash flow, got final cash flow {cf[-1]!r}"
+            )
         cf[-1] = cf[-1] + terminal_value(cf[-1], self.discount_rate, self.terminal_growth)
         return cf
 

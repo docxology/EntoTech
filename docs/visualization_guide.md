@@ -10,14 +10,23 @@ carry provenance, and survive both HTML and PDF rendering.
   registry, and the cover-only `COVER_FIGURE_ENTRY`. Each registry row carries a
   decision question, insight title, data relationship, interpretation risk, and
   review focus in addition to caption, section, role, and renderer key.
-- The numbered body contract is 35 figures. `scripts/render_figures.py` writes
-  `00_graphical_abstract.png` plus those 35 body PNGs and removes stale top-level
+- The numbered body contract is 37 figures. `scripts/render_figures.py` writes
+  `00_graphical_abstract.png` plus those 37 body PNGs and removes stale top-level
   PNGs not listed by `expected_figure_filenames()`.
+- Figure 36 (`biomimetic_transfer`) ranks the six morphology principles by the
+  minimum linked capability TRL, with evidence and sector annotations beside each
+  principle: it reads as a capability bet, not a market size. Figure 37
+  (`physical_scaling_bounds`) separates exact scaling and angle identities (the
+  Lean-proved FACT rows) from empirical exponents and heuristics (ESTIMATE), so a
+  fitted exponent is never mistaken for a theorem.
 - `scripts/validate_figures.py` writes `output/figures/figure_manifest.json`,
   `output/figures/figure_audit.md`, and contact sheets. A passing manifest
   requires no missing or stale files, minimum dimensions, nonblank images,
   provenance metadata, method-validation metadata, a complete editorial brief,
-  renderer layout-readability sidecars, and rubric passes.
+  renderer layout-readability sidecars, and rubric passes. The figure footer
+  provenance and the sidecar `png_sha256` binding are part of the manifest gate: a
+  figure fails when its provenance footer is missing or when the sidecar hash does
+  not match the rendered PNG.
 - `scripts/generate_manuscript_variables.py` writes
   `docs/manuscript/_generated/list_of_figures.md` from the same registry used by
   `scripts/build_manuscript.py` for complete in-body captions.

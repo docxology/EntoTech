@@ -16,7 +16,12 @@ structured for formal due diligence.
 > IFFO, EU Commission, FAO) grounding the Fermi factors and claim ledger — see
 > `docs/manuscript/99_references.md` and `docs/market_research_dossier.md`. Vendor
 > market-research figures stay **ESTIMATE** (they disagree 5–15× across firms) with
-> cited, triangulated source strings. This is not investment advice.
+> cited, triangulated source strings. The bio-inspired morphology layer and
+> physical-bounds register are configuration data with explicit provenance:
+> `data/biomimetics.yaml` binds each morphology principle to Tech-Tree capabilities,
+> sectors, evidence keys, and a named Lean theorem, while
+> `data/source_reconciliation.yaml` records vendor-source access/edition dispositions
+> and never promotes a vendor figure to FACT. This is not investment advice.
 
 ## Quick start
 
@@ -27,7 +32,7 @@ engine such as XeLaTeX. [Standalone quickstart](docs/quickstart.md)
 ```bash
 uv sync
 uv run python scripts/build_corpus.py         # load + summarize the corpus
-uv run python scripts/render_figures.py       # write cover + 35 body figures to output/figures/
+uv run python scripts/render_figures.py       # write cover + 37 body figures to output/figures/
 uv run python scripts/validate_figures.py     # write figure_manifest.json + contact sheets
 uv run python scripts/generate_manuscript_variables.py  # derive manuscript numbers + List of Figures
 uv run python scripts/build_manuscript.py     # write the native manuscript and render available formats
@@ -45,7 +50,7 @@ its distinct hydration entry point. [Template sidecar](docs/quickstart.md#templa
 ```
 data/                  All numbers + provenance (the configurable heart)
   sectors.yaml         12 sectors (incl. 1 frontier) x subsectors: market, CAGR, TRL, players, models, risks
-  tech_tree.yaml       30 capability nodes + dependency edges (a DAG; frontier nodes ringed)
+  tech_tree.yaml       36 capability nodes + dependency edges (a DAG; frontier nodes ringed)
   fermi_models.yaml    Factor-decomposed Fermi estimates (low/mid/high)
   projections.yaml     Per-sector TAM/SAM/SOM, logistic knobs, scenario multipliers
   business_plans.yaml  Archetypal unit economics + cash-flow series (+ terminal-growth)
@@ -53,6 +58,8 @@ data/                  All numbers + provenance (the configurable heart)
   recalibration_decisions.yaml  Reviewed prior→current assumption decisions
   sector_overlap.yaml  Pairwise/higher-order overlap scenarios (drives net-total-market dedup)
   learning_curves.yaml Wright's-law experience curves (cost-down → price-parity year)
+  biomimetics.yaml     Morphology→capability principles + physical bounds bound to Tech-Tree links, evidence keys, and named Lean theorems
+  source_reconciliation.yaml  Advisory vendor-source access/edition ledger (15 keys; never promoted to FACT)
   visualization_scholarship.yaml Statistical-visualization source ledger (`data/visualization_scholarship.yaml`)
 src/entotech/          Calculations only (no hardcoded numbers)
   project_paths.py     Canonical filesystem paths (single source of truth)
@@ -61,6 +68,8 @@ src/entotech/          Calculations only (no hardcoded numbers)
   claims.py            Fail-closed claim-ledger provenance/schema loader
   sectors.py           Sector/Subsector model + aggregates
   tech_tree.py         DAG build/validate, depth, prerequisites, readiness frontier, leverage
+  biomimetics.py       Morphology register loader: principle/bound summaries, Lean-theorem names, capability/evidence cross-checks
+  source_reconciliation.py  Advisory vendor-source ledger loader (access/edition disposition, summary counts)
   fermi.py             Point estimate (mode) + mean estimate, seeded + comonotonic Monte-Carlo, sensitivity (tornado), scale
   projections.py       CAGR, logistic adoption, TAM/SAM/SOM, scenario bands + probability weights
   recalibration.py     Source-keyed decisions bound to live sector values
@@ -69,17 +78,17 @@ src/entotech/          Calculations only (no hardcoded numbers)
   business_plan.py     Gross margin, break-even, NPV/IRR/payback/PI, terminal value + NPV/IRR/PI-with-terminal, MIRR, NPV profile
   corpus.py            Integrates everything + cross-reference validation; gross + net (de-duplicated) total market
   analysis.py          Portfolio: risk/return scoring, risk-floor + max-weight allocation, aggregate MC (independent + comonotonic) + correlation widening, market-HHI vs portfolio concentration, composite-risk frontier, fixed-reference attractiveness, CAGR-vs-logistic, TAM-breach diagnostic, scenario expected value, time-to-TAM-saturation
-  figures.py           Big/bold/clear matplotlib figures (35, structured-spec generators, registry-numbered + captioned)
+  figures.py           Big/bold/clear matplotlib figures (37, structured-spec generators, registry-numbered + captioned)
   methodology.py       Methodology constants + source-freshness/ERA bands (data/methodology.yaml)
   evidence.py          Diligence evidence-register loader (source-strength ranking, freshness)
   figure_quality.py    Layout-readability metrics for rendered figures
   visualization_scholarship.py  Statistical-visualization source-ledger loader
 scripts/               Thin orchestrators: build_corpus, generate_manuscript_variables, render_figures, validate_figures, build_manuscript, audit_rendered_outputs, audit_documentation_contracts, sync_readme_provenance (+ _bootstrap path setup; z_generate_manuscript_variables.py is the template-pipeline hydration hook)
-docs/manuscript/            Modular due-diligence + business-plan markdown (00..13, 99; incl. glossary)
+docs/manuscript/            Modular due-diligence + business-plan markdown (00..13, 99; incl. glossary and the split sections `02_methodology_0*`, `04_sector_deep_dives_0*`, `05_tech_tree_01_bioinspired_capabilities`, `07_market_projections_0*`, `10_frontier_technologies_01_synthetic_morphology`)
   _generated/          variables.{json,md} + list_of_figures.md derived from the corpus
-output/figures/        Generated PNGs (35, captioned)
+output/figures/        Generated PNGs (37, captioned)
 output/manuscript.*    Assembled manuscript (markdown + self-contained HTML + PDF)
-docs/                  quickstart, architecture, testing_philosophy, visualization_guide, formal_methods, market_research_dossier
+docs/                  quickstart, architecture, testing_philosophy, visualization_guide, formal_methods, market_research_dossier, market_source_reconciliation
 tests/                 Real-input tests against hand-computed values (manuscript tables bound to engine)
 ```
 

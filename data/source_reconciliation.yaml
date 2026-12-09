@@ -1,0 +1,209 @@
+# Source reconciliation register: external publisher claims cited by the corpus.
+# Each row records a claim encounter (including blocked/partial access) and how
+# the cited text was reconciled. Advisory only: no vendor figure is promoted to FACT.
+meta:
+  note: >-
+    Advisory register of external publisher claims encountered during market
+    research and re-checked from this machine on 2026-12-09; blocked rows were
+    reconciled against Wayback captures, never treated as confirmed live pages.
+  schema_version: 1
+  as_of: "2026-12-09"
+
+advisories:
+- id: FEED-MARKET
+  citation_key: FEED-MARKET
+  publisher: Mordor Intelligence
+  report_title: Insect Feed Market
+  edition: "2026–2031 live edition"
+  claim_summary: "USD 1.28B 2025; 1.46B 2026; 2.84B 2031; 14.18% 2026–2031; BSF 61.62% of 2025"
+  claim_kind: market_size
+  source_url: https://www.mordorintelligence.com/industry-reports/insect-feed-market
+  access_status: accessible
+  http_status: 200
+  reconciliation: "claim matches; CAGR window is 2026–2031; prior 2025–2030 edition had 2.54B/14.69%; no value change."
+  checked_date: "2026-12-09"
+
+- id: BSF-MARKET
+  citation_key: BSF-MARKET
+  publisher: Meticulous Research
+  report_title: Black Soldier Fly Market 2033
+  edition: "press release 2024-04-24"
+  claim_summary: "USD 3.96B by 2033; 31% 2024–2033; 8.23 Mt by 2033"
+  claim_kind: market_size
+  source_url: https://www.meticulousresearch.com/pressrelease/269/black-soldier-fly-market-2033
+  access_status: accessible
+  http_status: 200
+  reconciliation: "static; no base-year value; matches."
+  checked_date: "2026-12-09"
+
+- id: EDIBLE-FOOD
+  citation_key: EDIBLE-FOOD
+  publisher: Grand View Research
+  report_title: Edible Insects Market
+  edition: "2025–2030 edition (Wayback 2025-10-13)"
+  claim_summary: "USD 1.35B 2024; 1.43B 2025; 4.38B 2030; 25.1% 2025–2030"
+  claim_kind: market_size
+  source_url: https://www.grandviewresearch.com/industry-analysis/edible-insects-market
+  access_status: blocked
+  http_status: 403
+  reconciliation: "live Cloudflare block; archive matches cited base; terminal/rate added; no value change."
+  checked_date: "2026-12-09"
+
+- id: BIOCONTROL
+  citation_key: BIOCONTROL
+  publisher: MarketsandMarkets
+  report_title: Beneficial Insects Market
+  edition: "2023–2028 edition (Wayback 2026-09-14)"
+  claim_summary: "USD 877M 2023; 1,630M 2028; 13.2% 2023–2028"
+  claim_kind: market_size
+  source_url: https://www.marketsandmarkets.com/Market-Reports/beneficial-insects-market-186836772.html
+  access_status: blocked
+  http_status: 403
+  additional_urls:
+    - https://www.mordorintelligence.com/industry-reports/biological-control-market
+  reconciliation: "live 403; archive matches; additional_urls Mordor biological-control https://www.mordorintelligence.com/industry-reports/biological-control-market current 4.25B 2026/6.01B 2031/7.18%, superseding the old 4.01B 2025/5.63B 2030; no value change."
+  checked_date: "2026-12-09"
+
+- id: POLLINATION-MKT
+  citation_key: POLLINATION-MKT
+  publisher: Business Research Insights
+  report_title: Pollination Service Market
+  edition: "2024–2033 edition (Wayback 2025-06-24)"
+  claim_summary: "USD 2.52B 2024; 3.59B 2033; 4.02% 2024–2033"
+  claim_kind: market_size
+  source_url: https://www.businessresearchinsights.com/market-reports/pollination-service-market-108718
+  access_status: blocked
+  http_status: 403
+  reconciliation: "base year/level differ from the manuscript's \"~2.5–2.7B 2025–26\"; terminal and CAGR match; source string corrected to 2.52B 2024."
+  checked_date: "2026-12-09"
+
+- id: SILK
+  citation_key: SILK
+  publisher: Fortune Business Insights
+  report_title: Silk Market
+  edition: "2025–2034 edition (Wayback 2026-06-12)"
+  claim_summary: "USD 24.09B 2025; 26.30B 2026; 53.19B 2034; 9.20%"
+  claim_kind: market_size
+  source_url: https://www.fortunebusinessinsights.com/silk-market-111687
+  access_status: blocked
+  http_status: 403
+  reconciliation: "live 403; archive matches; meta description partially re-based to 2026; no value change."
+  checked_date: "2026-12-09"
+
+- id: FIBROIN
+  citation_key: FIBROIN
+  publisher: DataIntelo
+  report_title: Medical Silk Fibroin Market
+  edition: "live 2025–2035, report 517927, updated 2026-12-03"
+  claim_summary: "USD 54.0M 2025; 200.19M 2035; 14.0%"
+  claim_kind: market_size
+  source_url: https://dataintelo.com/report/medical-silk-fibroin-market
+  access_status: accessible
+  http_status: 200
+  reconciliation: "live magnitude is tens of millions, not the cited 320–490M; older 2025–2033 snippet (487.5M/11.2%) is unopenable and has no Wayback capture; reference text corrected and the biomedical-fibroin allocation lowered 300→60 (ESTIMATE, low confidence); do not promote."
+  checked_date: "2026-12-09"
+
+- id: CHITOSAN
+  citation_key: CHITOSAN
+  publisher: Precedence Research
+  report_title: Chitosan Market
+  edition: "live, last updated 2026-09-09"
+  claim_summary: "USD 19.15B 2025; 116.19B 2035; 19.76%"
+  claim_kind: market_size
+  source_url: https://www.precedenceresearch.com/chitosan-market
+  access_status: accessible
+  http_status: 200
+  reconciliation: "broad figure matches; the narrow 2–3B product-scope cluster is absent and untraceable; reference text corrected."
+  checked_date: "2026-12-09"
+
+- id: MDT
+  citation_key: MDT
+  publisher: Mordor Intelligence
+  report_title: Maggot Debridement Market
+  edition: "2026–2031 live edition, published 2025-08-21"
+  claim_summary: "USD 15.51M 2025; 25.47M 2031; 8.62% 2026–2031"
+  claim_kind: market_size
+  source_url: https://www.mordorintelligence.com/industry-reports/maggot-debridement-market
+  access_status: accessible
+  http_status: 200
+  reconciliation: "prior 23.5M/2030 endpoint is a superseded edition; no Wayback capture; reference text corrected."
+  checked_date: "2026-12-09"
+
+- id: VECTOR
+  citation_key: VECTOR
+  publisher: MarketsandMarkets
+  report_title: Vector Control Market
+  edition: "2024–2029 edition (Wayback 2026-06-17)"
+  claim_summary: "USD 21.72B 2024; 29.80B 2029; 6.5%"
+  claim_kind: market_size
+  source_url: https://www.marketsandmarkets.com/Market-Reports/vector-control-market-265146798.html
+  access_status: blocked
+  http_status: 403
+  reconciliation: "live 403; archive matches; page FAQ also prints 21.11B/28.58B/6.2%; cite the headline block; no value change."
+  checked_date: "2026-12-09"
+
+- id: TERMITE
+  citation_key: TERMITE
+  publisher: Mordor Intelligence
+  report_title: Termite Control Market
+  edition: "2026–2031 live edition, published 2025-08-26"
+  claim_summary: "USD 5.89B 2025; 8.54B 2031; 6.39% 2026–2031"
+  claim_kind: market_size
+  source_url: https://www.mordorintelligence.com/industry-reports/termite-control-market
+  access_status: accessible
+  http_status: 200
+  reconciliation: "matches; CAGR window is 2026–2031."
+  checked_date: "2026-12-09"
+
+- id: SMART-PEST
+  citation_key: SMART-PEST
+  publisher: Precedence Research
+  report_title: Smart Pest Monitoring Management System
+  edition: "live, last updated 2026-09-28"
+  claim_summary: "USD 960.06M 2025; 1.631B 2034; 6.07%"
+  claim_kind: market_size
+  source_url: https://www.precedenceresearch.com/smart-pest-monitoring-management-system-market
+  access_status: accessible
+  http_status: 200
+  reconciliation: "prior 905.5M/2024 figure is a superseded 2025-10-12 archive; page stat cards mislabel Mn/Bn; source string corrected to 960.06M 2025."
+  checked_date: "2026-12-09"
+
+- id: APICULTURE-TECH
+  citation_key: APICULTURE-TECH
+  publisher: GrowthMarketReports
+  report_title: Smart Beehives Market
+  edition: "fixed 2024-base edition, published Aug 2025"
+  claim_summary: "USD 186.2M 2024; 573.8M 2033; 13.4%"
+  claim_kind: market_size
+  source_url: https://growthmarketreports.com/report/smart-beehives-market
+  access_status: accessible
+  http_status: 200
+  reconciliation: "all four figures exact; TOC still says 2023–2032."
+  checked_date: "2026-12-09"
+
+- id: INSECT-FARMING-INVEST
+  citation_key: INSECT-FARMING-INVEST
+  publisher: Rethink Priorities
+  report_title: Investments into Insect Farming
+  edition: "2024-12-05"
+  claim_summary: "~USD 2B publicly disclosed to end-June 2024; $745M/36% stopped or restructured"
+  claim_kind: investment
+  source_url: https://rethinkpriorities.org/research-area/investments-into-insect-farming/
+  access_status: accessible
+  http_status: 200
+  evidence_record_id: rethink_insect_farming_investment_2024
+  reconciliation: "publicly disclosed, not total capital deployed; page also says 37% in one summary; no value change."
+  checked_date: "2026-12-09"
+
+- id: BSF-CAPACITY
+  citation_key: BSF-CAPACITY
+  publisher: SalmonBusiness
+  report_title: InnovaFeed Nesle/Decatur
+  edition: "2020-11-20 article"
+  claim_summary: "Nesle 15,000 t/yr; Decatur 60,000 t/yr planned; EUR 140M raise, EUR 200M total"
+  claim_kind: capacity
+  source_url: https://www.salmonbusiness.com/innovafeed-launches-worlds-largest-insect-factory-announces-new-us-site-and-closes-e140-million-in-new-fundraising/
+  access_status: partial
+  http_status: 200
+  reconciliation: "article does not mention Ynsect; the 200,000 t/yr and >$600M claims were misattributed and removed from [BSF-CAPACITY]; Ÿnsect >$600M is now cited under TECHCRUNCH-YNSECT-2025; no market value change."
+  checked_date: "2026-12-09"

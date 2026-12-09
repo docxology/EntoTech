@@ -29,6 +29,8 @@ VISUALIZATION_SCHOLARSHIP_YAML: Path = DATA_DIR / "visualization_scholarship.yam
 RECALIBRATION_DECISIONS_YAML: Path = DATA_DIR / "recalibration_decisions.yaml"
 SECTOR_DEPTH_YAML: Path = DATA_DIR / "sector_depth.yaml"
 MILESTONES_YAML: Path = DATA_DIR / "milestones.yaml"
+BIOMIMETICS_YAML: Path = DATA_DIR / "biomimetics.yaml"
+SOURCE_RECONCILIATION_YAML: Path = DATA_DIR / "source_reconciliation.yaml"
 
 
 def ensure_output_dirs() -> None:

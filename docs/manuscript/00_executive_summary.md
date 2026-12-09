@@ -77,11 +77,18 @@ test-covered calculations.
    comparison (the independence caveat turned into a computed scenario pair —
    [portfolio and capital allocation](11_portfolio_and_capital_allocation.md#sec-11)
    and [cross-cutting methods](02_methodology_02_engines_testing_analytics_and_invariants.md#sec-02-5)).
-5. **Big, bold, reproducible visuals** — 35 figures generated deterministically
+5. **Big, bold, reproducible visuals** — 37 figures generated deterministically
    from the data (all embedded with numbered captions; see the generated
    List of Figures), including a provenance
    dashboard (Figure 18) showing the live FACT/ESTIMATE/MODEL mix and per-sector
    confidence.
+6. **A bio-inspired capability layer and physical-bounds register.** Six
+   morphology-to-capability principles — wasp comb geometry, termite-mound
+   ventilation, butterfly wing pigment patterning, silk beta-sheet nanoconfinement,
+   Drosophila tissue morphogenesis, and tracheal oxygen scaling — carried as a
+   capability-transfer register with Lean-proved scaling identities and
+   provenance-tagged empirical exponents, explicitly not market claims
+   ([bio-inspired capabilities](05_tech_tree_01_bioinspired_capabilities.md#sec-05-6)).
 
 ## The Investment Thesis in One Line
 

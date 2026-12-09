@@ -3,8 +3,24 @@
 - **Project:** entotech
 - **Manuscript title:** Entomology Technology (EntoTech): A Quantitative Cross-Sector Analysis and Business-Diligence Framework
 - **Location:** `docs/manuscript/` — the canonical manuscript directory resolved by `entotech.project_paths.MANUSCRIPT_DIR`
-- **Type:** Active publication-target manuscript (22 section files)
+- **Type:** Active publication-target manuscript (24 section files)
 - **Status file purpose:** Tracks publication-readiness of the manuscript content in this directory.
+
+## 2026-12-09 additions
+
+- **Morphology / physical-bounds layer:** added §5.6–5.9 in
+  `05_tech_tree_01_bioinspired_capabilities.md` (six bio-inspired transfer
+  principles, the Lean-proved scaling bounds, diligence gates, and citation
+  corrections) and §10.7 in `10_frontier_technologies_01_synthetic_morphology.md`
+  (pigment patterning vs structural color, passive ventilation, tracheal oxygen
+  scaling). The Tech Tree now carries 36 capability nodes / 49 prerequisite edges
+  and critical depth 7; new figures `biomimetic_transfer` and
+  `physical_scaling_bounds`, plus the `biomimetics` table.
+- **Source reconciliation:** added §9.8 and `{{table:source_reconciliation}}`
+  covering 15 citation keys / 16 URLs checked on 2026-12-09 (9 accessible,
+  5 blocked, 1 partial), with the 36-advisory Stage-04 receipt caveat and the
+  fibroin, chitosan, maggot, smart-pest, and BSF-CAPACITY corrections. No vendor
+  figure was promoted to FACT.
 
 ## Edition checks
 

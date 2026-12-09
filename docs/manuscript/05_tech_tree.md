@@ -6,7 +6,7 @@ from an opinion into a computed answer.
 
 The Tech Tree models EntoTech as a **capability dependency DAG** (a directed acyclic
 graph — capabilities pointing to the capabilities they enable, with no circular
-dependencies): 30 capability nodes and 39 prerequisite edges, from foundational
+dependencies): 36 capability nodes and 49 prerequisite edges, from foundational
 layers (left) to product layers (right). It is built and validated by `tech_tree.py`
 and is guaranteed acyclic. The point of drawing it as a graph rather than a list is
 that *position* carries information: a capability that many others depend on is
@@ -22,6 +22,7 @@ dead-end product sounds.
 | **Foundation** | feedstock & substrate sourcing, mass rearing, climate control |
 | **Enabling** | automation & robotics, computer-vision monitoring, genetics & breeding, bioprocessing |
 | **Advanced** | gene editing/drive, sterile-insect technique, Wolbachia, chitin extraction, silk processing, recombinant expression, AMP discovery, colony-health sensing |
+| **Bio-inspired** | 3D morphology characterization; bio-inspired cellular structures; passive-ventilation architecture; structural-color/photonic surfaces; silk/chitin nanomechanics; developmental morphogenesis modeling |
 | **Product** | protein meal, food ingredient, biocontrol agent, robotic hive, biomedical silk, GM/biological vector product |
 
 ## 5.2 What the Tech Tree Structure Reveals
@@ -33,9 +34,13 @@ dead-end product sounds.
   upstream of **all twelve** (which is why its betweenness centrality is the highest
   in the graph, [capability leverage](05_tech_tree.md#sec-05-3)). It is the single highest-leverage capability — a Meadows-style
   leverage point.
-- **Critical depth is 6.** The longest dependency chain runs feedstock → mass
-  rearing → bioprocessing → … → product. Sectors whose products sit at the deep end
-  (vector control, biomedical silk) inherit the most upstream risk.
+- **Critical depth is 7.** The longest dependency chain runs feedstock → mass
+  rearing → automation/robotics → CV monitoring → 3D morphology characterization →
+  bio-inspired cellular structures → passive-ventilation architecture. The
+  morphology block adds a research-stage tail below an otherwise enabling chain,
+  so the deepest node is now an architecture capability rather than a product;
+  sectors whose products sit at the deep end (vector control, biomedical silk)
+  still inherit the most upstream risk.
 - **Readiness frontier.** `readiness_frontier(trl_threshold)` returns the
   capabilities whose every prerequisite already clears a TRL bar — i.e. what is
   *unblocked* to advance. At a TRL-7 bar the frontier is dominated by feed/biocontrol
@@ -74,5 +79,9 @@ depend on `bioprocessing`, which depends on `mass_rearing`. The weakest (lowest-
 node in that chain bounds the sector's near-term ceiling.
 
 Where a capability chain resolves but the sector's headline market number resists
-direct sourcing, the next section decomposes that number into drivers and propagates
+direct sourcing, the Fermi section decomposes that number into drivers and propagates
 the uncertainty — Fermi estimation ([Fermi estimates](06_fermi_estimation.md#sec-06)).
+
+The morphology/bio-inspired capability block added to the tree is developed
+separately — its six transfer principles, formal bounds, and diligence gates — in
+[§5.6](05_tech_tree_01_bioinspired_capabilities.md).

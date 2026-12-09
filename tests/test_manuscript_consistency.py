@@ -11,13 +11,14 @@ import math
 import re
 
 import pytest
+import yaml
 
 from entotech import business_plan as bp
 from entotech import manuscript_build, manuscript_variables
 from entotech.corpus import HORIZON_YEARS, EntoTechCorpus
 from entotech.fermi import load_fermi_models
 from entotech.methodology import SIMULATION_DEFAULT_SEED, SIMULATION_FERMI_SAMPLE_SIZE
-from entotech.project_paths import MANUSCRIPT_DIR
+from entotech.project_paths import MANUSCRIPT_DIR, SOURCE_RECONCILIATION_YAML
 
 BP_MD = MANUSCRIPT_DIR / "08_business_plans.md"
 SECTOR_MD = MANUSCRIPT_DIR / "03_sector_landscape.md"
@@ -160,6 +161,29 @@ def _assembled() -> str:
 def test_manuscript_assembles_without_unresolved_placeholders():
     md = _assembled()
     assert "{{" not in md and "}}" not in md, "unresolved placeholder survived assembly"
+
+
+def test_register_tables_include_every_row():
+    corpus = EntoTechCorpus.load()
+    raw = manuscript_variables.build_variables(corpus)
+    md = manuscript_build._expand_tables(
+        "{{table:source_reconciliation}}\n\n{{table:biomimetics}}", raw
+    )
+    source_md, biomimetics_md = md.split("\n\n", 1)
+
+    advisories = yaml.safe_load(SOURCE_RECONCILIATION_YAML.read_text(encoding="utf-8"))[
+        "advisories"
+    ]
+    citation_keys = [advisory["citation_key"] for advisory in advisories]
+    assert len(citation_keys) == 15
+    source_rows = [row for row in _table_rows(source_md) if row[0] in citation_keys]
+    assert len(source_rows) == 15
+    for citation_key in citation_keys:
+        assert any(row[0] == citation_key for row in source_rows), citation_key
+
+    principle_names = [principle.name for principle in corpus.biomimetics.principles]
+    biomimetics_rows = [row for row in _table_rows(biomimetics_md) if row[0] in principle_names]
+    assert len(biomimetics_rows) == 6
 
 
 def test_generated_variables_business_plans_match_engine():

@@ -206,3 +206,32 @@ shown in *italics* and are themselves defined in this section.
   ([biological control](04_sector_deep_dives_01_feed_food_biocontrol_pollination.md#sec-04-3)).
 - **Phototaxis** — the movement of organisms toward or away from light; the mechanism
   behind proposed light-guidance of moths ([phototactic light-guiding](10_frontier_technologies.md#sec-10-3)).
+- **Biomimetic transfer** — the research-stage mapping of an observed biological
+  morphology or mechanism (comb geometry, mound ventilation, wing patterning, silk
+  nanoconfinement, tissue morphogenesis, tracheal scaling) to an engineering
+  capability; carried with a formal bound, evidence keys, minimum linked TRL, and a
+  falsification test, and *not* a market claim ([bio-inspired capabilities](05_tech_tree_01_bioinspired_capabilities.md#sec-05-6)).
+- **Disclination** — a topological defect in a hexagonal lattice where a cell has five
+  or seven neighbours instead of six; 5–7 pairs let a sheet curve, and in social-wasp
+  combs they are observed rather than inferred. Distinct from the "5–7-sided
+  non-hexagonal cells" wording of Smith et al. 2021; the disclination source is
+  Krishna et al. 2022 ([diligence gates](05_tech_tree_01_bioinspired_capabilities.md#sec-05-8), [citation corrections](05_tech_tree_01_bioinspired_capabilities.md#sec-05-9)).
+- **Half-angle vs interior angle (rhombic cell)** — the rhombic-cell closure theorem
+  gives cos(theta) = 1/sqrt(3) for the **half-angle** theta (~ 54.7°), so cos^2(theta) = 1/3. The rhombus
+  **obtuse interior angle** 2theta has cos = −1/3 (~ 109.47°); the **acute interior
+  angle** pi − 2theta has cos = +1/3 (~ 70.53°). The half-angle is not the interior angle
+  ([formal bounds](05_tech_tree_01_bioinspired_capabilities.md#sec-05-7)).
+- **Helfrich bending energy** — the curvature-elastic energy of a thin membrane or
+  sheet, `E = integral[kappa/2 (2H − c0)² + kappa_bar K] dA`, with mean curvature H, Gaussian curvature
+  K, bending rigidity kappa, and spontaneous curvature c0; the continuum cost of bending
+  used when comparing tissue-sheet and membrane deformation models, not a measured
+  tissue property ([morphogenesis modeling](10_frontier_technologies_01_synthetic_morphology.md#sec-10-7)).
+- **Q10** — the temperature coefficient: the rate of a process at T + 10 °C divided by
+  its rate at T. The insect mode is ~2.5 (range 2–3), an empirical ESTIMATE; the Lean
+  theorem proves only monotonicity of the power function, not the magnitude
+  ([formal bounds](05_tech_tree_01_bioinspired_capabilities.md#sec-05-7)).
+- **Tracheal scaling** — the empirical scaling of insect tracheal volume with body
+  mass (exponent 1.29) and of tracheal area versus leg-orifice area (M^1.02 vs
+  M^0.77) across four beetle species; consistent with an oxygen-delivery constraint
+  on size or rearing density, but not a universal oxygen limit
+  ([formal bounds](05_tech_tree_01_bioinspired_capabilities.md#sec-05-7), [synthetic morphology](10_frontier_technologies_01_synthetic_morphology.md#sec-10-7)).

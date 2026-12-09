@@ -166,3 +166,5 @@ failures) — the observed cohort record the frontier narrative sits next to —
 plotted in Figure 35.
 
 {{figure:milestone_timeline}}
+
+The morphology and synthetic-morphology frontier is developed in §10.7.

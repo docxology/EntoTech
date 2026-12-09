@@ -14,6 +14,7 @@ from pathlib import Path
 import networkx as nx
 import pandas as pd
 
+from . import biomimetics as bm
 from . import business_plan as bp
 from . import claims as cl
 from . import evidence as ev
@@ -22,6 +23,7 @@ from . import milestones as ms
 from . import projections as pj
 from . import recalibration as rc
 from . import sectors as sc
+from . import source_reconciliation as sr
 from . import tech_tree as tt
 from .config import load_yaml, validate_meta
 from .methodology import HORIZON_YEARS, NUMERICAL_TOLERANCE
@@ -71,6 +73,8 @@ class EntoTechCorpus:
     overlap_scenarios: dict[str, OverlapScenario]
     recalibration_decisions: list[rc.RecalibrationDecision]
     milestones: list[ms.Milestone]
+    biomimetics: bm.BiomimeticsRegister
+    source_reconciliation: sr.SourceReconciliationRegister
 
     @classmethod
     def load(cls) -> EntoTechCorpus:
@@ -86,6 +90,14 @@ class EntoTechCorpus:
         evidence_records = ev.load_evidence_register(
             valid_sector_ids=sector_ids,
             valid_capability_ids=set(tree.nodes),
+        )
+        source_reconciliation = sr.load_source_reconciliation(
+            valid_evidence_ids={r.id for r in evidence_records}
+        )
+        biomimetics = bm.load_biomimetics(
+            valid_capability_ids=set(tree.nodes),
+            valid_sector_ids=sector_ids,
+            valid_source_keys={r.source_key for r in evidence_records},
         )
         claims = cl.load_claims(CLAIM_LEDGER_YAML)
         recalibrations = rc.load_recalibration_decisions(
@@ -126,6 +138,8 @@ class EntoTechCorpus:
             overlap_scenarios=overlap_config[2],
             recalibration_decisions=recalibrations,
             milestones=milestones,
+            biomimetics=biomimetics,
+            source_reconciliation=source_reconciliation,
         )
         unsupported = corpus.unsupported_model_claims()
         if unsupported:
@@ -259,6 +273,14 @@ class EntoTechCorpus:
     def provenance_breakdown(self) -> dict[str, float]:
         """Fraction of sector metrics in each tag class (FACT/ESTIMATE/MODEL)."""
         return provenance_breakdown(self.all_metrics())
+
+    def biomimetic_summary(self) -> dict[str, object]:
+        """Aggregate morphology-to-capability transfer and bound counts."""
+        return bm.biomimetics_summary(self.biomimetics, self.tech_tree)
+
+    def source_reconciliation_summary(self) -> dict[str, object]:
+        """Aggregate access-status, publisher, and claim-kind dispositions."""
+        return self.source_reconciliation.summary()
 
     # --- frontier / maturity analysis ----------------------------------------
 
