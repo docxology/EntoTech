@@ -248,6 +248,14 @@ green in this pass as part of the full release sequence.
 
 ## Open backlog
 
+- **Publication packet (local ready, external pending).** The native edition's
+  local publication packet is complete and its audit reports zero local
+  findings: `uv run python scripts/audit_publication_readiness.py --check`. The
+  handoff record is `docs/publication_readiness.md`, with citation metadata in
+  `CITATION.cff`. Cross-Forge/Advisor sign-off, DOI assignment, and archive
+  deposit remain external actions outside this workspace and are not claimed as
+  done.
+
 ### Major
 - None. No proven correctness or security defect remains open; the engine,
   loaders, figures, and release gates are hardened and the full release
