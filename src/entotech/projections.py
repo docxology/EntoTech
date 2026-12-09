@@ -23,10 +23,20 @@ PROJECTION_SECTOR_KEYS = {"tam", "sam", "som", "adoption_ceiling", "t50_year", "
 SCENARIO_KEYS = {"cagr_multiplier", "probability"}
 
 
+def _require_finite(value: float, *, function: str, name: str) -> None:
+    """Fail closed on a non-finite numeric input, naming the argument and value."""
+    if not math.isfinite(value):
+        raise ValueError(f"{function}: {name} must be finite, got {value!r}")
+
+
 def cagr_project(base: float, rate: float, years: int) -> float:
     """Compound ``base`` at annual ``rate`` for ``years``: base*(1+rate)**years."""
+    _require_finite(years, function="cagr_project", name="years")
     if years < 0:
         raise ValueError("years must be >= 0")
+    _require_finite(base, function="cagr_project", name="base")
+    if not math.isfinite(rate) or rate < -1.0:
+        raise ValueError(f"cagr_project: rate must be finite and >= -1.0, got {rate!r}")
     return base * (1.0 + rate) ** years
 
 
@@ -38,6 +48,14 @@ def logistic_adoption(
     Bounded in ``[floor, ceiling]``, equals the midpoint ``(floor+ceiling)/2`` at
     ``t == t50``, monotone increasing in ``t`` for positive ``steepness``.
     """
+    for name, value in (
+        ("t", t),
+        ("ceiling", ceiling),
+        ("t50", t50),
+        ("steepness", steepness),
+        ("floor", floor),
+    ):
+        _require_finite(value, function="logistic_adoption", name=name)
     if ceiling <= floor:
         raise ValueError("ceiling must exceed floor")
     # Numerically stable sigmoid shared with solve_logistic_floor (single source

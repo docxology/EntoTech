@@ -15,11 +15,12 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 
-from .config import load_yaml
+from .config import load_yaml, validate_meta
 from .project_paths import EVIDENCE_REGISTER_YAML, MANUSCRIPT_DIR
 from .provenance import VALID_CONFIDENCE, VALID_TAGS
 
 REFERENCES_MD = MANUSCRIPT_DIR / "99_references.md"
+_META_KEYS = {"note"}
 VALID_SOURCE_TYPES = {
     "official",
     "peer_reviewed",
@@ -92,8 +93,13 @@ class EvidenceRecord:
             raise ValueError(
                 f"evidence {self.id} value must be a numeric integer, got {self.value!r}"
             )
-        if not math.isfinite(float(self.value)):
-            raise ValueError(f"evidence {self.id} value must be finite, got {self.value!r}")
+        if isinstance(self.value, float):
+            if not math.isfinite(self.value):
+                raise ValueError(f"evidence {self.id} value must be finite, got {self.value!r}")
+            if not self.value.is_integer():
+                raise ValueError(
+                    f"evidence {self.id} value must be a numeric integer, got {self.value!r}"
+                )
         return int(self.value)
 
 
@@ -113,6 +119,7 @@ def load_evidence_register(
         references_path: references markdown used to validate ``source_key``.
     """
     data = load_yaml(path, allowed_top_keys={"meta", "evidence"})
+    validate_meta(data.get("meta"), _META_KEYS, path)
     known_source_keys = _source_keys(references_path)
     records: list[EvidenceRecord] = []
     seen: set[str] = set()
@@ -267,7 +274,7 @@ def _required_str(raw: dict[str, Any], key: str, where: str) -> str:
 
 
 def _string_tuple(value: object, where: str) -> tuple[str, ...]:
-    if not isinstance(value, list) or not all(isinstance(x, str) and x for x in value):
+    if not isinstance(value, list) or not all(isinstance(x, str) and x.strip() for x in value):
         raise ValueError(f"{where} must be a list of non-empty strings")
     return tuple(value)
 

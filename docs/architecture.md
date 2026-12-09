@@ -14,18 +14,24 @@ data/*.yaml ──► config.load_yaml (duplicate-key + top-level validation)
      │              │
      ▼              ▼
  sectors.py   tech_tree.py   fermi.py   projections.py   business_plan.py
-                  simulation.py
+              biomimetics.py   source_reconciliation.py   simulation.py
      └──────────────┴───── corpus.py (integrates + cross-ref validates) ──────┘
                               │
             ┌─────────────────┼───────────────────────────┐
             ▼                 ▼                           ▼
        analysis.py        figures.py            scripts/generate_manuscript_variables.py
-   (portfolio methods)   (35 figures)        (variables.json + List of Figures)
+   (portfolio methods)   (37 figures)        (variables.json + List of Figures)
                                                           │
                                                           ▼
                                           docs/manuscript/*.md ──► scripts/build_manuscript.py
                                                           ──► output/manuscript.{md,html,pdf}
+                                                          ──► scripts/package_release.py
+                                                          ──► release/EntoTech-manuscript.pdf
 ```
+
+`output/` is disposable. The reviewed publication copy is the tracked
+`release/EntoTech-manuscript.pdf`, accompanied by `manifest.json` (checksum,
+size, pages, figure count, source HEAD, build commands) and `SHA256SUMS`.
 
 ## Modules (`src/entotech/`)
 
@@ -37,6 +43,8 @@ data/*.yaml ──► config.load_yaml (duplicate-key + top-level validation)
 | `claims.py` | Validates claim-ledger rows, provenance, unique IDs, and MODEL derivations. |
 | `sectors.py` | `Sector`/`Subsector` model; aggregate market; `Sector.projected(years)` (the single base-CAGR projection helper). |
 | `tech_tree.py` | DAG build/validate; depth, prerequisites, readiness frontier, leverage. |
+| `biomimetics.py` | Fail-closed loader for `data/biomimetics.yaml`: physical bounds bound to named Lean theorems, morphology principles cross-linked to Tech-Tree capabilities, sectors, and evidence keys, plus principle/bound summaries. |
+| `source_reconciliation.py` | Advisory ledger loader for `data/source_reconciliation.yaml`: vendor-source access/edition disposition and summary counts; never promotes a vendor claim to FACT. |
 | `fermi.py` | Point estimate (product-of-mids point) + analytic `estimate_mean`, seeded Monte-Carlo, comonotonic band, sensitivity (tornado), per-model `scale`, and `solve_factor_for` (inverse: what factor value hits a target). |
 | `simulation.py` | Reproducible random/Latin-hypercube uniforms plus finite-draw MCSE, mean error interval, split-batch mean stability, and explicitly configured quantile-method diagnostics. |
 | `projections.py` | CAGR, logistic adoption + `solve_logistic_floor`, TAM/SAM/SOM (ordered), scenario bands, scenario CAGR multipliers + probability weights. |
@@ -45,11 +53,25 @@ data/*.yaml ──► config.load_yaml (duplicate-key + top-level validation)
 | `business_plan.py` | Gross margin, break-even, NPV/IRR/payback/discounted-payback/PI; Gordon `terminal_value` + NPV/IRR/PI-with-terminal (disclosed floor↔ceiling bracket), `mirr`, `npv_profile`. |
 | `analysis.py` | Risk/return, risk-floor + max-weight water-filling allocation, expected returns, fixed-reference attractiveness, growth contribution, aggregate MC (independent + comonotonic), correlation widening, market-HHI vs `portfolio_concentration`, composite-risk frontier, `portfolio_ranking_sensitivity` across four configured policy axes, `aggregate_vs_tam` (uncapped vs TAM-capped + breach list), `scenario_expected_value` (probability-weighted EV), and the audited `analysis.method_validation_matrix()` / `analysis.method_lane_coverage_summary()` traceability contract. |
 | `corpus.py` | Integrates all of the above; validates every cross-reference and claim derivation; gross + scenario-surfaced `net_total_market_2024` (pairwise deductions, higher-order addbacks, raw/clamped values, and clamp status) from `sector_overlap.yaml`; carries scenario probabilities. |
-| `figures.py` | Cover + 34 big/bold body figures from structured specs (RankedBar/MCDistribution/ScenarioFan/Waterfall) plus Monte Carlo and evidence-quality audits + the `FIGURE_CAPTIONS` / `FIGURE_ENTRIES` registries + List of Figures. |
+| `figures.py` | Cover + 37 big/bold body figures from structured specs (RankedBar/MCDistribution/ScenarioFan/Waterfall) plus Monte Carlo and evidence-quality audits + the `FIGURE_CAPTIONS` / `FIGURE_ENTRIES` registries + List of Figures. |
 | `visualization_scholarship.py` | Fail-closed loader for `data/visualization_scholarship.yaml`, which backs the statistical-visualization audit summaries. |
 | `evidence.py` | Diligence evidence-register loader: source-strength ranking, freshness cutoff, and fail-closed schema/key validation. |
 | `methodology.py` | Loader for `data/methodology.yaml` methodology constants, source-freshness/ERA bands, and audit thresholds. |
 | `figure_quality.py` | Layout-readability metrics (font size, clipped/overlapping text) for rendered figures. |
+
+## Bio-inspired and reconciliation registers
+
+`data/biomimetics.yaml` is a configuration register, not a market input. Each
+physical bound names the Lean theorem that proves it, and each morphology principle
+binds its organisms to Tech-Tree capability IDs, sector IDs, evidence keys, and the
+bounds that constrain the transfer; the loader rejects unknown capability/sector
+links, missing evidence keys, and theorem names absent from
+`EntoTechFormal/PhysicalBounds.lean`. `data/source_reconciliation.yaml` is an
+advisory ledger of external publisher claims: it records the citation key, edition,
+URLs, access status (`accessible`/`blocked`/`partial`), and disposition for each
+vendor source, and feeds the manuscript's vendor reconciliation table. Blocked pages
+are reconciled against Wayback captures; no row changes a market value or promotes a
+vendor figure to FACT.
 
 ## Scripts & the build pipeline (`scripts/`)
 
@@ -58,12 +80,13 @@ data/*.yaml ──► config.load_yaml (duplicate-key + top-level validation)
 | `_bootstrap.py` | `sys.path` setup so `import entotech` resolves when scripts run standalone. |
 | `build_corpus.py` | Load + cross-validate the corpus; print a summary. |
 | `generate_manuscript_variables.py` | Derive every headline number from the corpus and write `docs/manuscript/_generated/variables.{json,md}` + `list_of_figures.md`. The **single source of truth** for manuscript numbers. |
-| `render_figures.py` | Render the graphical abstract and all 35 body figures to `output/figures/`, removing stale top-level PNGs. |
+| `render_figures.py` | Render the graphical abstract and all 37 body figures to `output/figures/`, removing stale top-level PNGs. |
 | `validate_figures.py` | Validate rendered PNGs against the registry and write `output/figures/figure_manifest.json`, contact sheets, and the figure audit report. |
 | `audit_rendered_outputs.py` | Rendered output audits reject raw placeholders, raw pipe tokens, and prose patterns that break HTML/PDF output. |
 | `audit_documentation_contracts.py` | Release gate for required docs, stale phrases, generated method variables, rendered method-grounding prose, and manifest traceability. |
 | `z_generate_manuscript_variables.py` | Template-pipeline hydration hook: mirrors the resolved manuscript into `output/manuscript/` for the sibling template renderer (invoked by exact name by the template engine). |
 | `build_manuscript.py` | Assemble + render the document (below). |
+| `package_release.py` | Copy the reviewed `output/manuscript.pdf` into tracked `release/`, then write `manifest.json` and `SHA256SUMS`; refuses when the PDF is absent. |
 
 `build_manuscript.py` is the most-evolved orchestrator. It does five passes so the
 manuscript can never carry a stale or hand-typed number:

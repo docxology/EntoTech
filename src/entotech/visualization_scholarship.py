@@ -9,11 +9,12 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 
-from .config import load_yaml
+from .config import load_yaml, validate_meta
 from .evidence import VALID_SOURCE_TYPES
 from .project_paths import MANUSCRIPT_DIR, VISUALIZATION_SCHOLARSHIP_YAML
 
 REFERENCES_MD = MANUSCRIPT_DIR / "99_references.md"
+_META_KEYS = {"as_of", "note"}
 
 VALID_DISCLOSURE_CHANNELS = {
     "magnitude_context",
@@ -71,7 +72,7 @@ VALID_VISUAL_STANDARDS = {
     "perceptual_color_modeling",
 }
 
-_SOURCE_KEY_RE = re.compile(r"\[([A-Z0-9][A-Z0-9_-]+)\]")
+_SOURCE_KEY_RE = re.compile(r"^[ \t]*- \*\*\[([A-Z0-9][A-Z0-9_-]+)\]\*\*", re.MULTILINE)
 _SOURCE_KEY_VALUE_RE = re.compile(r"[A-Z0-9][A-Z0-9_-]+")
 _REQUIRED_FIELDS = {
     "key",
@@ -112,6 +113,7 @@ def load_visualization_scholarship(
 ) -> list[VisualizationScholarshipRecord]:
     """Load and validate the statistical visualization scholarship ledger."""
     data = load_yaml(path, allowed_top_keys={"meta", "sources"})
+    validate_meta(data.get("meta"), _META_KEYS, path)
     known_source_keys = _source_keys(references_path)
     rows: list[VisualizationScholarshipRecord] = []
     seen: set[str] = set()
@@ -156,6 +158,7 @@ def scholarship_as_of(path: Path = VISUALIZATION_SCHOLARSHIP_YAML) -> date:
     live ledger instead of a stale hand-typed value.
     """
     data = load_yaml(path, allowed_top_keys={"meta", "sources"})
+    validate_meta(data.get("meta"), _META_KEYS, path)
     meta = data.get("meta")
     if not isinstance(meta, dict) or "as_of" not in meta:
         raise ValueError(f"{path.name}: meta.as_of is required")
@@ -245,7 +248,7 @@ def _required_str(raw: dict[str, Any], key: str, where: str) -> str:
 
 
 def _string_tuple(value: object, where: str) -> tuple[str, ...]:
-    if not isinstance(value, list) or not all(isinstance(x, str) and x for x in value):
+    if not isinstance(value, list) or not all(isinstance(x, str) and x.strip() for x in value):
         raise ValueError(f"{where} must be a list of non-empty strings")
     return tuple(value)
 

@@ -50,7 +50,7 @@ claims:
 
   - id: tech_tree_node_count
     statement: "Number of capabilities in the Tech Tree"
-    value: 30
+    value: 36
     unit: count
     source: "tech_tree.yaml"
     confidence: high
@@ -59,7 +59,7 @@ claims:
 
   - id: tech_tree_critical_depth
     statement: "Longest capability dependency chain (depth)"
-    value: 6
+    value: 7
     unit: count
     source: "longest path in DAG"
     confidence: high
@@ -128,6 +128,6 @@ claims:
     statement: "Maggot debridement therapy market, 2024-25 (two vendors converge ~$14-16M)"
     value: 15
     unit: USD_millions
-    source: "Mordor $15.5M (2025), Grand View $14.3M (2024); vendor [MDT]"
+    source: "Mordor $15.51M (2025) to $25.47M (2031), 8.62% CAGR; Grand View $14.3M (2024); vendor [MDT]"
     confidence: medium
     tag: ESTIMATE

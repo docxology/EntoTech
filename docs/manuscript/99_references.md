@@ -108,58 +108,224 @@ adoption, or venture-return estimates.
 > Syndicated, paywalled methodologies; the same niche is sized 5–15× apart across
 > firms. Cited for the *range*, not as ground truth. Confidence ≤ medium.
 
-- **[FEED-MARKET]** Mordor Intelligence, *Insect Feed Market* (fetched): USD 1.28 B
-  (2025) → 2.84 B (2031), **14.18% CAGR**; BSF = 61.6% of feed market.
+- **[FEED-MARKET]** Mordor Intelligence, *Insect Feed Market* (current 2026–2031
+  edition): USD 1.46 B (2026 base) → 2.84 B (2031), **14.18% CAGR**, the 2026–2031
+  rate; the prior 2025–2030 edition gave 2.54 B by 2030 at 14.69%; BSF = 61.62% of
+  the 2025 market.
   https://www.mordorintelligence.com/industry-reports/insect-feed-market
 - **[BSF-MARKET]** Meticulous Research, *Black Soldier Fly Market 2033*:
-  → USD 3.96 B by 2033, ~31% CAGR (press release).
+  → USD 3.96 B by 2033, ~31% CAGR (press release); 31% is the 2024–2033 rate;
+  volume 8.23 Mt by 2033 at 40.4%; no base-year value on the page.
   https://www.meticulousresearch.com/pressrelease/269/black-soldier-fly-market-2033
-- **[EDIBLE-FOOD]** Edible-insects market, 2024 triangulation: Mordor ~USD 0.99 B;
-  Grand View ~USD 1.35 B (25.1% CAGR); Meticulous/IMARC ~USD 1.9 B.
+- **[EDIBLE-FOOD]** Grand View Research, *Edible Insects Market*: USD 1.35 B (2024)
+  → 4.38 B (2030), 25.1% CAGR (2025–2030); 1.43 B (2025); live page HTTP 403,
+  archive 2025-10-13.
   https://www.grandviewresearch.com/industry-analysis/edible-insects-market
 - **[BIOCONTROL]** MarketsandMarkets, *Beneficial Insects Market* (macrobials): USD
   0.877 B (2023) → 1.63 B (2028), 13.2% CAGR.
   https://www.marketsandmarkets.com/Market-Reports/beneficial-insects-market-186836772.html ·
-  Mordor *Biological Control Market* (broad, incl. microbials): ~USD 4.0 B (2025).
+  Mordor *Biological Control Market* (broad, incl. microbials): current USD 4.25 B
+  (2026) → 6.01 B (2031), 7.18% CAGR (supersedes 4.01 B 2025 / 5.63 B 2030).
   https://www.mordorintelligence.com/industry-reports/biological-control-market
 - **[POLLINATION-MKT]** BusinessResearchInsights, *Pollination Service Market*:
-  ~USD 2.5–2.7 B (2025–26 base) → 3.59 B (2033), 4.02% CAGR.
+  USD 2.52 B (2024) → 3.59 B (2033), 4.02% CAGR; live 403, archive 2025-06-24;
+  the earlier 2025–26 2.5–2.7 B base is not on the captured page.
   https://www.businessresearchinsights.com/market-reports/pollination-service-market-108718
-- **[SILK]** Fortune Business Insights, *Silk Market* (fetched): USD 24.09 B (2025)
-  → 53.19 B (2034), 9.2% CAGR (total silk; technical+biomedical is a subset).
+- **[SILK]** Fortune Business Insights, *Silk Market*: USD 24.09 B (2025) → 53.19 B
+  (2034), 9.2% CAGR (total silk; technical+biomedical is a subset); live 403,
+  archive 2026-06-12; body 24.09 B 2025; meta description also shows 26.30 B 2026.
   https://www.fortunebusinessinsights.com/silk-market-111687
-- **[FIBROIN]** DataIntelo, *Medical Silk Fibroin Market* (single vendor; serves
-  dynamically-generated figures that vary ~$320–490 M across fetches, ~11–12%
-  CAGR). Used only to establish that biomedical fibroin is a *few-hundred-$M*
-  market — not the $1.8B seed it replaced; tagged ESTIMATE, not FACT.
+- **[FIBROIN]** DataIntelo, *Medical Silk Fibroin Market*: current live 54.0 M (2025)
+  → 200.19 M (2035), 14.0%, Report 517927, last updated 2026-12-03; a search-index
+  snippet of an older 2025–2033 edition shows 487.5 M / 11.2% but the page is
+  unopenable and Wayback has no capture. The current live magnitude is tens of
+  millions, not hundreds.
   https://dataintelo.com/report/medical-silk-fibroin-market
-- **[CHITOSAN]** Precedence Research, *Chitosan Market* (fetched): broad-scope
-  ~USD 19 B (2025); narrow product-scope clusters ~USD 2–3 B (IMARC/VMR/MRF).
+- **[CHITOSAN]** Precedence Research, *Chitosan Market*: live 19.15 B (2025) →
+  116.19 B (2035), 19.76%, last updated 2026-09-09; the cited narrow 2–3 B
+  product-scope cluster is not present anywhere on the page and is not traceable.
   Crustacean-dominated; insect-chitin pre-commercial.
   https://www.precedenceresearch.com/chitosan-market
-- **[MDT]** Mordor Intelligence, *Maggot Debridement Market* (fetched): USD 15.5 M
-  (2025) → 23.5 M (2030), 8.6% CAGR; Grand View USD 14.3 M (2024), 10.3% CAGR.
+- **[MDT]** Mordor Intelligence, *Maggot Debridement Market*: 15.51 M (2025) →
+  25.47 M (2031), 8.62% (2026–2031); the prior 23.5 M / 2030 endpoint is a
+  superseded edition; Wayback has no capture. Grand View USD 14.3 M (2024), 10.3% CAGR.
   https://www.mordorintelligence.com/industry-reports/maggot-debridement-market
-- **[VECTOR]** MarketsandMarkets, *Vector Control Market* (fetched, total incl.
-  insecticides/nets): USD 21.72 B (2024) → 29.80 B (2029), 6.5% CAGR.
+- **[VECTOR]** MarketsandMarkets, *Vector Control Market* (total incl.
+  insecticides/nets): USD 21.72 B (2024) → 29.80 B (2029), 6.5% CAGR; live 403,
+  archive 2026-06-17; page FAQ also prints 21.11 B / 28.58 B / 6.2%.
   https://www.marketsandmarkets.com/Market-Reports/vector-control-market-265146798.html ·
   Engineered/biological vector control (Oxitec, World Mosquito Program) is largely
   grant/philanthropy-funded public health, not a commercial market.
-- **[TERMITE]** Mordor Intelligence, *Termite Control Market* (fetched): USD 5.89 B
-  (2025) → 8.54 B (2031), 6.39% CAGR.
+- **[TERMITE]** Mordor Intelligence, *Termite Control Market*: USD 5.89 B (2025) →
+  8.54 B (2031), 6.39% CAGR; CAGR window is 2026–2031; 5.89 B 2025 base.
   https://www.mordorintelligence.com/industry-reports/termite-control-market
-- **[SMART-PEST]** Precedence Research, *Smart Pest Monitoring* USD 905.5 M (2024)
-  @ 6.07%; Dataintelo *Smart Pest Trap* USD 1.48 B (2024) @ 12.6%.
+- **[SMART-PEST]** Precedence Research, *Smart Pest Monitoring*: 960.06 M (2025) →
+  1.631 B (2034), 6.07%; the prior 905.5 M / 2024 figure is a superseded 2025-10-12
+  archive edition; page stat cards mislabel Mn/Bn.
   https://www.precedenceresearch.com/smart-pest-monitoring-management-system-market
 - **[APICULTURE-TECH]** GrowthMarketReports, *Smart Beehives Market*: USD 186.2 M
-  (2024) → 573.8 M (2033), 13.4% CAGR (single-publisher; treat as MED-LOW).
+  (2024) → 573.8 M (2033), 13.4% CAGR (single-publisher; treat as MED-LOW); fixed
+  2024 base, all four figures exact; TOC still says 2023–2032.
   https://growthmarketreports.com/report/smart-beehives-market
 - **[INSECT-FARMING-INVEST]** Rethink Priorities, *Investments into Insect Farming*
-  (2024): ~USD 2.0 B cumulative to mid-2024. IPIFF (Nov-2023 factsheet): EU
-  insect-PAP capacity may reach c. 650k MT by 2030. https://rethinkpriorities.org/research-area/investments-into-insect-farming/
+  (2024): ~USD 2.0 B cumulative to mid-2024 — publicly disclosed investment, not
+  total capital deployed; page says $745 M / 36% stopped or restructured. IPIFF
+  (Nov-2023 factsheet): EU insect-PAP capacity may reach c. 650k MT by 2030.
+  https://rethinkpriorities.org/research-area/investments-into-insect-farming/
 - **[BSF-CAPACITY]** InnovaFeed Nesle 15,000 t/yr; Decatur (US, w/ ADM) 60,000 t/yr
-  planned; Ÿnsect ~200,000 t/yr full design, >USD 600 M raised.
+  planned; €140 M raise / €200 M total. The article never mentions Ynsect; Ÿnsect's
+  >USD 600 M raised is cited separately under [TECHCRUNCH-YNSECT-2025].
   https://www.salmonbusiness.com/innovafeed-launches-worlds-largest-insect-factory-announces-new-us-site-and-closes-e140-million-in-new-fundraising/
+
+## Bio-inspired morphology, nanomechanics, and physical-bounds sources
+
+These sources back the morphology, nanomechanics, and physical-bounds arguments:
+comb geometry and its defect statistics, distributed building and termite-mound
+ventilation, Gierer–Meinhardt wing patterning, tissue mechanics, hierarchical
+Bell-model fracture, silk nanoconfinement, Thompson's scaling heuristics, insect
+metabolic scaling, Helfrich membrane bending, oxygen-limitation bounds on insect
+size, and the self-published tooling/provenance endpoints. Where a source is
+commonly over-read, the note records what it does *not* establish.
+
+- **[KARSAI-PENZES-1993]** István Karsai, Zsolt Pénzes, "Comb Building in Social
+  Wasps: Self-organization and Stigmergic Script," *Journal of Theoretical Biology*
+  161(4):505–525 (1993). https://doi.org/10.1006/jtbi.1993.1070 — Stigmergic model;
+  wall/cell ratio falls from 6 toward 3; no 5–7 disclinations reported.
+- **[THERAULAZ-BONABEAU-1995]** Guy Theraulaz, Eric Bonabeau, "Coordination in
+  Distributed Building," *Science* 269(5224):686–688 (1995).
+  https://doi.org/10.1126/science.269.5224.686 — Generic distributed-building model
+  on a 3-D cubic lattice; not a comb-geometry measurement.
+- **[SMITH-HONEYCOMB-2021]** Michael L. Smith, Nils Napp, Kirstin H. Petersen,
+  "Imperfect comb construction reveals the architectural abilities of honeybees,"
+  *PNAS* 118(31):e2103605118 (2021). https://doi.org/10.1073/pnas.2103605118 ·
+  PMC8346884 — 4.4% non-hexagonal cells; 92.7% of those 5- or 7-sided; no cos(theta)
+  derivation.
+- **[KRISHNA-WASP-DEFECTS-2022]** Shivani Krishna, Apoorva Gopinath, Somendra M.
+  Bhattacharjee, "Ordering and topological defects in social wasps' nests,"
+  *Scientific Reports* 12:12901 (2022). https://doi.org/10.1038/s41598-022-16836-6 —
+  Pentagone–heptagon disclination pairs and Stone–Wales quadrupoles in *Polistes
+  wattii*.
+- **[KARSAI-PENZES-2000]** István Karsai, Zsolt Pénzes, "Optimality of cell
+  arrangement and rules of thumb of cell initiation in *Polistes dominulus*: a
+  modeling approach," *Behavioral Ecology* 11(4):387–395 (2000).
+  https://doi.org/10.1093/beheco/11.4.387 — Authors argue wasps optimize cell
+  arrangement, not material usage.
+- **[ISHAY-VESPINAE-FRUGALITY-1982]** J. S. Ishay, E. Rosenzweig, V. A. Paniry,
+  "The genesis of hexagonal cells and the frugality in comb and cell building by
+  social Vespinae (Hymenoptera)," *Insectes Sociaux* 29(1):34–43 (1982).
+  https://doi.org/10.1007/BF02224526
+- **[KING-OCKO-MAHADEVAN-2015]** Hunter King, Samuel Ocko, L. Mahadevan, "Termite
+  mounds harness diurnal temperature oscillations for ventilation," *PNAS*
+  112(37):11589–11593 (2015). https://doi.org/10.1073/pnas.1423242112 · PMC4577200 —
+  *Odontotermes obesus*; reversing closed convection, not a steady thermosiphon.
+- **[OCKO-SOLAR-TERMITE-2017]** Samuel A. Ocko et al., "Solar-powered ventilation of
+  African termite mounds," *Journal of Experimental Biology* 220(18):3260–3269
+  (2017). https://doi.org/10.1242/jeb.160895 — *Macrotermes michaelseni*.
+- **[OCKO-TERMITE-MORPHOGENESIS-2019]** Samuel A. Ocko, Alexander Heyde, L.
+  Mahadevan, "Morphogenesis of termite mounds," *PNAS* 116(9):3379–3384 (2019).
+  https://doi.org/10.1073/pnas.1818759116 · PMC6397510 — Model, not new ventilation
+  measurement.
+- **[SEKIMURA-PAPILIO-2000]** T. Sekimura, A. Madzvamuse, A. J. Wathen, P. K. Maini,
+  "A model for colour pattern formation in the butterfly wing of *Papilio
+  dardanus*," *Proc. R. Soc. B* 267(1446):851–859 (2000).
+  https://doi.org/10.1098/rspb.2000.1081 · PMC1690625 — Isotropic Gierer–Meinhardt on
+  a realistic wing domain.
+- **[MADZVAMUSE-PAPILIO-2002]** A. Madzvamuse, P. K. Maini, A. J. Wathen, T.
+  Sekimura, "A predictive model for color pattern formation in the butterfly wing
+  of *Papilio dardanus*," *Hiroshima Math. J.* 32(2):325–336 (2002).
+  https://doi.org/10.32917/hmj/1151007561
+- **[TIMMERMANS-MIMICRY-2014]** M. J. T. N. Timmermans et al., "Comparative genomics
+  of the mimicry switch in *Papilio dardanus*," *Proc. R. Soc. B*
+  281(1787):20140465 (2014). https://doi.org/10.1098/rspb.2014.0465 — Genetics, not
+  a patterning model.
+- **[THOMPSON-PAPILIO-DIVERSITY-2014]** M. J. Thompson, M. J. T. N. Timmermans,
+  "Characterising the phenotypic diversity of *Papilio dardanus* wing patterns using
+  an extensive museum collection," *PLOS ONE* 9(5):e96815 (2014).
+  https://doi.org/10.1371/journal.pone.0096815 — Phenotype documentation, not a model.
+- **[STREICHAN-MORPHOGENETIC-FLOW-2018]** S. J. Streichan, M. F. Lefebvre, N. Noll,
+  E. F. Wieschaus, B. I. Shraiman, "Global morphogenetic flow is accurately
+  predicted by the spatial distribution of myosin motors," *eLife* 7:e27454 (2018).
+  https://doi.org/10.7554/eLife.27454
+- **[HE-VENTRAL-FURROW-2014]** B. He, K. Doubrovinski, O. Polyakov, E. Wieschaus,
+  "Apical constriction drives tissue-scale hydrodynamic flow to mediate cell
+  elongation," *Nature* 508(7496):392–396 (2014).
+  https://doi.org/10.1038/nature13070 — Flow during lengthening, not completed
+  invagination.
+- **[BI-VERTEX-RIGIDITY-2015]** D. Bi, J. H. Lopez, J. M. Schwarz, M. L. Manning,
+  "A density-independent rigidity transition in biological tissues," *Nature
+  Physics* 11(12):1074–1079 (2015). https://doi.org/10.1038/nphys3471
+- **[BI-MOTILITY-JAMMING-2016]** D. Bi, X. Yang, M. C. Marchetti, M. L. Manning,
+  "Motility-driven glass and jamming transitions in biological tissues," *Phys.
+  Rev. X* 6(2):021011 (2016). https://doi.org/10.1103/PhysRevX.6.021011
+- **[ACKBAROW-HIERARCHICAL-BELL-2007]** T. Ackbarow, X. Chen, S. Keten, M. J.
+  Buehler, "Hierarchies, multiple energy barriers, and robustness govern the
+  fracture mechanics of alpha-helical and beta-sheet protein domains," *PNAS*
+  104(42):16410–16415 (2007). https://doi.org/10.1073/pnas.0705759104 — Hierarchical
+  Bell model.
+- **[KETEN-BUEHLER-HBOND-2008]** S. Keten, M. J. Buehler, "Geometric confinement
+  governs the rupture strength of H-bond assemblies at a critical length scale,"
+  *Nano Letters* 8(2):743–748 (2008). https://doi.org/10.1021/nl0731670 — Clusters of
+  at most 3–4 H-bonds break concurrently.
+- **[KETEN-NANOCONFINEMENT-2010]** S. Keten, Z. Xu, B. Ihle, M. J. Buehler,
+  "Nanoconfinement controls stiffness, strength and mechanical toughness of beta-sheet
+  crystals in silk," *Nature Materials* 9(4):359–367 (2010).
+  https://doi.org/10.1038/nmat2704
+- **[KETEN-SILK-ASSEMBLIES-2010]** S. Keten, M. J. Buehler, "Nanostructure and
+  molecular mechanics of spider dragline silk protein assemblies," *J. R. Soc.
+  Interface* 7(53):1709–1721 (2010). https://doi.org/10.1098/rsif.2010.0149
+- **[ACKBAROW-BLUNTING-2009]** T. Ackbarow, D. Sen, C. Thaulow, M. J. Buehler,
+  "Alpha-helical protein networks are self-protective and flaw-tolerant," *PLoS
+  ONE* 4(6):e6015 (2009). https://doi.org/10.1371/journal.pone.0006015 — Blunting law
+  C=1.102; not silk-specific.
+- **[GIESA-SILK-FIBRILS-2011]** T. Giesa, M. Arslan, N. M. Pugno, M. J. Buehler,
+  "Nanoconfinement of spider silk fibrils begets superior strength, extensibility,
+  and toughness," *Nano Letters* 11(11):5038–5046 (2011).
+  https://doi.org/10.1021/nl203108t
+- **[THOMPSON-1917]** D'Arcy Wentworth Thompson, *On Growth and Form* (Cambridge
+  University Press, 1917), ch. II pp. 24–25 and ch. VII pp. 293–345.
+  https://archive.org/details/ongrowthform1917thom — Flight-power L^3.5 vs muscle
+  L^3 is a heuristic given geometric-similarity assumptions; cos(theta) = 1/sqrt(3) is the
+  half-angle, rhombus interior obtuse cos = −1/3.
+- **[HINDLE-2024]** Kate Hindle, "D'Arcy Thompson on flight," *British Journal for the
+  History of Mathematics* 39(1) (2024). https://doi.org/10.1080/26375451.2024.2312324
+- **[NIVEN-SCHARLEMANN-2005]** J. E. Niven, J. P. W. Scharlemann, "Do insect
+  metabolic rates at rest and during flight scale with body mass?" *Biology Letters*
+  1(3):346–349 (2005). https://doi.org/10.1098/rsbl.2005.0311
+- **[DARVEAU-2024]** C.-A. Darveau, "Insect flight energetics and the evolution of
+  size, form, and function," *Integrative and Comparative Biology* 64(2):586–597
+  (2024). https://doi.org/10.1093/icb/icae028
+- **[NESPOLO-2003]** R. F. Nespolo, M. A. Lardies, F. Bozinovic, "Intrapopulational
+  variation in the standard metabolic rate of insects: repeatability, thermal
+  dependence and sensitivity (Q10) of oxygen consumption in a cricket," *Journal of
+  Experimental Biology* 206(23):4309–4315 (2003). https://doi.org/10.1242/jeb.00687
+- **[HELFRICH-1973]** W. Helfrich, "Elastic properties of lipid bilayers: theory and
+  possible experiments," *Z. Naturforsch. C* 28(11–12):693–703 (1973).
+  https://doi.org/10.1515/znc-1973-11-1209
+- **[GUCKENBERGER-GEKLE-2017]** A. Guckenberger, S. Gekle, "Theory and algorithms to
+  compute Helfrich bending forces: a review," *J. Phys.: Condens. Matter*
+  29(20):203001 (2017). https://doi.org/10.1088/1361-648X/aa6313 — H=(kappa_1+kappa_2)/2.
+- **[KARIHALOO-2013]** B. L. Karihaloo, K. Zhang, J. Wang, "Honeybee combs: how the
+  circular cells transform into rounded hexagons," *J. R. Soc. Interface*
+  10(86):20130299 (2013). https://doi.org/10.1098/rsif.2013.0299
+- **[HARRISON-2010]** J. F. Harrison, A. Kaiser, J. M. VandenBrooks, "Atmospheric
+  oxygen level and the evolution of insect body size," *Proc. R. Soc. B*
+  277(1690):1937–1946 (2010). https://doi.org/10.1098/rspb.2010.0001
+- **[KAISER-2007]** A. Kaiser et al., "Increase in tracheal investment with beetle
+  size supports hypothesis of oxygen limitation on insect gigantism," *PNAS*
+  104(32):13198–13203 (2007). https://doi.org/10.1073/pnas.0611544104
+- **[DELPHIBIO-CLAIMS]** Project Delphi, public claim graph (4,691 claims;
+  self-published). https://delphibio.org/ · https://delphibio.org/claims.json —
+  Accessed 2026-12-09. No site-wide reuse license; self-scored faithfulness, not
+  independent validation.
+- **[LEANBIO]** Project Delphi Lean 4 library, Apache-2.0, pinned
+  `leanprover/lean4:v4.35.0`. https://github.com/fractastical/leanbio — Accessed
+  2026-12-09.
+- **[MORPHOLIB]** MorphoLib / MorphoEval morphology toolkit, MIT + component
+  licenses. https://github.com/fractastical/morpholib — Accessed 2026-12-09.
+  MorphoEval verdicts are LLM-rubric bands, not independent validation.
+- **[TECHCRUNCH-YNSECT-2025]** Anna Heim, "How reality crushed Ÿnsect, the French
+  startup that had raised over $600M for insect farming," TechCrunch, 2025-12-26.
+  https://techcrunch.com/2025/12/26/how-reality-crushed-ynsect-the-french-startup-that-had-raised-over-600m-for-insect-farming/
 
 ## Evidence-Register Source Keys
 
