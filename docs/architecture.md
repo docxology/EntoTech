@@ -60,13 +60,19 @@ size, pages, figure count, source HEAD, build commands) and `SHA256SUMS`.
 | `business_plan.py` | Gross margin, break-even, NPV/IRR/payback/discounted-payback/PI; Gordon `terminal_value` + NPV/IRR/PI-with-terminal (disclosed floor↔ceiling bracket), `mirr`, `npv_profile`. |
 | `analysis.py` | Risk/return, risk-floor + max-weight water-filling allocation, expected returns, fixed-reference attractiveness, growth contribution, aggregate MC (independent + comonotonic), correlation widening, market-HHI vs `portfolio_concentration`, composite-risk frontier, `portfolio_ranking_sensitivity` across four configured policy axes, `aggregate_vs_tam` (uncapped vs TAM-capped + breach list), `scenario_expected_value` (probability-weighted EV), and the audited `analysis.method_validation_matrix()` / `analysis.method_lane_coverage_summary()` traceability contract. |
 | `corpus.py` | Integrates all of the above; validates every cross-reference and claim derivation; gross + scenario-surfaced `net_total_market_2024` (pairwise deductions, higher-order addbacks, raw/clamped values, and clamp status) from `sector_overlap.yaml`; carries scenario probabilities. |
+| `manuscript_variables.py` | Derives every headline number and the List of Figures from the corpus into `docs/manuscript/_generated/` (the single source of truth for manuscript numbers). |
+| `manuscript_build.py` | Assembles `docs/manuscript/NN_*.md` into one document: resolves variables, generated tables, captions, and inter-section links, then renders Markdown, HTML, and PDF. |
 | `figures.py` | Cover + 37 big/bold body figures from structured specs (RankedBar/MCDistribution/ScenarioFan/Waterfall) plus Monte Carlo and evidence-quality audits + the `FIGURE_CAPTIONS` / `FIGURE_ENTRIES` registries + List of Figures. |
 | `visual_abstracts.py` | Four full-page visual abstracts for PDF pages 2–5: a frozen `VISUAL_ABSTRACT_ENTRIES` registry, corpus-bound row/summary builders, and 16:9 dashboard renderers that write PNGs and layout sidecars to `output/abstracts/`. |
 | `visualization_scholarship.py` | Fail-closed loader for `data/visualization_scholarship.yaml`, which backs the statistical-visualization audit summaries. |
 | `evidence.py` | Diligence evidence-register loader: source-strength ranking, freshness cutoff, and fail-closed schema/key validation. |
+| `milestones.py` | Fail-closed loader for `data/milestones.yaml`: dated sector events with kind, sector links, source key/type, confidence, and tag; a chart dataset, never a market input. |
 | `methodology.py` | Loader for `data/methodology.yaml` methodology constants, source-freshness/ERA bands, and audit thresholds. |
 | `figure_quality.py` | Layout-readability metrics (font size, clipped/overlapping text) for rendered figures. |
-| `publication_audit.py` | Publication-readiness audit that separates in-repository findings (citation metadata, manifest, checksums, PDF front matter) from external actions (Cross-Forge/Advisor sign-off, DOI assignment, archive deposit, Template edition validation); `local_ready` is true exactly when the local findings are empty. |
+| `figure_validation.py` | Validates rendered figures against the registry: PNG dimensions, layout rubrics and sidecars, contact sheets, the figure manifest, and the audit report. |
+| `render_audit.py` | Audits generated Markdown/HTML for unresolved placeholders, bare pipe tokens, broken image alt text, and render-hostile prose. |
+| `documentation_contracts.py` | Release gate for required documentation, stale phrases, generated method variables, figure traceability, and manifest consistency. |
+| `publication_audit.py` | Publication-readiness audit that separates in-repository findings (citation metadata, manifest, checksums, PDF front matter) from handoff-only actions; `local_ready` is true exactly when the local findings are empty. |
 
 ## Bio-inspired and reconciliation registers
 

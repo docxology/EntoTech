@@ -1,0 +1,37 @@
+{
+  "title": "Entomology Technology (EntoTech): A Quantitative Cross-Sector Analysis and Business-Diligence Framework",
+  "description": "<p>EntoTech is a configurable, tested framework for quantitative cross-sector analysis of entomology technology. It covers twelve markets, a 36-capability technology tree, Fermi estimates, 2035 projections, business plans, and a bio-inspired morphology and physical-bounds layer. Every quantitative input lives in versioned YAML with explicit FACT, ESTIMATE, or MODEL provenance. The 112-page report is a diligence framework, not investment advice.</p>",
+  "upload_type": "publication",
+  "publication_type": "report",
+  "publication_date": "2026-12-09",
+  "version": "0.1.0",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Friedman, Daniel Ari",
+      "affiliation": "Active Inference Institute; FractAI",
+      "orcid": "0000-0001-6232-9096"
+    }
+  ],
+  "license": "mit",
+  "access_right": "open",
+  "keywords": [
+    "entomology technology",
+    "insect protein",
+    "black soldier fly",
+    "biocontrol",
+    "sericulture",
+    "tech tree",
+    "Fermi estimation",
+    "market projection",
+    "due diligence"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/docxology/EntoTech",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ],
+  "notes": "112 pages; 37 body figures; four visual abstracts. MIT license. Not investment advice."
+}

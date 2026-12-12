@@ -99,7 +99,6 @@ REQUIRED_TERMS: dict[Path, tuple[str, ...]] = {
     ),
     DOCS_DIR / "publication_readiness.md": (
         "External actions",
-        "Cross-Forge/Advisor sign-off",
         "CITATION.cff",
         "112 pages",
         "DOI",

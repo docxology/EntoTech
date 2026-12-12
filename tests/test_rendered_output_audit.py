@@ -75,7 +75,7 @@ def test_source_built_markdown_starts_with_cover_graphical_abstract():
     rendered = _load_build().assemble()
     assert "# Entomology Technology (EntoTech):" in rendered
     assert "**Authors:** Daniel Ari Friedman*" in rendered
-    assert "**DOI:** [forthcoming](https://doi.org/)" in rendered
+    assert "**DOI:** [10.5281/zenodo.25130683](https://doi.org/10.5281/zenodo.25130683)" in rendered
     assert "# Contents" in rendered
     assert "figures/00_graphical_abstract.png" in rendered
     assert "_generated/list_of_figures.md" not in rendered

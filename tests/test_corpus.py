@@ -5,8 +5,9 @@ from dataclasses import dataclass
 import pandas as pd
 import pytest
 
+from entotech import learning_curve as lc
 from entotech import projections as pj
-from entotech.corpus import HORIZON_YEARS, EntoTechCorpus
+from entotech.corpus import HORIZON_YEARS, EntoTechCorpus, _claim_values_equal
 
 
 @pytest.fixture(scope="module")
@@ -83,6 +84,27 @@ def test_claims_loaded(corpus):
     ids = {c["id"] for c in corpus.claims}
     assert "total_market_2024" in ids
     assert "fastest_growing_sector" in ids
+
+
+def test_learning_curves_loaded(corpus):
+    curves = corpus.learning_curves
+    assert curves
+    assert "insect_feed_meal" in curves
+    assert all(isinstance(curve, lc.LearningCurve) for curve in curves.values())
+    assert all(curve.id == curve_id for curve_id, curve in curves.items())
+
+
+def test_claim_values_equal_rejects_bool_numeric_coercion():
+    # bool is an int subclass, so True == 1 would pass a plain comparison.
+    assert _claim_values_equal(True, 1) is False
+    assert _claim_values_equal(1, True) is False
+    assert _claim_values_equal(False, 0) is False
+    assert _claim_values_equal(0.0, False) is False
+    assert _claim_values_equal(True, True) is True
+    assert _claim_values_equal(False, False) is True
+    # Numeric tolerance is preserved for genuine int/float comparisons.
+    assert _claim_values_equal(2, 2.0) is True
+    assert _claim_values_equal(1.0, 1.0 + 5e-13) is True
 
 
 def test_biomimetics_and_source_reconciliation_registers(corpus):
@@ -292,6 +314,21 @@ def test_load_rejects_projection_for_unknown_sector(tmp_path, monkeypatch):
         EntoTechCorpus.load()
 
 
+def test_load_rejects_missing_projection_params(tmp_path, monkeypatch):
+    import yaml
+
+    from entotech import projections as pj
+    from entotech.project_paths import PROJECTIONS_YAML
+
+    raw = yaml.safe_load(PROJECTIONS_YAML.read_text(encoding="utf-8"))
+    del raw["sectors"]["insect_feed"]
+    p = tmp_path / "projections.yaml"
+    p.write_text(yaml.safe_dump(raw), encoding="utf-8")
+    _patch_default(monkeypatch, pj.load_projection_params, p)
+    with pytest.raises(ValueError, match="missing.*insect_feed"):
+        EntoTechCorpus.load()
+
+
 def test_load_rejects_business_plan_for_unknown_sector(tmp_path, monkeypatch):
     import textwrap
 
@@ -365,6 +402,31 @@ def test_load_sector_overlaps_rejects_out_of_range_fraction(tmp_path, monkeypatc
     monkeypatch.setattr(cmod, "SECTOR_OVERLAP_YAML", p)
     with pytest.raises(ValueError, match="fraction must be in"):
         cmod._load_sector_overlaps({"insect_feed", "insect_food"})
+
+
+def test_load_sector_overlaps_requires_base_overlap_scenario(tmp_path, monkeypatch):
+    import textwrap
+
+    from entotech import corpus as cmod
+
+    p = tmp_path / "sector_overlap.yaml"
+    p.write_text(
+        textwrap.dedent(
+            """
+            overlaps: []
+            higher_order: []
+            scenarios:
+              - id: degraded
+                pairwise_multiplier: {value: 1.0, source: x, confidence: low, tag: MODEL}
+                higher_order_multiplier: {value: 1.0, source: x, confidence: low, tag: MODEL}
+                dependence: {value: 0.5, source: x, confidence: low, tag: MODEL}
+            """
+        ),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(cmod, "SECTOR_OVERLAP_YAML", p)
+    with pytest.raises(ValueError, match="base_overlap"):
+        cmod._load_sector_overlaps({"insect_feed"})
 
 
 def test_net_total_market_fails_closed_on_missing_scenario():

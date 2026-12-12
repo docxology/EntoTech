@@ -57,6 +57,18 @@ def _validate_triangular_band(low: float, mid: float, high: float, *, function: 
         raise ValueError(f"triangular band must satisfy low<=mid<=high, got ({low}, {mid}, {high})")
 
 
+def _coerce_triangular_quantiles(u: object, *, function: str, name: str = "u") -> np.ndarray:
+    """Coerce quantiles to float and fail closed outside the closed unit interval."""
+    message = f"{function}: {name} must be finite and within [0, 1]"
+    try:
+        values = np.asarray(u, dtype=float)
+    except (TypeError, ValueError) as exc:
+        raise ValueError(message) from exc
+    if not np.all(np.isfinite(values)) or np.any((values < 0.0) | (values > 1.0)):
+        raise ValueError(message)
+    return values
+
+
 def triangular_ppf(u: np.ndarray, low: float, mid: float, high: float) -> np.ndarray:
     """Inverse CDF (quantile function) of a triangular(low, mid, high) distribution.
 
@@ -66,6 +78,7 @@ def triangular_ppf(u: np.ndarray, low: float, mid: float, high: float) -> np.nda
     samples from one shared implementation instead of a private cross-module name.
     """
     _validate_triangular_band(low, mid, high, function="triangular_ppf")
+    u = _coerce_triangular_quantiles(u, function="triangular_ppf")
     span = high - low
     if span <= 0:
         return np.full_like(u, low, dtype=float)
@@ -96,12 +109,21 @@ def sample_triangular(
     """
     if n < 1:
         raise ValueError("n must be >= 1")
+    if sampling not in ("random", "latin_hypercube"):
+        raise ValueError("sampling must be 'random' or 'latin_hypercube'")
     _validate_triangular_band(low, mid, high, function="sample_triangular")
+    if shared_u is not None:
+        shared_u = np.asarray(shared_u, dtype=float)
+        if shared_u.shape != (n,):
+            raise ValueError(
+                f"shared_u must be one-dimensional with shape ({n},), got {shared_u.shape}"
+            )
+        shared_u = _coerce_triangular_quantiles(
+            shared_u, function="sample_triangular", name="shared_u"
+        )
     if low == high:
         return np.full(n, mid, dtype=float)
     if shared_u is not None:
-        if shared_u.size != n:
-            raise ValueError("shared_u must carry one quantile per draw")
         return triangular_ppf(shared_u, low, mid, high)
     u = sample_uniforms(rng, n, method=sampling)
     return triangular_ppf(u, low, mid, high)

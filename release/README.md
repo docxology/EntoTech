@@ -6,21 +6,22 @@ directory is tracked. The only binary here is the built manuscript PDF, a
 four full-page visual abstracts on pages 2–5. The JSON manifest records the PDF
 checksum, byte size, page count, body-figure count, `visual_abstract_count: 4`
 (for the front-matter abstracts, alongside the 37 numbered body figures),
-manuscript version, DOI state, citation file (`CITATION.cff`), source HEAD, and
-the exact build commands.
+manuscript version, citation file (`CITATION.cff`), source HEAD, and the exact
+build commands.
 
-Citation metadata lives in [`CITATION.cff`](../CITATION.cff). The handoff record
-is [`docs/publication_readiness.md`](../docs/publication_readiness.md): it states
-that the local publication packet is ready while Cross-Forge/Advisor sign-off, DOI
-assignment, and archive deposit remain pending external actions. This directory
-does not assert that those external steps are complete.
+Citation metadata lives in [`CITATION.cff`](../CITATION.cff) and
+[`.zenodo.json`](../.zenodo.json). The assigned DOI is
+[10.5281/zenodo.25130683](https://doi.org/10.5281/zenodo.25130683), which resolves
+to the Zenodo deposit of this release. The handoff record is
+[`docs/publication_readiness.md`](../docs/publication_readiness.md): it records
+the local gate pass, artifact identity, and the future-release workflow.
 
 ## Verify
 
 ```bash
 cd release
 shasum -a 256 -c SHA256SUMS
-jq . manifest.json
+uv run python -m json.tool manifest.json
 ```
 
 ## Regenerate

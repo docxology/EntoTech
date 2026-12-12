@@ -19,13 +19,14 @@ import numpy as np
 
 from . import projections as pj
 from . import visualization_scholarship as vs
-from .config import load_yaml
+from .config import load_yaml, validate_meta
 from .corpus import EntoTechCorpus
 from .methodology import (
     BASE_YEAR,
     CONFIDENCE_RANK,
     CONFIDENCE_RISK,
     DILIGENCE_GATE_TOPICS,
+    EVIDENCE_AS_OF,
     HORIZON_YEARS,
     MATURITY_WEIGHT_DEFAULT,
     MAX_WEIGHT_DEFAULT,
@@ -133,11 +134,14 @@ def _validate_nonnegative_finite(values: dict[str, float], *, function: str, nam
 def _water_fill_cap(weights: dict[str, float], max_weight: float) -> dict[str, float]:
     """Cap each weight at ``max_weight`` and redistribute the excess proportionally.
 
-    Iterative water-filling: weights above the cap are clamped to the cap; the freed
-    mass is shared among the still-uncapped weights in proportion to their current
-    value, repeating until no weight exceeds the cap. Input weights sum to 1; output
-    sums to 1. Requires ``max_weight >= 1/N`` (else no feasible capped allocation
-    sums to 1).
+    Input weights must be finite, non-negative, non-empty, and sum to a positive
+    finite total; they need not already be normalized (they are normalized to unit
+    mass before water-filling, so end-of-run normalization cannot re-inflate a
+    capped weight). Iterative water-filling clamps weights above the cap and shares
+    the freed mass among the still-uncapped weights in proportion to their current
+    value, repeating until no weight exceeds the cap. The output sums to 1 and
+    respects ``max_weight``. Requires ``max_weight >= 1/N`` (else no feasible
+    capped allocation sums to 1).
     """
     if not math.isfinite(max_weight) or not (0.0 < max_weight <= 1.0):
         raise ValueError(
@@ -146,24 +150,34 @@ def _water_fill_cap(weights: dict[str, float], max_weight: float) -> dict[str, f
     _validate_nonnegative_finite(weights, function="_water_fill_cap", name="weights")
     n = len(weights)
     if n == 0:
-        return {}
+        raise ValueError("_water_fill_cap: weights must not be empty")
     if max_weight < 1.0 / n - NUMERICAL_TOLERANCE:
         raise ValueError(
             f"max_weight {max_weight} too small: cannot sum to 1 across {n} sectors "
             f"(need max_weight >= 1/N = {1.0 / n:.4f})"
         )
-    w = dict(weights)
+    try:
+        total = math.fsum(weights.values())
+    except OverflowError as exc:
+        raise ValueError("_water_fill_cap: weights sum overflows to a non-finite total") from exc
+    if not math.isfinite(total) or total <= 0.0:
+        raise ValueError(
+            f"_water_fill_cap: weights must sum to a positive finite total, got {total!r}"
+        )
+    # Normalize up front: redistribution arithmetic assumes unit mass, and
+    # normalizing only at the end could push capped weights back above the cap.
+    w = {k: v / total for k, v in weights.items()}
     capped: set[str] = set()
     for _ in range(n + 1):  # at most N rounds can newly cap a sector; +1 guard
         over = {k for k, v in w.items() if v > max_weight + NUMERICAL_TOLERANCE and k not in capped}
         if not over:
             break
-        excess = sum(w[k] - max_weight for k in over)
+        excess = math.fsum(w[k] - max_weight for k in over)
         for k in over:
             w[k] = max_weight
             capped.add(k)
         free = {k: w[k] for k in w if k not in capped}
-        free_total = sum(free.values())
+        free_total = math.fsum(free.values())
         if free_total <= 0:  # every remaining uncapped weight is ~0
             # Give the freed excess to the uncapped sectors only. The old "all"
             # branch added it to the CAPPED sectors too, pushing them back above
@@ -177,8 +191,29 @@ def _water_fill_cap(weights: dict[str, float], max_weight: float) -> dict[str, f
             break
         for k in free:
             w[k] += excess * (free[k] / free_total)
-    total = sum(w.values())
-    return {k: v / total for k, v in w.items()}
+    total = math.fsum(w.values())
+    if not math.isfinite(total) or total <= 0.0:
+        raise ValueError(
+            f"_water_fill_cap: weights must sum to a positive finite total, got {total!r}"
+        )
+    result = {k: v / total for k, v in w.items()}
+    # Renormalizing may move a capped weight a few ulps above the cap; shave any
+    # such overshoot and give that mass to weights that still have headroom.
+    overshoot = math.fsum(v - max_weight for v in result.values() if v > max_weight)
+    if overshoot > 0.0:
+        for k, v in result.items():
+            if v > max_weight:
+                result[k] = max_weight
+        headroom = {k: max_weight - v for k, v in result.items() if v < max_weight}
+        headroom_total = math.fsum(headroom.values())
+        if headroom_total <= 0.0:
+            # Every sector is already at the feasible cap (max_weight == 1/N);
+            # the apparent overshoot is only normalization rounding.
+            return result
+        for k, room in headroom.items():
+            result[k] += overshoot * (room / headroom_total)
+    # Last-bit arithmetic must not leave a weight a hair above the documented cap.
+    return {k: min(v, max_weight) for k, v in result.items()}
 
 
 def portfolio_allocation(
@@ -1063,7 +1098,10 @@ def _sector_depth_config(
     corpus: EntoTechCorpus,
 ) -> tuple[dict[str, int], dict[str, tuple[str, ...]]]:
     data = load_yaml(SECTOR_DEPTH_YAML, allowed_top_keys=_SECTOR_DEPTH_TOP_KEYS)
+    validate_meta(data.get("meta"), {"note"}, SECTOR_DEPTH_YAML)
     threshold_rows = data.get("thresholds", {})
+    if not isinstance(threshold_rows, dict):
+        raise ValueError("sector_depth thresholds must be a mapping")
     missing = sorted(set(_SECTOR_DEPTH_THRESHOLDS) - set(threshold_rows))
     unknown = sorted(set(threshold_rows) - set(_SECTOR_DEPTH_THRESHOLDS))
     if missing or unknown:
@@ -1087,10 +1125,14 @@ def _sector_depth_config(
     for raw in data.get("fermi_model_sector_links", []):
         if not isinstance(raw, dict):
             raise ValueError("sector_depth Fermi link must be a mapping")
-        unknown_link = sorted(set(raw) - {"model_id", "sector_ids", "rationale"})
+        required_link = {"model_id", "sector_ids", "rationale"}
+        missing_link = sorted(required_link - set(raw))
+        if missing_link:
+            raise ValueError(f"sector_depth Fermi link missing required keys: {missing_link}")
+        unknown_link = sorted(set(raw) - required_link)
         if unknown_link:
             raise ValueError(f"sector_depth Fermi link unknown keys: {unknown_link}")
-        raw_ids = raw.get("sector_ids")
+        raw_ids = raw["sector_ids"]
         if (
             not isinstance(raw_ids, list)
             or not raw_ids
@@ -1099,9 +1141,13 @@ def _sector_depth_config(
             raise ValueError(
                 "sector_depth Fermi link sector_ids must be a non-empty list of strings"
             )
-        rationale = raw.get("rationale")
+        rationale = raw["rationale"]
         if not isinstance(rationale, str) or not rationale.strip():
             raise ValueError("sector_depth Fermi link rationale must be a non-empty string")
+        if len(raw_ids) != len(set(raw_ids)):
+            raise ValueError(
+                f"sector_depth Fermi link sector_ids must not contain duplicates: {raw_ids}"
+            )
         model_id = raw["model_id"]
         if model_id not in corpus.fermi_models:
             raise ValueError(f"sector_depth references unknown Fermi model: {model_id}")
@@ -1184,10 +1230,17 @@ def evidence_quality_audit(
 
     The method intentionally keeps quality dimensions separate: a high-ranked,
     recent source does not turn an estimate into a fact, and a stale record is not
-    deleted from the corpus. ``as_of`` is injectable so the audit is reproducible
-    in tests and in a dated manuscript build.
+    deleted from the corpus. When ``as_of`` is omitted it defaults to the
+    configured methodology snapshot ``EVIDENCE_AS_OF`` (so a manuscript build is
+    reproducible across days); it falls back to ``date.today()`` only when that
+    snapshot is unconfigured. An explicit ``as_of`` always wins.
     """
-    audit_date = date.today() if as_of is None else as_of
+    if as_of is not None:
+        audit_date = as_of
+    elif EVIDENCE_AS_OF is not None:
+        audit_date = EVIDENCE_AS_OF
+    else:
+        audit_date = date.today()
     stale_cutoff = audit_date - timedelta(days=SOURCE_STALE_AFTER_DAYS)
     max_source_rank = max(SOURCE_TYPE_RANK.values())
     max_confidence_rank = max(CONFIDENCE_RANK.values())

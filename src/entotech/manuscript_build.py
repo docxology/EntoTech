@@ -52,7 +52,8 @@ _PLACEHOLDER = re.compile(r"\{\{\s*([a-zA-Z0-9_.]+)\s*(?::([^}]+))?\}\}")
 _SECTION_LINK = re.compile(r"\]\((\d{2})_[a-z0-9_]+\.md(#[A-Za-z0-9_.-]+)?\)")
 # A link whose TEXT is "§N.M" pointing at a section file resolves to that SUBSECTION's
 # anchor (#sec-NN-M), not just the section top — so "§11.3" lands on §11.3.
-_SUBSECTION_LINK = re.compile(r"\[§(\d+)\.(\d+[a-z]?)\]\((\d{2})_[a-z0-9_]+\.md\)")
+# Nested refs ("§N.M.K") map to the matching nested anchor (#sec-NN-M-K).
+_SUBSECTION_LINK = re.compile(r"\[§(\d+)\.(\d+(?:\.\d+)*[a-z]?)\]\((\d{2})_[a-z0-9_]+\.md\)")
 # Numbered subsection headings get matching explicit ids, including nested sections.
 _SUBSECTION_HEADING = re.compile(
     r"^(#{2,6})[ 	]+(\d+)\.((?:\d+\.)*\d+[a-z]?)([ 	].*)?$", re.MULTILINE
@@ -326,7 +327,11 @@ def _link_figure_references_in_lines(text: str) -> str:
     linked_lines: list[str] = []
     for line in text.splitlines(keepends=True):
         stripped = line.lstrip()
-        if stripped.startswith('<span id="figure-') or stripped.startswith("*Figure "):
+        if (
+            stripped.startswith('<span id="figure-')
+            or stripped.startswith("*Figure ")
+            or stripped.startswith("![")
+        ):
             linked_lines.append(line)
         else:
             linked_lines.append(link_figure_references(line))
@@ -340,11 +345,13 @@ def _rewrite_links(text: str) -> str:
     """Rewrite inter-section links to in-document anchors.
 
     ``[§N.M](NN_name.md)`` → ``[§N.M](#sec-NN-M)`` (subsection precision);
+    ``[§N.M.K](NN_name.md)`` → ``[§N.M.K](#sec-NN-M-K)``;
     ``](NN_name.md)`` → ``](#sec-NN)``; ``](NN_name.md#frag)`` → ``](#frag)``.
     """
     # Subsection-precise links first (their text carries the §N.M target).
     text = _SUBSECTION_LINK.sub(
-        lambda m: f"[§{m.group(1)}.{m.group(2)}](#sec-{m.group(3)}-{m.group(2)})", text
+        lambda m: f"[§{m.group(1)}.{m.group(2)}](#sec-{m.group(3)}-{m.group(2).replace('.', '-')})",
+        text,
     )
 
     def repl(m: re.Match[str]) -> str:
@@ -835,10 +842,14 @@ def render() -> int:
     css_header.unlink(missing_ok=True)
     html_cover.unlink(missing_ok=True)
     html_body.unlink(missing_ok=True)
-    if rc == 0:
+    html_ok = rc == 0
+    if html_ok:
         print(html)
+    else:
+        print(f"HTML render failed (pandoc rc={rc}); markdown written", file=sys.stderr)
 
     # --- PDF: smaller font, much smaller margins, red hyperlinks -------------------
+    pdf_ok = True
     engine = next((e for e in ("xelatex", "pdflatex", "tectonic") if shutil.which(e)), None)
     if engine:
         pdf = OUT_DIR / "manuscript.pdf"
@@ -872,10 +883,11 @@ def render() -> int:
         ).returncode  # fmt: skip
         pdf_src.unlink(missing_ok=True)
         pdf_cover.unlink(missing_ok=True)
-        if rc == 0:
+        pdf_ok = rc == 0
+        if pdf_ok:
             print(pdf)
         else:
             print(f"PDF render failed (engine={engine}); HTML + markdown written", file=sys.stderr)
     else:
         print("no LaTeX engine — skipped PDF (HTML + markdown written)", file=sys.stderr)
-    return 0
+    return 0 if html_ok and pdf_ok else 1
