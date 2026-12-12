@@ -32,8 +32,9 @@
   the Zenodo deposit of version 0.1.0 is complete. See
   [publication readiness](../publication_readiness.md).
 - **Citation metadata:** [`CITATION.cff`](../../CITATION.cff) carries the title,
-  author/ORCID, version 0.1.0, release date 2026-12-09, license, and DOI;
-  [`.zenodo.json`](../../.zenodo.json) carries the Zenodo deposit metadata.
+  the three authors and their ORCIDs, version 0.1.0, release date 2026-12-09,
+  license, and DOI; [`.zenodo.json`](../../.zenodo.json) carries the Zenodo
+  deposit metadata.
 
 ## Front matter and publication target
 

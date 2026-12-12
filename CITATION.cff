@@ -14,6 +14,12 @@ authors:
     given-names: Daniel Ari
     affiliation: "Active Inference Institute; FractAI"
     orcid: "https://orcid.org/0000-0001-6232-9096"
+  - family-names: Chambers
+    given-names: Tucker
+  - family-names: Dietz
+    given-names: Joel
+    affiliation: "Massachusetts Institute of Technology"
+    orcid: "https://orcid.org/0009-0007-4948-9192"
 version: "0.1.0"
 date-released: "2026-12-09"
 license: MIT

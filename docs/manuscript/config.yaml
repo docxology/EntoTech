@@ -12,6 +12,11 @@ authors:
       - "Active Inference Institute"
       - "FractAI"
     corresponding: true
+  - name: "Tucker Chambers"
+  - name: "Joel Dietz"
+    orcid: "0009-0007-4948-9192"
+    affiliations:
+      - "Massachusetts Institute of Technology"
 
 keywords:
   - entomology technology
