@@ -38,6 +38,66 @@ def test_sample_triangular_inverted_band_raises():
         sample_triangular(np.random.default_rng(1), 3.0, 2.0, 1.0, 10)
 
 
+@pytest.mark.parametrize("bad", [np.nan, np.inf, -np.inf, -0.1, 1.1])
+def test_triangular_ppf_rejects_invalid_quantiles(bad):
+    with pytest.raises(ValueError, match=r"triangular_ppf: u must be finite and within \[0, 1\]"):
+        triangular_ppf(np.array([bad]), 2.0, 5.0, 10.0)
+
+
+def test_triangular_ppf_rejects_invalid_quantiles_for_constant_band():
+    with pytest.raises(ValueError, match=r"u must be finite and within \[0, 1\]"):
+        triangular_ppf(np.array([1.5]), 5.0, 5.0, 5.0)
+
+
+def test_triangular_ppf_accepts_scalar_and_integer_array_quantiles():
+    assert float(triangular_ppf(0.0, 2.0, 5.0, 10.0)) == pytest.approx(2.0)
+    out = triangular_ppf(np.array([0, 1]), 2.0, 5.0, 10.0)
+    np.testing.assert_allclose(out, [2.0, 10.0])
+    point = triangular_ppf(np.array([0.25, 0.75]), 5.0, 5.0, 5.0)
+    np.testing.assert_array_equal(point, np.full(2, 5.0))
+
+
+def test_sample_triangular_rejects_unknown_sampling_for_constant_band():
+    with pytest.raises(ValueError, match="sampling must be 'random' or 'latin_hypercube'"):
+        sample_triangular(np.random.default_rng(1), 5.0, 5.0, 5.0, 4, sampling="sobol")
+
+
+def test_sample_triangular_validates_sampling_with_shared_u():
+    with pytest.raises(ValueError, match="sampling must be 'random' or 'latin_hypercube'"):
+        sample_triangular(
+            np.random.default_rng(1),
+            0.0,
+            1.0,
+            2.0,
+            4,
+            sampling="sobol",
+            shared_u=np.full(4, 0.5),
+        )
+
+
+@pytest.mark.parametrize(
+    "shared_u",
+    [np.array([0.5, 0.5, 0.5]), np.full((2, 2), 0.5)],
+)
+def test_sample_triangular_rejects_shared_u_shape_mismatch(shared_u):
+    with pytest.raises(ValueError, match=r"shared_u must be one-dimensional with shape \(4,\)"):
+        sample_triangular(np.random.default_rng(1), 0.0, 1.0, 2.0, 4, shared_u=shared_u)
+
+
+def test_sample_triangular_constant_band_rejects_shared_u_shape_mismatch():
+    with pytest.raises(ValueError, match=r"shared_u must be one-dimensional with shape \(4,\)"):
+        sample_triangular(np.random.default_rng(1), 5.0, 5.0, 5.0, 4, shared_u=np.full((2, 2), 0.5))
+
+
+@pytest.mark.parametrize("bad", [np.nan, np.inf, -0.1, 1.1])
+def test_sample_triangular_constant_band_rejects_invalid_shared_u(bad):
+    with pytest.raises(
+        ValueError,
+        match=r"sample_triangular: shared_u must be finite and within \[0, 1\]",
+    ):
+        sample_triangular(np.random.default_rng(1), 5.0, 5.0, 5.0, 4, shared_u=np.full(4, bad))
+
+
 def test_mc_diagnostics_near_zero_mean_uses_absolute_mcse_floor():
     # Deterministic zero-mean alternating sequence: tiny absolute standard error,
     # astronomically large relative MCSE (mean ~= 0). The absolute floor must

@@ -52,7 +52,8 @@ _PLACEHOLDER = re.compile(r"\{\{\s*([a-zA-Z0-9_.]+)\s*(?::([^}]+))?\}\}")
 _SECTION_LINK = re.compile(r"\]\((\d{2})_[a-z0-9_]+\.md(#[A-Za-z0-9_.-]+)?\)")
 # A link whose TEXT is "§N.M" pointing at a section file resolves to that SUBSECTION's
 # anchor (#sec-NN-M), not just the section top — so "§11.3" lands on §11.3.
-_SUBSECTION_LINK = re.compile(r"\[§(\d+)\.(\d+[a-z]?)\]\((\d{2})_[a-z0-9_]+\.md\)")
+# Nested refs ("§N.M.K") map to the matching nested anchor (#sec-NN-M-K).
+_SUBSECTION_LINK = re.compile(r"\[§(\d+)\.(\d+(?:\.\d+)*[a-z]?)\]\((\d{2})_[a-z0-9_]+\.md\)")
 # Numbered subsection headings get matching explicit ids, including nested sections.
 _SUBSECTION_HEADING = re.compile(
     r"^(#{2,6})[ 	]+(\d+)\.((?:\d+\.)*\d+[a-z]?)([ 	].*)?$", re.MULTILINE
@@ -349,7 +350,8 @@ def _rewrite_links(text: str) -> str:
     """
     # Subsection-precise links first (their text carries the §N.M target).
     text = _SUBSECTION_LINK.sub(
-        lambda m: f"[§{m.group(1)}.{m.group(2)}](#sec-{m.group(3)}-{m.group(2)})", text
+        lambda m: f"[§{m.group(1)}.{m.group(2)}](#sec-{m.group(3)}-{m.group(2).replace('.', '-')})",
+        text,
     )
 
     def repl(m: re.Match[str]) -> str:

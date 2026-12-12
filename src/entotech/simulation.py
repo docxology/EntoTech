@@ -57,6 +57,18 @@ def _validate_triangular_band(low: float, mid: float, high: float, *, function: 
         raise ValueError(f"triangular band must satisfy low<=mid<=high, got ({low}, {mid}, {high})")
 
 
+def _coerce_triangular_quantiles(u: object, *, function: str, name: str = "u") -> np.ndarray:
+    """Coerce quantiles to float and fail closed outside the closed unit interval."""
+    message = f"{function}: {name} must be finite and within [0, 1]"
+    try:
+        values = np.asarray(u, dtype=float)
+    except (TypeError, ValueError) as exc:
+        raise ValueError(message) from exc
+    if not np.all(np.isfinite(values)) or np.any((values < 0.0) | (values > 1.0)):
+        raise ValueError(message)
+    return values
+
+
 def triangular_ppf(u: np.ndarray, low: float, mid: float, high: float) -> np.ndarray:
     """Inverse CDF (quantile function) of a triangular(low, mid, high) distribution.
 
@@ -100,6 +112,15 @@ def sample_triangular(
     if sampling not in ("random", "latin_hypercube"):
         raise ValueError("sampling must be 'random' or 'latin_hypercube'")
     _validate_triangular_band(low, mid, high, function="sample_triangular")
+    if shared_u is not None:
+        shared_u = np.asarray(shared_u, dtype=float)
+        if shared_u.shape != (n,):
+            raise ValueError(
+                f"shared_u must be one-dimensional with shape ({n},), got {shared_u.shape}"
+            )
+        shared_u = _coerce_triangular_quantiles(
+            shared_u, function="sample_triangular", name="shared_u"
+        )
     if low == high:
         return np.full(n, mid, dtype=float)
     if shared_u is not None:

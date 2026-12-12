@@ -338,6 +338,33 @@ def test_prose_figure_references_are_hyperlinked():
     assert "*Figure 18. caption.*" in out
 
 
+def test_image_alt_text_figure_references_are_not_rewritten():
+    # Regression: prose linking once rewrote "Figure N" inside ``{alt="..."}``,
+    # injecting Markdown link syntax into an HTML attribute.
+    mod = _load_build()
+    image = '![](figures/01_sector_market_bar.png){alt="EntoTech Figure 1: market"}\n'
+    out = mod._link_figure_references_in_lines(image + "See Figure 1 and Figure 2.\n")
+    assert image in out
+    assert "[Figure 1](#figure-01)" in out
+    assert "[Figure 2](#figure-02)" in out
+    assert 'alt="EntoTech [Figure 1]' not in out
+
+
+def test_three_level_subsection_links_resolve_to_nested_anchor():
+    # Regression: ``_SUBSECTION_LINK`` only matched §N.M, so §N.M.K fell through to
+    # the section-level rewrite and pointed at #sec-NN instead of #sec-NN-M-K.
+    mod = _load_build()
+    linked = mod._rewrite_links("[§9.2.1](09_risk_and_diligence.md)\n")
+    assert linked == "[§9.2.1](#sec-09-2-1)\n"
+    anchor = mod._inject_section_id(
+        "## 9.2.1 Evidence freshness and source-quality audit\n",
+        "09_risk_and_diligence",
+    )
+    assert "{#sec-09-2-1}" in anchor
+    # Two-level refs keep their existing target mapping.
+    assert mod._rewrite_links("[§9.2](09_risk_and_diligence.md)\n") == ("[§9.2](#sec-09-2)\n")
+
+
 def test_authored_manuscript_uses_registry_figure_tokens():
     mod = _load_build()
     offenders: list[str] = []

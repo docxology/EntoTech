@@ -82,7 +82,65 @@ def _source_head() -> str:
     return result.stdout.strip() if result.returncode == 0 else "unknown"
 
 
-def main() -> int:
+def _tracked_tree_changes() -> str:
+    result = subprocess.run(
+        ["git", "status", "--porcelain", "--untracked-files=no"],
+        cwd=PROJECT_ROOT,
+        check=False,
+        text=True,
+        capture_output=True,
+    )
+    if result.returncode != 0:
+        detail = result.stderr.strip() or "no error output"
+        raise SystemExit(
+            "cannot inspect tracked working tree: "
+            f"`git status --porcelain --untracked-files=no` exited "
+            f"{result.returncode}: {detail}"
+        )
+    return result.stdout.strip()
+
+
+def _first_output_line(command: list[str]) -> str | None:
+    result = subprocess.run(
+        command,
+        check=False,
+        text=True,
+        capture_output=True,
+    )
+    if result.returncode != 0:
+        return None
+    lines = result.stdout.strip().splitlines()
+    return lines[0] if lines else None
+
+
+def _stale_release_input(source_pdf: Path, inputs: list[Path]) -> Path | None:
+    pdf_mtime = source_pdf.stat().st_mtime_ns
+    stale = [path for path in inputs if path.is_file() and path.stat().st_mtime_ns > pdf_mtime]
+    return max(stale, key=lambda path: path.stat().st_mtime_ns) if stale else None
+
+
+def _tool_versions() -> dict[str, str | None]:
+    pandoc = shutil.which("pandoc")
+    xelatex = shutil.which("xelatex")
+    return {
+        "python": sys.version.split()[0],
+        "matplotlib": matplotlib.__version__,
+        "pandoc": _first_output_line([pandoc, "--version"]) if pandoc else None,
+        "xelatex": _first_output_line([xelatex, "--version"]) if xelatex else None,
+    }
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        description="Copy the built manuscript PDF into release/ with provenance."
+    )
+    parser.add_argument(
+        "--allow-dirty",
+        action="store_true",
+        help="package from a dirty tracked tree and record source_dirty: true",
+    )
+    args = parser.parse_args(argv)
+
     source_pdf = OUTPUT_DIR / "manuscript.pdf"
     source_markdown = OUTPUT_DIR / "manuscript.md"
     if not source_pdf.is_file():
