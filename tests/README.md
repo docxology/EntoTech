@@ -34,10 +34,11 @@ Files: `AGENTS.md`, `README.md`, `__init__.py`, `test_analysis.py`, `test_biomim
 - `test_publication_audit.py` — `CITATION.cff` identity (title, version, license,
   author ORCID, repository) against `docs/manuscript/config.yaml`, `pyproject.toml`,
   and `release/manifest.json`; the full audit reports `local_ready` with zero
-  findings and 112 pages / four visual abstracts; external actions name
-  Cross-Forge/Advisor sign-off, DOI assignment, archive deposit, and Template
-  validation; PDF front matter and metadata pass when `pdfinfo`/`pdftotext` are
-  available; and a drifted citation title is flagged locally.
+  findings and 112 pages / four visual abstracts; external actions name the
+  standing Zenodo archive and optional Template-edition validation steps; DOI
+  assignment is absent once a DOI is configured; PDF front matter and metadata
+  pass when `pdfinfo`/`pdftotext` are available; and a drifted citation title is
+  flagged locally.
 
 ## Usage
 - See `../README.md` for how this directory is produced and used.

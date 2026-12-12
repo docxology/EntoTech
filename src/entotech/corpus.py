@@ -19,6 +19,7 @@ from . import business_plan as bp
 from . import claims as cl
 from . import evidence as ev
 from . import fermi as fr
+from . import learning_curve as lc
 from . import milestones as ms
 from . import projections as pj
 from . import recalibration as rc
@@ -63,6 +64,7 @@ class EntoTechCorpus:
     tech_tree: nx.DiGraph
     fermi_models: dict[str, fr.FermiModel]
     projection_params: dict[str, pj.SectorProjectionParams]
+    learning_curves: dict[str, lc.LearningCurve]
     scenario_multipliers: dict[str, float]
     scenario_probabilities: dict[str, float]
     business_plans: dict[str, bp.BusinessPlan]
@@ -84,6 +86,7 @@ class EntoTechCorpus:
         tree = tt.build_tech_tree(valid_sector_ids=sector_ids)
         fermi = fr.load_fermi_models()
         proj = pj.load_projection_params()
+        learning_curves = lc.load_learning_curves()
         scen = pj.load_scenario_multipliers()
         scen_probs = pj.load_scenario_probabilities()
         plans = bp.load_business_plans()
@@ -128,6 +131,7 @@ class EntoTechCorpus:
             tech_tree=tree,
             fermi_models=fermi,
             projection_params=proj,
+            learning_curves=learning_curves,
             scenario_multipliers=scen,
             scenario_probabilities=scen_probs,
             business_plans=plans,
@@ -375,7 +379,14 @@ class EntoTechCorpus:
 
 
 def _claim_values_equal(left: object, right: object) -> bool:
-    if isinstance(left, bool) or isinstance(right, bool):
+    left_is_bool = isinstance(left, bool)
+    right_is_bool = isinstance(right, bool)
+    # A bool is an int subclass in Python, so True == 1 and False == 0 would pass a
+    # numeric comparison. Ledger values are typed, so a boolean must only match a
+    # boolean — exactly one bool on either side is a mismatch.
+    if left_is_bool != right_is_bool:
+        return False
+    if left_is_bool:
         return left == right
     if isinstance(left, (int, float)) and isinstance(right, (int, float)):
         return math.isclose(float(left), float(right), rel_tol=0.0, abs_tol=NUMERICAL_TOLERANCE)
@@ -505,6 +516,11 @@ def _load_sector_overlap_config(
         if not 0.0 <= values["dependence"] <= 1.0:
             raise ValueError(f"scenarios[{index}].dependence must be in [0,1]")
         scenarios[scenario_id] = OverlapScenario(scenario_id, **values)
+    if "base_overlap" not in scenarios:
+        raise ValueError(
+            "sector_overlap.yaml must define the 'base_overlap' scenario; found "
+            f"{sorted(scenarios)} — the NET headline must not fail later on a missing scenario"
+        )
     return out, higher_order, scenarios
 
 

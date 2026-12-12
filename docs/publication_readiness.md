@@ -1,10 +1,9 @@
 # Publication Readiness
 
-**Status: the local publication packet is ready; external actions remain.** This
-document is the handoff record for the native EntoTech edition. It does not
-assert Cross-Forge/Advisor sign-off, an owner publication approval, an assigned
-DOI, or an archive deposit. Those are listed as external actions below and are
-not represented as completed work.
+**Status: released.** The native EntoTech edition is published as manuscript
+version 0.1.0 under the assigned Zenodo DOI. The local packet passed its release
+gates, the DOI is assigned, and the archive deposit is complete. No external
+actions remain for this release.
 
 ## Artifact identity
 
@@ -16,26 +15,31 @@ not represented as completed work.
 | Manuscript version | 0.1.0 |
 | Release date | 2026-12-09 |
 | License | MIT (code and data); third-party quotations retain their original terms |
-| Citation metadata | [`CITATION.cff`](../CITATION.cff) |
+| DOI | [10.5281/zenodo.25130683](https://doi.org/10.5281/zenodo.25130683) |
+| Archive record | Zenodo deposit for manuscript version 0.1.0 |
+| Citation metadata | [`CITATION.cff`](../CITATION.cff) and [`.zenodo.json`](../.zenodo.json) |
 | Release PDF | [`release/EntoTech-manuscript.pdf`](../release/EntoTech-manuscript.pdf) |
 | Release record | [`release/manifest.json`](../release/manifest.json) and [`release/SHA256SUMS`](../release/SHA256SUMS) |
 | PDF extent | 112 pages; 8,303,381 bytes |
 | PDF SHA-256 | `0ea54e8fb15c8b9f3afe44a88fc644248b3a3ec4d61b3443bc7d1b6d9385609b` |
 | Visuals | One cover graphical abstract, four full-page visual abstracts on pages 2–5, and 37 numbered body figures |
-| DOI | Forthcoming; not yet assigned |
 
 The release manifest is the authoritative record of the PDF byte count, page
 count, SHA-256 digest, body-figure count, visual-abstract count, manuscript
-version, and DOI state. `SHA256SUMS` covers the PDF and manifest.
+version, and citation file. `SHA256SUMS` covers the PDF and manifest. The
+tracked PDF was typeset before the DOI was assigned, so its title page carries
+the pre-assignment identifier placeholder; `CITATION.cff`, `.zenodo.json`, and
+the Zenodo record carry the assigned DOI.
 
 ## Local gate
 
-The complete release sequence was run on 2026-12-09. The publication audit is
-the final local check: `local_ready: true` and zero findings.
+The complete release sequence was last run on 2026-12-09. The publication audit
+is the final local check: `local_ready: true` and zero findings. The table
+retains the 2026-12-09 gate results.
 
 | Check | Command | Result |
 | --- | --- | --- |
-| Publication packet | `uv run python scripts/audit_publication_readiness.py --check` | 0 findings; external actions reported separately |
+| Publication packet | `uv run python scripts/audit_publication_readiness.py --check` | 0 local findings |
 | Test suite | `uv run pytest --cov=src/entotech --cov-fail-under=90` | 91.80% coverage; full suite green |
 | Type checking | `uv run mypy src scripts tests` | Clean over 78 files |
 | Lint and format | `uv run ruff check .` and `uv run ruff format --check .` | Clean |
@@ -47,8 +51,9 @@ the final local check: `local_ready: true` and zero findings.
 | PDF front matter | `pdftotext` page checks | Abstract pages 2–5; Contents page 6 |
 
 The PDF carries the manuscript title, author, subject, and keywords as document
-metadata. The title page and citation block identify the DOI as forthcoming
-until an identifier is assigned.
+metadata. The DOI is assigned in the citation metadata and the Zenodo record;
+the tracked PDF's title page was built before assignment and carries the
+placeholder.
 
 ## What the packet contains
 
@@ -60,20 +65,20 @@ until an identifier is assigned.
 - Provenance-bearing `data/*.yaml` inputs, a claim ledger, a source-reconciliation
   register, generated manuscript variables, and the tested assembly pipeline.
 - A tracked release PDF, manifest, and checksum file; citation metadata in
-  `CITATION.cff`.
+  `CITATION.cff` and `.zenodo.json`.
 
 ## External actions
 
-These steps cannot be completed truthfully inside this checkout:
+None remain for the 0.1.0 release. Future versions follow the workflow below.
 
-1. **Cross-Forge/Advisor sign-off and owner publication approval.** The release
-   tasks `ento-6` and `ento-12` remain open for this external lane.
-2. **Assign a DOI and replace `"forthcoming"`** in
-   `docs/manuscript/config.yaml`; rebuild the PDF and repackage the release.
-3. **Deposit the release PDF, manifest, and `CITATION.cff`** in the chosen
-   publication archive or publisher system.
-4. **Validate the Template edition if it is submitted.** The native edition is
-   the publication packet; the Template sidecar is a separate render lane.
+## Future releases
+
+1. Cut a new manuscript version and update `docs/manuscript/config.yaml`,
+   `CITATION.cff`, and `.zenodo.json`.
+2. Publish a new version in the same Zenodo record; Zenodo issues a version DOI
+   for the new deposit.
+3. Update the citation metadata, README badge, and this readiness record to the
+   new version DOI, then rebuild and repackage the PDF and release bundle.
 
 ## Known limits
 
@@ -85,8 +90,8 @@ These steps cannot be completed truthfully inside this checkout:
   partial page is an access status, not a claim of independent confirmation.
 - The report is a diligence framework, not investment advice. Vendor figures
   remain ESTIMATE unless a primary or regulatory source pins them.
-- External sign-off, DOI assignment, and archive deposit are not local release
-  gates and are not claimed here.
+- The Template sidecar is an optional render lane; the native PDF is the
+  publication packet.
 
 ## Reproduce
 
@@ -106,13 +111,14 @@ lake build
 
 `output/` is disposable; `release/` is the tracked publication handoff.
 
-## Sign-off record
+## Release record
 
 - **Local publication audit:** 2026-12-09, `local_ready: true`, zero local
   findings. The exact report is reproducible with the publication audit command
   above.
-- **External sign-off:** pending; no signature is asserted.
-- **DOI:** pending; no identifier is asserted.
+- **DOI:** assigned as 10.5281/zenodo.25130683 for manuscript version 0.1.0.
+- **Archive deposit:** the release PDF, manifest, and citation metadata are
+  deposited in the Zenodo record for this DOI.
 
-How to cite: use [`CITATION.cff`](../CITATION.cff) and the release PDF. The DOI
-line will be updated after assignment.
+How to cite: use [`CITATION.cff`](../CITATION.cff), the release PDF, and the DOI
+[10.5281/zenodo.25130683](https://doi.org/10.5281/zenodo.25130683).

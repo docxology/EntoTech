@@ -17,8 +17,9 @@ authors:
 version: "0.1.0"
 date-released: "2026-12-09"
 license: MIT
+doi: "10.5281/zenodo.25130683"
 repository-code: "https://github.com/docxology/EntoTech"
-url: "https://github.com/docxology/EntoTech/blob/main/release/EntoTech-manuscript.pdf"
+url: "https://doi.org/10.5281/zenodo.25130683"
 keywords:
   - entomology technology
   - insect protein

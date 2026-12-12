@@ -8,18 +8,28 @@ matches the current corpus and figure set.
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import re
 import shutil
 import subprocess
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
+
+import matplotlib
 
 import _bootstrap  # noqa: F401  (sys.path setup)
 from entotech.figures import expected_figure_filenames
 from entotech.manuscript_build import paper_metadata
-from entotech.project_paths import OUTPUT_DIR, PROJECT_ROOT, RELEASE_DIR
+from entotech.project_paths import (
+    DATA_DIR,
+    MANUSCRIPT_DIR,
+    OUTPUT_DIR,
+    PROJECT_ROOT,
+    RELEASE_DIR,
+)
 from entotech.visual_abstracts import expected_visual_abstract_filenames
 
 
@@ -31,17 +41,34 @@ def _sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
-def _page_count(pdf: Path) -> int | None:
-    if not shutil.which("pdfinfo"):
-        return None
+def _page_count(pdf: Path) -> int:
+    pdfinfo = shutil.which("pdfinfo")
+    if pdfinfo is None:
+        raise SystemExit(
+            "cannot record page_count: pdfinfo is not on PATH; install poppler "
+            "(brew install poppler or apt-get install poppler-utils) and rerun"
+        )
     result = subprocess.run(
-        ["pdfinfo", str(pdf)],
+        [pdfinfo, str(pdf)],
         check=False,
         text=True,
         capture_output=True,
     )
+    if result.returncode != 0:
+        detail = result.stderr.strip() or result.stdout.strip() or "no output"
+        raise SystemExit(
+            f"cannot record page_count: `pdfinfo {pdf}` exited "
+            f"{result.returncode}: {detail}; verify the PDF is a valid build "
+            "artifact and that poppler is installed"
+        )
     match = re.search(r"^Pages:\s+(\d+)$", result.stdout, flags=re.MULTILINE)
-    return int(match.group(1)) if match else None
+    if match is None:
+        detail = result.stdout.strip()[:200] or "no output"
+        raise SystemExit(
+            f"cannot record page_count: `pdfinfo {pdf}` output has no `Pages:` "
+            f"line: {detail!r}; verify the PDF is a valid build artifact"
+        )
+    return int(match.group(1))
 
 
 def _source_head() -> str:
@@ -60,6 +87,37 @@ def main() -> int:
     source_markdown = OUTPUT_DIR / "manuscript.md"
     if not source_pdf.is_file():
         raise SystemExit(f"missing built PDF: {source_pdf}")
+    if not source_markdown.is_file():
+        raise SystemExit(
+            f"missing built manuscript markdown: {source_markdown}; "
+            "run scripts/build_manuscript.py before packaging"
+        )
+    inputs = [source_markdown]
+    inputs.extend(path for path in DATA_DIR.glob("*.yaml") if path.is_file())
+    inputs.extend(
+        path
+        for path in MANUSCRIPT_DIR.glob("*.md")
+        if path.is_file() and "_generated" not in path.parts
+    )
+    stale = _stale_release_input(source_pdf, inputs)
+    if stale is not None:
+        raise SystemExit(
+            f"stale built PDF: {source_pdf} is older than {stale}; "
+            "run scripts/build_manuscript.py before packaging"
+        )
+
+    # Check before this script copies tracked release artifacts into place.
+    changes = _tracked_tree_changes()
+    source_dirty = bool(changes)
+    if source_dirty and not args.allow_dirty:
+        raise SystemExit(
+            "refusing to package from a dirty tracked tree; commit or stash "
+            "tracked changes, or rerun with --allow-dirty to record "
+            f"source_dirty: true:\n{changes}"
+        )
+
+    page_count = _page_count(source_pdf)
+    markdown_sha256 = _sha256(source_markdown)
 
     RELEASE_DIR.mkdir(parents=True, exist_ok=True)
     release_pdf = RELEASE_DIR / "EntoTech-manuscript.pdf"
@@ -73,15 +131,15 @@ def main() -> int:
         "doi": paper_metadata()["doi"],
         "citation_file": "CITATION.cff",
         "source_head": _source_head(),
+        "source_dirty": source_dirty,
         "generated_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),  # noqa: UP017
+        "tool_versions": _tool_versions(),
         "pdf_sha256": pdf_sha256,
         "pdf_size_bytes": release_pdf.stat().st_size,
-        "page_count": _page_count(release_pdf),
+        "page_count": page_count,
         "body_figure_count": len(expected_figure_filenames()) - 1,
         "visual_abstract_count": len(expected_visual_abstract_filenames()),
-        "manuscript_markdown_sha256": (
-            _sha256(source_markdown) if source_markdown.is_file() else None
-        ),
+        "manuscript_markdown_sha256": markdown_sha256,
         "build_commands": [
             "uv run python scripts/render_figures.py",
             "uv run python scripts/validate_figures.py",

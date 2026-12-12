@@ -73,26 +73,23 @@ full-page visual abstracts by `visual_abstracts.py` into `output/abstracts/`;
 `scripts/package_release.py` together with `SHA256SUMS` and `manifest.json`;
 commit those three files only after the release gates pass. Citation metadata
 lives in `CITATION.cff`, and `docs/publication_readiness.md` records the local
-packet status plus the external actions (Cross-Forge/Advisor sign-off, DOI
-assignment, archive deposit, Template edition validation) that are not local
-release gates; keep both honest and update neither to claim completed external
-work.
+packet status plus the external actions (DOI registration, archive deposit,
+edition validation) that are not local release gates; keep both honest and do
+not claim external work that has not happened.
 
-## Cursor Cloud specific instructions
+## Clean checkout
 
-This repository has no long-running service. The development loop is the command
-sequence in [Build & verify](#build--verify).
-
-Cloud Agent install puts `uv`, `pandoc`, `xelatex`, `elan`, `lake`, and `lean` on
-`/usr/local/bin`. Lean follows `lean-toolchain` (`leanprover/lean4:v4.35.0`).
-`uv sync --frozen --all-groups` installs runtime and dev dependencies from
-`uv.lock`.
+This repository has no long-running service. From a clean checkout, `uv sync`
+followed by the command sequence in [Build & verify](#build--verify) is the
+whole development loop. `uv sync --frozen --all-groups` installs runtime and
+dev dependencies from `uv.lock`.
 
 Pytest reads gitignored release artifacts: `docs/manuscript/_generated/variables.json`,
-`output/figures/figure_manifest.json`, and `output/manuscript.md`. Install generates
-them with `generate_manuscript_variables.py`, `render_figures.py`,
-`validate_figures.py`, and `build_manuscript.py` before `lake build`. On a clean
-checkout, run that sequence before
-`uv run pytest --cov=src/entotech --cov-fail-under=90`.
-`tests/test_formal_methods.py` runs `lake build` when `lake` is on `PATH`.
-Manuscript PDF uses Pandoc with XeLaTeX and the `extarticle` class.
+`output/figures/figure_manifest.json`, and `output/manuscript.md`.
+`tests/conftest.py` bootstraps any generated artifact the suite needs, so
+`uv run pytest --cov=src/entotech --cov-fail-under=90` runs on a clean checkout
+as well as after a full render. Run the build sequence above when you need the
+rendered corpus itself. `tests/test_formal_methods.py` runs `lake build` when
+`lake` is on `PATH`, and Lean follows `lean-toolchain`
+(`leanprover/lean4:v4.35.0`). Manuscript PDF uses Pandoc with XeLaTeX and the
+`extarticle` class.
