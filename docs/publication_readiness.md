@@ -10,8 +10,8 @@ actions remain for this release.
 | Field | Value |
 | --- | --- |
 | Title | Entomology Technology (EntoTech): A Quantitative Cross-Sector Analysis and Business-Diligence Framework |
-| Author | Daniel Ari Friedman (Active Inference Institute; FractAI) |
-| ORCID | [0000-0001-6232-9096](https://orcid.org/0000-0001-6232-9096) |
+| Authors | Daniel Ari Friedman (Active Inference Institute; FractAI), Tucker Chambers, Joel Dietz (Massachusetts Institute of Technology) |
+| ORCID | Friedman: [0000-0001-6232-9096](https://orcid.org/0000-0001-6232-9096) · Dietz: [0009-0007-4948-9192](https://orcid.org/0009-0007-4948-9192) |
 | Manuscript version | 0.1.0 |
 | Release date | 2026-12-09 |
 | License | MIT (code and data); third-party quotations retain their original terms |
@@ -20,8 +20,8 @@ actions remain for this release.
 | Citation metadata | [`CITATION.cff`](../CITATION.cff) and [`.zenodo.json`](../.zenodo.json) |
 | Release PDF | [`release/EntoTech-manuscript.pdf`](../release/EntoTech-manuscript.pdf) |
 | Release record | [`release/manifest.json`](../release/manifest.json) and [`release/SHA256SUMS`](../release/SHA256SUMS) |
-| PDF extent | 112 pages; 8,303,814 bytes |
-| PDF SHA-256 | `1fa0bc3c1bf742b66ad680519c406a40c6be1367460f0369631db43a7625a529` |
+| PDF extent | 112 pages; 8,304,242 bytes |
+| PDF SHA-256 | `78a107e7bd90ddc1296577546331fe014abbeb4aa4f576becb18bfccb1756586` |
 | Visuals | One cover graphical abstract, four full-page visual abstracts on pages 2–5, and 37 numbered body figures |
 
 The release manifest is the authoritative record of the PDF byte count, page

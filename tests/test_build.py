@@ -82,11 +82,12 @@ def test_assemble_includes_all_sections_and_lof():
 def test_cover_block_includes_author_block_and_assigned_doi():
     mod = _load_build()
     cover = mod._cover_block()
-    assert "**Authors:** Daniel Ari Friedman*" in cover
+    assert "**Authors:** Daniel Ari Friedman*, Tucker Chambers, Joel Dietz" in cover
     assert "**Affiliations:** Active Inference Institute; FractAI" in cover
     assert (
         "**ORCID:** Daniel Ari Friedman: "
-        "[0000-0001-6232-9096](https://orcid.org/0000-0001-6232-9096)"
+        "[0000-0001-6232-9096](https://orcid.org/0000-0001-6232-9096); "
+        "Joel Dietz: [0009-0007-4948-9192](https://orcid.org/0009-0007-4948-9192)"
     ) in cover
     assert (
         "**Corresponding author: Daniel Ari Friedman "
