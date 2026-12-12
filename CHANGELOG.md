@@ -21,3 +21,9 @@ Initial public release.
   documentation, and publication-readiness audits.
 - Citation and archive metadata: `CITATION.cff`, `.zenodo.json`, and DOI
   [10.5281/zenodo.25130683](https://doi.org/10.5281/zenodo.25130683).
+
+### 2026-12-12 — author correction
+
+- Corrected the author list to Daniel Ari Friedman, Tucker Chambers, and Joel
+  Dietz across the manuscript, `CITATION.cff`, `.zenodo.json`, and Zenodo.
+- Rebuilt the PDF, release manifest, and checksums under the same DOI.

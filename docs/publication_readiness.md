@@ -10,8 +10,8 @@ actions remain for this release.
 | Field | Value |
 | --- | --- |
 | Title | Entomology Technology (EntoTech): A Quantitative Cross-Sector Analysis and Business-Diligence Framework |
-| Author | Daniel Ari Friedman (Active Inference Institute; FractAI) |
-| ORCID | [0000-0001-6232-9096](https://orcid.org/0000-0001-6232-9096) |
+| Authors | Daniel Ari Friedman (Active Inference Institute; FractAI), Tucker Chambers, Joel Dietz (Massachusetts Institute of Technology) |
+| ORCID | Friedman: [0000-0001-6232-9096](https://orcid.org/0000-0001-6232-9096) · Dietz: [0009-0007-4948-9192](https://orcid.org/0009-0007-4948-9192) |
 | Manuscript version | 0.1.0 |
 | Release date | 2026-12-09 |
 | License | MIT (code and data); third-party quotations retain their original terms |

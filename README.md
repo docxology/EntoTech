@@ -10,6 +10,8 @@ capabilities built on or around insects: sectors, a capability **Tech Tree**, **
 estimation**, **market projections**, **business plans**, and a modular due-diligence
 manuscript.
 
+**Authors:** Daniel Ari Friedman, Tucker Chambers, and Joel Dietz.
+
 [**Open the rendered 112-page PDF**](release/EntoTech-manuscript.pdf) ·
 [Release manifest](release/manifest.json) · [SHA-256 checksums](release/SHA256SUMS) ·
 [DOI 10.5281/zenodo.25130683](https://doi.org/10.5281/zenodo.25130683) ·

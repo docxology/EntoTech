@@ -11,10 +11,19 @@
       "name": "Friedman, Daniel Ari",
       "affiliation": "Active Inference Institute; FractAI",
       "orcid": "0000-0001-6232-9096"
+    },
+    {
+      "name": "Chambers, Tucker"
+    },
+    {
+      "name": "Dietz, Joel",
+      "affiliation": "Massachusetts Institute of Technology",
+      "orcid": "0009-0007-4948-9192"
     }
   ],
   "license": "mit",
   "access_right": "open",
+  "notes": "Author list corrected on 2026-12-12 to include Tucker Chambers and Joel Dietz.",
   "keywords": [
     "entomology technology",
     "insect protein",
