@@ -45,6 +45,8 @@ def test_citation_release_metadata_matches_config_and_pyproject():
 
     assert citation["version"] == "0.1.0"
     assert citation["version"] == config["paper"]["version"] == pyproject["project"]["version"]
+    assert config["paper"]["doi"] == "10.5281/zenodo.25130683"
+    assert citation["doi"] == config["paper"]["doi"]
     assert citation["license"] == "MIT"
     assert (PROJECT_ROOT / "LICENSE").is_file()
     assert citation["repository-code"] == "https://github.com/docxology/EntoTech"
@@ -70,22 +72,13 @@ def test_full_publication_audit_is_locally_ready(report):
     assert report.checks["manuscript_placeholders"] in {"passed", "skipped"}
 
 
-def test_external_actions_name_cross_forge_signoff_and_doi_assignment(report):
-    actions = report.external_actions
-    assert (
-        "Cross-Forge/Advisor sign-off and owner publication approval (tasks ento-6 and ento-12)"
-    ) in actions
-    assert (
-        'Assign a DOI and replace "forthcoming" in docs/manuscript/config.yaml; '
-        "rebuild and repackage"
-    ) in actions
-    assert (
-        "Deposit the release PDF, manifest, and CITATION.cff in the chosen publication archive"
-    ) in actions
-    assert (
-        "Validate the Template edition if it is submitted; "
-        "the native edition is the publication packet"
-    ) in actions
+def test_external_actions_report_standing_archive_and_template_actions(report):
+    assert report.external_actions == (
+        "Archive each future release (PDF, manifest, CITATION.cff) in Zenodo "
+        "and cite its version DOI",
+        "Validate any template-based edition submitted separately; the PDF in "
+        "this repository is the publication packet",
+    )
 
 
 @pytest.mark.skipif(

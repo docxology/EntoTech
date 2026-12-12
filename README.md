@@ -1,5 +1,10 @@
 # EntoTech — Cross-Sector Analysis Framework
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25130683.svg)](https://doi.org/10.5281/zenodo.25130683)
+[![CI](https://github.com/docxology/EntoTech/actions/workflows/ci.yml/badge.svg)](https://github.com/docxology/EntoTech/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml)
+
 A **configurable, tested, provenance-first** model of the commercial and scientific
 capabilities built on or around insects: sectors, a capability **Tech Tree**, **Fermi
 estimation**, **market projections**, **business plans**, and a modular due-diligence
@@ -7,6 +12,7 @@ manuscript.
 
 [**Open the rendered 112-page PDF**](release/EntoTech-manuscript.pdf) ·
 [Release manifest](release/manifest.json) · [SHA-256 checksums](release/SHA256SUMS) ·
+[DOI 10.5281/zenodo.25130683](https://doi.org/10.5281/zenodo.25130683) ·
 [Quickstart](docs/quickstart.md) · [Architecture](docs/architecture.md)
 
 > **What this is.** A spreadsheet-as-code for a mixed-provenance research corpus.
@@ -15,13 +21,14 @@ manuscript.
 > headline number resolves from the corpus; every vendor claim stays a disposition
 > or an ESTIMATE, never silent certainty. This is not investment advice.
 
-> **Provenance posture.** As of the
+> **Provenance posture.** The 2026-05-29 scholarship-grounding pass left
+> <!--BEGIN:provenance_fact_share-->~3%<!--END:provenance_fact_share-->
+> of sector metrics sourced **FACT** (conservatively scoped to primary and
+> regulatory sources). The separate visualization-scholarship ledger at
+> `data/visualization_scholarship.yaml` carries an `as_of` date of
 > <!--BEGIN:scholarship_as_of-->2026-07-13<!--END:scholarship_as_of-->
-> scholarship-grounding pass, <!--BEGIN:provenance_fact_share-->~3%<!--END:provenance_fact_share-->
-> of sector metrics are sourced **FACT** (conservatively scoped to primary and
-> regulatory sources). Vendor market-research figures stay **ESTIMATE** with cited,
-> triangulated ranges. The statistical-disclosure ledger at
-> `data/visualization_scholarship.yaml` is separate from sector evidence.
+> and governs the statistical-disclosure contract, not sector evidence. Vendor
+> market-research figures stay **ESTIMATE** with cited, triangulated ranges.
 
 ## At a glance
 
@@ -134,7 +141,7 @@ Verify it from a checkout:
 ```bash
 cd release
 shasum -a 256 -c SHA256SUMS
-jq . manifest.json
+uv run python -m json.tool manifest.json
 ```
 
 ## Repository map
@@ -162,12 +169,12 @@ tests/                   real-input tests, edge cases, and release-artifact chec
 | Layer | Modules | Responsibility |
 | --- | --- | --- |
 | Contract | `config.py`, `provenance.py`, `claims.py`, `corpus.py` | YAML validation, provenance parsing, claim binding, cross-reference integration |
-| Markets | `sectors.py`, `fermi.py`, `projections.py`, `learning_curve.py`, `business_plan.py` | market math, uncertainty bands, adoption, unit economics |
+| Markets | `sectors.py`, `fermi.py`, `projections.py`, `learning_curve.py`, `business_plan.py`, `recalibration.py` | market math, uncertainty bands, adoption, unit economics, source-keyed recalibration decisions |
 | Structure | `tech_tree.py`, `biomimetics.py` | DAG metrics, capability leverage, morphology transfer, formal-bound validation |
-| Evidence | `evidence.py`, `source_reconciliation.py`, `methodology.py`, `visualization_scholarship.py` | source strength, freshness, edition disposition, visualization scholarship |
+| Evidence | `evidence.py`, `source_reconciliation.py`, `methodology.py`, `visualization_scholarship.py`, `milestones.py` | source strength, freshness, edition disposition, visualization scholarship, dated cohort milestones |
 | Analysis | `analysis.py`, `simulation.py` | portfolio construction, Monte Carlo diagnostics, aggregate scenarios |
-| Visuals | `figures.py`, `visual_abstracts.py`, `figure_quality.py` | 37 captioned body figures + cover, four full-page visual abstracts, layout-readability checks, provenance footers |
-| Publication | `manuscript_variables.py`, `manuscript_build.py`, `project_paths.py` | generated variables, tables, front-matter abstracts, PDF/HTML assembly, canonical paths |
+| Visuals | `figures.py`, `visual_abstracts.py`, `figure_quality.py`, `figure_validation.py`, `render_audit.py` | 37 captioned body figures + cover, four full-page visual abstracts, layout-readability checks, rendered-manifest validation, render-hygiene audits |
+| Publication | `manuscript_variables.py`, `manuscript_build.py`, `project_paths.py`, `documentation_contracts.py`, `publication_audit.py` | generated variables, tables, front-matter abstracts, PDF/HTML assembly, canonical paths, documentation contracts, publication readiness |
 
 ## The data contract
 
@@ -251,9 +258,9 @@ The latest verified pass reported **91.80%** coverage across 6,272 statements,
 a clean `mypy` run over 78 files, clean Ruff checks, a 5-job Lean build, 38 valid
 figure entries, zero findings from the rendered-output and documentation audits,
 and a publication audit with `local_ready: true` and zero local findings at the
-2026-12-09 release pass. That audit reports external actions separately; see
-[Publication readiness](docs/publication_readiness.md). The release manifest is
-the authoritative record of the published artifact.
+2026-12-09 release pass. The release manifest is the authoritative record of the
+published artifact; [Publication readiness](docs/publication_readiness.md)
+records the assigned DOI and the archive deposit.
 
 ## Documentation
 
@@ -266,10 +273,15 @@ the authoritative record of the published artifact.
 | [Visualization guide](docs/visualization_guide.md) | Figure roles, cover and visual-abstract front matter, captions, layout rubric, provenance footers |
 | [Market research dossier](docs/market_research_dossier.md) | Triangulation, vendor spreads, and sourced anchors |
 | [Source reconciliation](docs/market_source_reconciliation.md) | 15-key / 16-URL vendor edition and access ledger |
-| [Publication readiness](docs/publication_readiness.md) | Local packet status, local gate results, and the external actions that remain |
+| [Publication readiness](docs/publication_readiness.md) | Release record, local gate results, and the future-release workflow |
 | [Manuscript status](docs/manuscript/MANUSCRIPT_STATUS.md) | Edition readiness and retained limits |
+| [Changelog](CHANGELOG.md) | Release history |
 
 ## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, the clean-checkout release
+sequence, PR expectations, and the data-provenance rules. Report security issues
+privately as described in [SECURITY.md](SECURITY.md).
 
 - Put computation in `src/entotech/`; keep `scripts/` as thin orchestrators.
 - Put every quantitative input in `data/*.yaml` with provenance; never hardcode a
@@ -284,11 +296,11 @@ the authoritative record of the published artifact.
 ## Citation and license
 
 If you use this framework, cite the PDF and this repository. Citation metadata for
-manuscript version **0.1.0** is in [CITATION.cff](CITATION.cff). The DOI is
-forthcoming and not yet assigned. The local publication packet is ready: the
-publication audit reports `local_ready: true` with zero local findings, while
-Cross-Forge/Advisor sign-off, DOI assignment, and archive deposit remain external
-actions, tracked in [Publication readiness](docs/publication_readiness.md).
+manuscript version **0.1.0** is in [CITATION.cff](CITATION.cff). The assigned DOI
+is [10.5281/zenodo.25130683](https://doi.org/10.5281/zenodo.25130683); it resolves
+to the Zenodo deposit of the 2026-12-09 release. The publication audit reports
+`local_ready: true` with zero local findings; see
+[Publication readiness](docs/publication_readiness.md).
 
 Code and data are released under the MIT license; third-party source quotations
 retain their original terms. See [LICENSE](LICENSE) and

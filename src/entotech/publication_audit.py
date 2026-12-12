@@ -6,8 +6,8 @@ The audit is deliberately split in two:
   maintainer can fix here and now (metadata drift, a stale release checksum, a
   PDF that does not carry the manuscript title).
 * :class:`PublicationAuditReport.external_actions` are steps that cannot be
-  completed inside this checkout (Cross-Forge/Advisor sign-off, DOI assignment,
-  archive deposit, Template edition validation). They are reported for the
+  completed inside this checkout (DOI assignment while unassigned, archiving
+  future releases, template-edition validation). They are reported for the
   handoff but never counted as local failures.
 
 ``local_ready`` is true exactly when ``findings`` is empty. Optional PDF tools
@@ -57,17 +57,17 @@ AUTHOR_GIVEN = "Daniel Ari"
 AUTHOR_ORCID = "https://orcid.org/0000-0001-6232-9096"
 REPOSITORY_CODE = "https://github.com/docxology/EntoTech"
 
-CROSS_FORGE_ACTION = (
-    "Cross-Forge/Advisor sign-off and owner publication approval (tasks ento-6 and ento-12)"
-)
+FORTHCOMING_DOI = "forthcoming"
 DOI_ACTION = (
-    'Assign a DOI and replace "forthcoming" in docs/manuscript/config.yaml; rebuild and repackage'
+    f'Assign a DOI and replace "{FORTHCOMING_DOI}" in docs/manuscript/config.yaml; '
+    "rebuild and repackage"
 )
 DEPOSIT_ACTION = (
     "Deposit the release PDF, manifest, and CITATION.cff in the chosen publication archive"
 )
 TEMPLATE_ACTION = (
-    "Validate the Template edition if it is submitted; the native edition is the publication packet"
+    "Validate any template-based edition submitted separately; the PDF in this "
+    "repository is the publication packet"
 )
 
 _PLACEHOLDER_RE = re.compile(r"\{\{[^{}]*\}\}")
@@ -761,11 +761,11 @@ def _audit_manuscript_placeholders(root: Path) -> tuple[list[PublicationFinding]
 
 
 def _external_actions(config: dict[str, Any] | None) -> tuple[str, ...]:
-    actions = [CROSS_FORGE_ACTION]
+    actions: list[str] = []
     doi = _paper_value(config, "doi")
-    if doi is None or doi.strip().lower() == "forthcoming":
+    if doi is None or doi.strip().lower() == FORTHCOMING_DOI:
         actions.append(DOI_ACTION)
-    actions.extend((DEPOSIT_ACTION, TEMPLATE_ACTION))
+    actions.extend((ARCHIVE_ACTION, TEMPLATE_ACTION))
     return tuple(actions)
 
 

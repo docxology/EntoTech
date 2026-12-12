@@ -1,0 +1,23 @@
+# Changelog
+
+Notable changes are recorded here. Versions follow the manuscript and package
+version.
+
+## 0.1.0 — 2026-12-09
+
+Initial public release.
+
+- Twelve-sector corpus (11 established markets plus one frontier), a
+  36-capability Tech Tree, Fermi estimates, 2035 projections, business plans,
+  and risk/diligence analysis.
+- 18 Lean theorems in `EntoTechFormal/PhysicalBounds.lean` covering
+  similarity/allometric scaling, flight-power residuals, hexagon/Plateau
+  arithmetic, rhombic closure, Q10 monotonicity, and bilayer bending.
+- 37 numbered body figures, a cover graphical abstract, and four full-page
+  visual abstracts in a 112-page PDF, with a tracked release manifest and
+  SHA-256 checksums.
+- Provenance system: FACT/ESTIMATE/MODEL tags, claim ledger, source
+  reconciliation register, generated manuscript variables, and rendered-output,
+  documentation, and publication-readiness audits.
+- Citation and archive metadata: `CITATION.cff`, `.zenodo.json`, and DOI
+  [10.5281/zenodo.25130683](https://doi.org/10.5281/zenodo.25130683).

@@ -44,10 +44,10 @@ Files: `AGENTS.md`, `README.md`, `__init__.py`, `analysis.py`, `biomimetics.py`,
   `PublicationAuditReport` that separates two kinds of result. `findings` are
   local, in-repository defects (citation/manifest identity drift, a stale release
   checksum, a PDF that does not carry the manuscript title) and `local_ready` is
-  true exactly when they are empty. `external_actions` are steps that cannot be
-  completed inside the checkout — Cross-Forge/Advisor sign-off, DOI assignment,
-  archive deposit, and Template edition validation — and are never counted as
-  local failures. Optional `pdfinfo` / `pdftotext` checks are recorded and
+  true exactly when they are empty. `external_actions` are standing publication
+  steps for future versions — DOI registration, Zenodo archiving, and edition
+  validation — and are never counted as local failures. Optional `pdfinfo` /
+  `pdftotext` checks are recorded and
   skipped, not failed, when those tools are absent. The report covers
   `CITATION.cff`, `docs/manuscript/config.yaml`, `pyproject.toml`, the release
   manifest and checksums, and the release PDF's front matter.

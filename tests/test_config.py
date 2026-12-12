@@ -2,7 +2,7 @@
 
 import pytest
 
-from entotech.config import load_yaml
+from entotech.config import load_yaml, validate_meta
 
 
 def test_loads_mapping(tmp_path):
@@ -48,3 +48,46 @@ def test_duplicate_nested_key_raises(tmp_path):
     p.write_text("meta:\n  note: first\n  note: second\n", encoding="utf-8")
     with pytest.raises(ValueError, match="duplicate key"):
         load_yaml(p)
+
+
+def test_unhashable_key_raises_clean_error(tmp_path):
+    p = tmp_path / "unhashable.yaml"
+    p.write_text("? [a, b]\n: 1\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="unhashable key"):
+        load_yaml(p)
+
+
+def test_unknown_top_keys_with_mixed_types_raise_value_error(tmp_path):
+    p = tmp_path / "mixed.yaml"
+    p.write_text("meta: {}\n1: stray\nbogus: 1\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="unknown top-level keys"):
+        load_yaml(p, allowed_top_keys={"meta"})
+
+
+def test_validate_meta_default_skips_int_keys_for_string_check(tmp_path):
+    validate_meta(
+        {"note": "ok", "base_year": 2024},
+        {"note", "base_year"},
+        tmp_path / "meta.yaml",
+        int_keys={"base_year"},
+    )
+
+
+def test_validate_meta_default_still_type_checks_int_keys(tmp_path):
+    with pytest.raises(ValueError, match="base_year must be an integer"):
+        validate_meta(
+            {"base_year": "2024"},
+            {"base_year"},
+            tmp_path / "meta.yaml",
+            int_keys={"base_year"},
+        )
+
+
+def test_validate_meta_explicit_string_keys_still_checks_those_keys(tmp_path):
+    with pytest.raises(ValueError, match="year must be a non-empty string"):
+        validate_meta(
+            {"year": 2024},
+            {"year"},
+            tmp_path / "meta.yaml",
+            string_keys={"year"},
+        )

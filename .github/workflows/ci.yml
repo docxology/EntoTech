@@ -1,0 +1,101 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Lint and type-check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+      - name: Read the pinned Python version
+        id: python
+        run: echo "version=$(cat .python-version)" >> "$GITHUB_OUTPUT"
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          python-version: ${{ steps.python.outputs.version }}
+          enable-cache: true
+      - name: Install dependencies
+        run: uv sync --frozen --all-groups
+      - name: Check lint
+        run: uv run ruff check .
+      - name: Check formatting
+        run: uv run ruff format --check .
+      - name: Type-check
+        run: uv run mypy src scripts tests
+
+  test:
+    name: Tests and release gates
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+      - name: Read the pinned Python version
+        id: python
+        run: echo "version=$(cat .python-version)" >> "$GITHUB_OUTPUT"
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          python-version: ${{ steps.python.outputs.version }}
+          enable-cache: true
+      - name: Install system tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pandoc poppler-utils
+      - name: Install dependencies
+        run: uv sync --frozen --all-groups
+      - name: Generate manuscript variables
+        run: uv run python scripts/generate_manuscript_variables.py
+      - name: Render figures
+        run: uv run python scripts/render_figures.py
+      - name: Validate figures and write the manifest
+        run: uv run python scripts/validate_figures.py
+      - name: Build manuscript
+        run: uv run python scripts/build_manuscript.py
+      - name: Run tests
+        run: uv run pytest --cov=src/entotech --cov-fail-under=90
+      - name: Audit rendered outputs
+        run: uv run python scripts/audit_rendered_outputs.py --check
+      - name: Audit documentation contracts
+        run: uv run python scripts/audit_documentation_contracts.py --check
+      - name: Audit publication readiness
+        run: uv run python scripts/audit_publication_readiness.py --check
+      - name: Validate figures
+        run: uv run python scripts/validate_figures.py
+
+  formal:
+    name: Lean formal core
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+      - name: Read the pinned Python version
+        id: python
+        run: echo "version=$(cat .python-version)" >> "$GITHUB_OUTPUT"
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          python-version: ${{ steps.python.outputs.version }}
+          enable-cache: true
+      - name: Build the Lean formal core
+        uses: leanprover/lean-action@v1
+        with:
+          build: "true"
+      - name: Install dependencies
+        run: uv sync --frozen --all-groups
+      - name: Run formal-marked tests
+        run: uv run pytest -m formal

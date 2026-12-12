@@ -66,6 +66,7 @@ def triangular_ppf(u: np.ndarray, low: float, mid: float, high: float) -> np.nda
     samples from one shared implementation instead of a private cross-module name.
     """
     _validate_triangular_band(low, mid, high, function="triangular_ppf")
+    u = _coerce_triangular_quantiles(u, function="triangular_ppf")
     span = high - low
     if span <= 0:
         return np.full_like(u, low, dtype=float)
@@ -96,12 +97,12 @@ def sample_triangular(
     """
     if n < 1:
         raise ValueError("n must be >= 1")
+    if sampling not in ("random", "latin_hypercube"):
+        raise ValueError("sampling must be 'random' or 'latin_hypercube'")
     _validate_triangular_band(low, mid, high, function="sample_triangular")
     if low == high:
         return np.full(n, mid, dtype=float)
     if shared_u is not None:
-        if shared_u.size != n:
-            raise ValueError("shared_u must carry one quantile per draw")
         return triangular_ppf(shared_u, low, mid, high)
     u = sample_uniforms(rng, n, method=sampling)
     return triangular_ppf(u, low, mid, high)

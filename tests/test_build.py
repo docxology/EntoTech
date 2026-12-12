@@ -2,6 +2,7 @@
 
 import importlib.util
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -78,7 +79,7 @@ def test_assemble_includes_all_sections_and_lof():
     assert "\\newpage" in combined
 
 
-def test_cover_block_includes_author_block_and_forthcoming_doi():
+def test_cover_block_includes_author_block_and_assigned_doi():
     mod = _load_build()
     cover = mod._cover_block()
     assert "**Authors:** Daniel Ari Friedman*" in cover
@@ -91,7 +92,7 @@ def test_cover_block_includes_author_block_and_forthcoming_doi():
         "**Corresponding author: Daniel Ari Friedman "
         "<[daniel@activeinference.institute](mailto:daniel@activeinference.institute)>**"
     ) in cover
-    assert "**DOI:** [forthcoming](https://doi.org/)" in cover
+    assert "**DOI:** [10.5281/zenodo.25130683](https://doi.org/10.5281/zenodo.25130683)" in cover
 
 
 def test_cover_metadata_links_are_rendered_for_html_and_pdf():
@@ -100,7 +101,7 @@ def test_cover_metadata_links_are_rendered_for_html_and_pdf():
     tex = mod._cover_tex()
     assert 'href="https://orcid.org/0000-0001-6232-9096"' in html
     assert 'href="mailto:daniel@activeinference.institute"' in html
-    assert '<a href="https://doi.org/">forthcoming</a>' in html
+    assert '<a href="https://doi.org/10.5281/zenodo.25130683">10.5281/zenodo.25130683</a>' in html
     assert (
         r"\href{https://orcid.org/0000-0001-6232-9096}"
         r"{0000-0001-6232-9096}"
@@ -109,7 +110,7 @@ def test_cover_metadata_links_are_rendered_for_html_and_pdf():
         r"\href{mailto:daniel@activeinference.institute}"
         r"{daniel@activeinference.institute}"
     ) in tex
-    assert r"\href{https://doi.org/}{forthcoming}" in tex
+    assert r"\href{https://doi.org/10.5281/zenodo.25130683}{10.5281/zenodo.25130683}" in tex
 
 
 def test_cover_captions_describe_mixed_provenance_without_panel_count():
@@ -367,11 +368,64 @@ def test_assembled_figure_references_are_hyperlinked():
     plain_reference = mod.re.compile(r"(?<!\[)\b(Figures?|Figs?)\.?\s+\d+")
     offenders: list[str] = []
     for line_number, line in enumerate(mod.assemble().splitlines(), 1):
-        if line.lstrip().startswith("*Figure "):
+        stripped = line.lstrip()
+        if stripped.startswith(("*Figure ", "![")):
             continue
         if plain_reference.search(line):
             offenders.append(f"{line_number}: {line}")
     assert offenders == []
+
+
+def _stub_pandoc(monkeypatch, tmp_path, which):
+    mod = _load_build()
+    monkeypatch.setattr(mod, "OUT_DIR", tmp_path / "output")
+    monkeypatch.setattr(mod.shutil, "which", which)
+    return mod
+
+
+def test_render_returns_nonzero_when_html_pandoc_fails(monkeypatch, tmp_path):
+    mod = _stub_pandoc(
+        monkeypatch,
+        tmp_path,
+        lambda name: "/usr/bin/pandoc" if name == "pandoc" else None,
+    )
+    calls: list[list[str]] = []
+
+    def fake_run(args, **kwargs):
+        calls.append(args)
+        return subprocess.CompletedProcess(args, 1)
+
+    monkeypatch.setattr(mod.subprocess, "run", fake_run)
+    assert mod.render() != 0
+    assert len(calls) == 1
+
+
+def test_render_returns_nonzero_when_pdf_pandoc_fails(monkeypatch, tmp_path):
+    mod = _stub_pandoc(monkeypatch, tmp_path, lambda name: f"/usr/bin/{name}")
+    returncodes = iter([0, 1])
+    calls: list[list[str]] = []
+
+    def fake_run(args, **kwargs):
+        calls.append(args)
+        return subprocess.CompletedProcess(args, next(returncodes))
+
+    monkeypatch.setattr(mod.subprocess, "run", fake_run)
+    assert mod.render() != 0
+    assert len(calls) == 2
+
+
+def test_render_returns_zero_when_available_conversions_succeed(monkeypatch, tmp_path):
+    mod = _stub_pandoc(
+        monkeypatch,
+        tmp_path,
+        lambda name: "/usr/bin/pandoc" if name == "pandoc" else None,
+    )
+
+    def fake_run(args, **kwargs):
+        return subprocess.CompletedProcess(args, 0)
+
+    monkeypatch.setattr(mod.subprocess, "run", fake_run)
+    assert mod.render() == 0
 
 
 def test_assembled_captions_never_glued_to_headings():

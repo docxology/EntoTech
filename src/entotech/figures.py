@@ -58,7 +58,6 @@ from matplotlib.text import Annotation, Text  # noqa: E402
 
 from . import analysis as an  # noqa: E402
 from . import business_plan as bp  # noqa: E402
-from . import learning_curve as lc  # noqa: E402
 from . import tech_tree as tt  # noqa: E402
 from .corpus import EntoTechCorpus  # noqa: E402
 from .methodology import (  # noqa: E402
@@ -1498,7 +1497,9 @@ def figure_provenance_payload(entry: FigureEntry, corpus: EntoTechCorpus) -> dic
     }
 
 
-_FIGURE_REFERENCE = re.compile(r"(?<!\[)\b(Figures?|Figs?)(\.?)\s+(\d+(?:\s*(?:,|and)\s*\d+)*)")
+_FIGURE_REFERENCE = re.compile(
+    r"(?<!\[)\b(Figures?|Figs?)(\.?)\s+(\d+(?:\s*(?:,|and|,\s*and)\s*\d+)*)"
+)
 
 
 def figure_anchor(number: int) -> str:
@@ -2275,6 +2276,8 @@ def fig_market_cagr_bubble(corpus: EntoTechCorpus, path: Path) -> Path:
     mx = df["market_2024_musd"].max()
 
     def _area(musd: float) -> float:
+        if mx <= 0:
+            return 200.0
         return musd / mx * 3000 + 200
 
     fig, ax = _styled_ax(
@@ -2542,7 +2545,7 @@ def fig_market_composition(corpus: EntoTechCorpus, path: Path) -> Path:
     df = corpus.summary_table().sort_values("market_2024_musd", ascending=False)
     frontier_ids = {s.id for s in corpus.frontier_sectors()}
     total = df["market_2024_musd"].sum()
-    shares = (df["market_2024_musd"] / total * 100).tolist()
+    shares = (df["market_2024_musd"] / total * 100).tolist() if total > 0 else [0.0] * len(df)
     cumulative = np.cumsum(shares)
     labels = [
         "\n".join(textwrap.wrap(label, width=15, break_long_words=False, break_on_hyphens=False))
@@ -2793,6 +2796,8 @@ def fig_risk_return(corpus: EntoTechCorpus, path: Path) -> Path:
     mx = max(x.market_2024_musd for x in rr)
 
     def _area(musd: float) -> float:
+        if mx <= 0:
+            return 200.0
         return musd / mx * 3000 + 200
 
     fig, ax = _styled_ax(
@@ -3280,12 +3285,17 @@ def _short_plan_label(name: str) -> str:
 
 def fig_business_plan_comparison(corpus: EntoTechCorpus, path: Path) -> Path:
     """Three-panel comparison of the archetypal ventures: NPV, IRR, payback period."""
-    plans = sorted(bp.load_business_plans().values(), key=lambda p: p.npv(), reverse=True)
+    plans = sorted(corpus.business_plans.values(), key=lambda p: p.npv(), reverse=True)
     names = [_short_plan_label(p.name) for p in plans]
     npvs = [p.npv() for p in plans]
-    irrs = [p.irr() * 100 for p in plans]
+    raw_irrs = [p.irr() for p in plans]
     hurdle_pct = BUSINESS_PLAN_HURDLE_RATE * 100
-    irr_spreads = [v - hurdle_pct for v in irrs]
+    irr_spreads = [v * 100 - hurdle_pct if np.isfinite(v) else 0.0 for v in raw_irrs]
+    irr_labels = [_fmt_pct(v * 100) if np.isfinite(v) else "n/a" for v in raw_irrs]
+    irr_colors = [
+        "#777777" if not np.isfinite(v) else (C_POSITIVE if spread >= 0 else C_NEGATIVE)
+        for v, spread in zip(raw_irrs, irr_spreads, strict=True)
+    ]
     paybacks_raw = [p.payback_period() for p in plans]
     payback_cap = max(len(p.cashflows_musd) - 1 for p in plans)
     paybacks = [v if np.isfinite(v) else payback_cap for v in paybacks_raw]
@@ -3302,8 +3312,8 @@ def fig_business_plan_comparison(corpus: EntoTechCorpus, path: Path) -> Path:
         (
             f"Hurdle spread\nIRR minus {hurdle_pct:.0f}% (pp)",
             irr_spreads,
-            [_fmt_pct(v) for v in irrs],
-            [C_POSITIVE if v >= 0 else C_NEGATIVE for v in irr_spreads],
+            irr_labels,
+            irr_colors,
         ),
         (
             "Cash recovery\nPayback (years)",
@@ -3365,7 +3375,7 @@ class _PaybackLabel:
 def fig_payback_curves(corpus: EntoTechCorpus, path: Path) -> Path:
     """Cumulative cash-flow trajectories per venture, with the break-even crossing."""
     plans = sorted(
-        bp.load_business_plans().values(),
+        corpus.business_plans.values(),
         key=lambda p: (p.payback_period() if np.isfinite(p.payback_period()) else 99, -p.npv()),
     )
     fig, ax = _styled_ax(
@@ -3576,7 +3586,7 @@ def fig_npv_discount_sensitivity(corpus: EntoTechCorpus, path: Path) -> Path:
     the NPV=0 hurdle line, and each plan's own discount rate marked with a dot at its
     NPV. The x where a curve crosses zero is that venture's IRR.
     """
-    plans = list(bp.load_business_plans().values())
+    plans = list(corpus.business_plans.values())
     rate_steps = int(
         round((NPV_SENSITIVITY_MAX_RATE - NPV_SENSITIVITY_MIN_RATE) / NPV_SENSITIVITY_STEP)
     )
@@ -3631,7 +3641,7 @@ def fig_terminal_value_bracket(corpus: EntoTechCorpus, path: Path) -> Path:
     ambiguous), with a redundant text marker so the cue does not rely on color alone.
     """
     plans = sorted(
-        bp.load_business_plans().values(), key=lambda p: p.npv_with_terminal(), reverse=True
+        corpus.business_plans.values(), key=lambda p: p.npv_with_terminal(), reverse=True
     )
     names = [_short_plan_label(p.name) for p in plans]
     ypos = list(range(len(plans)))
@@ -3749,7 +3759,7 @@ def _build_tam_overlap_waterfall_spec(corpus: EntoTechCorpus) -> WaterfallSpec:
                 color=C_ESTABLISHED,
             )
         )
-    trim_pct = (gross_b - net_b) / gross_b * 100
+    trim_pct = (gross_b - net_b) / gross_b * 100 if gross_b > 0 else 0.0
     return WaterfallSpec(
         title=(
             "Gross vs Net 2024 Market — De-Double-Counting Waterfall\n"
@@ -3781,7 +3791,7 @@ def fig_mirr_vs_irr(corpus: EntoTechCorpus, path: Path) -> Path:
     """
     import math
 
-    plans = [p for p in bp.load_business_plans().values() if math.isfinite(p.irr())]
+    plans = [p for p in corpus.business_plans.values() if math.isfinite(p.irr())]
     names = [p.name for p in plans]
     irrs = [p.irr() * 100 for p in plans]
     mirrs = [p.mirr() * 100 for p in plans]
@@ -3827,7 +3837,7 @@ def fig_experience_curve(corpus: EntoTechCorpus, curve_id: str, path: Path) -> P
     and draws the benchmark line — the figure's takeaway is *when* parity arrives under
     the stated learning rate, not whether it is assumed.
     """
-    curve = lc.load_learning_curves()[curve_id]
+    curve = corpus.learning_curves[curve_id]
     years = list(range(curve.base_year, HORIZON_YEAR + 1))
     costs = [curve.cost_in_year(y) for y in years]
     py = curve.parity_year()

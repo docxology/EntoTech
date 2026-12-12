@@ -1,20 +1,35 @@
 """Tests for figure generation (real inputs; renders real PNGs to tmp_path)."""
 
 import re
+from dataclasses import replace
 
 import matplotlib.image as mpimg
+import matplotlib.pyplot as plt
 import numpy as np
 import pytest
+from matplotlib.colors import to_rgba
 
 from entotech import analysis as an
 from entotech import business_plan as bp
 from entotech import figure_quality, figure_validation, figures
+from entotech import learning_curve as lc
 from entotech import tech_tree as tt
 from entotech.corpus import EntoTechCorpus
 
 
 def _load_validate_figures():
     return figure_validation
+
+
+def _capture_saved_figure(monkeypatch):
+    captured = {}
+
+    def _capture(fig, path):
+        captured["fig"] = fig
+        return path
+
+    monkeypatch.setattr(figures, "_save", _capture)
+    return captured
 
 
 def _nonzero_png(path) -> bool:
