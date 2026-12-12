@@ -8,14 +8,21 @@
     "uv run python scripts/build_manuscript.py"
   ],
   "citation_file": "CITATION.cff",
-  "doi": "forthcoming",
-  "generated_utc": "2026-12-09T21:04:46+00:00",
-  "manuscript_markdown_sha256": "9afef613b07e156a4343de4568a277086c09c6c85b718d52b48655b1fb1f4eb3",
+  "doi": "10.5281/zenodo.25130683",
+  "generated_utc": "2026-12-12T17:00:04+00:00",
+  "manuscript_markdown_sha256": "f48537ea972f0030860fddb5253000f02c02fcf86d0ac9c88fd09965312e69b7",
   "manuscript_version": "0.1.0",
   "page_count": 112,
-  "pdf_sha256": "0ea54e8fb15c8b9f3afe44a88fc644248b3a3ec4d61b3443bc7d1b6d9385609b",
-  "pdf_size_bytes": 8303381,
-  "source_head": "7454bc456ca2a923c272af7d78524503165a3d9e",
+  "pdf_sha256": "1fa0bc3c1bf742b66ad680519c406a40c6be1367460f0369631db43a7625a529",
+  "pdf_size_bytes": 8303814,
+  "source_dirty": false,
+  "source_head": "40691cde4d26b5c455eb494cf8692546e2af7fd1",
   "title": "Entomology Technology (EntoTech): A Quantitative Cross-Sector Analysis and Business-Diligence Framework",
+  "tool_versions": {
+    "matplotlib": "3.11.2",
+    "pandoc": "pandoc 3.14",
+    "python": "3.15.2",
+    "xelatex": "XeTeX 3.141592653-2.6-0.999998 (TeX Live 2026)"
+  },
   "visual_abstract_count": 4
 }

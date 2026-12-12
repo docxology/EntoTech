@@ -18,13 +18,13 @@ publication target is a 112-page PDF.
 
 ## Publication packet
 
-The native edition's local publication packet is audited by
+The native edition's publication packet is audited by
 [`scripts/audit_publication_readiness.py`](../../scripts/audit_publication_readiness.py),
-which reports local readiness separately from the external actions. Citation
-metadata lives in [`CITATION.cff`](../../CITATION.cff), and the handoff record is
-[`docs/publication_readiness.md`](../publication_readiness.md). External
-Cross-Forge/Advisor sign-off and DOI assignment remain pending and are not
-claimed here.
+which separates local findings from handoff actions. Citation metadata lives in
+[`CITATION.cff`](../../CITATION.cff) and [`.zenodo.json`](../../.zenodo.json); the
+assigned DOI is
+[10.5281/zenodo.25130683](https://doi.org/10.5281/zenodo.25130683). The handoff
+record is [`docs/publication_readiness.md`](../publication_readiness.md).
 
 ## Usage
 

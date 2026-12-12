@@ -354,7 +354,8 @@ Nine rows required no value change; six required a source-string or reference-te
 correction.
 
 **The 36-advisory receipt caveat.** The research pass that produced this register also
-produced a row-level Template Stage-04 advisory report covering **36 advisories**.
+produced a row-level advisory report from an earlier render-lane review covering
+**36 advisories**.
 That receipt is not retained in this repository. Only the 15 citation keys and their
 16 URLs can be reconciled against retained repo artifacts; the remaining advisory
 rows are not reproducible from this repository and are not asserted here.

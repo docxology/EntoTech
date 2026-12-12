@@ -1,7 +1,7 @@
 # Local sector-depth audit configuration.
 # These rows do not introduce market values or external validation claims. They
-# bind existing analytical artifacts to sectors so ento-5 can surface which
-# sectors are deeply modeled and which remain coverage worklists.
+# bind existing analytical artifacts to sectors so the sector-depth audit can
+# surface which sectors are deeply modeled and which remain coverage worklists.
 meta:
   note: >-
     Methodological thresholds and artifact links for analysis.sector_depth_audit().

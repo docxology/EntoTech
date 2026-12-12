@@ -27,13 +27,13 @@
 - **Local packet ready:** `scripts/audit_publication_readiness.py --check`
   reports `local_ready: true` with zero local findings for the 112-page PDF
   (four front-matter visual abstracts, 37 numbered body figures).
-- **External actions pending:** Cross-Forge/Advisor sign-off, DOI assignment, and
-  archive deposit are not completed and are not claimed. The audit reports them
-  separately from local findings; see
+- **Publication record:** DOI
+  [10.5281/zenodo.25130683](https://doi.org/10.5281/zenodo.25130683) assigned;
+  the Zenodo deposit of version 0.1.0 is complete. See
   [publication readiness](../publication_readiness.md).
 - **Citation metadata:** [`CITATION.cff`](../../CITATION.cff) carries the title,
-  author/ORCID, version 0.1.0, release date 2026-12-09, and license; the release
-  manifest records manuscript version, DOI state, and the citation file.
+  author/ORCID, version 0.1.0, release date 2026-12-09, license, and DOI;
+  [`.zenodo.json`](../../.zenodo.json) carries the Zenodo deposit metadata.
 
 ## Front matter and publication target
 
@@ -49,6 +49,6 @@
 ## Edition checks
 
 The standalone build produces the native PDF (112 pages at the reviewed target)
-and HTML under the project’s release gates. The separate Template edition awaits
-evidence reconciliation for numeric references and source annotations.
+and HTML under the project’s release gates. The Template sidecar is an optional
+render lane; the native edition is the publication packet.
 [Build instructions](../quickstart.md)

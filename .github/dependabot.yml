@@ -3,8 +3,6 @@
 # Each entry names a directory that carries an alert-bearing manifest, or the workflow
 # directory when the tree tracks workflow files. Nothing is globbed; nothing inactive is
 # named. The archive directory review found no dependency manifests to include.
-# Hosted CI cannot run here (private-partition billing lapse); the shape below is validated
-# locally against the tracked tree before merge.
 version: 2
 updates:
   - package-ecosystem: "pip"
@@ -18,3 +16,11 @@ updates:
     groups:
       python:
         patterns: ["*"]
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "UTC"
+    open-pull-requests-limit: 5

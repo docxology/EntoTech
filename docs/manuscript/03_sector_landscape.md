@@ -38,7 +38,7 @@ Sectors are split into **established** (TRL ≥ 5, proven markets) and **frontie
 
 ## 3.2 Sector Evidence-Depth Audit
 
-The `ento-5` expansion adds a local sector-depth audit. It asks a narrower
+The sector-depth expansion adds a local depth audit. It asks a narrower
 question than the market table: for each sector, has the framework built enough
 local analytical surface to support deeper due diligence? The score comes from
 `analysis.sector_depth_audit()` and the MODEL-tagged conventions in

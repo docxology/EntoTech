@@ -284,6 +284,48 @@ def test_sector_depth_link_non_string_sector_ids_raises(corpus, tmp_path, monkey
         an.sector_depth_audit(corpus)
 
 
+def test_sector_depth_meta_unknown_key_raises(corpus, tmp_path, monkeypatch):
+    raw = yaml.safe_load(an.SECTOR_DEPTH_YAML.read_text(encoding="utf-8"))
+    raw["meta"]["unexpected"] = "typo"
+    p = tmp_path / "sector_depth.yaml"
+    p.write_text(yaml.safe_dump(raw), encoding="utf-8")
+    monkeypatch.setattr(an, "SECTOR_DEPTH_YAML", p)
+    with pytest.raises(ValueError, match="unknown keys"):
+        an.sector_depth_audit(corpus)
+
+
+def test_sector_depth_non_mapping_thresholds_raises(corpus, tmp_path, monkeypatch):
+    raw = yaml.safe_load(an.SECTOR_DEPTH_YAML.read_text(encoding="utf-8"))
+    raw["thresholds"] = ["not", "a", "mapping"]
+    p = tmp_path / "sector_depth.yaml"
+    p.write_text(yaml.safe_dump(raw), encoding="utf-8")
+    monkeypatch.setattr(an, "SECTOR_DEPTH_YAML", p)
+    with pytest.raises(ValueError, match="thresholds must be a mapping"):
+        an.sector_depth_audit(corpus)
+
+
+@pytest.mark.parametrize("key", ["model_id", "sector_ids", "rationale"])
+def test_sector_depth_link_missing_key_raises(corpus, tmp_path, monkeypatch, key):
+    raw = yaml.safe_load(an.SECTOR_DEPTH_YAML.read_text(encoding="utf-8"))
+    del raw["fermi_model_sector_links"][0][key]
+    p = tmp_path / "sector_depth.yaml"
+    p.write_text(yaml.safe_dump(raw), encoding="utf-8")
+    monkeypatch.setattr(an, "SECTOR_DEPTH_YAML", p)
+    with pytest.raises(ValueError, match=key):
+        an.sector_depth_audit(corpus)
+
+
+def test_sector_depth_link_duplicate_sector_ids_raises(corpus, tmp_path, monkeypatch):
+    raw = yaml.safe_load(an.SECTOR_DEPTH_YAML.read_text(encoding="utf-8"))
+    link = raw["fermi_model_sector_links"][0]
+    link["sector_ids"] = [link["sector_ids"][0], link["sector_ids"][0]]
+    p = tmp_path / "sector_depth.yaml"
+    p.write_text(yaml.safe_dump(raw), encoding="utf-8")
+    monkeypatch.setattr(an, "SECTOR_DEPTH_YAML", p)
+    with pytest.raises(ValueError, match="duplicates"):
+        an.sector_depth_audit(corpus)
+
+
 def test_sector_depth_audit_scores_local_analysis_coverage(corpus):
     rows = an.sector_depth_audit(corpus)
     by_id = {row.sector_id: row for row in rows}
@@ -509,9 +551,25 @@ def test_market_cap_allocation_zero_markets_raises():
         an.portfolio_allocation(c, method="market_cap")
 
 
-def test_water_fill_cap_empty_returns_empty():
-    # Degenerate empty-weight input short-circuits to {}.
-    assert an._water_fill_cap({}, 0.5) == {}
+def test_water_fill_cap_rejects_empty_weights():
+    with pytest.raises(ValueError, match="empty"):
+        an._water_fill_cap({}, 0.5)
+
+
+def test_water_fill_cap_rejects_zero_sum_weights():
+    with pytest.raises(ValueError, match="positive finite total"):
+        an._water_fill_cap({"a": 0.0, "b": 0.0}, 0.5)
+
+
+def test_water_fill_cap_unnormalized_input_cannot_reinflate_capped_weights():
+    # Raw mass 0.42: normalizing only at the end would scale the capped 0.35 up
+    # to ~0.83 and blow through the cap; the fill must normalize first.
+    w = an._water_fill_cap({"a": 0.4, "b": 0.01, "c": 0.01}, 0.35)
+    assert sum(w.values()) == pytest.approx(1.0)
+    assert all(value <= 0.35 + 1e-12 for value in w.values())
+    assert w["a"] == pytest.approx(0.35)
+    assert w["b"] == pytest.approx(0.325)
+    assert w["c"] == pytest.approx(0.325)
 
 
 def test_aggregate_mc_degenerate_band_is_deterministic():
@@ -610,6 +668,22 @@ def test_evidence_quality_audit_is_ordered_and_bounded(corpus):
 def test_evidence_quality_audit_marks_old_records(corpus):
     rows = an.evidence_quality_audit(corpus, as_of=date(2030, 1, 1))
     assert all(row.stale_record_count == row.record_count for row in rows)
+
+
+def test_evidence_quality_audit_defaults_to_configured_snapshot(corpus, monkeypatch):
+    # Default as_of must follow the configured methodology snapshot, not today.
+    # A far-future snapshot makes every record stale, a state today never produces.
+    snapshot = date(2030, 1, 1)
+    monkeypatch.setattr(an, "EVIDENCE_AS_OF", snapshot)
+    default = an.evidence_quality_audit(corpus)
+    assert default == an.evidence_quality_audit(corpus, as_of=snapshot)
+    assert all(row.stale_record_count == row.record_count for row in default)
+
+
+def test_evidence_quality_audit_falls_back_to_today_without_snapshot(corpus, monkeypatch):
+    monkeypatch.setattr(an, "EVIDENCE_AS_OF", None)
+    default = an.evidence_quality_audit(corpus)
+    assert default == an.evidence_quality_audit(corpus, as_of=date.today())
 
 
 # ── capability_reach_scores ────────────────────────────────────────────────────

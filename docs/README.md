@@ -35,7 +35,7 @@ uv run pytest              # testpaths = ["tests"]
 - [formal_methods.md](formal_methods.md) — Lean formalization notes
 - [market_research_dossier.md](market_research_dossier.md) — market research grounding
 - [market_source_reconciliation.md](market_source_reconciliation.md) — vendor-source access, edition, and correction ledger
-- [publication_readiness.md](publication_readiness.md) — local packet status, local gate results, and the external actions that remain
+- [publication_readiness.md](publication_readiness.md) — release record, local gate results, and the future-release workflow
 - [quickstart.md](quickstart.md) — getting started
 - [testing_philosophy.md](testing_philosophy.md) — test approach
 - [visualization_guide.md](visualization_guide.md) — figures and visuals
@@ -44,8 +44,8 @@ uv run pytest              # testpaths = ["tests"]
 
 The [standalone build](quickstart.md#standalone-build) produces the native
 Markdown, HTML and PDF. The [Template sidecar](quickstart.md#template-sidecar)
-stages the resolved Markdown. A Template edition still needs a pinned render
-and a validation receipt for that staged source.
+stages the resolved Markdown as an optional render lane; the native edition is
+the publication packet.
 
 The reviewed snapshot in [`release/`](../release/README.md) is a 112-page PDF
 whose front matter is explicit: the single cover graphical abstract on page 1,
@@ -54,7 +54,8 @@ numbered body figures. The [visualization guide](visualization_guide.md) describ
 the figure, caption, and provenance contract behind that ordering.
 
 Citation metadata for the reviewed edition is in
-[`CITATION.cff`](../CITATION.cff) (manuscript version 0.1.0); the DOI is
-forthcoming and not yet assigned. The [publication readiness](publication_readiness.md)
-page records the local packet status and the external sign-off, DOI, and archive
-actions that remain.
+[`CITATION.cff`](../CITATION.cff) and [`.zenodo.json`](../.zenodo.json):
+manuscript version 0.1.0, DOI
+[10.5281/zenodo.25130683](https://doi.org/10.5281/zenodo.25130683). The
+[publication readiness](publication_readiness.md) page records the release gates,
+artifact identity, and the future-release workflow.

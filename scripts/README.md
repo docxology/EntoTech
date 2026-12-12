@@ -32,9 +32,9 @@ renamed figures cannot survive a re-render.
 The publication audit splits its report in two. `findings` are local defects a
 maintainer can fix in this checkout — citation/manifest identity drift, a stale
 release checksum, or a PDF that does not carry the manuscript title — and
-`--check` fails only on those. `external_actions` are the steps that cannot be
-completed truthfully here (Cross-Forge/Advisor sign-off, DOI assignment, archive
-deposit, Template edition validation); they are reported for the handoff and are
+`--check` fails only on those. `external_actions` are standing publication steps
+that a future release still needs (DOI registration for a version without one,
+Zenodo archiving, edition validation); they are reported for the handoff and are
 never counted as local failures. `local_ready` is true exactly when `findings`
 is empty.
 
