@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
       - name: Read the pinned Python version
         id: python
         run: echo "version=$(cat .python-version)" >> "$GITHUB_OUTPUT"
@@ -43,7 +43,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
       - name: Read the pinned Python version
         id: python
         run: echo "version=$(cat .python-version)" >> "$GITHUB_OUTPUT"
@@ -82,7 +82,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
       - name: Read the pinned Python version
         id: python
         run: echo "version=$(cat .python-version)" >> "$GITHUB_OUTPUT"
