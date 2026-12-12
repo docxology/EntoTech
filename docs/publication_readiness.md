@@ -20,28 +20,26 @@ actions remain for this release.
 | Citation metadata | [`CITATION.cff`](../CITATION.cff) and [`.zenodo.json`](../.zenodo.json) |
 | Release PDF | [`release/EntoTech-manuscript.pdf`](../release/EntoTech-manuscript.pdf) |
 | Release record | [`release/manifest.json`](../release/manifest.json) and [`release/SHA256SUMS`](../release/SHA256SUMS) |
-| PDF extent | 112 pages; 8,303,381 bytes |
-| PDF SHA-256 | `0ea54e8fb15c8b9f3afe44a88fc644248b3a3ec4d61b3443bc7d1b6d9385609b` |
+| PDF extent | 112 pages; 8,303,814 bytes |
+| PDF SHA-256 | `1fa0bc3c1bf742b66ad680519c406a40c6be1367460f0369631db43a7625a529` |
 | Visuals | One cover graphical abstract, four full-page visual abstracts on pages 2–5, and 37 numbered body figures |
 
 The release manifest is the authoritative record of the PDF byte count, page
 count, SHA-256 digest, body-figure count, visual-abstract count, manuscript
 version, and citation file. `SHA256SUMS` covers the PDF and manifest. The
-tracked PDF was typeset before the DOI was assigned, so its title page carries
-the pre-assignment identifier placeholder; `CITATION.cff`, `.zenodo.json`, and
-the Zenodo record carry the assigned DOI.
+tracked PDF carries the assigned DOI on its title page; `CITATION.cff`,
+`.zenodo.json`, and the Zenodo record carry the same identifier.
 
 ## Local gate
 
-The complete release sequence was last run on 2026-12-09. The publication audit
-is the final local check: `local_ready: true` and zero findings. The table
-retains the 2026-12-09 gate results.
+The complete release sequence was last run on 2026-12-12. The publication audit
+is the final local check: `local_ready: true` and zero findings.
 
 | Check | Command | Result |
 | --- | --- | --- |
 | Publication packet | `uv run python scripts/audit_publication_readiness.py --check` | 0 local findings |
-| Test suite | `uv run pytest --cov=src/entotech --cov-fail-under=90` | 91.80% coverage; full suite green |
-| Type checking | `uv run mypy src scripts tests` | Clean over 78 files |
+| Test suite | `uv run pytest --cov=src/entotech --cov-fail-under=90` | 92.44% coverage; full suite green |
+| Type checking | `uv run mypy src scripts tests` | Clean over 79 files |
 | Lint and format | `uv run ruff check .` and `uv run ruff format --check .` | Clean |
 | Formal core | `lake build` | Successful, 5 jobs |
 | Figure manifest | `uv run python scripts/validate_figures.py` | 38 valid entries |
@@ -51,9 +49,7 @@ retains the 2026-12-09 gate results.
 | PDF front matter | `pdftotext` page checks | Abstract pages 2–5; Contents page 6 |
 
 The PDF carries the manuscript title, author, subject, and keywords as document
-metadata. The DOI is assigned in the citation metadata and the Zenodo record;
-the tracked PDF's title page was built before assignment and carries the
-placeholder.
+metadata, and the assigned DOI appears in the title-page citation block.
 
 ## What the packet contains
 
@@ -113,7 +109,7 @@ lake build
 
 ## Release record
 
-- **Local publication audit:** 2026-12-09, `local_ready: true`, zero local
+- **Local publication audit:** 2026-12-12, `local_ready: true`, zero local
   findings. The exact report is reproducible with the publication audit command
   above.
 - **DOI:** assigned as 10.5281/zenodo.25130683 for manuscript version 0.1.0.
