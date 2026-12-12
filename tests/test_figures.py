@@ -1005,3 +1005,139 @@ def test_biomimetic_figure_entries_have_editorial_briefs():
             "review_focus",
         ):
             assert entry.editorial_brief[field].strip(), f"Fig {number} missing {field}"
+
+
+# --------------------------------------------------------------------------- #
+# Corpus-sourced plans/curves and zero-denominator guards (regressions).
+# --------------------------------------------------------------------------- #
+@pytest.mark.parametrize(
+    "renderer",
+    [
+        figures.fig_business_plan_comparison,
+        figures.fig_payback_curves,
+        figures.fig_npv_discount_sensitivity,
+        figures.fig_terminal_value_bracket,
+        figures.fig_mirr_vs_irr,
+    ],
+)
+def test_business_plan_figures_plot_corpus_plans_without_reloading_yaml(
+    monkeypatch, tmp_path, renderer
+):
+    corpus = EntoTechCorpus.load()
+
+    def _reload(*_args, **_kwargs):
+        raise AssertionError(f"{renderer.__name__} reloaded business plans from YAML")
+
+    monkeypatch.setattr(bp, "load_business_plans", _reload)
+    assert _nonzero_png(renderer(corpus, tmp_path / f"{renderer.__name__}.png"))
+
+
+def test_experience_curve_plots_corpus_learning_curve_without_reloading_yaml(monkeypatch, tmp_path):
+    corpus = EntoTechCorpus.load()
+
+    def _reload(*_args, **_kwargs):
+        raise AssertionError("fig_experience_curve reloaded learning curves from YAML")
+
+    monkeypatch.setattr(lc, "load_learning_curves", _reload)
+    png = figures.fig_experience_curve(corpus, "insect_feed_meal", tmp_path / "ec.png")
+    assert _nonzero_png(png)
+
+
+def test_business_plan_comparison_nonfinite_irr_is_neutral_zero_width(monkeypatch, tmp_path):
+    corpus = EntoTechCorpus.load()
+    plans = sorted(corpus.business_plans.values(), key=lambda p: p.npv(), reverse=True)
+    target = plans[0]
+    finite_irr = bp.BusinessPlan.irr
+    monkeypatch.setattr(
+        bp.BusinessPlan,
+        "irr",
+        lambda self: float("nan") if self.id == target.id else finite_irr(self),
+    )
+    captured = _capture_saved_figure(monkeypatch)
+    figures.fig_business_plan_comparison(corpus, tmp_path / "bpc.png")
+    fig = captured["fig"]
+    try:
+        ax = fig.axes[1]
+        widths = [patch.get_width() for patch in ax.patches]
+        labels = [text.get_text() for text in ax.texts]
+        colors = [to_rgba(patch.get_facecolor()) for patch in ax.patches]
+        hurdle_pct = figures.BUSINESS_PLAN_HURDLE_RATE * 100
+        assert labels.count("  n/a") == 1
+        assert not any("nan" in label.lower() for label in labels)
+        for index, plan in enumerate(plans):
+            if plan.id == target.id:
+                assert widths[index] == 0.0
+                assert colors[index] == to_rgba("#777777")
+                continue
+            irr = plan.irr() * 100
+            assert widths[index] == irr - hurdle_pct
+            assert f"  {figures._fmt_pct(irr)}" in labels
+            assert colors[index] == to_rgba(
+                figures.C_POSITIVE if irr - hurdle_pct >= 0 else figures.C_NEGATIVE
+            )
+    finally:
+        plt.close(fig)
+
+
+def test_market_cagr_bubble_zero_market_sizes_keep_finite_areas(monkeypatch, tmp_path):
+    corpus = EntoTechCorpus.load()
+    df = corpus.summary_table().copy()
+    df["market_2024_musd"] = 0.0
+    monkeypatch.setattr(EntoTechCorpus, "summary_table", lambda _self: df)
+    captured = _capture_saved_figure(monkeypatch)
+    figures.fig_market_cagr_bubble(corpus, tmp_path / "bubble.png")
+    fig = captured["fig"]
+    try:
+        sizes = np.concatenate([c.get_sizes() for c in fig.axes[0].collections])
+        assert sizes.size == len(df)
+        assert np.all(np.isfinite(sizes))
+    finally:
+        plt.close(fig)
+
+
+def test_market_composition_zero_total_market_keeps_finite_shares(monkeypatch, tmp_path):
+    corpus = EntoTechCorpus.load()
+    df = corpus.summary_table().copy()
+    df["market_2024_musd"] = 0.0
+    monkeypatch.setattr(EntoTechCorpus, "summary_table", lambda _self: df)
+    captured = _capture_saved_figure(monkeypatch)
+    figures.fig_market_composition(corpus, tmp_path / "composition.png")
+    fig = captured["fig"]
+    try:
+        ax = fig.axes[0]
+        assert all(np.all(np.isfinite(line.get_ydata())) for line in ax.lines)
+        assert not any("nan" in text.get_text().lower() for text in ax.texts)
+    finally:
+        plt.close(fig)
+
+
+def test_risk_return_zero_market_sizes_keep_finite_areas(monkeypatch, tmp_path):
+    corpus = EntoTechCorpus.load()
+    rows = [replace(row, market_2024_musd=0.0) for row in an.sector_risk_return(corpus)]
+    monkeypatch.setattr(an, "sector_risk_return", lambda _corpus: rows)
+    captured = _capture_saved_figure(monkeypatch)
+    figures.fig_risk_return(corpus, tmp_path / "risk_return.png")
+    fig = captured["fig"]
+    try:
+        sizes = np.concatenate([c.get_sizes() for c in fig.axes[0].collections])
+        assert sizes.size == len(rows)
+        assert np.all(np.isfinite(sizes))
+    finally:
+        plt.close(fig)
+
+
+def test_tam_overlap_waterfall_spec_guards_zero_gross_market(monkeypatch):
+    corpus = EntoTechCorpus.load()
+    monkeypatch.setattr(EntoTechCorpus, "total_market_2024", lambda _self: 0.0)
+    spec = figures._build_tam_overlap_waterfall_spec(corpus)
+    assert spec.open_b == 0.0
+    assert "trim ~0.0%" in spec.title
+
+
+def test_link_figure_references_links_oxford_comma_final_item():
+    linked = figures.link_figure_references("Figures 1, 2, and 3 frame the landscape.")
+    assert linked == (
+        "Figures [1](#figure-01), [2](#figure-02), and [3](#figure-03) frame the landscape."
+    )
+    # Single-reference matching is unchanged by the separator extension.
+    assert figures.link_figure_references("Figure 4 wins.") == "[Figure 4](#figure-04) wins."

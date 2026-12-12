@@ -62,8 +62,8 @@ DOI_ACTION = (
     f'Assign a DOI and replace "{FORTHCOMING_DOI}" in docs/manuscript/config.yaml; '
     "rebuild and repackage"
 )
-DEPOSIT_ACTION = (
-    "Deposit the release PDF, manifest, and CITATION.cff in the chosen publication archive"
+ARCHIVE_ACTION = (
+    "Archive each future release (PDF, manifest, CITATION.cff) in Zenodo and cite its version DOI"
 )
 TEMPLATE_ACTION = (
     "Validate any template-based edition submitted separately; the PDF in this "

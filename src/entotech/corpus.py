@@ -114,6 +114,9 @@ class EntoTechCorpus:
         unknown_proj = set(proj) - sector_ids
         if unknown_proj:
             raise ValueError(f"projections reference unknown sectors: {sorted(unknown_proj)}")
+        missing_proj = sector_ids - set(proj)
+        if missing_proj:
+            raise ValueError(f"missing projection params for sectors: {sorted(missing_proj)}")
         unknown_plan = {p.sector for p in plans.values()} - sector_ids
         if unknown_plan:
             raise ValueError(f"business plans reference unknown sectors: {sorted(unknown_plan)}")

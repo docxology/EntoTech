@@ -126,7 +126,7 @@ def validate_meta(
     unknown = sorted(set(raw) - allowed_keys)
     if unknown:
         raise ValueError(f"{path.name}.meta unknown keys: {unknown}")
-    checked_strings = string_keys if string_keys is not None else set(raw)
+    checked_strings = string_keys if string_keys is not None else set(raw) - (int_keys or set())
     for key in checked_strings & set(raw):
         if not isinstance(raw[key], str) or not raw[key].strip():
             raise ValueError(f"{path.name}.meta.{key} must be a non-empty string")
