@@ -51,6 +51,18 @@ def test_documentation_contract_audit_passes_current_repo():
     assert "docs/visualization_guide.md" in report["docs_checked"]
 
 
+def test_manuscript_index_points_to_the_figure_list_build_instructions():
+    docs = Path(__file__).resolve().parents[1] / "docs"
+    index = (docs / "manuscript" / "README.md").read_text(encoding="utf-8")
+    figure_section = index.partition("## Front matter and figures\n")[2].partition("\n## ")[0]
+    assert "(../quickstart.md#standalone-build)" in figure_section
+    assert "(_generated/" not in figure_section
+
+    quickstart = (docs / "quickstart.md").read_text(encoding="utf-8")
+    build_section = quickstart.partition("## Standalone build\n")[2].partition("\n## ")[0]
+    assert "scripts/generate_manuscript_variables.py" in build_section
+
+
 def test_hierarchical_agent_guidance_contracts_are_present():
     root = Path(__file__).resolve().parents[1]
     required_terms = {
