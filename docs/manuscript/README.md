@@ -12,8 +12,9 @@ Files: `00_executive_summary.md`, `01_introduction.md`, `02_methodology.md`, `02
 The PDF opens with a redesigned cover carrying a graphical abstract. Four
 full-page visual abstracts follow on PDF pages 2–5, before the Contents; they are
 front matter rather than numbered body figures and render to `output/abstracts/`.
-The 37 numbered body figures render to `output/figures/` and are catalogued in
-the generated [`list_of_figures.md`](_generated/list_of_figures.md). The reviewed
+The 37 numbered body figures render to `output/figures/`. The
+[standalone build instructions](../quickstart.md#standalone-build) show how to
+generate their catalog at `_generated/list_of_figures.md`. The reviewed
 publication target is a 112-page PDF.
 
 ## Publication packet
