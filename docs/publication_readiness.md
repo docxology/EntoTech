@@ -20,8 +20,8 @@ actions remain for this release.
 | Citation metadata | [`CITATION.cff`](../CITATION.cff) and [`.zenodo.json`](../.zenodo.json) |
 | Release PDF | [`release/EntoTech-manuscript.pdf`](../release/EntoTech-manuscript.pdf) |
 | Release record | [`release/manifest.json`](../release/manifest.json) and [`release/SHA256SUMS`](../release/SHA256SUMS) |
-| PDF extent | 113 pages; 8,304,242 bytes |
-| PDF SHA-256 | `78a107e7bd90ddc1296577546331fe014abbeb4aa4f576becb18bfccb1756586` |
+| PDF extent | 113 pages; 8,307,663 bytes |
+| PDF SHA-256 | `14709c72bb78f00521f20fcdc9b3f3046e4490447de8abedee3ef1989957582b` |
 | Visuals | One cover graphical abstract, four full-page visual abstracts on pages 2–5, and 37 numbered body figures |
 
 The release manifest is the authoritative record of the PDF byte count, page
@@ -32,7 +32,7 @@ tracked PDF carries the assigned DOI on its title page; `CITATION.cff`,
 
 ## Local gate
 
-The complete release sequence was last run on 2026-12-12. The publication audit
+The complete release sequence was last run on 2026-12-23. The publication audit
 is the final local check: `local_ready: true` and zero findings.
 
 | Check | Command | Result |
@@ -109,12 +109,18 @@ lake build
 
 ## Release record
 
-- **Local publication audit:** 2026-12-12, `local_ready: true`, zero local
+- **Local publication audit:** 2026-12-23, `local_ready: true`, zero local
   findings. The exact report is reproducible with the publication audit command
   above.
 - **DOI:** assigned as 10.5281/zenodo.25130683 for manuscript version 0.1.0.
 - **Archive deposit:** the release PDF, manifest, and citation metadata are
   deposited in the Zenodo record for this DOI.
+- **Review remediation:** the 2026-12-23 local revision resolves the #19
+  publication-review blockers in the manuscript source (reproducibility link,
+  canonical headline values, assistance disclosure and acknowledgments, and
+  non-advice scope). The Zenodo record still holds the original 9 December 2026
+  deposit; depositing this revised PDF and obtaining coauthor approval for public
+  posting remain external handoff actions.
 
 How to cite: use [`CITATION.cff`](../CITATION.cff), the release PDF, and the DOI
 [10.5281/zenodo.25130683](https://doi.org/10.5281/zenodo.25130683).
