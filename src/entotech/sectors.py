@@ -16,6 +16,7 @@ from .provenance import Metric, parse_metric
 
 SECTORS_TOP_KEYS = {"meta", "sectors"}
 SECTOR_META_KEYS = {"unit", "base_year", "horizon_year", "note"}
+_SUBSECTOR_TOTAL_TOLERANCE = 1e-9
 SUBSECTOR_KEYS = {"id", "name", "market_size_2024", "cagr"}
 SECTOR_KEYS = {
     "id",
@@ -146,6 +147,23 @@ def _validate_market_cagr(sid: str, market: float, cagr: float) -> None:
         raise ValueError(f"{sid}.cagr must be non-negative, got {cagr}")
 
 
+def _validate_subsector_scope(sid: str, market: float, subsectors: list[Subsector]) -> None:
+    """Reject a subsector split that exceeds the parent sector total.
+
+    Subsector figures decompose the sector market, so their sum must not exceed
+    the sector figure. A split that overcounts must be reconciled in the data
+    rather than silently double-counted in a bottoms-up roll-up.
+    """
+    if not subsectors:
+        return
+    subsector_total = sum(subsector.market_size_2024 for subsector in subsectors)
+    if subsector_total > market * (1.0 + _SUBSECTOR_TOTAL_TOLERANCE):
+        raise ValueError(
+            f"sector {sid}: subsector market sizes sum to {subsector_total:g}, "
+            f"which exceeds sector market_size_2024 {market:g}"
+        )
+
+
 def _parse_sector(raw: dict) -> Sector:
     if not isinstance(raw, dict):
         raise ValueError("sector must be a mapping")
@@ -185,7 +203,9 @@ def _parse_sector(raw: dict) -> Sector:
     market = parse_metric(raw["market_size_2024"], where=f"sector {sid}.market_size_2024")
     cagr = parse_metric(raw["cagr"], where=f"sector {sid}.cagr")
     trl = parse_metric(raw["trl"], where=f"sector {sid}.trl")
-    _validate_market_cagr(sid, float(market), float(cagr))
+    market_value = float(market)
+    _validate_market_cagr(sid, market_value, float(cagr))
+    _validate_subsector_scope(sid, market_value, subsectors)
     trl_value = float(trl)
     if not trl_value.is_integer() or not 1 <= trl_value <= 9:
         raise ValueError(f"sector {sid}.trl must be an integer in [1, 9], got {trl_value}")

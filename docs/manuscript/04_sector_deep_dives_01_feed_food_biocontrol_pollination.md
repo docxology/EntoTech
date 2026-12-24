@@ -147,7 +147,7 @@ and should not be averaged across them.
 
 | | |
 | --- | --- |
-| **Subsectors** | parasitoids & predators ($2.1B, 12%) · Sterile Insect Technique programs ($0.9B, 15% — no standalone public market figure; estimate) |
+| **Subsectors** | parasitoids & predators ($0.9B, 12%) · Sterile Insect Technique programs ($0.9B, 15% — no standalone public market figure; estimate) |
 | **Business models** | beneficial-insect supply · SIT program services · IPM consulting |
 | **Drivers** | chemical-pesticide restrictions · IPM mandates · organic-acreage growth |
 | **Key risks** | live-product shelf-life/logistics · efficacy variability · registration timelines |

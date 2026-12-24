@@ -83,7 +83,7 @@ sectors:
     subsectors:
       - id: parasitoids_predators
         name: "Parasitoids & predatory insects/mites"
-        market_size_2024: {value: 2100, source: "EntoTech allocation inside beneficial-insect vendor range; predatory mites have vendor anchors (34% revenue share / $388M) but parasitoids remain unbroken-out [MORDOR-BENEFICIAL-INSECTS-2025][FBI-BENEFICIAL-INSECTS-2025][ACAROLOGIA-PREDATORY-MITES-2018]", confidence: low, tag: ESTIMATE}
+        market_size_2024: {value: 900, source: "EntoTech allocation inside the $1.8B macrobial/SIT sector scope (~$0.9B for living beneficials); predatory mites have vendor anchors (34% revenue share / $388M) but parasitoids remain unbroken-out [MORDOR-BENEFICIAL-INSECTS-2025][FBI-BENEFICIAL-INSECTS-2025][ACAROLOGIA-PREDATORY-MITES-2018]", confidence: low, tag: ESTIMATE}
         cagr: {value: 0.12, source: "vendor beneficial-insect CAGR range; predatory-mite split is scope support, not FACT [FBI-BENEFICIAL-INSECTS-2025]", confidence: low, tag: ESTIMATE}
       - id: sit_programs
         name: "Sterile Insect Technique programs"

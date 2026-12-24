@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 from entotech import analysis as an
@@ -49,6 +50,28 @@ def test_documentation_contract_audit_passes_current_repo():
     )
     assert "AGENTS.md" in report["docs_checked"]
     assert "docs/visualization_guide.md" in report["docs_checked"]
+
+
+def test_readme_provenance_scanner_flags_stale_label(tmp_path):
+    audit = _load_doc_audit()
+    corpus = EntoTechCorpus.load()
+    source = Path(__file__).resolve().parents[1] / "README.md"
+    stale, count = re.subn(
+        r"(<!--BEGIN:provenance_fact_share-->).*?(<!--END:provenance_fact_share-->)",
+        r"\1stale\2",
+        source.read_text(encoding="utf-8"),
+        count=1,
+        flags=re.DOTALL,
+    )
+    assert count == 1
+    readme = tmp_path / "README.md"
+    readme.write_text(stale, encoding="utf-8")
+
+    findings = audit.scan_readme_provenance(corpus, path=readme)
+
+    assert len(findings) == 1
+    assert findings[0].contract == "readme_provenance_label"
+    assert "provenance_fact_share" in findings[0].message
 
 
 def test_manuscript_index_points_to_the_figure_list_build_instructions():

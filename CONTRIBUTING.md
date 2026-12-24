@@ -31,6 +31,7 @@ uv run ruff check .
 uv run ruff format --check .
 uv run mypy src scripts tests
 uv run python scripts/audit_rendered_outputs.py --check
+uv run python scripts/sync_readme_provenance.py --check
 uv run python scripts/audit_documentation_contracts.py --check
 uv run python scripts/audit_publication_readiness.py --check
 lake build
@@ -94,6 +95,8 @@ Every command in the clean-checkout sequence is required. In particular:
 - `ruff` and `mypy` enforce style and typing.
 - `audit_rendered_outputs.py --check` rejects unresolved placeholders and
   render-hostile prose.
+- `sync_readme_provenance.py --check` fails when either generated README
+  provenance span is stale.
 - `audit_documentation_contracts.py --check` enforces required docs,
   stale-phrase bans, method grounding, and figure traceability.
 - `audit_publication_readiness.py --check` checks citation metadata, the release

@@ -18,6 +18,7 @@ uv run python scripts/generate_manuscript_variables.py    # derive manuscript nu
 uv run python scripts/build_manuscript.py                 # assemble output/manuscript.{md,html,pdf}
 uv run python scripts/package_release.py                  # copy reviewed PDF to release/ + checksums + manifest
 uv run python scripts/audit_rendered_outputs.py --check   # reject raw tokens / render-hostile prose
+uv run python scripts/sync_readme_provenance.py --check   # fail when README provenance spans are stale
 uv run python scripts/audit_documentation_contracts.py --check
 uv run python scripts/audit_publication_readiness.py --check # local publication findings only; future-release actions reported separately
 uv run pytest --cov=src/entotech --cov-fail-under=90      # real-input suite and coverage

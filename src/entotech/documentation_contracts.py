@@ -3,16 +3,18 @@
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
 
 from entotech import analysis as an
-from entotech import figures
+from entotech import figures, provenance, visualization_scholarship
 from entotech.corpus import EntoTechCorpus
 from entotech.project_paths import FIGURES_DIR, MANUSCRIPT_DIR, PROJECT_ROOT
 
 DOCS_DIR = PROJECT_ROOT / "docs"
+README_PATH = PROJECT_ROOT / "README.md"
 MANIFEST_PATH = FIGURES_DIR / "figure_manifest.json"
 VARIABLES_PATH = MANUSCRIPT_DIR / "_generated" / "variables.json"
 RENDERED_MANUSCRIPT_PATH = PROJECT_ROOT / "output" / "manuscript.md"
@@ -229,6 +231,57 @@ def scan_stale_phrases(
                         excerpt=excerpt,
                     )
                 )
+    return findings
+
+
+def scan_readme_provenance(
+    corpus: EntoTechCorpus,
+    path: Path = README_PATH,
+) -> list[DocumentationFinding]:
+    """Verify README's generated provenance spans match their live sources."""
+    if not path.exists():
+        return []
+    text = path.read_text(encoding="utf-8")
+    expected = (
+        (
+            "provenance_fact_share",
+            provenance.README_FACT_SHARE_BEGIN,
+            provenance.README_FACT_SHARE_END,
+            provenance.provenance_fact_share_label(corpus.provenance_breakdown()),
+        ),
+        (
+            "scholarship_as_of",
+            visualization_scholarship.README_SCHOLARSHIP_AS_OF_BEGIN,
+            visualization_scholarship.README_SCHOLARSHIP_AS_OF_END,
+            visualization_scholarship.scholarship_as_of_label(
+                visualization_scholarship.scholarship_as_of()
+            ),
+        ),
+    )
+    findings: list[DocumentationFinding] = []
+    for label, begin, end, expected_value in expected:
+        match = re.search(re.escape(begin) + r"(.*?)" + re.escape(end), text, flags=re.DOTALL)
+        if match is None:
+            findings.append(
+                DocumentationFinding(
+                    contract="readme_provenance_label",
+                    path=_display_path(path),
+                    line=0,
+                    message=f"README {label} marker span is missing",
+                )
+            )
+        elif match.group(1) != expected_value:
+            findings.append(
+                DocumentationFinding(
+                    contract="readme_provenance_label",
+                    path=_display_path(path),
+                    line=0,
+                    message=(
+                        f"README {label} is stale: found {match.group(1)!r}, "
+                        f"expected {expected_value!r}"
+                    ),
+                )
+            )
     return findings
 
 
@@ -554,6 +607,7 @@ def build_report(corpus: EntoTechCorpus | None = None) -> dict[str, Any]:
         *scan_missing_required_docs(),
         *scan_required_terms(),
         *scan_stale_phrases(prose_sources()),
+        *scan_readme_provenance(corpus),
         *audit_method_traceability(corpus),
     ]
     return {

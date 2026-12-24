@@ -32,6 +32,42 @@ def test_subsector_market_total():
     assert s.subsector_market_total() == pytest.approx(700 + 450 + 200)
 
 
+def test_shipped_subsector_split_never_exceeds_sector_total():
+    for s in load_sectors():
+        assert s.subsector_market_total() <= s.market_size_2024, (
+            f"{s.id} subsectors sum to {s.subsector_market_total()} "
+            f"against a {s.market_size_2024} sector total"
+        )
+
+
+def test_subsector_overcount_raises(tmp_path):
+    p = tmp_path / "overcount.yaml"
+    p.write_text(
+        textwrap.dedent(
+            """
+            sectors:
+              - id: a
+                name: A
+                market_size_2024: {value: 100, source: x, confidence: low, tag: ESTIMATE}
+                cagr: {value: 0.1, source: x, confidence: low, tag: ESTIMATE}
+                trl: {value: 5, source: x, confidence: low, tag: ESTIMATE}
+                subsectors:
+                  - id: one
+                    name: One
+                    market_size_2024: {value: 80, source: x, confidence: low, tag: ESTIMATE}
+                    cagr: {value: 0.1, source: x, confidence: low, tag: ESTIMATE}
+                  - id: two
+                    name: Two
+                    market_size_2024: {value: 50, source: x, confidence: low, tag: ESTIMATE}
+                    cagr: {value: 0.1, source: x, confidence: low, tag: ESTIMATE}
+            """
+        ),
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="exceeds sector market_size_2024"):
+        load_sectors(p)
+
+
 def test_all_metrics_count():
     s = next(s for s in load_sectors() if s.id == "insect_food")
     # 3 sector metrics (market, cagr, trl) + 2 per subsector * 2 subsectors = 7

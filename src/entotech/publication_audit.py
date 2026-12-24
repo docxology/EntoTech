@@ -18,17 +18,17 @@ turned into findings, when absent.
 from __future__ import annotations
 
 import hashlib
-import json
 import re
 import shutil
 import subprocess
 import tomllib
+from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
 from entotech import manuscript_build
-from entotech.config import load_manuscript_config, load_yaml
+from entotech.config import load_json, load_manuscript_config, load_yaml
 from entotech.figures import expected_figure_filenames
 from entotech.project_paths import PROJECT_ROOT
 from entotech.visual_abstracts import (
@@ -37,6 +37,7 @@ from entotech.visual_abstracts import (
 )
 
 CFF_FILENAME = "CITATION.cff"
+ZENODO_FILENAME = ".zenodo.json"
 MANUSCRIPT_CONFIG = Path("docs/manuscript/config.yaml")
 PYPROJECT = Path("pyproject.toml")
 RELEASE_DIR = Path("release")
@@ -72,6 +73,7 @@ TEMPLATE_ACTION = (
 
 _PLACEHOLDER_RE = re.compile(r"\{\{[^{}]*\}\}")
 _SHA256_RE = re.compile(r"[0-9a-fA-F]{64}")
+_COMMIT_SHA_RE = re.compile(r"[0-9a-f]{40}")
 
 
 @dataclass(frozen=True)
@@ -111,14 +113,22 @@ def audit_publication(root: Path = PROJECT_ROOT) -> PublicationAuditReport:
 
     manifest, manifest_findings = _load_manifest(root)
 
-    citation_findings, citation_version = _audit_citation(root, config, pyproject_version, manifest)
+    citation_findings, citation_version, citation = _audit_citation(
+        root, config, pyproject_version, manifest
+    )
     findings.extend(citation_findings)
+
+    zenodo_findings = _audit_zenodo(root, citation, config, manifest)
+    findings.extend(zenodo_findings)
 
     artifact_rel, pdf_path = _resolve_pdf_path(root, manifest)
     pdf_digest = _sha256(pdf_path) if pdf_path.is_file() else None
 
     manifest_findings.extend(_audit_manifest_contents(root, manifest, pdf_path, pdf_digest))
     findings.extend(manifest_findings)
+
+    source_head_findings, source_head_status = _audit_source_head(root, manifest)
+    findings.extend(source_head_findings)
 
     checksum_findings = _audit_checksums(root, pdf_path, pdf_digest)
     findings.extend(checksum_findings)
@@ -131,9 +141,11 @@ def audit_publication(root: Path = PROJECT_ROOT) -> PublicationAuditReport:
 
     checks: dict[str, Any] = {
         "citation_cff": _status(citation_findings),
+        "zenodo_json": _status(zenodo_findings),
         "manuscript_config": _status(config_findings),
         "pyproject": _status(pyproject_findings),
         "release_manifest": _status(manifest_findings),
+        "manifest_source_head": source_head_status,
         "checksums": _status(checksum_findings),
         "pdf": pdf_status,
         "manuscript_placeholders": placeholder_status,
@@ -212,18 +224,10 @@ def _load_manifest(root: Path) -> tuple[dict[str, Any] | None, list[PublicationF
     path = root / RELEASE_DIR / MANIFEST_FILENAME
     display = _display_path(path, root)
     try:
-        data = json.loads(path.read_text(encoding="utf-8"))
+        data = load_json(path)
     except (OSError, ValueError) as exc:
         return None, [
             PublicationFinding("manifest_json", display, f"cannot read release manifest: {exc}")
-        ]
-    if not isinstance(data, dict):
-        return None, [
-            PublicationFinding(
-                "manifest_json",
-                display,
-                f"release manifest must be a JSON object, found {type(data).__name__}",
-            )
         ]
     return data, []
 
@@ -233,13 +237,13 @@ def _audit_citation(
     config: dict[str, Any] | None,
     pyproject_version: str | None,
     manifest: dict[str, Any] | None,
-) -> tuple[list[PublicationFinding], str | None]:
+) -> tuple[list[PublicationFinding], str | None, dict[str, Any] | None]:
     path = root / CFF_FILENAME
     display = _display_path(path, root)
     try:
         citation = load_yaml(path)
     except (OSError, ValueError) as exc:
-        return [PublicationFinding("citation_yaml", display, str(exc))], None
+        return [PublicationFinding("citation_yaml", display, str(exc))], None, None
 
     findings: list[PublicationFinding] = []
 
@@ -346,6 +350,28 @@ def _audit_citation(
             )
         )
 
+    config_authors = _config_author_identities(config)
+    citation_authors = _citation_author_identities(citation)
+    if config_authors is not None:
+        if citation_authors is None:
+            findings.append(
+                PublicationFinding(
+                    "citation_authors",
+                    display,
+                    "authors must be a list of family-names/given-names mappings",
+                )
+            )
+        elif Counter(citation_authors) != Counter(config_authors):
+            findings.append(
+                PublicationFinding(
+                    "citation_authors",
+                    display,
+                    "authors do not match docs/manuscript/config.yaml: "
+                    f"CITATION.cff has {_describe_author_identities(citation_authors)}, "
+                    f"config has {_describe_author_identities(config_authors)}",
+                )
+            )
+
     repository_code = citation.get("repository-code")
     if repository_code != REPOSITORY_CODE:
         findings.append(
@@ -356,7 +382,7 @@ def _audit_citation(
             )
         )
 
-    return findings, version or None
+    return findings, version or None, citation
 
 
 def _is_publication_author(author: object) -> bool:
@@ -367,6 +393,222 @@ def _is_publication_author(author: object) -> bool:
         and author.get("given-names") == AUTHOR_GIVEN
         and author.get("orcid") == AUTHOR_ORCID
     )
+
+
+def _audit_zenodo(
+    root: Path,
+    citation: dict[str, Any] | None,
+    config: dict[str, Any] | None,
+    manifest: dict[str, Any] | None,
+) -> list[PublicationFinding]:
+    """Validate the Zenodo deposit metadata against the citation record."""
+    path = root / ZENODO_FILENAME
+    display = _display_path(path, root)
+    try:
+        zenodo = load_json(path)
+    except (OSError, ValueError) as exc:
+        return [PublicationFinding("zenodo_json", display, f"cannot read Zenodo metadata: {exc}")]
+
+    findings: list[PublicationFinding] = []
+
+    expected_title = (
+        (citation.get("title") if isinstance(citation, dict) else None)
+        or _manuscript_title(root, config)
+        or _mapping_value(manifest, "title")
+    )
+    if expected_title is not None and zenodo.get("title") != expected_title:
+        findings.append(
+            PublicationFinding(
+                "zenodo_title",
+                display,
+                f"title does not match CITATION.cff: found {zenodo.get('title')!r}, "
+                f"expected {expected_title!r}",
+            )
+        )
+
+    citation_version = citation.get("version") if isinstance(citation, dict) else None
+    expected_version = (
+        citation_version if isinstance(citation_version, str) else _paper_value(config, "version")
+    )
+    zenodo_version = zenodo.get("version")
+    if expected_version is not None and str(zenodo_version) != expected_version:
+        findings.append(
+            PublicationFinding(
+                "zenodo_version",
+                display,
+                f"version does not match CITATION.cff: found {zenodo_version!r}, "
+                f"expected {expected_version!r}",
+            )
+        )
+
+    released = citation.get("date-released") if isinstance(citation, dict) else None
+    publication_date = zenodo.get("publication_date")
+    if isinstance(released, str) and str(publication_date) != released:
+        findings.append(
+            PublicationFinding(
+                "zenodo_publication_date",
+                display,
+                f"publication_date does not match CITATION.cff date-released: "
+                f"found {publication_date!r}, expected {released!r}",
+            )
+        )
+
+    expected_license = citation.get("license") if isinstance(citation, dict) else LICENSE_ID
+    zenodo_license = zenodo.get("license")
+    if not (
+        isinstance(zenodo_license, str)
+        and isinstance(expected_license, str)
+        and zenodo_license.strip().lower() == expected_license.strip().lower()
+    ):
+        findings.append(
+            PublicationFinding(
+                "zenodo_license",
+                display,
+                f"license does not match CITATION.cff: found {zenodo_license!r}, "
+                f"expected {expected_license!r}",
+            )
+        )
+
+    citation_authors = _citation_author_identities(citation)
+    creator_identities = _zenodo_creator_identities(zenodo.get("creators"))
+    if citation_authors is not None:
+        if creator_identities is None:
+            findings.append(
+                PublicationFinding(
+                    "zenodo_creators",
+                    display,
+                    "creators must be a list of name mappings",
+                )
+            )
+        elif Counter(creator_identities) != Counter(citation_authors):
+            findings.append(
+                PublicationFinding(
+                    "zenodo_creators",
+                    display,
+                    "creators do not match CITATION.cff authors: "
+                    f"Zenodo has {_describe_author_identities(creator_identities)}, "
+                    f"CITATION.cff has {_describe_author_identities(citation_authors)}",
+                )
+            )
+
+    repository_code = citation.get("repository-code") if isinstance(citation, dict) else None
+    identifiers = _related_identifiers(zenodo.get("related_identifiers"))
+    if isinstance(repository_code, str) and repository_code not in identifiers:
+        findings.append(
+            PublicationFinding(
+                "zenodo_related_identifier",
+                display,
+                f"related_identifiers must include the repository URL {repository_code!r}",
+            )
+        )
+
+    zenodo_doi = zenodo.get("doi")
+    expected_doi = (
+        citation.get("doi") if isinstance(citation, dict) else _paper_value(config, "doi")
+    )
+    if zenodo_doi is not None and isinstance(expected_doi, str) and zenodo_doi != expected_doi:
+        findings.append(
+            PublicationFinding(
+                "zenodo_doi",
+                display,
+                f"doi does not match CITATION.cff: found {zenodo_doi!r}, expected {expected_doi!r}",
+            )
+        )
+
+    return findings
+
+
+def _related_identifiers(raw: object) -> set[str]:
+    if not isinstance(raw, list):
+        return set()
+    identifiers: set[str] = set()
+    for item in raw:
+        if isinstance(item, dict):
+            identifier = item.get("identifier")
+            if isinstance(identifier, str) and identifier.strip():
+                identifiers.add(identifier.strip())
+    return identifiers
+
+
+def _name_tokens(value: str) -> frozenset[str]:
+    return frozenset(token for token in re.split(r"[\s,]+", value.lower()) if token)
+
+
+def _normalize_orcid(value: object) -> str | None:
+    if not isinstance(value, str) or not value.strip():
+        return None
+    normalized = value.strip()
+    for prefix in ("https://orcid.org/", "http://orcid.org/"):
+        if normalized.startswith(prefix):
+            normalized = normalized[len(prefix) :]
+    return normalized
+
+
+def _citation_author_identities(
+    citation: dict[str, Any] | None,
+) -> list[tuple[frozenset[str], str | None]] | None:
+    if not isinstance(citation, dict):
+        return None
+    authors = citation.get("authors")
+    if not isinstance(authors, list):
+        return None
+    identities: list[tuple[frozenset[str], str | None]] = []
+    for author in authors:
+        if not isinstance(author, dict):
+            return None
+        family = author.get("family-names")
+        given = author.get("given-names")
+        if not isinstance(family, str) or not isinstance(given, str):
+            return None
+        identities.append(
+            (_name_tokens(f"{given} {family}"), _normalize_orcid(author.get("orcid")))
+        )
+    return identities
+
+
+def _config_author_identities(
+    config: dict[str, Any] | None,
+) -> list[tuple[frozenset[str], str | None]] | None:
+    if not isinstance(config, dict):
+        return None
+    authors = config.get("authors")
+    if not isinstance(authors, list):
+        return None
+    identities: list[tuple[frozenset[str], str | None]] = []
+    for author in authors:
+        if not isinstance(author, dict):
+            return None
+        name = author.get("name")
+        if not isinstance(name, str) or not name.strip():
+            return None
+        identities.append((_name_tokens(name), _normalize_orcid(author.get("orcid"))))
+    return identities
+
+
+def _zenodo_creator_identities(
+    creators: object,
+) -> list[tuple[frozenset[str], str | None]] | None:
+    if not isinstance(creators, list):
+        return None
+    identities: list[tuple[frozenset[str], str | None]] = []
+    for creator in creators:
+        if not isinstance(creator, dict):
+            return None
+        name = creator.get("name")
+        if not isinstance(name, str) or not name.strip():
+            return None
+        identities.append((_name_tokens(name), _normalize_orcid(creator.get("orcid"))))
+    return identities
+
+
+def _describe_author_identities(
+    identities: list[tuple[frozenset[str], str | None]],
+) -> str:
+    described = []
+    for tokens, orcid in identities:
+        name = " ".join(sorted(tokens))
+        described.append(f"{name} <{orcid}>" if orcid else name)
+    return ", ".join(described)
 
 
 # --------------------------------------------------------------------------- #
@@ -480,6 +722,68 @@ def _audit_manifest_contents(
         )
 
     return findings
+
+
+def _audit_source_head(
+    root: Path, manifest: dict[str, Any] | None
+) -> tuple[list[PublicationFinding], str]:
+    """Verify the manifest's ``source_head`` is a commit reachable from HEAD.
+
+    A recording that points at a commit absent from the current history (for
+    example a squashed-away branch tip) makes the release irreproducible. The
+    check is skipped when git or full history is unavailable (shallow CI clone).
+    """
+    if manifest is None:
+        return [], "skipped"
+
+    display = _display_path(root / RELEASE_DIR / MANIFEST_FILENAME, root)
+    source_head = manifest.get("source_head")
+    if not isinstance(source_head, str) or not _COMMIT_SHA_RE.fullmatch(source_head):
+        return [
+            PublicationFinding(
+                "manifest_source_head",
+                display,
+                f"source_head must be a 40-character commit SHA, found {source_head!r}",
+            )
+        ], "failed"
+
+    git = shutil.which("git")
+    if git is None:
+        return [], "skipped"
+
+    toplevel, top_error = _run([git, "-C", str(root), "rev-parse", "--show-toplevel"])
+    if top_error is not None:
+        return [], "skipped"
+    repo = Path(toplevel.strip())
+
+    shallow, shallow_error = _run([git, "-C", str(repo), "rev-parse", "--is-shallow-repository"])
+    if shallow_error is not None or shallow.strip() == "true":
+        return [], "skipped"
+
+    _, exists_error = _run([git, "-C", str(repo), "cat-file", "-e", f"{source_head}^{{commit}}"])
+    if exists_error is not None:
+        return [
+            PublicationFinding(
+                "manifest_source_head",
+                display,
+                f"source_head {source_head} is not a commit in this repository",
+            )
+        ], "failed"
+
+    _, ancestor_error = _run(
+        [git, "-C", str(repo), "merge-base", "--is-ancestor", source_head, "HEAD"]
+    )
+    if ancestor_error is not None:
+        return [
+            PublicationFinding(
+                "manifest_source_head",
+                display,
+                f"source_head {source_head} is not an ancestor of HEAD; "
+                "the release cannot be reproduced from the current history",
+            )
+        ], "failed"
+
+    return [], "passed"
 
 
 def _audit_checksums(
