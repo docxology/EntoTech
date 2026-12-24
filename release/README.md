@@ -2,7 +2,7 @@
 
 `release/` holds the reviewed publication snapshot. Unlike `output/`, this
 directory is tracked. The only binary here is the built manuscript PDF, a
-112-page release whose front matter carries the cover graphical abstract and
+113-page release whose front matter carries the cover graphical abstract and
 four full-page visual abstracts on pages 2–5. The JSON manifest records the PDF
 checksum, byte size, page count, body-figure count, `visual_abstract_count: 4`
 (for the front-matter abstracts, alongside the 37 numbered body figures),
