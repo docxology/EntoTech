@@ -31,7 +31,8 @@ def _publication_tree(root):
     """Copy a full publication packet into ``root`` for drift tests."""
     (root / "release").mkdir()
     (root / "docs" / "manuscript").mkdir(parents=True)
-    for relative in ("CITATION.cff", ".zenodo.json", "LICENSE", "pyproject.toml"):
+    (root / "data").mkdir()
+    for relative in ("CITATION.cff", ".zenodo.json", "LICENSE", "pyproject.toml", "data/README.md"):
         shutil.copy2(PROJECT_ROOT / relative, root / relative)
     shutil.copy2(PROJECT_ROOT / "docs/manuscript/config.yaml", root / "docs/manuscript/config.yaml")
     shutil.copy2(RELEASE_DIR / "manifest.json", root / "release/manifest.json")
@@ -94,6 +95,7 @@ def test_full_publication_audit_is_locally_ready(report):
     assert report.checks["citation_cff"] == "passed"
     assert report.checks["zenodo_json"] == "passed"
     assert report.checks["release_manifest"] == "passed"
+    assert report.checks["page_count_mentions"] == "passed"
     assert report.checks["manifest_source_head"] == "passed"
     assert report.checks["checksums"] == "passed"
     assert report.checks["manuscript_placeholders"] in {"passed", "skipped"}
@@ -170,6 +172,38 @@ def test_audit_flags_dropped_citation_coauthor(tmp_path):
     assert drifted.local_ready is False
     assert any(finding.check == "citation_authors" for finding in drifted.findings)
     assert not any(finding.check == "citation_author_orcid" for finding in drifted.findings)
+
+
+def test_audit_flags_stale_page_count_in_citation_and_zenodo(tmp_path):
+    root = _publication_tree(tmp_path)
+    citation = _citation()
+    citation["abstract"] = citation["abstract"].replace("113-page", "112-page")
+    (root / "CITATION.cff").write_text(yaml.safe_dump(citation, sort_keys=False), encoding="utf-8")
+    zenodo = _zenodo()
+    zenodo["notes"] = zenodo["notes"].replace("113 pages", "112 pages")
+    (root / ".zenodo.json").write_text(json.dumps(zenodo, indent=2), encoding="utf-8")
+
+    drifted = audit_publication(root)
+
+    assert drifted.local_ready is False
+    page_findings = [
+        finding for finding in drifted.findings if finding.check == "page_count_mention"
+    ]
+    assert {finding.path for finding in page_findings} == {"CITATION.cff", ".zenodo.json"}
+    assert drifted.checks["page_count_mentions"] == "failed"
+
+
+def test_audit_flags_stale_page_count_in_data_readme(tmp_path):
+    root = _publication_tree(tmp_path)
+    (root / "data" / "README.md").write_text("A 112-page release PDF.\n", encoding="utf-8")
+
+    drifted = audit_publication(root)
+
+    assert drifted.local_ready is False
+    assert any(
+        finding.check == "page_count_mention" and finding.path == "data/README.md"
+        for finding in drifted.findings
+    )
 
 
 def test_audit_flags_unreachable_source_head(tmp_path):

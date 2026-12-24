@@ -11,8 +11,9 @@ build commands.
 
 Citation metadata lives in [`CITATION.cff`](../CITATION.cff) and
 [`.zenodo.json`](../.zenodo.json). The assigned DOI is
-[10.5281/zenodo.25130683](https://doi.org/10.5281/zenodo.25130683), which resolves
-to the Zenodo deposit of this release. The handoff record is
+[10.5281/zenodo.25130683](https://doi.org/10.5281/zenodo.25130683); the Zenodo
+record currently hosts the original 9 December 2026 deposit, and the revised
+113-page packet awaits re-deposit. The handoff record is
 [`docs/publication_readiness.md`](../docs/publication_readiness.md): it records
 the local gate pass, artifact identity, and the future-release workflow.
 

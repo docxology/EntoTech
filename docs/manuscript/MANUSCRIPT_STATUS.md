@@ -29,7 +29,8 @@
   (four front-matter visual abstracts, 37 numbered body figures).
 - **Publication record:** DOI
   [10.5281/zenodo.25130683](https://doi.org/10.5281/zenodo.25130683) assigned;
-  the Zenodo deposit of version 0.1.0 is complete. See
+  the original 9 December 2026 deposit is archived. The revised 113-page packet
+  still requires Zenodo re-deposit and coauthor sign-off (issue #19). See
   [publication readiness](../publication_readiness.md).
 - **Citation metadata:** [`CITATION.cff`](../../CITATION.cff) carries the title,
   the three authors and their ORCIDs, version 0.1.0, release date 2026-12-09,

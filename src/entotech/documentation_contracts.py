@@ -110,6 +110,7 @@ REQUIRED_TERMS: dict[Path, tuple[str, ...]] = {
         "type: report",
         "license: MIT",
         "https://orcid.org/0000-0001-6232-9096",
+        "113-page",
     ),
     PROJECT_ROOT / "release" / "README.md": (
         "113-page",
@@ -134,6 +135,11 @@ STALE_PHRASES = (
     "37 figures",
     "30-node capability",
     "30 capability nodes",
+    "112-page",
+    "112 pages",
+    "No external actions remain",
+    "the archive deposit is complete",
+    "Zenodo deposit of version 0.1.0 is complete",
 )
 
 

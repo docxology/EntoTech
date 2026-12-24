@@ -1,9 +1,11 @@
 # Publication Readiness
 
-**Status: released.** The native EntoTech edition is published as manuscript
-version 0.1.0 under the assigned Zenodo DOI. The local packet passed its release
-gates, the DOI is assigned, and the archive deposit is complete. No external
-actions remain for this release.
+**Status: local packet ready; revised PDF pending re-deposit.** The native
+EntoTech edition is published as manuscript version 0.1.0 under the assigned
+Zenodo DOI. The original 9 December 2026 deposit is archived. The local
+113-page revision passed its release gates, but it has not been re-deposited;
+the Zenodo update and coauthor sign-off remain external handoff actions tracked
+in issue #19.
 
 ## Artifact identity
 
@@ -16,7 +18,7 @@ actions remain for this release.
 | Release date | 2026-12-09 |
 | License | MIT (code and data); third-party quotations retain their original terms |
 | DOI | [10.5281/zenodo.25130683](https://doi.org/10.5281/zenodo.25130683) |
-| Archive record | Zenodo deposit for manuscript version 0.1.0 |
+| Archive record | Zenodo deposit for manuscript version 0.1.0 (original 9 December 2026 PDF) |
 | Citation metadata | [`CITATION.cff`](../CITATION.cff) and [`.zenodo.json`](../.zenodo.json) |
 | Release PDF | [`release/EntoTech-manuscript.pdf`](../release/EntoTech-manuscript.pdf) |
 | Release record | [`release/manifest.json`](../release/manifest.json) and [`release/SHA256SUMS`](../release/SHA256SUMS) |
@@ -32,13 +34,13 @@ tracked PDF carries the assigned DOI on its title page; `CITATION.cff`,
 
 ## Local gate
 
-The complete release sequence was last run on 2026-12-23. The publication audit
+The complete release sequence was last run on 2026-12-24. The publication audit
 is the final local check: `local_ready: true` and zero findings.
 
 | Check | Command | Result |
 | --- | --- | --- |
 | Publication packet | `uv run python scripts/audit_publication_readiness.py --check` | 0 local findings |
-| Test suite | `uv run pytest --cov=src/entotech --cov-fail-under=90` | 92.44% coverage; full suite green |
+| Test suite | `uv run pytest --cov=src/entotech --cov-fail-under=90` | 92.14% coverage across 6,564 statements; full suite green |
 | Type checking | `uv run mypy src scripts tests` | Clean over 79 files |
 | Lint and format | `uv run ruff check .` and `uv run ruff format --check .` | Clean |
 | Formal core | `lake build` | Successful, 5 jobs |
@@ -65,7 +67,15 @@ metadata, and the assigned DOI appears in the title-page citation block.
 
 ## External actions
 
-None remain for the 0.1.0 release. Future versions follow the workflow below.
+The local packet is ready. The following actions remain outside this checkout
+and are tracked in issue #19:
+
+- Re-deposit the revised 113-page PDF, manifest, and citation metadata in the
+  existing Zenodo record (10.5281/zenodo.25130683), then record the new deposit
+  date and artifact identity here.
+- Obtain coauthor approval for public posting of the revised PDF.
+
+Future versions follow the workflow below.
 
 ## Future releases
 
@@ -109,12 +119,12 @@ lake build
 
 ## Release record
 
-- **Local publication audit:** 2026-12-23, `local_ready: true`, zero local
+- **Local publication audit:** 2026-12-24, `local_ready: true`, zero local
   findings. The exact report is reproducible with the publication audit command
   above.
 - **DOI:** assigned as 10.5281/zenodo.25130683 for manuscript version 0.1.0.
-- **Archive deposit:** the release PDF, manifest, and citation metadata are
-  deposited in the Zenodo record for this DOI.
+- **Archive deposit:** the original 9 December 2026 deposit is archived in the
+  Zenodo record for this DOI. The revised 113-page packet is not yet deposited.
 - **Review remediation:** the 2026-12-23 local revision resolves the #19
   publication-review blockers in the manuscript source (reproducibility link,
   canonical headline values, assistance disclosure and acknowledgments, and

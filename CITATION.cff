@@ -8,7 +8,7 @@ abstract: >-
   technology tree, Fermi estimates, 2035 projections, business plans, and a
   bio-inspired morphology and physical-bounds layer. Every quantitative input
   lives in versioned YAML with explicit FACT, ESTIMATE, or MODEL provenance.
-  The 112-page report is a diligence framework, not investment advice.
+  The 113-page report is a diligence framework, not investment advice.
 authors:
   - family-names: Friedman
     given-names: Daniel Ari
