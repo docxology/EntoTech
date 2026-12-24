@@ -28,7 +28,7 @@ data/*.yaml ──► config.load_yaml (duplicate-key + top-level validation)
                                                           │
                                                           ▼
                                           docs/manuscript/*.md ──► scripts/build_manuscript.py
-                                                          ──► cover + 4 abstracts + body ──► output/manuscript.{md,html,pdf} (112 pages)
+                                                          ──► cover + 4 abstracts + body ──► output/manuscript.{md,html,pdf} (113 pages)
                                                           ──► scripts/package_release.py
                                                           ──► release/EntoTech-manuscript.pdf
 ```
@@ -36,7 +36,7 @@ data/*.yaml ──► config.load_yaml (duplicate-key + top-level validation)
 `output/` is disposable, including `output/figures/` and `output/abstracts/`. The
 assembled edition opens with the cover graphical abstract and the four full-page
 visual abstracts (PDF pages 1–5), then Contents; the tracked release edition is
-112 pages. The reviewed publication copy is the tracked
+113 pages. The reviewed publication copy is the tracked
 `release/EntoTech-manuscript.pdf`, accompanied by `manifest.json` (checksum,
 size, pages, figure count, source HEAD, build commands) and `SHA256SUMS`.
 

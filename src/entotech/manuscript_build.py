@@ -450,6 +450,21 @@ def _doi_url(doi: str) -> str:
     return f"https://doi.org/{value}"
 
 
+def _repository_url() -> str:
+    paper = _manuscript_config().get("paper", {})
+    return str(paper.get("repository", "")).strip()
+
+
+def _repository_label() -> str:
+    url = _repository_url()
+    return url.removeprefix("https://").removeprefix("http://").rstrip("/")
+
+
+def _release_label() -> str:
+    paper = _manuscript_config().get("paper", {})
+    return str(paper.get("release", "")).strip()
+
+
 def _corresponding_author_line() -> str:
     for author in _author_metadata():
         if author.get("corresponding"):
@@ -547,6 +562,9 @@ def _cover_block() -> str:
             f"**{_corresponding_author_markdown_line()}**",
             "",
             f"**DOI:** {_markdown_link(metadata['doi'], _doi_url(metadata['doi']))}",
+            "",
+            f"**Reproducibility package:** {_markdown_link(_repository_label(), _repository_url())}"
+            + (f" ({_release_label()})" if _release_label() else ""),
             "",
         ]
     )
@@ -646,6 +664,10 @@ def _cover_html() -> str:
             f'<p class="cover-orcid">ORCID: {_orcid_html_line()}</p>',
             f'<p class="cover-corresponding">{_corresponding_author_html_line()}</p>',
             f'<p class="cover-doi">DOI: {_html_link(doi, _doi_url(metadata["doi"]))}</p>',
+            f'<p class="cover-repository">Reproducibility package: '
+            f"{_html_link(_repository_label(), _repository_url())}"
+            + (f" ({html_escape(_release_label())})" if _release_label() else "")
+            + "</p>",
             f'<img class="cover-abstract" src="figures/{COVER_FIGURE_ENTRY.filename}" '
             f'alt="{html_escape(COVER_FIGURE_ENTRY.alt_text)}">',
             '<p class="cover-caption">Cover graphical abstract. '
@@ -724,6 +746,10 @@ def _cover_tex() -> str:
         rf"{{\small {_corresponding_author_tex_line()}\par}}",
         r"\vspace{0.25em}",
         rf"{{\small DOI: {_latex_href(metadata['doi'], _doi_url(metadata['doi']))}\par}}",
+        rf"{{\small Reproducibility package: "
+        rf"{_latex_href(_repository_label(), _repository_url())}"
+        + (f" ({_latex_escape(_release_label())})" if _release_label() else "")
+        + r"\par}",
     ]
     return "\n".join(
         [

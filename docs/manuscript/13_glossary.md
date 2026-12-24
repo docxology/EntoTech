@@ -58,7 +58,7 @@ shown in *italics* and are themselves defined in this section.
   (or sectors) move unrelatedly; *comonotonic* draws move them together off one shared
   quantile. Comonotonicity is a convex-order stress case for sums with fixed marginals,
   not a universal upper bound for every quantile-width statistic. Their ratio is a
-  **scenario width ratio** (a computed 2.63× at the corpus level,
+  **scenario width ratio** (a computed {{aggregate_correlation_widening}}× at the corpus level,
   `aggregate_correlation_widening`), not a correlation coefficient or calibrated
   interval ([cross-cutting methods](02_methodology_02_engines_testing_analytics_and_invariants.md#sec-02-5), [interpretation of Fermi bands](06_fermi_estimation.md#sec-06-4)).
 - **Scenario fan vs Monte-Carlo band** — both contrast projections, but differently. A
@@ -96,7 +96,7 @@ shown in *italics* and are themselves defined in this section.
   Tree *DAG*: how many downstream capabilities and sectors it ultimately enables
   (via `networkx.descendants`). A cleaner structural-bottleneck measure than
   *betweenness centrality* on a strict DAG — it counts reachability, not appearances on
-  shortest paths. `feedstock_substrate` tops the ranking (reach 25), the root the whole
+  shortest paths. `feedstock_substrate` tops the ranking (reach {{capability_reach_top_score}}), the root the whole
   pipeline depends on (`capability_reach_scores`, [downstream reach](05_tech_tree.md#sec-05-4)).
 
 ## Business and Portfolio Terms

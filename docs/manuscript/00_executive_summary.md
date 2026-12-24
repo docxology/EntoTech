@@ -84,7 +84,7 @@ test-covered calculations.
    including a provenance dashboard (Figure 18) showing the live
    FACT/ESTIMATE/MODEL mix and per-sector confidence. The cover and 37 body figures
    render to `output/figures/`, the four front-matter abstracts to
-   `output/abstracts/`, and the assembled release is a 112-page PDF.
+   `output/abstracts/`, and the assembled release is a 113-page PDF.
 6. **A bio-inspired capability layer and physical-bounds register.** Six
    morphology-to-capability principles — wasp comb geometry, termite-mound
    ventilation, butterfly wing pigment patterning, silk beta-sheet nanoconfinement,
@@ -93,7 +93,7 @@ test-covered calculations.
    provenance-tagged empirical exponents, explicitly not market claims
    ([bio-inspired capabilities](05_tech_tree_01_bioinspired_capabilities.md#sec-05-6)).
 
-## The Investment Thesis in One Line
+## The Analytical Thesis in One Line
 
 EntoTech is a **circular-bioeconomy platform**: mass-rearing and bioprocessing are
 the shared foundation (Tech Tree roots), and the highest-growth value accrues to

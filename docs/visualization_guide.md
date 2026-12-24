@@ -47,7 +47,7 @@ carry provenance, and survive both HTML and PDF rendering.
 
 The release front matter is a first-class evidence surface. PDF order is: cover
 graphical abstract (page 1), the four full-page visual abstracts (pages 2–5), then
-Contents. The tracked release edition is 112 pages.
+Contents. The tracked release edition is 113 pages.
 
 - **Cover graphical abstract.** A 16:9 infographic with a dark header, three or
   four large KPI blocks, one evidence → models → decisions flow, a compact

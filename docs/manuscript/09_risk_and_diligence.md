@@ -203,7 +203,7 @@ the inputs:
   diligence need.
 - **The aggregate Monte-Carlo samples sectors independently** ([aggregate uncertainty](07_market_projections_02_uncertainty_logistic_expected_value_and_saturation.md#sec-07-4)), so its result is
   one diversification scenario. A fully-correlated cross-sector shock produces a
-  **computed 2.63× P10–P90 width ratio** in the current run
+  **computed {{aggregate_correlation_widening}}× P10–P90 width ratio** in the current run
   (`aggregate_correlation_widening()`), not an asserted universal widening. The same
   independence honesty applied within Fermi models applies here.
 - **Logistic projections hinge on the saturation ceiling K** (= sector TAM in

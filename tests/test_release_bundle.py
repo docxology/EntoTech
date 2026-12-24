@@ -31,7 +31,7 @@ def test_release_pdf_matches_manifest():
     assert manifest["artifact"] == "release/EntoTech-manuscript.pdf"
     assert manifest["pdf_sha256"] == _sha256(pdf)
     assert manifest["pdf_size_bytes"] == pdf.stat().st_size
-    assert manifest["page_count"] == 112
+    assert manifest["page_count"] == 113
     assert manifest["body_figure_count"] == len(expected_figure_filenames()) - 1
     assert manifest["visual_abstract_count"] == 4
     assert manifest["manuscript_version"] == paper_metadata()["version"]

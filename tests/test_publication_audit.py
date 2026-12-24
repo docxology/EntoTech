@@ -89,7 +89,7 @@ def test_full_publication_audit_is_locally_ready(report):
     assert report.findings == ()
     assert report.local_ready is True
     assert report.artifact["title"] == manuscript_build.paper_metadata()["title"]
-    assert report.artifact["page_count"] == 112
+    assert report.artifact["page_count"] == 113
     assert report.artifact["visual_abstract_count"] == 4
     assert report.checks["citation_cff"] == "passed"
     assert report.checks["zenodo_json"] == "passed"

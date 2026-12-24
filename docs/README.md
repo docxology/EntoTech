@@ -47,7 +47,7 @@ Markdown, HTML and PDF. The [Template sidecar](quickstart.md#template-sidecar)
 stages the resolved Markdown as an optional render lane; the native edition is
 the publication packet.
 
-The reviewed snapshot in [`release/`](../release/README.md) is a 112-page PDF
+The reviewed snapshot in [`release/`](../release/README.md) is a 113-page PDF
 whose front matter is explicit: the single cover graphical abstract on page 1,
 four full-page visual abstracts on PDF pages 2–5, then Contents, ahead of the 37
 numbered body figures. The [visualization guide](visualization_guide.md) describes
