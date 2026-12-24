@@ -23,7 +23,7 @@
   ],
   "license": "mit",
   "access_right": "open",
-  "notes": "Author list corrected on 2026-12-12 to include Tucker Chambers and Joel Dietz.",
+  "notes": "Author list corrected on 2026-12-12 to include Tucker Chambers and Joel Dietz. 112 pages; 37 body figures; four visual abstracts. MIT license. Not investment advice.",
   "keywords": [
     "entomology technology",
     "insect protein",
@@ -41,6 +41,5 @@
       "relation": "isSupplementTo",
       "scheme": "url"
     }
-  ],
-  "notes": "112 pages; 37 body figures; four visual abstracts. MIT license. Not investment advice."
+  ]
 }

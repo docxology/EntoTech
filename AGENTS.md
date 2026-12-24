@@ -45,6 +45,7 @@ uv run python scripts/generate_manuscript_variables.py # derive numbers + List o
 uv run python scripts/build_manuscript.py              # native manuscript (Pandoc and LaTeX for the full edition)
 uv run python scripts/package_release.py               # tracked release/ PDF + SHA256SUMS + manifest
 uv run python scripts/audit_rendered_outputs.py --check        # fail on raw tokens / render-hostile prose
+uv run python scripts/sync_readme_provenance.py --check        # fail when README provenance spans are stale
 uv run python scripts/audit_documentation_contracts.py --check # fail on docs/method/figure traceability drift
 uv run python scripts/audit_publication_readiness.py --check   # fail on local publication findings; external actions reported separately
 uv run pytest --cov=src/entotech --cov-fail-under=90   # real-input tests; hand-computed expected values; seeded RNG

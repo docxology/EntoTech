@@ -7,6 +7,7 @@ assumption goes missing).
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 from typing import Any
 
@@ -72,6 +73,44 @@ def load_yaml(path: Path, *, allowed_top_keys: set[str] | None = None) -> dict[s
     if not isinstance(data, dict):
         raise ValueError(
             f"{path.name}: top-level YAML must be a mapping, got {type(data).__name__}"
+        )
+    if allowed_top_keys is not None:
+        unknown = set(data) - allowed_top_keys
+        if unknown:
+            raise ValueError(
+                f"{path.name}: unknown top-level keys {sorted(unknown, key=str)}; "
+                f"allowed: {sorted(allowed_top_keys)}"
+            )
+    return data
+
+
+def load_json(path: Path, *, allowed_top_keys: set[str] | None = None) -> dict[str, Any]:
+    """Load a JSON mapping from ``path``, rejecting duplicate keys.
+
+    JSON's grammar permits duplicate object keys, but parsers silently keep the
+    last value. That is the same silent-override hazard :func:`load_yaml`
+    rejects, so tracked metadata (``.zenodo.json``, ``release/manifest.json``)
+    goes through this fail-closed loader.
+    """
+    if not path.exists():
+        raise FileNotFoundError(f"config file not found: {path}")
+
+    def _reject_duplicates(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+        mapping: dict[str, Any] = {}
+        for key, value in pairs:
+            if key in mapping:
+                raise ValueError(f"{path.name}: duplicate JSON key {key!r}")
+            mapping[key] = value
+        return mapping
+
+    try:
+        with path.open("r", encoding="utf-8") as fh:
+            data = json.load(fh, object_pairs_hook=_reject_duplicates)
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"{path.name}: invalid JSON: {exc}") from exc
+    if not isinstance(data, dict):
+        raise ValueError(
+            f"{path.name}: top-level JSON must be a mapping, got {type(data).__name__}"
         )
     if allowed_top_keys is not None:
         unknown = set(data) - allowed_top_keys

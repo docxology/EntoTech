@@ -129,6 +129,7 @@ uv run python scripts/generate_manuscript_variables.py # derive numbers + List o
 uv run python scripts/build_manuscript.py              # markdown + self-contained HTML + PDF
 uv run python scripts/package_release.py               # tracked release/ PDF + checksums + manifest
 uv run python scripts/audit_rendered_outputs.py --check
+uv run python scripts/sync_readme_provenance.py --check
 uv run python scripts/audit_documentation_contracts.py --check
 uv run pytest --cov=src/entotech --cov-fail-under=90
 lake build                                              # pinned Lean toolchain
@@ -251,6 +252,7 @@ uv run ruff format --check .
 uv run mypy src scripts tests
 lake build
 uv run python scripts/audit_rendered_outputs.py --check
+uv run python scripts/sync_readme_provenance.py --check
 uv run python scripts/audit_documentation_contracts.py --check
 uv run python scripts/audit_publication_readiness.py --check
 uv run python scripts/validate_figures.py

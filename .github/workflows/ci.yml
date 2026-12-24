@@ -44,6 +44,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - name: Read the pinned Python version
         id: python
         run: echo "version=$(cat .python-version)" >> "$GITHUB_OUTPUT"
@@ -70,6 +72,8 @@ jobs:
         run: uv run pytest --cov=src/entotech --cov-fail-under=90
       - name: Audit rendered outputs
         run: uv run python scripts/audit_rendered_outputs.py --check
+      - name: Check README provenance labels
+        run: uv run python scripts/sync_readme_provenance.py --check
       - name: Audit documentation contracts
         run: uv run python scripts/audit_documentation_contracts.py --check
       - name: Audit publication readiness

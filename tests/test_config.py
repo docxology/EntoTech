@@ -2,7 +2,7 @@
 
 import pytest
 
-from entotech.config import load_yaml, validate_meta
+from entotech.config import load_json, load_yaml, validate_meta
 
 
 def test_loads_mapping(tmp_path):
@@ -55,6 +55,33 @@ def test_unhashable_key_raises_clean_error(tmp_path):
     p.write_text("? [a, b]\n: 1\n", encoding="utf-8")
     with pytest.raises(ValueError, match="unhashable key"):
         load_yaml(p)
+
+
+def test_load_json_parses_mapping(tmp_path):
+    p = tmp_path / "ok.json"
+    p.write_text('{"a": 1, "b": [2, 3]}', encoding="utf-8")
+    assert load_json(p) == {"a": 1, "b": [2, 3]}
+
+
+def test_load_json_rejects_duplicate_keys(tmp_path):
+    p = tmp_path / "duplicate.json"
+    p.write_text('{"notes": "first", "notes": "second"}', encoding="utf-8")
+    with pytest.raises(ValueError, match="duplicate JSON key 'notes'"):
+        load_json(p)
+
+
+def test_load_json_rejects_non_mapping_top_level(tmp_path):
+    p = tmp_path / "list.json"
+    p.write_text("[1, 2]", encoding="utf-8")
+    with pytest.raises(ValueError, match="must be a mapping"):
+        load_json(p)
+
+
+def test_load_json_rejects_unknown_top_keys(tmp_path):
+    p = tmp_path / "unknown.json"
+    p.write_text('{"ok": 1, "stray": 2}', encoding="utf-8")
+    with pytest.raises(ValueError, match="unknown top-level keys"):
+        load_json(p, allowed_top_keys={"ok"})
 
 
 def test_unknown_top_keys_with_mixed_types_raise_value_error(tmp_path):
