@@ -3,6 +3,8 @@ paper:
   subtitle: "Sectors, Tech Tree, Fermi estimation, market projections, and business plans — all configurable, all tested"
   version: "0.1.0"
   doi: "10.5281/zenodo.25130683"
+  repository: "https://github.com/docxology/EntoTech"
+  release: "v0.1.0"
 
 authors:
   - name: "Daniel Ari Friedman"

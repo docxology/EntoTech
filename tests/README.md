@@ -18,7 +18,7 @@ Files: `AGENTS.md`, `README.md`, `__init__.py`, `test_analysis.py`, `test_biomim
 - `test_loader_hardening.py` — fail-closed loader and figure-sidecar hardening,
   including `png_sha256` fingerprint checks.
 - `test_release_bundle.py` — checks the tracked release PDF against its manifest:
-  112-page/37-body-figure/four-abstract counts, byte size, and `SHA256SUMS`
+  113-page/37-body-figure/four-abstract counts, byte size, and `SHA256SUMS`
   SHA-256 digests.
 
 ## Visual abstract coverage
@@ -34,7 +34,7 @@ Files: `AGENTS.md`, `README.md`, `__init__.py`, `test_analysis.py`, `test_biomim
 - `test_publication_audit.py` — `CITATION.cff` identity (title, version, license,
   author ORCID, repository) against `docs/manuscript/config.yaml`, `pyproject.toml`,
   and `release/manifest.json`; the full audit reports `local_ready` with zero
-  findings and 112 pages / four visual abstracts; external actions name the
+  findings and 113 pages / four visual abstracts; external actions name the
   standing Zenodo archive and optional Template-edition validation steps; DOI
   assignment is absent once a DOI is configured; PDF front matter and metadata
   pass when `pdfinfo`/`pdftotext` are available; and a drifted citation title is

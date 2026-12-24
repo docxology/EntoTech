@@ -25,7 +25,7 @@
 ## 2026-12-09 publication readiness
 
 - **Local packet ready:** `scripts/audit_publication_readiness.py --check`
-  reports `local_ready: true` with zero local findings for the 112-page PDF
+  reports `local_ready: true` with zero local findings for the 113-page PDF
   (four front-matter visual abstracts, 37 numbered body figures).
 - **Publication record:** DOI
   [10.5281/zenodo.25130683](https://doi.org/10.5281/zenodo.25130683) assigned;
@@ -45,11 +45,11 @@
   not numbered body figures, and their images render to `output/abstracts/`.
 - **Body figures:** 37 numbered body figures follow in the manuscript body; the
   generated List of Figures numbers these only.
-- **Publication target:** the assembled manuscript is a 112-page PDF.
+- **Publication target:** the assembled manuscript is a 113-page PDF.
 
 ## Edition checks
 
-The standalone build produces the native PDF (112 pages at the reviewed target)
+The standalone build produces the native PDF (113 pages at the reviewed target)
 and HTML under the project’s release gates. The Template sidecar is an optional
 render lane; the native edition is the publication packet.
 [Build instructions](../quickstart.md)

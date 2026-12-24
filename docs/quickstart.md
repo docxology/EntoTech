@@ -7,7 +7,7 @@ builder writes `output/manuscript.md`, adds `output/manuscript.html` when
 Pandoc is installed, and uses a LaTeX engine for `output/manuscript.pdf`.
 The rendered-output audit checks the actual HTML. The bound edition opens with the
 cover graphical abstract on page 1 and four full-page visual abstracts on PDF pages
-2–5, then Contents; the tracked release edition is 112 pages.
+2–5, then Contents; the tracked release edition is 113 pages.
 
 ```bash
 uv sync                                                   # install deps

@@ -43,7 +43,7 @@ REQUIRED_TERMS: dict[Path, tuple[str, ...]] = {
         "scripts/package_release.py",
         "four full-page visual abstracts",
         "output/abstracts/",
-        "112-page",
+        "113-page",
     ),
     PROJECT_ROOT / "README.md": (
         "scripts/validate_figures.py",
@@ -55,7 +55,7 @@ REQUIRED_TERMS: dict[Path, tuple[str, ...]] = {
         "audit_rendered_outputs.py",
         "scripts/package_release.py",
         "release/SHA256SUMS",
-        "112-page PDF",
+        "113-page PDF",
         "output/abstracts/",
     ),
     DOCS_DIR / "architecture.md": (
@@ -102,7 +102,7 @@ REQUIRED_TERMS: dict[Path, tuple[str, ...]] = {
     DOCS_DIR / "publication_readiness.md": (
         "External actions",
         "CITATION.cff",
-        "112 pages",
+        "113 pages",
         "DOI",
     ),
     PROJECT_ROOT / "CITATION.cff": (
@@ -112,7 +112,7 @@ REQUIRED_TERMS: dict[Path, tuple[str, ...]] = {
         "https://orcid.org/0000-0001-6232-9096",
     ),
     PROJECT_ROOT / "release" / "README.md": (
-        "112-page",
+        "113-page",
         "visual_abstract_count: 4",
         "CITATION.cff",
         "publication_readiness.md",

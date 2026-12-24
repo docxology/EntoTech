@@ -367,3 +367,65 @@ def test_assembled_manuscript_frontier_count_matches_engine():
     assert expected == 1  # the live corpus has exactly one frontier sector
     md = _assembled()
     assert f"(incl. {expected} frontier)" in md, "exec-summary frontier count drifted"
+
+
+def test_sector_deep_dive_headlines_match_generated_metrics():
+    """Bind every §4.N sector headline to the corpus so stale prose cannot return.
+
+    The 4.10 infrastructure heading previously said $0.9B because it was not
+    generated from the refreshed $1.4B sector input.
+    """
+    corpus = EntoTechCorpus.load()
+    md = _assembled()
+    headings = re.findall(
+        r"^### 4\.(\d+).*? — \$([0-9.]+)B · ([0-9.]+)% CAGR · TRL ([0-9]+)",
+        md,
+        flags=re.MULTILINE,
+    )
+    assert [int(number) for number, _, _, _ in headings] == list(range(1, 13))
+    assert len(headings) == len(corpus.sectors)
+    for (_number, market, cagr, trl), sector in zip(headings, corpus.sectors, strict=True):
+        assert float(market) == pytest.approx(round(sector.market_size_2024 / 1000, 2))
+        assert float(cagr) == pytest.approx(round(sector.cagr * 100, 1))
+        assert int(trl) == sector.trl
+
+
+def test_generated_sector_metrics_by_id_match_corpus():
+    corpus = EntoTechCorpus.load()
+    metrics = _load_gen_module().build_variables(corpus)["sector_metrics_by_id"]
+    for sector in corpus.sectors:
+        generated = metrics[sector.id]
+        assert generated["market_2024_busd"] == pytest.approx(
+            round(sector.market_size_2024 / 1000, 2)
+        )
+        assert generated["cagr_pct"] == pytest.approx(round(sector.cagr * 100, 1))
+        assert generated["trl"] == sector.trl
+        for subsector in sector.subsectors:
+            sub = generated["subsectors"][subsector.id]
+            assert sub["market_2024_busd"] == pytest.approx(
+                round(subsector.market_size_2024 / 1000, 2)
+            )
+            assert sub["cagr_pct"] == pytest.approx(round(subsector.cagr * 100, 1))
+
+
+def test_headline_ratio_and_reach_match_engine():
+    from entotech import analysis as an
+
+    corpus = EntoTechCorpus.load()
+    md = _assembled()
+    widening = round(an.aggregate_correlation_widening(corpus)["widening"], 2)
+    reach = an.capability_reach_scores(corpus)[0][1]
+    assert f"computed {widening}× P10–P90 width ratio" in md
+    assert f"reach {reach}" in md
+    assert "2.63×" not in md
+    assert "reach 25" not in md
+
+
+def test_manuscript_includes_reproducibility_package_disclosure_and_disclaimer():
+    md = _assembled()
+    assert "https://github.com/docxology/EntoTech" in md
+    assert "release/manifest.json" in md
+    assert "Assistance disclosure" in md
+    assert "Perplexity" in md
+    assert "large language model rubric passes" in md
+    assert "Not investment advice" in md

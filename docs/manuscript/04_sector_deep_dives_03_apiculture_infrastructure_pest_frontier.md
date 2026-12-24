@@ -12,13 +12,13 @@ Precision-beekeeping hardware/software.
 | **Key risks** | hardware capex/durability · beekeeper adoption · rural connectivity |
 | **Players** | Beewise, BeeHero, Pollenity, ApisProtect |
 
-### 4.10 Insect-Farming Infrastructure (Picks & Shovels) — $0.9B · 20% CAGR · TRL 6
+### 4.10 Insect-Farming Infrastructure (Picks & Shovels) — ${{sector_metrics_by_id.farming_infrastructure.market_2024_busd}}B · {{sector_metrics_by_id.farming_infrastructure.cagr_pct:g}}% CAGR · TRL {{sector_metrics_by_id.farming_infrastructure.trl}}
 
 Enabling technology sold to insect producers.
 
 | | |
 | --- | --- |
-| **Subsectors** | automated rearing & climate systems ($0.55B, 23%) · insect genetics & breeding ($0.35B, 21%) |
+| **Subsectors** | automated rearing & climate systems (${{sector_metrics_by_id.farming_infrastructure.subsectors.rearing_automation.market_2024_busd}}B, {{sector_metrics_by_id.farming_infrastructure.subsectors.rearing_automation.cagr_pct:g}}%) · insect genetics & breeding (${{sector_metrics_by_id.farming_infrastructure.subsectors.genetics_breeding.market_2024_busd}}B, {{sector_metrics_by_id.farming_infrastructure.subsectors.genetics_breeding.cagr_pct:g}}%) |
 | **Business models** | equipment sales · turnkey farm engineering · breeding-genetics licensing · monitoring SaaS |
 | **Drivers** | insect-farm capex cycle · yield/automation economics · genetics for feed-conversion gains |
 | **Key risks** | dependence on downstream farm economics · long sales cycles · fragmented standards |

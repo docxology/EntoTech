@@ -1,10 +1,15 @@
 # 12. Conclusion — What the Framework Changes
 
+> **Scope note.** This conclusion summarizes an illustrative analytical
+> framework. It is not investment advice, a recommendation, or an offer to buy or
+> sell any security, and it should not be used as the sole basis for any financial
+> decision.
+
 **Bottom line:** growth, sensitivity, and capability-leverage all converge on
-mass-rearing-fed feed and food — so the operator's first capability dollar and the
-investor's first market dollar want the same place — while the durable cash and the
-defensible margins sit elsewhere, and the whole thing is a re-runnable instrument, not
-a fixed report.
+mass-rearing-fed feed and food — so the operator's first capability-dollar question
+and the diligence reviewer's first market question point to the same place — while
+the durable cash and the defensible margins sit elsewhere, and the whole thing is a
+re-runnable instrument, not a fixed report.
 
 EntoTech is best understood not as a dozen separate markets but as a **single
 circular-bioeconomy platform** with shared roots. The Tech Tree makes the shared
@@ -84,7 +89,7 @@ PDF pages 2–5, then Contents; the 37 numbered body figures follow, and all ren
 deterministically from the data (including a provenance dashboard of the live
 FACT/ESTIMATE/MODEL mix). The cover and body figures write to `output/figures/`,
 the front-matter abstracts to `output/abstracts/`, and the reviewed release is a
-112-page PDF.
+113-page PDF.
 
 Because every number lives in provenance-tagged YAML and every calculation is
 tested, this is a **falsifiable, re-runnable instrument**, not a static report. The
@@ -103,10 +108,9 @@ sectors — feed, food, and tech-enabled pest control — supply over half of al
 aggregate-sensitivity lever ([portfolio uncertainty](11_portfolio_and_capital_allocation.md#sec-11-5)), and the capability that unlocks the most
 sectors (`mass_rearing`) sits at the root of the very same value chain ([capability Tech Tree](05_tech_tree.md#sec-05)). Growth,
 sensitivity, and capability-leverage all converge on **mass-rearing-fed feed/food**
-— so an operator's first dollar of capability investment and an investor's first
-dollar of market exposure want to go to the *same* place. That coincidence is the
-investable thesis; the rest of the portfolio is diversification and optionality
-around it.
+— so an operator's first capability question and a diligence reviewer's first
+market question point to the *same* place. That coincidence is the analytical
+thesis; the rest of the portfolio is diversification and optionality around it.
 
 One caveat sharpens this thesis rather than softening it: the sector where growth,
 sensitivity, and leverage converge (feed) is **not** the sector with the best
@@ -124,18 +128,18 @@ approvals, and offtake contracts ([competitive moats](09_risk_and_diligence.md#s
 rewards. The thesis is a bet that scale economics and moats arrive *later* in feed
 than the growth curve alone implies.
 
-## The Bets, Named
+## Priority Hypotheses, Named
 
-- **Highest conviction:** Insect-Based Animal Feed — top attractiveness score,
+- **Highest-priority hypothesis:** Insect-Based Animal Feed — top attractiveness score,
   fastest CAGR ({{fastest_growing_cagr_pct:.0f}}%), largest aggregate lever, on
   already-commercial (TRL 8)
   technology. The mature **biocontrol** insectary is the cash-generative anchor that
   funds the wait (best near-term IRR {{best_near_term_irr_pct:.0f}}% /
-  payback {{best_near_term_payback_label}}, [business plans](08_business_plans.md#sec-08)) — note the conviction
+  payback {{best_near_term_payback_label}}, [business plans](08_business_plans.md#sec-08)) — note the hypothesis
   rests on *future* scale economics and moats ([competitive moats](09_risk_and_diligence.md#sec-09-6)), not on today's commodity margins.
   The binding test of that wait is price parity: an experience-curve model ([price parity](06_fermi_estimation.md#sec-06-6)) puts
   insect-meal/fishmeal parity at **~{{feed_parity_year}}** under a 15% learning rate —
-  the dated milestone the feed thesis should be underwritten against.
+  the dated milestone against which the feed hypothesis can be tested.
 - **Highest claim-boundary risk:** sustainability and adoption. The feed thesis
   needs legal substrate classification, LCA proof under the plant's real substrate
   and energy mix, frass compliance plus agronomic proof, and commissioned capacity
@@ -145,14 +149,14 @@ than the growth curve alone implies.
 - **Highest governance risk:** self-dispersing and living products. GM/gene-drive
   vector control, large-scale mass rearing, and consumer living-insect products
   need governance and welfare evidence before technical efficacy can become
-  investable scale.
+  commercial scale.
 - **Highest burden-to-revenue gap:** vector control and insect pharma. Resistance,
   climate suitability, and AMR are real burden signals, but value capture waits on
   policy endorsement, procurement, clinical translation, and reimbursement.
-- **Highest risk / lowest conviction:** the **frontier tier** — acoustic/EMF
+- **Highest uncertainty / lowest evidence:** the **frontier tier** — acoustic/EMF
   abatement and engineered bioluminescence — carried honestly at
   `confidence: speculative` with no market data; treat as cheap-experiment options,
-  not allocations.
+  not allocations or recommendations.
 
 ## Next Steps for Evidence, Models, and Deployment
 
@@ -187,3 +191,7 @@ than the growth curve alone implies.
 9. **Estimate factor dependence** and replace the independent/comonotonic stress pair
    with a calibrated dependence model when evidence supports one.
 10. **Render to PDF** for distribution as a diligence pack.
+
+> **Not investment advice.** These are illustrative analytical outputs from a
+> configurable diligence framework, not recommendations to invest, allocate
+> capital, or transact in any asset.

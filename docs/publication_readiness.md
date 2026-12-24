@@ -20,7 +20,7 @@ actions remain for this release.
 | Citation metadata | [`CITATION.cff`](../CITATION.cff) and [`.zenodo.json`](../.zenodo.json) |
 | Release PDF | [`release/EntoTech-manuscript.pdf`](../release/EntoTech-manuscript.pdf) |
 | Release record | [`release/manifest.json`](../release/manifest.json) and [`release/SHA256SUMS`](../release/SHA256SUMS) |
-| PDF extent | 112 pages; 8,304,242 bytes |
+| PDF extent | 113 pages; 8,304,242 bytes |
 | PDF SHA-256 | `78a107e7bd90ddc1296577546331fe014abbeb4aa4f576becb18bfccb1756586` |
 | Visuals | One cover graphical abstract, four full-page visual abstracts on pages 2–5, and 37 numbered body figures |
 
@@ -53,7 +53,7 @@ metadata, and the assigned DOI appears in the title-page citation block.
 
 ## What the packet contains
 
-- A 112-page native PDF with a cover graphical abstract, four full-page visual
+- A 113-page native PDF with a cover graphical abstract, four full-page visual
   abstracts ahead of the Contents, and 37 numbered body figures.
 - One configurable corpus: 12 sectors, a 36-capability technology tree, Fermi
   estimates, 2035 projections, business plans, and a bio-inspired morphology and

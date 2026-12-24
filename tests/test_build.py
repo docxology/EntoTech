@@ -94,6 +94,10 @@ def test_cover_block_includes_author_block_and_assigned_doi():
         "<[daniel@activeinference.institute](mailto:daniel@activeinference.institute)>**"
     ) in cover
     assert "**DOI:** [10.5281/zenodo.25130683](https://doi.org/10.5281/zenodo.25130683)" in cover
+    assert (
+        "**Reproducibility package:** "
+        "[github.com/docxology/EntoTech](https://github.com/docxology/EntoTech) (v0.1.0)"
+    ) in cover
 
 
 def test_cover_metadata_links_are_rendered_for_html_and_pdf():
@@ -103,6 +107,7 @@ def test_cover_metadata_links_are_rendered_for_html_and_pdf():
     assert 'href="https://orcid.org/0000-0001-6232-9096"' in html
     assert 'href="mailto:daniel@activeinference.institute"' in html
     assert '<a href="https://doi.org/10.5281/zenodo.25130683">10.5281/zenodo.25130683</a>' in html
+    assert 'href="https://github.com/docxology/EntoTech"' in html
     assert (
         r"\href{https://orcid.org/0000-0001-6232-9096}"
         r"{0000-0001-6232-9096}"
@@ -112,6 +117,7 @@ def test_cover_metadata_links_are_rendered_for_html_and_pdf():
         r"{daniel@activeinference.institute}"
     ) in tex
     assert r"\href{https://doi.org/10.5281/zenodo.25130683}{10.5281/zenodo.25130683}" in tex
+    assert r"\href{https://github.com/docxology/EntoTech}{github.com/docxology/EntoTech}" in tex
 
 
 def test_cover_captions_describe_mixed_provenance_without_panel_count():

@@ -12,7 +12,7 @@ manuscript.
 
 **Authors:** Daniel Ari Friedman, Tucker Chambers, and Joel Dietz.
 
-[**Open the rendered 112-page PDF**](release/EntoTech-manuscript.pdf) ·
+[**Open the rendered 113-page PDF**](release/EntoTech-manuscript.pdf) ·
 [Release manifest](release/manifest.json) · [SHA-256 checksums](release/SHA256SUMS) ·
 [DOI 10.5281/zenodo.25130683](https://doi.org/10.5281/zenodo.25130683) ·
 [Quickstart](docs/quickstart.md) · [Architecture](docs/architecture.md)
@@ -41,7 +41,7 @@ manuscript.
 | Bio-inspired layer | 6 morphology-to-capability principles; 16 physical bounds bound to Lean theorem names |
 | Formal core | 18 core-Lean theorems in `EntoTechFormal/PhysicalBounds.lean` |
 | Visuals | 37 body figures, one cover graphical abstract, and four full-page visual abstracts; every figure carries a provenance footer |
-| Publication | 112-page PDF, 37 body figures, four full-page visual abstracts, PDF metadata, hyperlinked outline, tracked release checksum |
+| Publication | 113-page PDF, 37 body figures, four full-page visual abstracts, PDF metadata, hyperlinked outline, tracked release checksum |
 | Vendor reconciliation | 15 citation keys / 16 URLs: 9 accessible, 5 blocked and reconciled via archive, 1 partial |
 | Evidence | 182 provenance-tagged evidence records + a separate advisory disposition ledger |
 
@@ -234,7 +234,7 @@ source-type mix, the Fermi feed-protein band, Monte Carlo precision, and the
 vendor reconciliation status); page 5 is the decision surface (risk/return scatter,
 portfolio weights, and business-plan NPV/IRR). The abstracts are rendered by
 `visual_abstracts.py` into `output/abstracts/`, every value is corpus-derived, and
-Contents begins after them. The release edition is 112 pages.
+Contents begins after them. The release edition is 113 pages.
 
 The rhombic bound is deliberately precise: Thompson's relation is a **half-angle**
 statement, `cos(theta) = 1/sqrt(3)` (`cos^2(theta) = 1/3`); the rhombus interior

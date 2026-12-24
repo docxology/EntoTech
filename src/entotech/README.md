@@ -23,7 +23,7 @@ Files: `AGENTS.md`, `README.md`, `__init__.py`, `analysis.py`, `biomimetics.py`,
   `render_all()` writes each to `output/figures/` (`project_paths.FIGURES_DIR`)
   as a PNG plus a `.layout.json` readability sidecar, together with the cover
   graphical abstract.
-- The assembled manuscript is a 112-page PDF: the cover, then the four full-page
+- The assembled manuscript is a 113-page PDF: the cover, then the four full-page
   visual abstracts on pages 2–5, then the body carrying the 37 numbered figures.
 
 ## Visual abstracts

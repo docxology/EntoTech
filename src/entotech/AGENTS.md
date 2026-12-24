@@ -16,7 +16,7 @@ contracts such as seeds or horizon constants.
   validators and manuscript generation. The registry is 37 numbered body figures
   plus the cover graphical abstract, rendered by `render_all()` into
   `output/figures/`. The four full-page visual abstracts occupy PDF pages 2–5 at
-  the front of the 112-page release and write to `output/abstracts/`.
+  the front of the 113-page release and write to `output/abstracts/`.
 - Keep simulation defaults, precision thresholds, and the quantile convention in
   data/methodology.yaml; simulation.py reports Monte Carlo error separately from
   model uncertainty.

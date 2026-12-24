@@ -358,6 +358,21 @@ def build_variables(corpus: EntoTechCorpus) -> dict:
             }
             for s in corpus.sectors
         ],
+        "sector_metrics_by_id": {
+            s.id: {
+                "market_2024_busd": round(s.market_size_2024 / 1000, 2),
+                "cagr_pct": round(s.cagr * 100, 1),
+                "trl": s.trl,
+                "subsectors": {
+                    sub.id: {
+                        "market_2024_busd": round(sub.market_size_2024 / 1000, 2),
+                        "cagr_pct": round(sub.cagr * 100, 1),
+                    }
+                    for sub in s.subsectors
+                },
+            }
+            for s in corpus.sectors
+        },
         "business_plans": [
             {
                 "id": p.id,

@@ -25,7 +25,7 @@ Part of the `entotech` EntoTech project.
 
 The figure step has two output roots: `output/figures/` (cover graphical
 abstract plus the 37 numbered body figures) and `output/abstracts/` (the four
-full-page visual abstracts placed on pages 2–5, ahead of the body in the 112-page
+full-page visual abstracts placed on pages 2–5, ahead of the body in the 113-page
 release PDF). Both roots are pruned against the module registries so removed or
 renamed figures cannot survive a re-render.
 

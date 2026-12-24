@@ -54,6 +54,14 @@ business-plan table, the exec-summary/conclusion headline prose, and the generat
 variables are all asserted against live
 corpus output, so a number in the prose cannot silently drift from the code.
 
+**Reproducibility package.** The complete package — YAML corpus, calculation
+engine, tests, figure builders, and manuscript builder — is public at
+[github.com/docxology/EntoTech](https://github.com/docxology/EntoTech). The
+v0.1.0 archival release is the Zenodo record at DOI
+[10.5281/zenodo.25130683](https://doi.org/10.5281/zenodo.25130683); the exact
+source commit, PDF checksum, page count, and tool versions for each packaged
+build are recorded in `release/manifest.json` in the repository.
+
 ### 2.5 Cross-Cutting Analytical Methods (`analysis.py` + extensions)
 
 Beyond the per-object engines, the framework adds portfolio-level methods that
