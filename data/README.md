@@ -27,7 +27,7 @@ Files: `AGENTS.md`, `README.md`, `biomimetics.yaml`, `business_plans.yaml`, `cla
 - `output/figures/` — the cover graphical abstract and 37 numbered body figures.
 - `output/abstracts/` — the four full-page visual abstracts for PDF pages 2–5.
 
-The reviewed release in `release/` is a 112-page PDF whose front matter runs
+The reviewed release in `release/` is a 113-page PDF whose front matter runs
 cover graphical abstract (page 1), four full-page visual abstracts (pages 2–5),
 then Contents, ahead of the 37 numbered body figures.
 

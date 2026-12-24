@@ -258,11 +258,11 @@ uv run python scripts/audit_publication_readiness.py --check
 uv run python scripts/validate_figures.py
 ```
 
-The latest verified pass reported **91.80%** coverage across 6,272 statements,
-a clean `mypy` run over 78 files, clean Ruff checks, a 5-job Lean build, 38 valid
+The latest verified pass reported **92.14%** coverage across 6,564 statements,
+a clean `mypy` run over 79 files, clean Ruff checks, a 5-job Lean build, 38 valid
 figure entries, zero findings from the rendered-output and documentation audits,
 and a publication audit with `local_ready: true` and zero local findings at the
-2026-12-09 release pass. The release manifest is the authoritative record of the
+2026-12-24 release pass. The release manifest is the authoritative record of the
 published artifact; [Publication readiness](docs/publication_readiness.md)
 records the assigned DOI and the archive deposit.
 

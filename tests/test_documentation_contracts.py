@@ -86,6 +86,16 @@ def test_manuscript_index_points_to_the_figure_list_build_instructions():
     assert "scripts/generate_manuscript_variables.py" in build_section
 
 
+def test_publication_readiness_distinguishes_pending_redeposit():
+    root = Path(__file__).resolve().parents[1]
+    readiness = (root / "docs" / "publication_readiness.md").read_text(encoding="utf-8")
+    status = (root / "docs" / "manuscript" / "MANUSCRIPT_STATUS.md").read_text(encoding="utf-8")
+    assert "pending re-deposit" in readiness
+    assert "#19" in readiness
+    assert "issue #19" in status
+    assert "113-page" in readiness
+
+
 def test_hierarchical_agent_guidance_contracts_are_present():
     root = Path(__file__).resolve().parents[1]
     required_terms = {

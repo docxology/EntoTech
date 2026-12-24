@@ -45,6 +45,11 @@ MANIFEST_FILENAME = "manifest.json"
 CHECKSUMS_FILENAME = "SHA256SUMS"
 DEFAULT_ARTIFACT = "release/EntoTech-manuscript.pdf"
 OUTPUT_MANUSCRIPT = Path("output/manuscript.md")
+PAGE_COUNT_MENTION_PATHS = (
+    Path(CFF_FILENAME),
+    Path(ZENODO_FILENAME),
+    Path("data") / "README.md",
+)
 
 CFF_VERSION = "1.2.0"
 CFF_TYPE = "report"
@@ -74,6 +79,7 @@ TEMPLATE_ACTION = (
 _PLACEHOLDER_RE = re.compile(r"\{\{[^{}]*\}\}")
 _SHA256_RE = re.compile(r"[0-9a-fA-F]{64}")
 _COMMIT_SHA_RE = re.compile(r"[0-9a-f]{40}")
+_PAGE_COUNT_MENTION_RE = re.compile(r"\b(\d+)[-\s]pages?\b", re.IGNORECASE)
 
 
 @dataclass(frozen=True)
@@ -127,6 +133,9 @@ def audit_publication(root: Path = PROJECT_ROOT) -> PublicationAuditReport:
     manifest_findings.extend(_audit_manifest_contents(root, manifest, pdf_path, pdf_digest))
     findings.extend(manifest_findings)
 
+    page_count_findings = _audit_page_count_mentions(root, manifest)
+    findings.extend(page_count_findings)
+
     source_head_findings, source_head_status = _audit_source_head(root, manifest)
     findings.extend(source_head_findings)
 
@@ -145,6 +154,7 @@ def audit_publication(root: Path = PROJECT_ROOT) -> PublicationAuditReport:
         "manuscript_config": _status(config_findings),
         "pyproject": _status(pyproject_findings),
         "release_manifest": _status(manifest_findings),
+        "page_count_mentions": _status(page_count_findings),
         "manifest_source_head": source_head_status,
         "checksums": _status(checksum_findings),
         "pdf": pdf_status,
@@ -614,6 +624,34 @@ def _describe_author_identities(
 # --------------------------------------------------------------------------- #
 # Release manifest and checksums
 # --------------------------------------------------------------------------- #
+
+
+def _audit_page_count_mentions(
+    root: Path, manifest: dict[str, Any] | None
+) -> list[PublicationFinding]:
+    """Flag page-count claims in metadata and data docs that contradict the release."""
+    expected = _mapping_value(manifest, "page_count")
+    if not isinstance(expected, int):
+        expected = EXPECTED_PAGE_COUNT
+
+    findings: list[PublicationFinding] = []
+    for relative in PAGE_COUNT_MENTION_PATHS:
+        path = root / relative
+        if not path.is_file():
+            continue
+        text = path.read_text(encoding="utf-8")
+        mentioned = sorted({int(match) for match in _PAGE_COUNT_MENTION_RE.findall(text)})
+        for number in mentioned:
+            if number != expected:
+                findings.append(
+                    PublicationFinding(
+                        "page_count_mention",
+                        _display_path(path, root),
+                        f"page count {number} does not match release manifest "
+                        f"page_count {expected}",
+                    )
+                )
+    return findings
 
 
 def _resolve_pdf_path(root: Path, manifest: dict[str, Any] | None) -> tuple[str, Path]:
