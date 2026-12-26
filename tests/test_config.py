@@ -118,3 +118,15 @@ def test_validate_meta_explicit_string_keys_still_checks_those_keys(tmp_path):
             tmp_path / "meta.yaml",
             string_keys={"year"},
         )
+
+
+def test_manuscript_config_accepts_publication_block(tmp_path):
+    from entotech.config import load_manuscript_config
+
+    p = tmp_path / "config.yaml"
+    p.write_text(
+        "paper: {}\nauthors: []\npublication:\n  repository_url: https://example.org/repo\n",
+        encoding="utf-8",
+    )
+    data = load_manuscript_config(p)
+    assert data["publication"]["repository_url"] == "https://example.org/repo"

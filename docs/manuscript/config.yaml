@@ -58,3 +58,7 @@ files:
   - 04_sector_deep_dives_02_silk_biomaterials_pharma_vector.md
   - 10_frontier_technologies_01_synthetic_morphology.md
   - 14_acknowledgments.md
+publication:
+  github_repository: "docxology/EntoTech"
+  repository_url: "https://github.com/docxology/EntoTech"
+  release_status: "repository-standard compliance baseline"

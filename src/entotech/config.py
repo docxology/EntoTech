@@ -136,6 +136,8 @@ def load_manuscript_config(path: Path) -> dict[str, Any]:
             # Optional ordered manuscript section list used by the public
             # docxology repository-standard conformance checker.
             "files",
+            # Optional publication metadata block used by the same checker.
+            "publication",
         },
     )
 
