@@ -78,6 +78,8 @@ jobs:
         run: uv run python scripts/audit_documentation_contracts.py --check
       - name: Audit publication readiness
         run: uv run python scripts/audit_publication_readiness.py --check
+      - name: Check release metadata and standard contract
+        run: uv run python scripts/check_release_metadata.py
       - name: Validate figures
         run: uv run python scripts/validate_figures.py
 
