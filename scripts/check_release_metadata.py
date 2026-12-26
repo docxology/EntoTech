@@ -14,11 +14,21 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = (
-    "README.md", "LICENSE", "CITATION.cff", "CHANGELOG.md", "AGENTS.md",
-    "CONTRIBUTING.md", "pyproject.toml", "docs/README.md",
-    "docs/documentation-index.md", "docs/repository-standard.md",
-    "docs/verification.md", "docs/api/README.md", "docs/api/index.md",
-    "docs/manuscript/README.md", "docs/manuscript/config.yaml",
+    "README.md",
+    "LICENSE",
+    "CITATION.cff",
+    "CHANGELOG.md",
+    "AGENTS.md",
+    "CONTRIBUTING.md",
+    "pyproject.toml",
+    "docs/README.md",
+    "docs/documentation-index.md",
+    "docs/repository-standard.md",
+    "docs/verification.md",
+    "docs/api/README.md",
+    "docs/api/index.md",
+    "docs/manuscript/README.md",
+    "docs/manuscript/config.yaml",
     "docs/manuscript/references.bib",
 )
 PLACEHOLDER = re.compile(r"\{\{[^{}]+\}\}|<<[A-Z][A-Z0-9_]+>>")
@@ -47,7 +57,9 @@ def main() -> int:
         if not re.search(rf"^{key}:\s*\S", citation, re.M):
             errors.append(f"CITATION.cff missing {key}")
     changelog = (ROOT / "CHANGELOG.md").read_text()
-    headings = [h for h in re.findall(r"^##\s+\[?([^\]\s]+)", changelog, re.M) if h.lower() != "unreleased"]
+    headings = [
+        h for h in re.findall(r"^##\s+\[?([^\]\s]+)", changelog, re.M) if h.lower() != "unreleased"
+    ]
     if not headings or headings[0] != version:
         errors.append("newest CHANGELOG release does not match pyproject")
     if "## [Unreleased]" not in changelog:
@@ -84,7 +96,11 @@ def main() -> int:
         digest = hashlib.sha256(pdf.read_bytes()).hexdigest()
         if digest != manifest.get("pdf_sha256"):
             errors.append("release PDF SHA-256 does not match manifest")
-    if page_count <= 0 or int(manifest.get("body_figure_count", 0)) <= 0 or int(manifest.get("visual_abstract_count", 0)) <= 0:
+    if (
+        page_count <= 0
+        or int(manifest.get("body_figure_count", 0)) <= 0
+        or int(manifest.get("visual_abstract_count", 0)) <= 0
+    ):
         errors.append("release manifest missing page/figure counts")
     if f"{page_count}-page" not in (ROOT / "release" / "README.md").read_text():
         errors.append("release/README.md page count disagrees with manifest")
@@ -105,7 +121,9 @@ def main() -> int:
         for e in errors:
             print(f" - {e}", file=sys.stderr)
         return 1
-    print(f"Release metadata OK: v{version}, {page_count} pages, {manifest.get('body_figure_count')} body figures, {len(list((ROOT / 'src' / 'entotech').glob('*.py')))-1} API modules")
+    print(
+        f"Release metadata OK: v{version}, {page_count} pages, {manifest.get('body_figure_count')} body figures, {len(list((ROOT / 'src' / 'entotech').glob('*.py'))) - 1} API modules"
+    )
     return 0
 
 
