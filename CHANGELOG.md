@@ -1,5 +1,7 @@
 # Changelog
 
+## [Unreleased]
+
 Notable changes are recorded here. Versions follow the manuscript and package
 version.
 

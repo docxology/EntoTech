@@ -133,6 +133,9 @@ def load_manuscript_config(path: Path) -> dict[str, Any]:
             "abstract_source",
             "provenance",
             "render",
+            # Optional ordered manuscript section list used by the public
+            # docxology repository-standard conformance checker.
+            "files",
         },
     )
 

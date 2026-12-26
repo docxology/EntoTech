@@ -47,3 +47,14 @@ render:
     slides: false
     docx: false
     epub: false
+files:
+  - 00_abstract.md
+  - 02_methodology.md
+  - 02_methods.md
+  - 03_results.md
+  - 04_discussion.md
+  - 04_sector_deep_dives.md
+  - 04_sector_deep_dives_01_feed_food_biocontrol_pollination.md
+  - 04_sector_deep_dives_02_silk_biomaterials_pharma_vector.md
+  - 10_frontier_technologies_01_synthetic_morphology.md
+  - 14_acknowledgments.md
