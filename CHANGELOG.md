@@ -5,6 +5,12 @@
 Notable changes are recorded here. Versions follow the manuscript and package
 version.
 
+- Revised 113-page publication packet (37 numbered body figures, cover
+  graphical abstract, four full-page visual abstracts) tracked in
+  `release/manifest.json` with PDF SHA-256
+  `14709c72bb78f00521f20fcdc9b3f3046e4490447de8abedee3ef1989957582b`;
+  awaits Zenodo re-deposit under the existing DOI per issue #19.
+
 ## 0.1.0 — 2026-12-09
 
 Initial public release.
@@ -16,7 +22,7 @@ Initial public release.
   similarity/allometric scaling, flight-power residuals, hexagon/Plateau
   arithmetic, rhombic closure, Q10 monotonicity, and bilayer bending.
 - 37 numbered body figures, a cover graphical abstract, and four full-page
-  visual abstracts in a 112-page PDF, with a tracked release manifest and
+  visual abstracts in a 113-page PDF, with a tracked release manifest and
   SHA-256 checksums.
 - Provenance system: FACT/ESTIMATE/MODEL tags, claim ledger, source
   reconciliation register, generated manuscript variables, and rendered-output,

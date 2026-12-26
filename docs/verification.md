@@ -15,6 +15,8 @@ python -m pytest -q
 
 ## Expected results
 
+`uv run python scripts/check_release_metadata.py` verifies release metadata, manuscript contract, API index module coverage, and checksums.
+
 Tests pass and the repository satisfies the required checks of
 `docs/repository-standard.md`. Record exact command output when changing
 results, figures, or manuscript claims.
