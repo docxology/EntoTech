@@ -17,7 +17,7 @@ from entotech.project_paths import PROJECT_ROOT, RELEASE_DIR
 def test_preview_keeps_the_reviewed_release(tmp_path: Path) -> None:
     env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
     subprocess.run(["git", "init", "-q", "--template="], cwd=tmp_path, env=env, check=True)
-    for name in ("src/entotech", "scripts", "data", "docs/manuscript"):
+    for name in ("src/entotech", "scripts", "data", "docs/manuscript", "docs/releases"):
         shutil.copytree(PROJECT_ROOT / name, tmp_path / name)
     retained = tmp_path / "release"
     shutil.copytree(RELEASE_DIR, retained)

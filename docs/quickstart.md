@@ -50,7 +50,7 @@ uv run python -m json.tool manifest.json
 
 For an approved replacement, commit all three files together. `release/README.md`
 records the regeneration contract. Citation metadata for manuscript version
-0.1.0 is in [`CITATION.cff`](../CITATION.cff); the assigned DOI is
+0.1.0 is in the [report citation](releases/v0.1.0/CITATION.cff). Its DOI is
 [10.5281/zenodo.25130683](https://doi.org/10.5281/zenodo.25130683).
 [`publication_readiness.md`](publication_readiness.md) records the release
 gates, artifact identity, and the future-release workflow.

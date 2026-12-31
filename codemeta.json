@@ -3,8 +3,8 @@
   "@type": "SoftwareSourceCode",
   "name": "EntoTech",
   "description": "A configurable, tested, provenance-first model of the commercial and scientific capabilities built on or around insects: sectors, a capability Tech Tree, Fermi estimation, market projections, business plans, and a modular due-diligence manuscript.",
-  "version": "0.1.0",
-  "license": "https://spdx.org/licenses/Apache-2.0",
+  "version": "2026.12.31",
+  "license": "https://spdx.org/licenses/MIT",
   "codeRepository": "https://github.com/docxology/EntoTech",
   "author": [
     {

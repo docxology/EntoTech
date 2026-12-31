@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this report or framework, please cite it using the metadata below."
+message: "This software version is unreleased. Cite the published report using preferred-citation."
 type: software
 title: "Entomology Technology (EntoTech): A Quantitative Cross-Sector Analysis and Business-Diligence Framework"
 abstract: >-
@@ -20,12 +20,9 @@ authors:
     given-names: Joel
     affiliation: "Massachusetts Institute of Technology"
     orcid: "https://orcid.org/0009-0007-4948-9192"
-version: "0.1.0"
-date-released: "2026-12-09"
+version: "2026.12.31"
 license: MIT
-doi: "10.5281/zenodo.25130683"
 repository-code: "https://github.com/docxology/EntoTech"
-url: "https://doi.org/10.5281/zenodo.25130683"
 keywords:
   - entomology technology
   - insect protein
@@ -36,3 +33,21 @@ keywords:
   - Fermi estimation
   - market projection
   - due diligence
+preferred-citation:
+  type: report
+  title: "Entomology Technology (EntoTech): A Quantitative Cross-Sector Analysis and Business-Diligence Framework"
+  authors:
+    - family-names: Friedman
+      given-names: Daniel Ari
+      affiliation: "Active Inference Institute; FractAI"
+      orcid: "https://orcid.org/0000-0001-6232-9096"
+    - family-names: Chambers
+      given-names: Tucker
+    - family-names: Dietz
+      given-names: Joel
+      affiliation: "Massachusetts Institute of Technology"
+      orcid: "https://orcid.org/0009-0007-4948-9192"
+  version: "0.1.0"
+  date-released: "2026-12-09"
+  doi: "10.5281/zenodo.25130683"
+  url: "https://doi.org/10.5281/zenodo.25130683"

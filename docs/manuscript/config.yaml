@@ -1,10 +1,8 @@
 paper:
   title: "Entomology Technology (EntoTech): A Quantitative Cross-Sector Analysis and Business-Diligence Framework"
   subtitle: "Sectors, Tech Tree, Fermi estimation, market projections, and business plans — all configurable, all tested"
-  version: "0.1.0"
-  doi: "10.5281/zenodo.25130683"
+  version: "2026.12.31"
   repository: "https://github.com/docxology/EntoTech"
-  release: "v0.1.0"
 
 authors:
   - name: "Daniel Ari Friedman"
@@ -79,4 +77,6 @@ files:
 publication:
   github_repository: "docxology/EntoTech"
   repository_url: "https://github.com/docxology/EntoTech"
-  release_status: "repository-standard compliance baseline"
+  release_status: "unreleased"
+  intended_version: "2026.12.31"
+  last_published_version: "0.1.0"

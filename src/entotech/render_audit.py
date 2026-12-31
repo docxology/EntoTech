@@ -7,14 +7,13 @@ from dataclasses import dataclass
 from html.parser import HTMLParser
 from pathlib import Path
 
-from entotech.config import load_manuscript_config
+from entotech.config import load_manuscript_config, report_config_path
 from entotech.project_paths import MANUSCRIPT_DIR, PROJECT_ROOT
 
 OUT_DIR = PROJECT_ROOT / "output"
 DOCS_DIR = PROJECT_ROOT / "docs"
 MANUSCRIPT_MD = OUT_DIR / "manuscript.md"
 MANUSCRIPT_HTML = OUT_DIR / "manuscript.html"
-CONFIG_YAML = MANUSCRIPT_DIR / "config.yaml"
 _TEXT_SUFFIXES = {".html", ".htm", ".json", ".jsonl", ".md", ".tex", ".txt"}
 _RAW_TOKEN_RE = re.compile(r"\{\{\s*[A-Za-z_][A-Za-z0-9_.:-]*\s*\}\}")
 _BARE_PIPE_RE = re.compile(r"(?<!\|)\|[A-Za-z][A-Za-z0-9_ ./+-]{0,48}\|(?!\|)")
@@ -149,12 +148,12 @@ def _display_path(path: Path) -> str:
 
 
 def _paper_title() -> str:
-    data = load_manuscript_config(CONFIG_YAML)
+    data = load_manuscript_config(report_config_path(PROJECT_ROOT))
     return str(data["paper"]["title"])
 
 
 def _required_cover_terms() -> tuple[str, ...]:
-    data = load_manuscript_config(CONFIG_YAML)
+    data = load_manuscript_config(report_config_path(PROJECT_ROOT))
     paper = data["paper"]
     authors = data.get("authors", [])
     author_names = tuple(str(author["name"]) for author in authors)

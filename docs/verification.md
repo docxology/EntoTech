@@ -13,7 +13,7 @@ uv run pytest -q
 | Tests | `python -m pytest -q` |
 | Manuscript sources | numbered sections match the ordered `files` list, are nonempty and resolve through the builder |
 | Documentation | `docs/` pages and local links resolve |
-| Versioning | version `0.1.0` is consistent across metadata files |
+| Versioning | calendar version agrees across software metadata. The v0.1.0 report retains its citation, DOI and release files |
 
 ## Draft packaging
 

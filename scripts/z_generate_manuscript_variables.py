@@ -15,6 +15,7 @@ import sys
 from pathlib import Path
 
 import _bootstrap  # noqa: F401  (sys.path setup so `entotech` imports)
+from entotech.config import report_config_path
 from entotech.manuscript_build import assemble, stage_reader_files
 from entotech.quotation_evidence import quotation_ledger
 
@@ -30,7 +31,7 @@ def _run(script_name: str) -> None:
 
 def _copy_render_auxiliaries() -> None:
     manuscript = ROOT / "docs" / "manuscript"
-    source_config = (manuscript / "config.yaml").read_text(encoding="utf-8")
+    source_config = report_config_path(ROOT).read_text(encoding="utf-8")
     generated_order = (
         "# Generated manuscript ordering\n"
         "front_matter:\n"

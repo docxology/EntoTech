@@ -299,8 +299,11 @@ privately as described in [SECURITY.md](SECURITY.md).
 
 ## Citation and license
 
-If you use this framework, cite the PDF and this repository. Citation metadata for
-manuscript version **0.1.0** is in [CITATION.cff](CITATION.cff). The assigned DOI
+The [development version](docs/guides/versioning-and-releases.md) uses CalVer.
+It has no release date or software DOI. Cite the PDF and this repository using
+the preferred report citation in [CITATION.cff](CITATION.cff). The
+[reviewed metadata](docs/releases/v0.1.0/CITATION.cff) preserves manuscript
+version **0.1.0**. The assigned DOI
 is [10.5281/zenodo.25130683](https://doi.org/10.5281/zenodo.25130683); it resolves
 to the Zenodo deposit of the 2026-12-09 release. The publication audit reports
 `local_ready: true` with zero local findings; see

@@ -1,10 +1,8 @@
 {
   "title": "Entomology Technology (EntoTech): A Quantitative Cross-Sector Analysis and Business-Diligence Framework",
   "description": "<p>EntoTech is a configurable, tested framework for quantitative cross-sector analysis of entomology technology. It covers twelve markets, a 36-capability technology tree, Fermi estimates, 2035 projections, business plans, and a bio-inspired morphology and physical-bounds layer. Every quantitative input lives in versioned YAML with explicit FACT, ESTIMATE, or MODEL provenance. The 113-page report is a diligence framework, not investment advice.</p>",
-  "upload_type": "publication",
-  "publication_type": "report",
-  "publication_date": "2026-12-09",
-  "version": "0.1.0",
+  "upload_type": "software",
+  "version": "2026.12.31",
   "language": "eng",
   "creators": [
     {
@@ -23,7 +21,7 @@
   ],
   "license": "mit",
   "access_right": "open",
-  "notes": "Author list corrected on 2026-12-12 to include Tucker Chambers and Joel Dietz. 113 pages; 37 body figures; four visual abstracts. MIT license. Not investment advice.",
+  "notes": "Unreleased software. The separate v0.1.0 report revision (113 pages) awaits coauthor approval and re-deposit under issue #19.",
   "keywords": [
     "entomology technology",
     "insect protein",

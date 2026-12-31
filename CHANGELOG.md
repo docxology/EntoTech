@@ -2,9 +2,10 @@
 
 ## [Unreleased]
 
-Notable changes are recorded here. Versions follow the manuscript and package
-version.
+## [2026.12.31] (planned)
 
+- Use calendar versions for development. Keep the report citation, DOI and
+  release metadata at v0.1.0. The software has no assigned release date or DOI.
 - Add a package preview so PR checks keep the reviewed PDF and its manifest intact.
 - Restore the reviewed section order, remove the template sections and check
   the entire manuscript against its manifest and generated variables.

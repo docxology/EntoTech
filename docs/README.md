@@ -54,8 +54,10 @@ numbered body figures. The [visualization guide](visualization_guide.md) describ
 the figure, caption, and provenance contract behind that ordering.
 
 Citation metadata for the reviewed edition is in
-[`CITATION.cff`](../CITATION.cff) and [`.zenodo.json`](../.zenodo.json):
-manuscript version 0.1.0, DOI
+[the report citation](releases/v0.1.0/CITATION.cff) and
+[the Zenodo report metadata](releases/v0.1.0/zenodo-report.json).
+The [report configuration](releases/v0.1.0/config.yaml) retains
+manuscript version 0.1.0 and DOI
 [10.5281/zenodo.25130683](https://doi.org/10.5281/zenodo.25130683). The
 [publication readiness](publication_readiness.md) page records the release gates,
 artifact identity, and the future-release workflow.

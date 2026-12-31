@@ -1,6 +1,6 @@
 [project]
 name = "entotech"
-version = "0.1.0"
+version = "2026.12.31"
 description = "Configurable, tested cross-sector analysis framework for entomology technology (EntoTech): sectors, Tech Tree, Fermi estimation, market projections, and business plans."
 readme = "README.md"
 requires-python = ">=3.11"

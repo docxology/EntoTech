@@ -31,7 +31,7 @@ from html import escape as html_escape
 from pathlib import Path
 from typing import Any
 
-from entotech.config import load_manuscript_config
+from entotech.config import load_manuscript_config, report_config_path
 from entotech.figures import (
     COVER_FIGURE_ENTRY,
     FIGURE_CAPTIONS,
@@ -40,13 +40,12 @@ from entotech.figures import (
     figure_image_markdown,
     link_figure_references,
 )
-from entotech.project_paths import MANUSCRIPT_DIR, OUTPUT_DIR
+from entotech.project_paths import MANUSCRIPT_DIR, OUTPUT_DIR, PROJECT_ROOT
 from entotech.visual_abstracts import VISUAL_ABSTRACT_ENTRIES
 
 GENERATED = MANUSCRIPT_DIR / "_generated"
 OUT_DIR = OUTPUT_DIR
 VARIABLES_JSON = GENERATED / "variables.json"
-CONFIG_YAML = MANUSCRIPT_DIR / "config.yaml"
 
 _PLACEHOLDER = re.compile(r"\{\{\s*([a-zA-Z0-9_.]+)\s*(?::([^}]+))?\}\}")
 _SECTION_LINK = re.compile(r"\]\((\d{2})_[a-z0-9_]+\.md(#[A-Za-z0-9_.-]+)?\)")
@@ -455,7 +454,7 @@ def _section_sources(directory: Path) -> list[tuple[Path, str]]:
 
 
 def _manuscript_config() -> dict[str, Any]:
-    return load_manuscript_config(CONFIG_YAML)
+    return load_manuscript_config(report_config_path(PROJECT_ROOT))
 
 
 def paper_metadata() -> dict[str, str]:
