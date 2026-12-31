@@ -107,7 +107,7 @@ REQUIRED_TERMS: dict[Path, tuple[str, ...]] = {
     ),
     PROJECT_ROOT / "CITATION.cff": (
         "cff-version: 1.2.0",
-        "type: report",
+        "type: software",
         "license: MIT",
         "https://orcid.org/0000-0001-6232-9096",
         "113-page",

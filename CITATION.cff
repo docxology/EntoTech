@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this report or framework, please cite it using the metadata below."
-type: report
+type: software
 title: "Entomology Technology (EntoTech): A Quantitative Cross-Sector Analysis and Business-Diligence Framework"
 abstract: >-
   EntoTech is a configurable, tested framework for quantitative cross-sector
