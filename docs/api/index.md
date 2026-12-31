@@ -1,6 +1,6 @@
 # API index — EntoTech
 
-The package `entotech` lives in `src/entotech/` (version 0.1.0). The
+The package `entotech` lives in `src/entotech/` (development version 2026.12.31). The
 [API overview](README.md) describes the documentation layout; this index lists
 the modules that make up the public surface.
 
@@ -13,7 +13,7 @@ the modules that make up the public surface.
 
 ## Entry points
 
-- Package exports are declared in `src/entotech/__init__.py` (`__all__`, `__version__ = "0.1.0"`).
+- Package exports are declared in `src/entotech/__init__.py` (`__all__`, `__version__ = "2026.12.31"`).
 - Thin producers live under `scripts/` (`build_corpus.py`,
   `generate_manuscript_variables.py`, `render_figures.py`,
   `build_manuscript.py`, and the audit scripts).

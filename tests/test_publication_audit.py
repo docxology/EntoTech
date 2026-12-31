@@ -12,7 +12,7 @@ import yaml
 
 from entotech import manuscript_build
 from entotech.project_paths import PROJECT_ROOT, RELEASE_DIR
-from entotech.publication_audit import audit_publication
+from entotech.publication_audit import audit_publication, matches_locked_version
 
 
 def _citation() -> dict:
@@ -32,6 +32,7 @@ def _publication_tree(root):
     (root / "release").mkdir()
     (root / "docs" / "manuscript").mkdir(parents=True)
     (root / "data").mkdir()
+    shutil.copytree(PROJECT_ROOT / "docs/releases", root / "docs/releases")
     for relative in ("CITATION.cff", ".zenodo.json", "LICENSE", "pyproject.toml", "data/README.md"):
         shutil.copy2(PROJECT_ROOT / relative, root / relative)
     shutil.copy2(PROJECT_ROOT / "docs/manuscript/config.yaml", root / "docs/manuscript/config.yaml")
@@ -44,6 +45,23 @@ def _publication_tree(root):
 @pytest.fixture(scope="module")
 def report():
     return audit_publication()
+
+
+@pytest.mark.parametrize(
+    ("version", "locked", "matches"),
+    [
+        ("2026.12.31", ["2026.12.31"], True),
+        ("2027.01.03", ["2027.1.3"], True),
+        ("2027.01.03", ["2027.1.4"], False),
+        ("2028.02.29", ["2028.2.29"], True),
+        ("2027.02.29", ["2027.2.29"], False),
+        ("2027.1.3", ["2027.1.3"], False),
+        ("2027.01.03", [], False),
+        ("2027.01.03", ["2027.1.3", "2027.1.3"], False),
+    ],
+)
+def test_calendar_version_and_normalized_uv_lock(version, locked, matches):
+    assert matches_locked_version(version, locked) is matches
 
 
 def test_citation_matches_manuscript_and_release_titles():
@@ -63,10 +81,18 @@ def test_citation_release_metadata_matches_config_and_pyproject():
     )
     pyproject = tomllib.loads((PROJECT_ROOT / "pyproject.toml").read_text(encoding="utf-8"))
 
-    assert citation["version"] == "0.1.0"
+    report = citation["preferred-citation"]
     assert citation["version"] == config["paper"]["version"] == pyproject["project"]["version"]
-    assert config["paper"]["doi"] == "10.5281/zenodo.25130683"
-    assert citation["doi"] == config["paper"]["doi"]
+    assert citation["version"] == config["publication"]["intended_version"]
+    assert config["publication"]["release_status"] == "unreleased"
+    assert not {"date-released", "doi"} & citation.keys()
+    assert not {"doi", "release"} & config["paper"].keys()
+    assert not {"publication_date", "doi"} & zenodo.keys()
+    assert zenodo["upload_type"] == "software"
+    assert report["version"] == config["publication"]["last_published_version"] == "0.1.0"
+    assert report["doi"] == manuscript_build.paper_metadata()["doi"] == "10.5281/zenodo.25130683"
+    assert report["date-released"] == "2026-12-09"
+    assert report["authors"] == citation["authors"]
     assert citation["license"] == "MIT"
     assert (PROJECT_ROOT / "LICENSE").is_file()
     assert citation["repository-code"] == "https://github.com/docxology/EntoTech"
@@ -91,6 +117,9 @@ def test_full_publication_audit_is_locally_ready(report):
     assert report.local_ready is True
     assert report.artifact["title"] == manuscript_build.paper_metadata()["title"]
     assert report.artifact["page_count"] == 113
+    assert report.artifact["version"] == "0.1.0"
+    assert report.artifact["doi"] == "10.5281/zenodo.25130683"
+    assert report.checks["report_identity"] == "passed"
     assert report.artifact["visual_abstract_count"] == 4
     assert report.checks["citation_cff"] == "passed"
     assert report.checks["zenodo_json"] == "passed"
@@ -117,6 +146,44 @@ def test_external_actions_report_standing_archive_and_template_actions(report):
 def test_pdf_front_matter_and_metadata_pass_when_tools_are_available(report):
     assert report.checks["pdf_tools"] == {"pdfinfo": True, "pdftotext": True}
     assert report.checks["pdf"] == "passed"
+
+
+@pytest.mark.parametrize(
+    ("path", "field", "value", "expected"),
+    [
+        ("CITATION.cff", "doi", "10.5281/zenodo.25130683", "citation_unreleased"),
+        ("CITATION.cff", "date-released", "2026-12-09", "citation_unreleased"),
+        ("CITATION.cff", "version", "2026.02.29", "citation_version"),
+        ("CITATION.cff", "preferred-citation.version", "2026.12.31", "report_citation"),
+        ("CITATION.cff", "preferred-citation.authors", [], "report_citation"),
+        (".zenodo.json", "publication_date", "2026-12-09", "zenodo_unreleased"),
+        (".zenodo.json", "doi", "10.5281/zenodo.25130683", "zenodo_unreleased"),
+        ("docs/manuscript/config.yaml", "publication.release_status", "released", "report_config"),
+        ("docs/manuscript/config.yaml", "paper.doi", "10.5281/zenodo.25130683", "report_config"),
+        ("docs/manuscript/config.yaml", "files", [], "report_config"),
+        ("release/manifest.json", "manuscript_version", "2026.12.31", "report_manifest"),
+        ("release/manifest.json", "doi", "10.5281/zenodo.1", "report_manifest"),
+    ],
+)
+def test_software_and_report_cannot_exchange_claims(tmp_path, path, field, value, expected):
+    root = _publication_tree(tmp_path)
+    target = root / path
+    data = yaml.safe_load(target.read_text())
+    node = data
+    *parents, key = field.split(".")
+    for parent in parents:
+        node = node[parent]
+    node[key] = value
+    target.write_text(json.dumps(data) if path.endswith(".json") else yaml.safe_dump(data))
+    assert expected in {item.check for item in audit_publication(root).findings}
+
+
+@pytest.mark.parametrize("name", ["CITATION.cff", "zenodo-report.json", "config.yaml"])
+def test_reviewed_report_metadata_is_immutable(tmp_path, name):
+    root = _publication_tree(tmp_path)
+    path = root / "docs/releases/v0.1.0" / name
+    path.write_bytes(path.read_bytes() + b"\n")
+    assert "report_snapshot" in {item.check for item in audit_publication(root).findings}
 
 
 def test_audit_flags_citation_title_drift(tmp_path):

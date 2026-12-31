@@ -19,7 +19,7 @@ in issue #19.
 | License | MIT (code and data); third-party quotations retain their original terms |
 | DOI | [10.5281/zenodo.25130683](https://doi.org/10.5281/zenodo.25130683) |
 | Archive record | Zenodo deposit for manuscript version 0.1.0 (original 9 December 2026 PDF) |
-| Citation metadata | [`CITATION.cff`](../CITATION.cff) and [`.zenodo.json`](../.zenodo.json) |
+| Citation metadata | [`CITATION.cff`](releases/v0.1.0/CITATION.cff) and [Zenodo report metadata](releases/v0.1.0/zenodo-report.json) |
 | Release PDF | [`release/EntoTech-manuscript.pdf`](../release/EntoTech-manuscript.pdf) |
 | Release record | [`release/manifest.json`](../release/manifest.json) and [`release/SHA256SUMS`](../release/SHA256SUMS) |
 | PDF extent | 113 pages; 8,307,663 bytes |
@@ -29,8 +29,9 @@ in issue #19.
 The release manifest is the authoritative record of the PDF byte count, page
 count, SHA-256 digest, body-figure count, visual-abstract count, manuscript
 version, and citation file. `SHA256SUMS` covers the PDF and manifest. The
-tracked PDF carries the assigned DOI on its title page; `CITATION.cff`,
-`.zenodo.json`, and the Zenodo record carry the same identifier.
+tracked PDF and the preferred report citation in the root `CITATION.cff`
+carry the assigned DOI. The [software metadata](guides/versioning-and-releases.md)
+describes unreleased development separately.
 
 ## Local gate
 
@@ -63,7 +64,7 @@ metadata, and the assigned DOI appears in the title-page citation block.
 - Provenance-bearing `data/*.yaml` inputs, a claim ledger, a source-reconciliation
   register, generated manuscript variables, and the tested assembly pipeline.
 - A tracked release PDF, manifest, and checksum file; citation metadata in
-  `CITATION.cff` and `.zenodo.json`.
+  `docs/releases/v0.1.0/CITATION.cff` and `docs/releases/v0.1.0/zenodo-report.json`.
 
 ## External actions
 
@@ -79,8 +80,8 @@ Future versions follow the workflow below.
 
 ## Future releases
 
-1. Cut a new manuscript version and update `docs/manuscript/config.yaml`,
-   `CITATION.cff`, and `.zenodo.json`.
+1. Prepare a new report configuration and citation and deposit records in a
+   new edition directory. Keep the prior report metadata intact.
 2. Publish a new version in the same Zenodo record; Zenodo issues a version DOI
    for the new deposit.
 3. Update the citation metadata, README badge, and this readiness record to the

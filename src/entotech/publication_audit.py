@@ -24,11 +24,20 @@ import subprocess
 import tomllib
 from collections import Counter
 from dataclasses import dataclass
+from datetime import date
 from pathlib import Path
 from typing import Any
 
-from entotech import manuscript_build
-from entotech.config import load_json, load_manuscript_config, load_yaml
+from entotech.config import (
+    REPORT_DIGESTS,
+    REPORT_DIRECTORY,
+    REPORT_VERSION,
+    load_json,
+    load_manuscript_config,
+    load_yaml,
+    report_config_path,
+    report_file,
+)
 from entotech.figures import expected_figure_filenames
 from entotech.project_paths import PROJECT_ROOT
 from entotech.visual_abstracts import (
@@ -53,7 +62,7 @@ PAGE_COUNT_MENTION_PATHS = (
 
 CFF_VERSION = "1.2.0"
 CFF_TYPE = "software"
-RELEASE_VERSION = "0.1.0"
+RELEASE_VERSION = REPORT_VERSION
 EXPECTED_PAGE_COUNT = 113
 EXPECTED_VISUAL_ABSTRACT_COUNT = 4
 LICENSE_ID = "MIT"
@@ -119,13 +128,14 @@ def audit_publication(root: Path = PROJECT_ROOT) -> PublicationAuditReport:
 
     manifest, manifest_findings = _load_manifest(root)
 
-    citation_findings, citation_version, citation = _audit_citation(
-        root, config, pyproject_version, manifest
-    )
+    citation_findings, _, citation = _audit_citation(root, config, pyproject_version, manifest)
     findings.extend(citation_findings)
 
     zenodo_findings = _audit_zenodo(root, citation, config, manifest)
     findings.extend(zenodo_findings)
+
+    report_config, report_findings = _audit_report(root, citation, manifest)
+    findings.extend(report_findings)
 
     artifact_rel, pdf_path = _resolve_pdf_path(root, manifest)
     pdf_digest = _sha256(pdf_path) if pdf_path.is_file() else None
@@ -150,6 +160,7 @@ def audit_publication(root: Path = PROJECT_ROOT) -> PublicationAuditReport:
 
     checks: dict[str, Any] = {
         "citation_cff": _status(citation_findings),
+        "report_identity": _status(report_findings),
         "zenodo_json": _status(zenodo_findings),
         "manuscript_config": _status(config_findings),
         "pyproject": _status(pyproject_findings),
@@ -168,8 +179,8 @@ def audit_publication(root: Path = PROJECT_ROOT) -> PublicationAuditReport:
     artifact = {
         "path": artifact_rel,
         "title": _mapping_value(manifest, "title"),
-        "version": citation_version or _paper_value(config, "version"),
-        "doi": _paper_value(config, "doi"),
+        "version": _paper_value(report_config, "version"),
+        "doi": _paper_value(report_config, "doi"),
         "page_count": _mapping_value(manifest, "page_count"),
         "pdf_size_bytes": _mapping_value(manifest, "pdf_size_bytes"),
         "pdf_sha256": _mapping_value(manifest, "pdf_sha256"),
@@ -180,7 +191,7 @@ def audit_publication(root: Path = PROJECT_ROOT) -> PublicationAuditReport:
     return PublicationAuditReport(
         local_ready=not findings,
         findings=tuple(findings),
-        external_actions=_external_actions(config),
+        external_actions=_external_actions(report_config),
         artifact=artifact,
         checks=checks,
     )
@@ -242,6 +253,75 @@ def _load_manifest(root: Path) -> tuple[dict[str, Any] | None, list[PublicationF
     return data, []
 
 
+def is_development_version(value: str) -> bool:
+    """Require the canonical date spelling, including zero padding."""
+    try:
+        parsed = date.fromisoformat(value.replace(".", "-"))
+    except ValueError:
+        return False
+    return value == parsed.isoformat().replace("-", ".")
+
+
+def matches_locked_version(version: str, locked: list[str]) -> bool:
+    """Match exactly one uv project entry, which drops leading zeros per PEP 440."""
+    if not is_development_version(version):
+        return False
+    normalized = ".".join(str(int(part)) for part in version.split("."))
+    return locked == [normalized]
+
+
+def _audit_report(
+    root: Path, citation: dict[str, Any] | None, manifest: dict[str, Any] | None
+) -> tuple[dict[str, Any] | None, list[PublicationFinding]]:
+    """Verify the immutable report independently of the development version."""
+    findings: list[PublicationFinding] = []
+    for name in REPORT_DIGESTS:
+        try:
+            report_file(root, name)
+        except (OSError, ValueError) as exc:
+            findings.append(
+                PublicationFinding("report_snapshot", str(REPORT_DIRECTORY / name), str(exc))
+            )
+    if findings:
+        return None, findings
+
+    config = load_manuscript_config(report_file(root, "config.yaml"))
+    try:
+        report_config_path(root)
+    except (OSError, ValueError) as exc:
+        findings.append(PublicationFinding("report_config", str(MANUSCRIPT_CONFIG), str(exc)))
+
+    archived = load_yaml(report_file(root, CFF_FILENAME))
+    expected = {
+        k: archived[k] for k in ("title", "authors", "version", "date-released", "doi", "url")
+    }
+    expected["type"] = "report"
+    if (
+        _mapping_value(citation, "preferred-citation") != expected
+        or _mapping_value(citation, "authors") != archived["authors"]
+    ):
+        findings.append(
+            PublicationFinding(
+                "report_citation",
+                CFF_FILENAME,
+                "preferred citation or authors differ from reviewed report",
+            )
+        )
+    if (
+        _mapping_value(manifest, "manuscript_version") != RELEASE_VERSION
+        or _mapping_value(manifest, "doi") != archived["doi"]
+        or _mapping_value(manifest, "citation_file") != CFF_FILENAME
+    ):
+        findings.append(
+            PublicationFinding(
+                "report_manifest",
+                "release/manifest.json",
+                "report version, DOI or citation file differs",
+            )
+        )
+    return config, findings
+
+
 def _audit_citation(
     root: Path,
     config: dict[str, Any] | None,
@@ -300,12 +380,20 @@ def _audit_citation(
         )
 
     version = str(citation.get("version", ""))
-    if version != RELEASE_VERSION:
+    if {"doi", "date-released", "identifiers"} & citation.keys():
+        findings.append(
+            PublicationFinding(
+                "citation_unreleased",
+                display,
+                "unreleased software must not claim a release or DOI",
+            )
+        )
+    if not is_development_version(version):
         findings.append(
             PublicationFinding(
                 "citation_version",
                 display,
-                f"version must be {RELEASE_VERSION!r}, found {version!r}",
+                f"expected a calendar date YYYY.MM.DD, found {version!r}",
             )
         )
 
@@ -451,6 +539,17 @@ def _audit_zenodo(
             )
         )
 
+    if (
+        zenodo.get("upload_type") != "software"
+        or {"publication_date", "publication_type", "doi", "prereserve_doi"} & zenodo.keys()
+    ):
+        findings.append(
+            PublicationFinding(
+                "zenodo_unreleased",
+                display,
+                "expected unreleased software without a publication or DOI",
+            )
+        )
     released = citation.get("date-released") if isinstance(citation, dict) else None
     publication_date = zenodo.get("publication_date")
     if isinstance(released, str) and str(publication_date) != released:
@@ -1112,13 +1211,8 @@ def _external_actions(config: dict[str, Any] | None) -> tuple[str, ...]:
 
 
 def _manuscript_title(root: Path, config: dict[str, Any] | None) -> str | None:
-    """Return the manuscript title, preferring the canonical build metadata."""
-    config_title = _paper_value(config, "title")
-    if config_title is None:
-        return None
-    if root.resolve() == PROJECT_ROOT.resolve():
-        return manuscript_build.paper_metadata()["title"]
-    return config_title
+    """Return the working title even if the reviewed config is malformed."""
+    return _paper_value(config, "title")
 
 
 def _paper_value(config: dict[str, Any] | None, key: str) -> str | None:

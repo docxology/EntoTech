@@ -7,6 +7,7 @@ assumption goes missing).
 
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 from typing import Any
@@ -140,6 +141,46 @@ def load_manuscript_config(path: Path) -> dict[str, Any]:
             "publication",
         },
     )
+
+
+REPORT_VERSION = "0.1.0"
+REPORT_DIRECTORY = Path("docs/releases") / f"v{REPORT_VERSION}"
+# Reviewed local packet at 16b3e48c. The revised PDF still awaits re-deposit (#19).
+REPORT_DIGESTS = {
+    "config.yaml": "485ed126950d92aa70a8fc7296c21372677114e77d289b9e5681df05e5d21cb9",
+    "CITATION.cff": "5f71a31dbd35c9ea963a8a26ca21f4c916497fb41ddf570c794fde9f2b6845d5",
+    "zenodo-report.json": "39a2cbc8f0d2d208477c26c70f1d4f84bccf3a67d1220d69ee437bd94a0180b9",
+}
+
+
+def report_file(root: Path, name: str) -> Path:
+    """Require the reviewed metadata bytes, including corrections after the original tag."""
+    path = root / REPORT_DIRECTORY / name
+    if hashlib.sha256(path.read_bytes()).hexdigest() != REPORT_DIGESTS[name]:
+        raise ValueError(f"{name} differs from the reviewed v{REPORT_VERSION} report")
+    return path
+
+
+def report_config_path(root: Path) -> Path:
+    """Bind both readers to the report while checking the working edition for drift."""
+    path = report_file(root, "config.yaml")
+    report = load_manuscript_config(path)
+    working = load_manuscript_config(root / "docs/manuscript/config.yaml")
+    paper = working.get("paper")
+    if not isinstance(paper, dict) or not isinstance(paper.get("version"), str):
+        raise ValueError("missing working paper.version")
+    version = paper["version"]
+    expected_paper = dict(report["paper"], version=version)
+    del expected_paper["doi"], expected_paper["release"]
+    expected_publication = dict(
+        report["publication"],
+        release_status="unreleased",
+        intended_version=version,
+        last_published_version=REPORT_VERSION,
+    )
+    if working != dict(report, paper=expected_paper, publication=expected_publication):
+        raise ValueError("working configuration differs from the report beyond version metadata")
+    return path
 
 
 def validate_meta(

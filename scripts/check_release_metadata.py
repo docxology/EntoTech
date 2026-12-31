@@ -13,6 +13,12 @@ from pathlib import Path
 import _bootstrap  # noqa: F401  (sys.path setup)
 from entotech.config import load_manuscript_config
 from entotech.manuscript_build import assemble
+from entotech.publication_audit import (
+    RELEASE_VERSION,
+    audit_publication,
+    is_development_version,
+    matches_locked_version,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = (
@@ -45,8 +51,14 @@ def main() -> int:
     if len(guides) < 2:
         errors.append("docs/guides needs at least two guides")
     version = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]["version"]
-    if not re.fullmatch(r"\d+\.\d+\.\d+(?:[-+].*)?", version):
-        errors.append(f"invalid version: {version}")
+    if not is_development_version(version):
+        errors.append(f"invalid development date: {version}")
+    if json.loads((ROOT / "codemeta.json").read_text()).get("version") != version:
+        errors.append("codemeta version does not match pyproject")
+    lock = tomllib.loads((ROOT / "uv.lock").read_text())
+    locked = [p["version"] for p in lock["package"] if p["name"] == "entotech"]
+    if not matches_locked_version(version, locked):
+        errors.append("uv.lock version does not match pyproject")
     init = (ROOT / "src" / "entotech" / "__init__.py").read_text()
     m = re.search(r'^__version__\s*=\s*["\']([^"\']+)', init, re.M)
     if not m or m.group(1) != version:
@@ -63,7 +75,9 @@ def main() -> int:
         h for h in re.findall(r"^##\s+\[?([^\]\s]+)", changelog, re.M) if h.lower() != "unreleased"
     ]
     if not headings or headings[0] != version:
-        errors.append("newest CHANGELOG release does not match pyproject")
+        errors.append("newest CHANGELOG version does not match pyproject")
+    if f"## [{version}] (planned)" not in changelog.splitlines():
+        errors.append("development version missing planned changelog heading")
     if "## [Unreleased]" not in changelog:
         errors.append("CHANGELOG missing Unreleased section")
     config = load_manuscript_config(ROOT / "docs/manuscript/config.yaml")
@@ -114,15 +128,17 @@ def main() -> int:
         target = ROOT / "release" / name.strip()
         if not target.is_file() or hashlib.sha256(target.read_bytes()).hexdigest() != expected:
             errors.append(f"SHA256SUMS mismatch: {name}")
-    if not (ROOT / "docs" / "releases" / f"v{version}.md").is_file():
-        errors.append(f"missing docs/releases/v{version}.md")
+    if not (ROOT / "docs" / "releases" / f"v{RELEASE_VERSION}.md").is_file():
+        errors.append(f"missing docs/releases/v{RELEASE_VERSION}.md")
+    for finding in audit_publication(ROOT).findings:
+        errors.append(f"{finding.check}: {finding.path}: {finding.message}")
     if errors:
         print("Release metadata check failed:", file=sys.stderr)
         for e in errors:
             print(f" - {e}", file=sys.stderr)
         return 1
     print(
-        f"Release metadata OK: v{version}, {page_count} pages, {manifest.get('body_figure_count')} body figures, {len(list((ROOT / 'src' / 'entotech').glob('*.py'))) - 1} API modules"
+        f"Metadata OK: unreleased software {version}, report v{RELEASE_VERSION}, {page_count} pages, {manifest.get('body_figure_count')} body figures, {len(list((ROOT / 'src' / 'entotech').glob('*.py'))) - 1} API modules"
     )
     return 0
 
