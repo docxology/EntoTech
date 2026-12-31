@@ -51,7 +51,7 @@ def test_citation_matches_manuscript_and_release_titles():
     manifest = _manifest()
 
     assert citation["cff-version"] == "1.2.0"
-    assert citation["type"] == "report"
+    assert citation["type"] == "software"
     assert citation["title"] == manuscript_build.paper_metadata()["title"] == manifest["title"]
 
 
