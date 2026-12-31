@@ -13,7 +13,12 @@ from pathlib import Path
 import _bootstrap  # noqa: F401  (sys.path setup)
 from entotech.config import load_manuscript_config
 from entotech.manuscript_build import assemble
-from entotech.publication_audit import RELEASE_VERSION, audit_publication, is_development_version
+from entotech.publication_audit import (
+    RELEASE_VERSION,
+    audit_publication,
+    is_development_version,
+    matches_locked_version,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = (
@@ -51,7 +56,8 @@ def main() -> int:
     if json.loads((ROOT / "codemeta.json").read_text()).get("version") != version:
         errors.append("codemeta version does not match pyproject")
     lock = tomllib.loads((ROOT / "uv.lock").read_text())
-    if [p["version"] for p in lock["package"] if p["name"] == "entotech"] != [version]:
+    locked = [p["version"] for p in lock["package"] if p["name"] == "entotech"]
+    if not matches_locked_version(version, locked):
         errors.append("uv.lock version does not match pyproject")
     init = (ROOT / "src" / "entotech" / "__init__.py").read_text()
     m = re.search(r'^__version__\s*=\s*["\']([^"\']+)', init, re.M)

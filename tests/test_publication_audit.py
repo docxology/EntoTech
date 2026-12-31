@@ -12,7 +12,7 @@ import yaml
 
 from entotech import manuscript_build
 from entotech.project_paths import PROJECT_ROOT, RELEASE_DIR
-from entotech.publication_audit import audit_publication
+from entotech.publication_audit import audit_publication, matches_locked_version
 
 
 def _citation() -> dict:
@@ -45,6 +45,23 @@ def _publication_tree(root):
 @pytest.fixture(scope="module")
 def report():
     return audit_publication()
+
+
+@pytest.mark.parametrize(
+    ("version", "locked", "matches"),
+    [
+        ("2026.12.31", ["2026.12.31"], True),
+        ("2027.01.03", ["2027.1.3"], True),
+        ("2027.01.03", ["2027.1.4"], False),
+        ("2028.02.29", ["2028.2.29"], True),
+        ("2027.02.29", ["2027.2.29"], False),
+        ("2027.1.3", ["2027.1.3"], False),
+        ("2027.01.03", [], False),
+        ("2027.01.03", ["2027.1.3", "2027.1.3"], False),
+    ],
+)
+def test_calendar_version_and_normalized_uv_lock(version, locked, matches):
+    assert matches_locked_version(version, locked) is matches
 
 
 def test_citation_matches_manuscript_and_release_titles():

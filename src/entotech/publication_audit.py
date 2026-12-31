@@ -262,6 +262,14 @@ def is_development_version(value: str) -> bool:
     return value == parsed.isoformat().replace("-", ".")
 
 
+def matches_locked_version(version: str, locked: list[str]) -> bool:
+    """Match exactly one uv project entry, which drops leading zeros per PEP 440."""
+    if not is_development_version(version):
+        return False
+    normalized = ".".join(str(int(part)) for part in version.split("."))
+    return locked == [normalized]
+
+
 def _audit_report(
     root: Path, citation: dict[str, Any] | None, manifest: dict[str, Any] | None
 ) -> tuple[dict[str, Any] | None, list[PublicationFinding]]:
