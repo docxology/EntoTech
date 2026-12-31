@@ -25,11 +25,11 @@ the project guide treats script names and invocation shapes as public interfaces
 | `validate_figures.py` | `entotech.figure_validation.build_figure_manifest` | Writes `figure_manifest.json`, contact sheets, `figure_audit.md`. |
 | `generate_manuscript_variables.py` | `entotech.manuscript_variables` (`build_variables`, `to_markdown`), `entotech.figures.list_of_figures_markdown` | Writes `docs/manuscript/_generated/variables.{json,md}` + `list_of_figures.md`; the single source of truth for manuscript numbers. |
 | `build_manuscript.py` | `entotech.manuscript_build.render` | Assembles `output/manuscript.md`; renders HTML/PDF via pandoc when available. |
-| `package_release.py` | `entotech.figures`, `entotech.manuscript_build`, `entotech.project_paths` | Copies the reviewed PDF to tracked `release/` with `manifest.json` and `SHA256SUMS`; refuses when the PDF is absent. |
+| `package_release.py` | `entotech.figures`, `entotech.manuscript_build`, `entotech.project_paths` | Use `--preview` for a private draft bundle under `output/`. Without it, package the reviewed PDF and checksums in `release/`. |
 | `audit_rendered_outputs.py` | `entotech.render_audit.audit` | Release gate for render hygiene (`--check`). |
 | `audit_documentation_contracts.py` | `entotech.documentation_contracts.build_report` | Release gate for docs/method/figure traceability (`--check`). |
 | `sync_readme_provenance.py` | `entotech.provenance`, `entotech.visualization_scholarship`, `entotech.corpus` | Rewrites the README provenance/scholarship label spans; `--check` fails on staleness. |
-| `z_generate_manuscript_variables.py` | runs `generate_manuscript_variables.py` and calls `entotech.manuscript_build.assemble` | Stages the resolved manuscript in `output/manuscript/` with anchored headings for Template to number. |
+| `z_generate_manuscript_variables.py` | runs `generate_manuscript_variables.py` and calls `entotech.manuscript_build.assemble` | Stages the resolved manuscript in `output/manuscript/` with anchored headings for Template to number. Registers reviewed quotations through `entotech.quotation_evidence`. |
 
 `_bootstrap.py` is the shared path bootstrap; keep it the only mechanism by
 which scripts import `src/entotech` when run directly.

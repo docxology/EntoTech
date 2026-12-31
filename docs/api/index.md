@@ -8,7 +8,7 @@ the modules that make up the public surface.
 | --- | --- |
 | Corpus and sectors | `config.py`, `corpus.py`, `sectors.py`, `tech_tree.py`, `source_reconciliation.py`, `evidence.py`, `provenance.py` |
 | Quantitative models | `fermi.py`, `projections.py`, `business_plan.py`, `milestones.py`, `learning_curve.py`, `biomimetics.py`, `methodology.py`, `analysis.py`, `simulation.py`, `recalibration.py` |
-| Claims and publication | `claims.py`, `manuscript_variables.py`, `manuscript_build.py`, `publication_audit.py`, `render_audit.py`, `documentation_contracts.py`, `figure_quality.py`, `figure_validation.py` |
+| Claims and publication | `claims.py`, `manuscript_variables.py`, `manuscript_build.py`, `quotation_evidence.py`, `publication_audit.py`, `render_audit.py`, `documentation_contracts.py`, `figure_quality.py`, `figure_validation.py` |
 | Figures and visuals | `figures.py`, `visual_abstracts.py`, `visualization_scholarship.py`, `project_paths.py` |
 
 ## Entry points

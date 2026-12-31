@@ -1,10 +1,14 @@
 """Tests for the manuscript build orchestrator (assembly correctness; no pandoc)."""
 
 import importlib.util
+import os
 import re
 import subprocess
 import sys
 from pathlib import Path
+
+import pytest
+import yaml
 
 from entotech import manuscript_build
 from entotech.corpus import EntoTechCorpus
@@ -182,6 +186,9 @@ def test_body_document_has_no_duplicate_split_file_h1s_and_preserves_section_anc
     mod = _load_build()
     body = mod._body_document()
     h1s = [line for line in body.splitlines() if line.startswith("# ")]
+    assert h1s[0].startswith("# Executive Summary")
+    assert h1s[1].startswith("# List of Figures")
+    assert body.count("{#sec-00}") == 1
     assert sum("2. Methodology" in line for line in h1s) == 1
     assert sum("4. Sector Deep Dives" in line for line in h1s) == 1
     assert sum("7. Market Projections" in line for line in h1s) == 1
@@ -192,6 +199,61 @@ def test_body_document_has_no_duplicate_split_file_h1s_and_preserves_section_anc
     assert "### 2.1 Provenance as the Honesty Spine {#sec-02-1}" in body
     assert "### 4.1 Insect-Based Animal Feed" in body
     assert "### 7.4 Aggregate Uncertainty (Corpus-Level Monte Carlo)" in body
+
+
+def test_markdown_only_build_stages_companions(tmp_path: Path) -> None:
+    """Use a real Python process with no Pandoc executable on its search path."""
+    source = Path(manuscript_build.__file__).resolve().parents[1]
+    script = """
+from pathlib import Path
+import sys
+sys.path.insert(0, sys.argv[1])
+from entotech import manuscript_build
+manuscript_build.OUT_DIR = Path(sys.argv[2])
+raise SystemExit(manuscript_build.render())
+"""
+    subprocess.run(
+        [sys.executable, "-I", "-B", "-c", script, str(source), str(tmp_path)],
+        cwd=tmp_path,
+        env={**os.environ, "PATH": str(tmp_path)},
+        check=True,
+        timeout=60,
+    )
+    body = (tmp_path / "manuscript.md").read_text(encoding="utf-8")
+    assert not (tmp_path / "manuscript.html").exists()
+    for path in manuscript_build._READER_FILES.values():
+        assert f"](reading/{path.name})" in body
+        assert (tmp_path / "reading" / path.name).read_bytes() == path.read_bytes()
+
+
+def test_reader_files_match_the_current_inputs(tmp_path: Path) -> None:
+    manuscript_build.stage_reader_files(tmp_path)
+    for source in manuscript_build._READER_FILES.values():
+        assert (tmp_path / "reading" / source.name).read_bytes() == source.read_bytes()
+    for directory in (tmp_path / "web", tmp_path / "pdf"):
+        manuscript_build.stage_reader_files(directory)
+        for source in manuscript_build._READER_FILES.values():
+            assert (directory / "reading" / source.name).read_bytes() == source.read_bytes()
+    for template in (False, True):
+        body = manuscript_build.assemble(template_edition=template)
+        for original, source in manuscript_build._READER_FILES.items():
+            assert f"]({original})" not in body
+            assert f"](reading/{source.name})" in body
+        targets = re.findall(r"\{#(sec-[a-z0-9-]+)\}", body)
+        assert len(targets) == len(set(targets))
+        if template:
+            captions = re.findall(r"\[\]\{#(figure-\d+)\}", body)
+            assert len(captions) == len(set(captions))
+            assert set(captions) == set(re.findall(r"\]\(#(figure-\d+)\)", body))
+
+
+def test_bare_source_urls_are_breakable_and_existing_links_are_unchanged() -> None:
+    url = "https://example.org/source?id=one&mode=two"
+    text = f"See {url}. [Named]({url}) <{url}>"
+    expected = f"See <{url}>. [Named]({url}) <{url}>"
+    rendered = manuscript_build._reader_links(text, template_edition=False)
+    assert rendered == expected
+    assert manuscript_build._reader_links(rendered, template_edition=True) == expected
 
 
 def test_template_assembly_keeps_exact_targets_and_uses_rendered_heading_numbers():
@@ -303,6 +365,74 @@ def test_ordered_sections_are_numeric_sorted():
     prefixes = [int(p.name.split("_", 1)[0]) for p in files]
     assert prefixes == sorted(prefixes)
     assert prefixes[0] == 0  # executive summary first
+    assert files[0].name == "00_executive_summary.md"
+    assert files[-1].name == "99_references.md"
+    assert [path.name for path in files] == mod._manuscript_config()["files"]
+
+
+def _write_manifest(directory: Path, names: list[str]) -> None:
+    config = {"abstract_source": "00_executive_summary.md", "files": names}
+    (directory / "config.yaml").write_text(yaml.safe_dump(config), encoding="utf-8")
+
+
+@pytest.mark.parametrize(
+    "names",
+    [
+        [],
+        ["00_executive_summary.md"],
+        ["09_risk.md", "00_executive_summary.md"],
+        ["00_executive_summary.md", "09_risk.md", "09_risk.md"],
+        ["00_executive_summary.md", "09_risk.md", "99_missing.md"],
+        ["00_executive_summary.md", "../09_risk.md"],
+    ],
+)
+def test_declared_sections_must_match_all_numbered_sources_in_order(tmp_path, names):
+    for name in ["00_executive_summary.md", "09_risk.md"]:
+        (tmp_path / name).write_text("# A real section", encoding="utf-8")
+    _write_manifest(tmp_path, names)
+    with pytest.raises(ValueError, match="numbered sources in order"):
+        manuscript_build._section_sources(tmp_path)
+
+
+@pytest.mark.parametrize(
+    "name", ["00_abstract.md", "02_methods.md", "03_results.md", "04_discussion.md"]
+)
+def test_template_sections_fail_even_if_added_to_manifest(tmp_path, name):
+    names = sorted(["00_executive_summary.md", name])
+    _write_manifest(tmp_path, names)
+    for section in names:
+        (tmp_path / section).write_text("# Nonempty", encoding="utf-8")
+    with pytest.raises(ValueError, match="template sections"):
+        manuscript_build._section_sources(tmp_path)
+
+
+def test_section_validation_checks_real_paths_and_nonblank_content(tmp_path):
+    directory = tmp_path / "manuscript"
+    directory.mkdir()
+    first = directory / "00_executive_summary.md"
+    last = directory / "09_risk.md"
+    _write_manifest(directory, [first.name, last.name])
+    first.write_text("# Summary", encoding="utf-8")
+    last.write_text("   \n", encoding="utf-8")
+    with pytest.raises(ValueError, match="empty manuscript section: 09_risk.md"):
+        manuscript_build._section_sources(directory)
+    outside = tmp_path / last.name
+    last.rename(outside)
+    outside.write_text("# Outside", encoding="utf-8")
+    last.symlink_to(outside)
+    with pytest.raises(ValueError, match="unsafe manuscript section"):
+        manuscript_build._section_sources(directory)
+
+
+def test_only_resolvable_manuscript_tokens_are_accepted():
+    nested_tex = "$x^{n_{i}}$"
+    assert manuscript_build._substitute_vars(nested_tex, {}) == nested_tex
+    assert manuscript_build._substitute_vars("{{known:.1f}}", {"known": 2}) == "2.0"
+    with pytest.raises(KeyError, match="unknown"):
+        manuscript_build._substitute_vars("{{unknown}}", {})
+    for token in ("{{not-a-key}}", "<<RESULT>>", "{{unfinished", "{{}}"):
+        with pytest.raises(ValueError, match="unresolved manuscript placeholder"):
+            manuscript_build._substitute_vars(token, {})
 
 
 def test_insert_captions_preserves_trailing_blank_line():

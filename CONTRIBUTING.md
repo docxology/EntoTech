@@ -25,7 +25,7 @@ uv run python scripts/render_figures.py
 uv run python scripts/validate_figures.py
 uv run python scripts/generate_manuscript_variables.py
 uv run python scripts/build_manuscript.py
-uv run python scripts/package_release.py
+uv run python scripts/package_release.py --preview
 uv run pytest --cov=src/entotech --cov-fail-under=90
 uv run ruff check .
 uv run ruff format --check .
@@ -37,7 +37,10 @@ uv run python scripts/audit_publication_readiness.py --check
 lake build
 ```
 
-Then verify the tracked release bundle:
+The preview writes the current draft and its checksums into a new
+`output/release-preview-*` directory and prints the three paths. Run
+`shasum -a 256 -c SHA256SUMS` inside that directory. Its pagination can
+differ from the reviewed edition. Then verify the tracked release separately.
 
 ```bash
 cd release
@@ -45,8 +48,9 @@ shasum -a 256 -c SHA256SUMS
 uv run python -m json.tool manifest.json
 ```
 
-`output/` is disposable and must not be committed. When you regenerate the
-release, commit `release/EntoTech-manuscript.pdf`, `release/manifest.json`, and
+`output/` is disposable and must not be committed. Only when replacing the reviewed
+edition, run `uv run python scripts/package_release.py` without `--preview`.
+Commit `release/EntoTech-manuscript.pdf`, `release/manifest.json`, and
 `release/SHA256SUMS` together.
 
 ## Pull requests

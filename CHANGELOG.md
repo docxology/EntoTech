@@ -5,6 +5,14 @@
 Notable changes are recorded here. Versions follow the manuscript and package
 version.
 
+- Add a package preview so PR checks keep the reviewed PDF and its manifest intact.
+- Restore the reviewed section order, remove the template sections and check
+  the entire manuscript against its manifest and generated variables.
+- Publish both companion documents beside the reader. Let long source URLs
+  wrap in the PDF and verify section identifiers in both editions.
+- Bind each reviewed quotation and report identifier to a single table row
+  in the Template reader. Keep historical estimates explicitly unverified.
+- Pin the CI actions to commits, including setup-uv v7.6.0.
 - Revised 113-page publication packet (37 numbered body figures, cover
   graphical abstract, four full-page visual abstracts) tracked in
   `release/manifest.json` with PDF SHA-256

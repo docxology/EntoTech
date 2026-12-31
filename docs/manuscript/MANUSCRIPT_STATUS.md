@@ -3,7 +3,7 @@
 - **Project:** entotech
 - **Manuscript title:** Entomology Technology (EntoTech): A Quantitative Cross-Sector Analysis and Business-Diligence Framework
 - **Location:** `docs/manuscript/` — the canonical manuscript directory resolved by `entotech.project_paths.MANUSCRIPT_DIR`
-- **Type:** Active publication-target manuscript (24 section files)
+- **Type:** Active publication-target manuscript ([ordered sections](config.yaml))
 - **Status file purpose:** Tracks publication-readiness of the manuscript content in this directory.
 
 ## 2026-12-09 additions
@@ -46,11 +46,15 @@
   not numbered body figures, and their images render to `output/abstracts/`.
 - **Body figures:** 37 numbered body figures follow in the manuscript body; the
   generated List of Figures numbers these only.
-- **Publication target:** the assembled manuscript is a 113-page PDF.
+- **Retained publication packet:** the reviewed 113-page PDF is preserved in
+  [the release directory](../../release/).
 
 ## Edition checks
 
-The standalone build produces the native PDF (113 pages at the reviewed target)
-and HTML under the project’s release gates. The Template sidecar is an optional
-render lane; the native edition is the publication packet.
+The standalone build writes a working PDF and HTML reader under `output/`.
+Page counts can change when links wrap or the table of contents changes.
+The optional Template edition has its own pagination. Neither build replaces
+the retained PDF. Review the exact new file and its digest before any
+publication decision under issue #19.
+
 [Build instructions](../quickstart.md)

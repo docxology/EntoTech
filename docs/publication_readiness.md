@@ -110,12 +110,13 @@ uv run python scripts/render_figures.py
 uv run python scripts/validate_figures.py
 uv run python scripts/generate_manuscript_variables.py
 uv run python scripts/build_manuscript.py
-uv run python scripts/package_release.py
+uv run python scripts/package_release.py --preview
 uv run python scripts/audit_publication_readiness.py --check
 lake build
 ```
 
-`output/` is disposable; `release/` is the tracked publication handoff.
+The preview checks the draft in `output/`. The readiness audit checks the
+reviewed packet in `release/`. Draft pagination can differ from that edition.
 
 ## Release record
 

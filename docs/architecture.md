@@ -61,6 +61,7 @@ size, pages, figure count, source HEAD, build commands) and `SHA256SUMS`.
 | `analysis.py` | Risk/return, risk-floor + max-weight water-filling allocation, expected returns, fixed-reference attractiveness, growth contribution, aggregate MC (independent + comonotonic), correlation widening, market-HHI vs `portfolio_concentration`, composite-risk frontier, `portfolio_ranking_sensitivity` across four configured policy axes, `aggregate_vs_tam` (uncapped vs TAM-capped + breach list), `scenario_expected_value` (probability-weighted EV), and the audited `analysis.method_validation_matrix()` / `analysis.method_lane_coverage_summary()` traceability contract. |
 | `corpus.py` | Integrates all of the above; validates every cross-reference and claim derivation; gross + scenario-surfaced `net_total_market_2024` (pairwise deductions, higher-order addbacks, raw/clamped values, and clamp status) from `sector_overlap.yaml`; carries scenario probabilities. |
 | `manuscript_variables.py` | Derives every headline number and the List of Figures from the corpus into `docs/manuscript/_generated/` (the single source of truth for manuscript numbers). |
+| `quotation_evidence.py` | Matches advisory quotations, an edition identifier and an explicitly unverified historical range to exact rows for the Template reader. |
 | `manuscript_build.py` | Assembles `docs/manuscript/NN_*.md` into one document: resolves variables, generated tables, captions, and inter-section links, then renders Markdown, HTML, and PDF. |
 | `figures.py` | Cover + 37 big/bold body figures from structured specs (RankedBar/MCDistribution/ScenarioFan/Waterfall) plus Monte Carlo and evidence-quality audits + the `FIGURE_CAPTIONS` / `FIGURE_ENTRIES` registries + List of Figures. |
 | `visual_abstracts.py` | Four full-page visual abstracts for PDF pages 2–5: a frozen `VISUAL_ABSTRACT_ENTRIES` registry, corpus-bound row/summary builders, and 16:9 dashboard renderers that write PNGs and layout sidecars to `output/abstracts/`. |
@@ -102,10 +103,11 @@ vendor figure to FACT.
 | `audit_publication_readiness.py` | Release gate for the publication packet: prints the report, and `--check` exits nonzero only on local findings; external actions are listed separately and never counted as local failures. |
 | `z_generate_manuscript_variables.py` | Template-pipeline hydration hook: mirrors the resolved manuscript into `output/manuscript/` for the sibling template renderer (invoked by exact name by the template engine). |
 | `build_manuscript.py` | Assemble + render the document (below). |
-| `package_release.py` | Copy the reviewed `output/manuscript.pdf` into tracked `release/`, then write `manifest.json` and `SHA256SUMS`; refuses when the PDF is absent. |
+| `package_release.py` | Use `--preview` to check a draft under `output/`. For approved replacements, copy `output/manuscript.pdf` into tracked `release/`, then write `manifest.json` and `SHA256SUMS`; refuses when the PDF is absent. |
 
-`build_manuscript.py` is the most-evolved orchestrator. It does five passes so the
-manuscript can never carry a stale or hand-typed number:
+The builder first checks that `docs/manuscript/config.yaml` lists every numbered
+Markdown source in numeric order, with filename as the tie-breaker. The native
+and Template editions share that check and the following assembly steps.
 
 1. **Variable auto-insertion** — `{{dotted.key}}` / `{{key:fmt}}` placeholders resolve
    from `variables.json`; **fail-loud** — any unresolved `{{…}}` aborts the build.
