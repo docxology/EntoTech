@@ -8,13 +8,15 @@ edition.
 
 from __future__ import annotations
 
+import json
 import shutil
 import subprocess
 import sys
 from pathlib import Path
 
 import _bootstrap  # noqa: F401  (sys.path setup so `entotech` imports)
-from entotech.manuscript_build import assemble
+from entotech.manuscript_build import assemble, stage_reader_files
+from entotech.quotation_evidence import quotation_ledger
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / "scripts"
@@ -52,13 +54,22 @@ def _copy_render_auxiliaries() -> None:
 
 
 def main() -> int:
+    ledger = OUTPUT / "entotech_claim_ledger.json"
+    ledger.unlink(missing_ok=True)
     _run("generate_manuscript_variables.py")
     manuscript = assemble(template_edition=True)
+    claims = quotation_ledger(manuscript)
     if INJECTED.exists():
         shutil.rmtree(INJECTED)
     INJECTED.mkdir(parents=True)
     (INJECTED / "00_entotech.md").write_text(manuscript, encoding="utf-8")
     _copy_render_auxiliaries()
+    # Keep each reader self-contained. Public web links cannot escape output/web.
+    for directory in (OUTPUT / "web", OUTPUT / "pdf"):
+        stage_reader_files(directory)
+    with ledger.open("x", encoding="utf-8") as stream:
+        json.dump(claims, stream, indent=2, ensure_ascii=False)
+        stream.write("\n")
     return 0
 
 

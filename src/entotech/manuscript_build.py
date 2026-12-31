@@ -291,7 +291,11 @@ def _substitute_vars(text: str, flat: dict[str, object]) -> str:
             raise KeyError(f"manuscript placeholder {{{{{key}}}}} not in variables.json")
         return _fmt_number(flat[key], spec)
 
-    return _PLACEHOLDER.sub(repl, text)
+    resolved = _PLACEHOLDER.sub(repl, text)
+    leftover = re.search(r"\{\{[^{}]*\}\}|<<[A-Z][A-Z0-9_]+>>|\{\{", resolved)
+    if leftover:
+        raise ValueError(f"unresolved manuscript placeholder remains: {leftover.group(0)}")
+    return resolved
 
 
 # ----------------------------------------------------------------------- captions
@@ -339,6 +343,33 @@ def _link_figure_references_in_lines(text: str) -> str:
 
 
 # -------------------------------------------------------------------------- links
+
+
+# The native reader lives directly under output/. The sidecar pages sit one level deeper.
+_READER_FILES = {
+    "../market_research_dossier.md": MANUSCRIPT_DIR.parent / "market_research_dossier.md",
+    "_generated/variables.md": GENERATED / "variables.md",
+}
+
+
+def stage_reader_files(output: Path = OUT_DIR) -> None:
+    """Keep the two local reading links usable without the original checkout."""
+    target = output / "reading"
+    target.mkdir(parents=True, exist_ok=True)
+    for source in _READER_FILES.values():
+        shutil.copyfile(source, target / source.name)
+
+
+def _reader_links(text: str, *, template_edition: bool) -> str:
+    if template_edition:
+        # Use Pandoc attributes so the sidecar can validate the same caption targets.
+        text = re.sub(r'<span id="(figure-\d+)"></span>', r"[]{#\1}", text)
+    for link, source in _READER_FILES.items():
+        text = text.replace(f"]({link})", f"](reading/{source.name})")
+
+    # Bare URL text cannot wrap in the PDF. Pandoc emits a breakable URL for
+    # an autolink. Keep existing Markdown destinations and link labels intact.
+    return re.sub(r"(?<!\S)(https?://[^\s<>]+?)(?=[.,;:!?]?(?:\s|$))", r"<\1>", text)
 
 
 def _rewrite_links(text: str) -> str:
@@ -389,9 +420,38 @@ def _inject_section_id(text: str, stem: str) -> str:
 # ----------------------------------------------------------------------- assemble
 
 
-def _ordered_sections() -> list[Path]:
-    files = [p for p in MANUSCRIPT_DIR.glob("*.md") if re.match(r"\d+_", p.name)]
+_TEMPLATE_SECTIONS = {"00_abstract.md", "02_methods.md", "03_results.md", "04_discussion.md"}
+
+
+def _ordered_sections(directory: Path = MANUSCRIPT_DIR) -> list[Path]:
+    files = [p for p in directory.glob("*.md") if re.match(r"\d+_", p.name)]
     return sorted(files, key=lambda p: (int(p.name.split("_", 1)[0]), p.name))
+
+
+def _section_sources(directory: Path) -> list[tuple[Path, str]]:
+    """Check the declared order against the builder's inputs before assembly."""
+    config = load_manuscript_config(directory / "config.yaml")
+    sections = _ordered_sections(directory)
+    names = [section.name for section in sections]
+    templates = _TEMPLATE_SECTIONS.intersection(names)
+    if templates:
+        raise ValueError(f"unexpected manuscript template sections: {sorted(templates)}")
+    if not names or config.get("files") != names:
+        raise ValueError(f"manuscript files must match numbered sources in order: {names}")
+    if config.get("abstract_source") != names[0]:
+        raise ValueError("the first manuscript section must match abstract_source")
+
+    root = directory.resolve()
+    sources: list[tuple[Path, str]] = []
+    for section in sections:
+        path = section.resolve()
+        if not path.is_relative_to(root) or not path.is_file():
+            raise ValueError(f"missing or unsafe manuscript section: {section.name}")
+        text = path.read_text(encoding="utf-8")
+        if not text.strip():
+            raise ValueError(f"empty manuscript section: {section.name}")
+        sources.append((section, text))
+    return sources
 
 
 def _manuscript_config() -> dict[str, Any]:
@@ -605,13 +665,13 @@ def _contents_block(body: str) -> str:
 
 
 def _body_document(*, template_edition: bool = False) -> str:
+    sources = _section_sources(MANUSCRIPT_DIR)
     raw_nested = json.loads(VARIABLES_JSON.read_text(encoding="utf-8"))
     flat = _load_variables()
     lof = GENERATED / "list_of_figures.md"
     parts: list[str] = []
     anchored_figures: set[int] = set()
-    for i, section in enumerate(_ordered_sections()):
-        text = section.read_text(encoding="utf-8")
+    for i, (section, text) in enumerate(sources):
         text = _inject_section_id(text, section.stem)
         if template_edition:
             # Template supplies the display numbers. Keep anchored titles and
@@ -626,13 +686,7 @@ def _body_document(*, template_edition: bool = False) -> str:
         if i == 0 and lof.exists():
             parts.append(lof.read_text(encoding="utf-8"))
     combined = "\n\n\\newpage\n\n".join(parts) + "\n"
-    combined = _substitute_vars(combined, flat)
-    placeholder_match = _PLACEHOLDER.search(combined)
-    if placeholder_match is not None:
-        raise ValueError(f"unresolved manuscript placeholder remains: {placeholder_match.group(0)}")
-    if "{{table:" in combined:
-        raise ValueError("unresolved manuscript placeholder remains: {{table:...}}")
-    return combined
+    return _reader_links(_substitute_vars(combined, flat), template_edition=template_edition)
 
 
 def assemble(*, template_edition: bool = False) -> str:
@@ -679,6 +733,11 @@ def _cover_html() -> str:
 
 
 def _pdf_safe_text(text: str) -> str:
+    # A long inline code path can overflow the narrow space left by a preceding phrase.
+    text = text.replace(
+        "`docs/manuscript/_generated/variables.md`",
+        r"\nolinkurl{docs/manuscript/_generated/variables.md}",
+    )
     for bad, good in _PDF_GLYPHS.items():
         text = text.replace(bad, good)
     return text
@@ -840,6 +899,7 @@ def render() -> int:
         [_cover_block(), _contents_block(body_text), body_text]
     )
     combined.write_text(combined_text.rstrip() + "\n", encoding="utf-8")
+    stage_reader_files(OUT_DIR)
     print(combined)
 
     if not shutil.which("pandoc"):

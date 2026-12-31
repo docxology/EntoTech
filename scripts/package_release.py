@@ -3,7 +3,7 @@
 
 ``output/`` remains disposable; this is the one explicit, reviewed publication
 artifact that is tracked. Run ``build_manuscript.py`` first so the copied PDF
-matches the current corpus and figure set.
+matches the current corpus and figure set. Use --preview for PR verification.
 """
 
 from __future__ import annotations
@@ -15,6 +15,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -139,6 +140,11 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="package from a dirty tracked tree and record source_dirty: true",
     )
+    parser.add_argument(
+        "--preview",
+        action="store_true",
+        help="check a draft bundle under output/ and leave the reviewed release intact",
+    )
     args = parser.parse_args(argv)
 
     source_pdf = OUTPUT_DIR / "manuscript.pdf"
@@ -177,8 +183,14 @@ def main(argv: list[str] | None = None) -> int:
     page_count = _page_count(source_pdf)
     markdown_sha256 = _sha256(source_markdown)
 
-    RELEASE_DIR.mkdir(parents=True, exist_ok=True)
-    release_pdf = RELEASE_DIR / "EntoTech-manuscript.pdf"
+    if args.preview:
+        if OUTPUT_DIR.is_symlink():
+            raise SystemExit("preview requires a local output directory")
+        destination = Path(tempfile.mkdtemp(prefix="release-preview-", dir=OUTPUT_DIR))
+    else:
+        destination = RELEASE_DIR
+        destination.mkdir(parents=True, exist_ok=True)
+    release_pdf = destination / "EntoTech-manuscript.pdf"
     shutil.copy2(source_pdf, release_pdf)
 
     pdf_sha256 = _sha256(release_pdf)
@@ -205,7 +217,9 @@ def main(argv: list[str] | None = None) -> int:
             "uv run python scripts/build_manuscript.py",
         ],
     }
-    manifest_path = RELEASE_DIR / "manifest.json"
+    if args.preview:
+        manifest["preview"] = True
+    manifest_path = destination / "manifest.json"
     manifest_path.write_text(
         json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
@@ -214,11 +228,11 @@ def main(argv: list[str] | None = None) -> int:
         f"{pdf_sha256}  {release_pdf.name}",
         f"{_sha256(manifest_path)}  {manifest_path.name}",
     ]
-    (RELEASE_DIR / "SHA256SUMS").write_text("\n".join(sums) + "\n", encoding="utf-8")
+    (destination / "SHA256SUMS").write_text("\n".join(sums) + "\n", encoding="utf-8")
 
     print(release_pdf)
     print(manifest_path)
-    print(RELEASE_DIR / "SHA256SUMS")
+    print(destination / "SHA256SUMS")
     return 0
 
 

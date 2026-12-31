@@ -10,7 +10,9 @@ import sys
 import tomllib
 from pathlib import Path
 
-import yaml
+import _bootstrap  # noqa: F401  (sys.path setup)
+from entotech.config import load_manuscript_config
+from entotech.manuscript_build import assemble
 
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = (
@@ -64,22 +66,20 @@ def main() -> int:
         errors.append("newest CHANGELOG release does not match pyproject")
     if "## [Unreleased]" not in changelog:
         errors.append("CHANGELOG missing Unreleased section")
-    config = yaml.safe_load((ROOT / "docs/manuscript/config.yaml").read_text())
+    config = load_manuscript_config(ROOT / "docs/manuscript/config.yaml")
     if str(config.get("paper", {}).get("version")) != version:
         errors.append("manuscript paper.version does not match pyproject")
     if not config.get("authors"):
         errors.append("manuscript authors missing")
-    names = config.get("files")
-    if not isinstance(names, list) or not names:
-        errors.append("manuscript files must be a non-empty list")
+    # The sources contain real engine expressions. Resolve the current inputs in
+    # memory so an old render cannot conceal a missing section or unknown token.
+    try:
+        manuscript = assemble()
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        errors.append(f"manuscript assembly failed: {exc}")
     else:
-        base = (ROOT / "docs" / "manuscript").resolve()
-        for name in names:
-            p = (base / name).resolve()
-            if not p.is_relative_to(base) or not p.is_file() or p.stat().st_size == 0:
-                errors.append(f"manuscript section missing/empty: {name}")
-            elif PLACEHOLDER.search(p.read_text(errors="replace")):
-                errors.append(f"unresolved placeholder in manuscript section: {name}")
+        if PLACEHOLDER.search(manuscript):
+            errors.append("unresolved placeholder in assembled manuscript")
     api_index = (ROOT / "docs" / "api" / "index.md").read_text()
     for module in sorted((ROOT / "src" / "entotech").glob("*.py")):
         if module.name in {"__init__.py"}:

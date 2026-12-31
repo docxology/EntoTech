@@ -16,7 +16,7 @@ uv run python scripts/render_figures.py                   # write cover + 37 bod
 uv run python scripts/validate_figures.py                 # write figure_manifest.json + contact sheets
 uv run python scripts/generate_manuscript_variables.py    # derive manuscript numbers + List of Figures
 uv run python scripts/build_manuscript.py                 # assemble output/manuscript.{md,html,pdf}
-uv run python scripts/package_release.py                  # copy reviewed PDF to release/ + checksums + manifest
+uv run python scripts/package_release.py --preview
 uv run python scripts/audit_rendered_outputs.py --check   # reject raw tokens / render-hostile prose
 uv run python scripts/sync_readme_provenance.py --check   # fail when README provenance spans are stale
 uv run python scripts/audit_documentation_contracts.py --check
@@ -34,8 +34,10 @@ formal core.
 
 ## Tracked release PDF
 
-`output/` is disposable; `release/` is the reviewed publication handoff. After
-the build and audits pass, `scripts/package_release.py` copies
+The preview creates a separate bundle under `output/` for each draft.
+Keep the reviewed edition in `release/` intact during routine checks.
+Only for an approved replacement after the build and audits pass,
+`uv run python scripts/package_release.py` without `--preview` copies
 `output/manuscript.pdf` to `release/EntoTech-manuscript.pdf`, writes
 `release/manifest.json` (checksum, size, pages, figure count, source HEAD, build
 commands), and refreshes `release/SHA256SUMS`. Verify the tracked bundle with:
@@ -46,7 +48,7 @@ shasum -a 256 -c SHA256SUMS
 uv run python -m json.tool manifest.json
 ```
 
-Commit the PDF, manifest, and checksum file together. `release/README.md`
+For an approved replacement, commit all three files together. `release/README.md`
 records the regeneration contract. Citation metadata for manuscript version
 0.1.0 is in [`CITATION.cff`](../CITATION.cff); the assigned DOI is
 [10.5281/zenodo.25130683](https://doi.org/10.5281/zenodo.25130683).
@@ -55,17 +57,20 @@ gates, artifact identity, and the future-release workflow.
 
 ## Template sidecar
 
-The external [Docxology Template](https://github.com/docxology/template/tree/87704feae0a4490ef7dad9c931d268e8c30273c2)
+The external [Docxology Template](https://github.com/docxology/template/tree/efa8b7f51eefa37254101401610cc54c219a8d54)
 can register a separate EntoTech checkout as `projects/working/EntoTech`.
 After generating and validating the native figures, run
 `uv run python scripts/z_generate_manuscript_variables.py` in EntoTech to
 stage the resolved manuscript at `output/manuscript/00_entotech.md`. Template
 supplies the heading numbers and table of contents in its PDF and HTML.
 Descriptive links land on the same sections in both editions. Keep
-`output/web/` and `output/figures/` together to preserve the HTML image paths.
+`output/web/` beside `output/figures/` for local images. Keep the `reading/`
+folder inside each of `output/web/` and `output/pdf/` for linked documents. See the [evidence review](verification.md#template-evidence-review).
 The hook
 registers this generated input and copies the derived variables to
-`output/entotech_variables.json` for Template’s evidence collector. Invoke
+`output/entotech_variables.json` for Template’s evidence collector. It also
+writes `output/entotech_claim_ledger.json` for the reviewed quotations. Use the
+linked Template revision to enforce the path, row and occurrence count. Invoke
 Template with `--project working/EntoTech` for the registered checkout. The
 tracked manuscript configuration selects PDF and HTML for the sidecar. The
 standalone commands above produce the native document and its audit.
