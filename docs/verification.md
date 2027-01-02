@@ -1,6 +1,8 @@
 # Verification — EntoTech
 
-Run these checks from a clean checkout:
+Run these smoke checks from a clean checkout. For the full gate, use the
+[clean-checkout verification sequence](../CONTRIBUTING.md#clean-checkout-verification)
+to build the rendered artifacts before testing and enforce the coverage threshold.
 
 ```bash
 uv run python scripts/generate_manuscript_variables.py
@@ -10,7 +12,7 @@ uv run pytest -q
 
 | Surface | Verified by |
 | --- | --- |
-| Tests | `python -m pytest -q` |
+| Test smoke check | `uv run pytest -q` (rendered-output checks skip when artifacts are absent) |
 | Manuscript sources | numbered sections match the ordered `files` list, are nonempty and resolve through the builder |
 | Documentation | `docs/` pages and local links resolve |
 | Versioning | calendar version agrees across software metadata. The v0.1.0 report retains its citation, DOI and release files |
